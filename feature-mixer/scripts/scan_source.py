@@ -165,8 +165,12 @@ def unusual(name):
     return safe_name(name) != name
 
 
+def _posix(path):
+    return path.replace(os.sep, "/") if os.sep != "/" else path
+
+
 def _finding(kind, path, detail, line=None, severity=None):
-    f = {"kind": kind, "severity": severity or SEVERITY[kind], "path": safe_name(path), "detail": detail}
+    f = {"kind": kind, "severity": severity or SEVERITY[kind], "path": safe_name(_posix(path)), "detail": detail}
     if line is not None:
         f["line"] = line
     return f
@@ -277,7 +281,7 @@ class Scanner:
     def _walk_error(self, err):
         path = getattr(err, "filename", "") or ""
         rel = os.path.relpath(path, self.root) if path else "?"
-        self.errors.append(f"{safe_name(rel)}: {err.strerror or err}")
+        self.errors.append(f"{safe_name(_posix(rel))}: {err.strerror or err}")
         self.add("unreadable", rel, f"could not be read ({err.strerror or err}); its contents were NOT scanned")
 
     def _rel(self, base):
@@ -306,9 +310,9 @@ class Scanner:
                 self._check_link(d, rel, base, dfd)
             elif d == ".git":
                 self._git_checks(d, rel, base, dfd)
-                self.skipped[safe_name(rel)] = "git metadata"
+                self.skipped[safe_name(_posix(rel))] = "git metadata"
             elif d in SKIP_DIRS:
-                self.skipped[safe_name(rel)] = "vendored or generated"
+                self.skipped[safe_name(_posix(rel))] = "vendored or generated"
             elif depth + 1 > self.max_depth:
                 self.add("depth-limit", rel, f"deeper than {self.max_depth} folders; NOT scanned (raise --max-depth)")
             else:

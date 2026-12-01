@@ -137,9 +137,14 @@ def pep503(name):
 
 # --- reading manifests ------------------------------------------------------
 
+def _rel(path, root):
+    rel = os.path.relpath(path, root)
+    return rel.replace(os.sep, "/") if os.sep != "/" else rel
+
+
 def _read_manifest(path, problems, root):
     """Text of a manifest, or None (with a problem recorded) when it is a link, too large or unreadable."""
-    rel = os.path.relpath(path, root)
+    rel = _rel(path, root)
     if os.path.islink(path):
         problems.append({"file": rel, "problem": "manifest is a symbolic link; not followed"})
         return None
@@ -188,7 +193,7 @@ def _requirements(path, root, stack, seen, depth=0):
     if text is None or path in seen or depth > 3:
         return
     seen.add(path)
-    rel = os.path.relpath(path, root)
+    rel = _rel(path, root)
     stack["files"].append(path)
     for raw in text.splitlines():
         line = raw.split(" #", 1)[0].split("\t#", 1)[0].strip()
@@ -234,7 +239,7 @@ def _pyproject(path, root, stack):
     text = _read_manifest(path, stack["problems"], root)
     if text is None:
         return
-    rel = os.path.relpath(path, root)
+    rel = _rel(path, root)
     stack["files"].append(path)
     data = _toml(text)
     if data is None:  # no tomllib: read the common tables by pattern
@@ -294,7 +299,7 @@ def _package_json(path, root, stack):
     text = _read_manifest(path, stack["problems"], root)
     if text is None:
         return
-    rel = os.path.relpath(path, root)
+    rel = _rel(path, root)
     try:
         data = json.loads(text)
         if not isinstance(data, dict):
@@ -320,7 +325,7 @@ def _cargo(path, root, stack):
     text = _read_manifest(path, stack["problems"], root)
     if text is None:
         return
-    rel = os.path.relpath(path, root)
+    rel = _rel(path, root)
     stack["files"].append(path)
     data = _toml(text)
     tables = {}
@@ -344,7 +349,7 @@ def _gomod(path, root, stack):
     text = _read_manifest(path, stack["problems"], root)
     if text is None:
         return
-    rel = os.path.relpath(path, root)
+    rel = _rel(path, root)
     stack["files"].append(path)
     m = re.search(r"(?m)^go\s+(\d+\.\d+(?:\.\d+)?)", text)
     if m:
@@ -369,14 +374,14 @@ def scan_manifests(path, max_depth=6):
     for here, dirs, names in os.walk(path, followlinks=False):
         nested = [d for d in dirs if d not in SKIP_DIRS and os.path.lexists(os.path.join(here, d, ".git"))]
         for d in nested:
-            stack["problems"].append({"file": os.path.relpath(os.path.join(here, d), root), "problem":
+            stack["problems"].append({"file": _rel(os.path.join(here, d), root), "problem":
                                       "a separate repository inside this source (its own .git); its manifests "
                                       "were not read"})
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and d not in nested
                          and not os.path.islink(os.path.join(here, d)))
         if here.count(os.sep) - base_depth >= max_depth:
             if dirs:
-                stack["problems"].append({"file": os.path.relpath(here, root), "problem":
+                stack["problems"].append({"file": _rel(here, root), "problem":
                                           f"manifests deeper than {max_depth} folders were not searched"})
             dirs[:] = []
         for n in sorted(names):
@@ -398,7 +403,7 @@ def scan_manifests(path, max_depth=6):
                     rt = "node" if n in (".nvmrc", ".node-version") else "python"
                     stack["runtimes"].setdefault(rt, text)
                     stack["runtime_constraints"].setdefault(rt, []).append(
-                        {"spec": text, "file": os.path.relpath(full, root)})
+                        {"spec": text, "file": _rel(full, root)})
     # a manifest says which runtime the code needs even when no version is pinned
     kinds = {os.path.basename(f) for f in stack["files"]}
     if "package.json" in kinds:
@@ -441,7 +446,7 @@ def collect(mixer_dir):
             path = loc if os.path.isabs(loc) else os.path.join(root, loc)
             if os.path.isdir(path):
                 stack = scan_manifests(path)
-                stack["files"] = [os.path.relpath(f, root) for f in stack["files"]]
+                stack["files"] = [_rel(f, root) for f in stack["files"]]
         _from_report(stack, reports.get(s["id"], {}), s["id"])
         stacks[s["id"]] = stack
     return stacks

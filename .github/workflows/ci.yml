@@ -20,9 +20,13 @@ jobs:
         exclude:
           - os: macos-latest   # no Python 3.8 build for Apple-silicon runners
             python: "3.8"
+          - os: ubuntu-latest  # no Python 3.8 build for Ubuntu 24.04
+            python: "3.8"
         include:
           - os: macos-latest
             python: "3.9"
+          - os: ubuntu-22.04
+            python: "3.8"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -319,7 +319,7 @@ def check_secrets(mixer_dir):
                     for kind, _value, placeholder in find_secrets(line):
                         if placeholder:
                             continue
-                        rel = os.path.relpath(path, mixer_dir)
+                        rel = os.path.relpath(path, mixer_dir).replace(os.sep, "/")
                         rep.error(f"secrets: {rel}:{n} contains what looks like a {kind}; remove it "
                                   "(Feature Mixer artifacts must never hold credentials)")
     return rep

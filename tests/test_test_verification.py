@@ -127,12 +127,16 @@ class RunAndVerifyTest(unittest.TestCase):
     def test_tampered_log_and_missing_run_record(self):
         self.run_tests()
         rep = self.report()
-        with open(os.path.join(self.ws.mixer, rep["execution"]["log"]), "a") as f:
+        log_path = os.path.join(self.ws.mixer, rep["execution"]["log"])
+        os.chmod(log_path, 0o644)
+        with open(log_path, "a") as f:
             f.write("OK\n")
         v, result = self.verify()
         self.assertIn("does not match its recorded fingerprint", "\n".join(v.errors))
         self.assertTrue(all(s in ("unverified", "not-executed") for s in result["tests"].values()))
-        os.remove(os.path.join(self.ws.mixer, "test-runs", rep["execution"]["run_id"], "run.json"))
+        rec_path = os.path.join(self.ws.mixer, "test-runs", rep["execution"]["run_id"], "run.json")
+        os.chmod(rec_path, 0o644)
+        os.remove(rec_path)
         v, _ = self.verify()
         self.assertIn("run.json is missing", "\n".join(v.errors))
 
@@ -140,6 +144,7 @@ class RunAndVerifyTest(unittest.TestCase):
         self.run_tests()
         rep = self.report()
         rec_path = os.path.join(self.ws.mixer, "test-runs", rep["execution"]["run_id"], "run.json")
+        os.chmod(rec_path, 0o644)
         with open(rec_path) as f:
             rec = json.load(f)
         rec["exit_code"] = rep["execution"]["exit_code"] = 0

@@ -369,7 +369,8 @@ def compare(mixer, topic=None, features=None, write=True):
             f.write("\n")
         with open(base + ".md", "w", encoding="utf-8") as f:
             f.write(comparison_markdown(result))
-        result["written"] = [os.path.relpath(base + ".json", mixer), os.path.relpath(base + ".md", mixer)]
+        result["written"] = [os.path.relpath(base + ".json", mixer).replace(os.sep, "/"),
+                             os.path.relpath(base + ".md", mixer).replace(os.sep, "/")]
         fm.log(mixer, "comparison", topic=topic, features=features, file=result["written"][0])
     return result
 

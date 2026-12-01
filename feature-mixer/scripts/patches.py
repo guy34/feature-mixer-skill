@@ -88,7 +88,7 @@ def canonical(obj):
 
 
 def project_root(mixer_dir):
-    return os.path.dirname(os.path.abspath(mixer_dir.rstrip("/\\")))
+    return os.path.dirname(os.path.realpath(mixer_dir.rstrip("/\\")))
 
 
 def pdir(mixer_dir, pid):
