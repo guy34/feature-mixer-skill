@@ -1,0 +1,14 @@
+{
+ "patch": "P05",
+ "approval": "A08",
+ "applied_at": "2026-11-10T19:25:14+00:00",
+ "files": [
+  {
+   "path": "README.md",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "ea4c59dfbb84b2a207c9608fdc5b1dd15f53763d38277d435a7c401c60233813"
+  }
+ ],
+ "created_dirs": []
+}

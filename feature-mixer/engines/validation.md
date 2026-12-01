@@ -114,6 +114,34 @@ done, the target folder, an approval behind the test run, and a deployment
 approval. Without `--phase` it checks up to the furthest phase that has
 started; the errors for that phase are what is left to do.
 
+## 3.0 and 3.2 tools
+
+| script | reads | writes | role |
+| --- | --- | --- | --- |
+| `code_intel.py scan <folder> --out intel.json [--md] [--cache] [--app]` | a source folder | intel.json | routes, models, symbols, public API, frameworks, auth, env, services, deployment, architecture, duplicates, docs drift; exit 1 when coverage is incomplete |
+| `code_intel.py compare A=intel.json B=... --out cross-intel.json` | intel files | cross-intel.json | shared endpoints and entities with differences, competing frameworks, collisions, cross-source duplicates |
+| `dep_graph.py --mixer mixer/ \| --source A=path ... --out dep-graph.json [--dot --mermaid --md]` | manifests, lockfiles, imports | dep-graph.* | direct, indirect, optional, shared, conflicting, missing, transitive-only, unlocked, circular, runtime, services |
+| `security_audit.py <folder> [--intel] [--tool-json bandit=...]` | code and config | security-audit.json | confirmed vs potential weaknesses; exit 1 on confirmed findings at or above --fail-on |
+| `compat_matrix.py --mixer mixer/ --write` | all of the above, compatibility report, invariants, resolutions | compat/compatibility-matrix.* | twelve dimensions, verdict, risk score; exit 1 for INCOMPATIBLE, INSUFFICIENT_EVIDENCE or open critical conflicts |
+| `resolve_conflicts.py mixer/ --write` | the matrix | compat/resolution-options.* | ranked strategies, safest option, verification per conflict |
+| `evidence_registry.py add / import / verify / refresh --mixer mixer/` | claims, the files they cite, verified runs | evidence/claims.json, claims-status.* | statuses computed from evidence; `add` refuses evidence that does not exist |
+| `traceability.py mixer/ --write [--strict]` | merge plan, menu, source reports, change plans, test reports | traceability.* | feature → source → change → test → result, with gaps |
+| `patches.py ...` | change plans, approvals | patches/<id>/, history.jsonl | planned, approved, reversible changes (implementation engine 3b) |
+| `verify_build.py --mixer mixer/ --cwd app [--plan] [--approval] [--write]` | the app, the verified run | verification/<id>/ | build verification with honest statuses |
+| `plan_migration.py --source B=intel.json:table --target A=intel.json:table [--map] --out design/migrations/<n> [--verify]` (3.2) | two models from intel.json, a map of renames, enum mappings, defaults, computed columns, soft-delete choice | <n>.up.sql, <n>.down.sql, <n>.json | a reversible plan (archive, quarantine, legacy_id re-keying, foreign keys followed through re-keyed parents); open decisions instead of guesses; `--verify` runs up and down on a throw-away SQLite database; exit 1 while unverified or undecided |
+| `gen_tests.py --intel intel.json --out app/tests/test_fm_routes.py [--mode flask\|fastapi\|http] [--app pkg:create_app --factory]` (3.2) | the app's routes from code_intel.py | the test file, fm_setup.py (once) | route-surface and auth-boundary characterization tests; never runs them; not proof of what a feature does |
+| `repro.py run --manifest mixer/repro.json -- <analysis script> ...` / `check` / `show` (3.2) | the command, its inputs | repro.json | how each report was made (input fingerprints, versions, normalised output hashes); `check` re-runs and reports identical, differs, input-changed, tool-changed; runs only the analysis scripts |
+
+Format 5 workspaces gate on them in `validate_project.py`: recon needs
+intel.json and security-audit.json for every source with code; compatibility
+needs the matrix (no INCOMPATIBLE, no unaccepted INSUFFICIENT_EVIDENCE, no
+open critical conflict); implementation needs change plans in a final state
+and a passing build verification; integration needs every kept feature
+verified in `traceability.py` (or listed in not-testable.json).
+
+Tests listed under a unified feature in `merge-plan.json` tag those tests with the feature's menu rows when
+a test has no tags of its own (3.2), and a listed test that did not run is reported as not-executed.
+
 ## Running and verifying tests
 
 ### run_tests.py
@@ -258,3 +286,52 @@ When it passes, update the merge plan's `validation`, set `integration` to
 `done`, checkpoint, and give the final summary from `SKILL.md`. Passing
 checks are evidence that the tested behaviour works, not that the app is
 production-ready.
+
+## Final report
+
+`fm.py complete final-report` writes `mixer/final-report.md` from the
+workspace files: the state of every step, the sources (and commits), the
+features selected and not, the implemented functionality with one label per
+unified feature, the conflicts, the decisions, the security result, the test
+result of the verified run, the evidence claims, and the remaining
+limitations (steps not done, deferred features, evidence not fully verified,
+source unknowns, capability limits).
+
+The labels follow the verified run only:
+
+| label | means |
+| --- | --- |
+| verified | every menu row of the feature is proven by the run `verify_tests.py` confirmed |
+| partially verified | some of its rows are |
+| tested, not verified | tests exist, but no confirmed run proves it |
+| implemented, untested | its unit was applied; no test proves it |
+| not implemented | its unit has no applied change plan |
+| unverified (no implementation plan) | a 3.3 workspace with no plan |
+
+Never write a result into the report by hand: change the workspace and run
+`fm.py report final-report`. The summary in `SKILL.md` ("Finishing") is
+written from this file.
+
+## The commands (fm.py)
+
+`scripts/fm.py` is the workflow core behind `/feature-mixer <command>`
+(`docs/COMMANDS.md` in the repository has the full reference): `route`,
+`status`, `init`, `begin`, `complete`, `fail`, `report`, `source
+add|set|list|fetch`, `ids new|list|sync`, `select`, `plan-fingerprint`,
+`migrate`. `complete` runs `validate_project.py --phase <phase>` for the seven
+original phases, its own checks for the plan, the audit and the final report,
+records the fingerprints of the earlier steps (stale detection), writes the
+step's report and logs the event in `mixer/fm-log.jsonl`.
+
+3.5 adds the conversation layer on top of the same core (`engines/capabilities.md`):
+
+| script | role |
+| --- | --- |
+| `fm.py ask`, `show`, `compare`, `change`, `resume`, `capability ...` | the subcommands Claude uses for every message; `--mixer` is optional |
+| `router.py` | reads a message as a capability (or the whole workflow, a change, status, help) with its scope; 3.4 commands go through `fm.route()` unchanged |
+| `capabilities.py` | the thirteen capability contracts, the artifact registry and the planner; freshness comes from `fm.statuses()`, and begin / complete delegate to `fm.begin` / `fm.complete` |
+| `analysis.py` | comparison, the conflict view (a labelled in-memory preview when the recorded analysis is stale), unit scope for a feature, change impact; writes only `mixer/analysis/` |
+
+`validate_project.py` (3.5) accepts a later step that is done while an earlier one is open again for a redo (its
+step record says `redo`); that later step is stale in `fm.py status` and refused by `fm.py begin` until the
+earlier one is done again. A later step started before an earlier one was ever done is still an error.

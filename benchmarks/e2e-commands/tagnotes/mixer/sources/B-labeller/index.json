@@ -1,0 +1,168 @@
+{
+  "root": "../../../sources/labeller",
+  "indexed_at": "2026-11-13T19:28:28+00:00",
+  "indexer": "index_repo.py",
+  "totals": {
+    "files": 8,
+    "lines": 130,
+    "modules": 2
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1083,
+      "sha256": "edfaab2891106bd33ce8038e8b1247e9fd49ca307a844a79fde7ffed9909f328",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 21
+    },
+    {
+      "path": "README.md",
+      "size": 324,
+      "sha256": "3558e28dd9023724e0d338dea63039e3339ef090b775e394c8f5a11c49d80af2",
+      "language": "markdown",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 5
+    },
+    {
+      "path": "labeller/__init__.py",
+      "size": 62,
+      "sha256": "c138626284759711d25ac47867b272cb9a0b1d729c60726f39c722c900be4621",
+      "language": "python",
+      "module": "labeller",
+      "binary": false,
+      "generated": false,
+      "lines": 3,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "labeller/cli.py",
+      "size": 731,
+      "sha256": "6a4d8114a37d40f9462945727dc24aa307d66166d01d260de01a99d04b4c503a",
+      "language": "python",
+      "module": "labeller",
+      "binary": false,
+      "generated": false,
+      "lines": 41,
+      "imports": [
+        "labeller/labels.py",
+        "labeller/store.py"
+      ],
+      "packages": [
+        "click"
+      ]
+    },
+    {
+      "path": "labeller/labels.py",
+      "size": 1013,
+      "sha256": "05834dd9ef117ea0e1534e8bab95219da46e04c642a02968ddfa7ec7868c58f0",
+      "language": "python",
+      "module": "labeller",
+      "binary": false,
+      "generated": false,
+      "lines": 32,
+      "imports": [],
+      "packages": [
+        "re"
+      ]
+    },
+    {
+      "path": "labeller/schema.sql",
+      "size": 163,
+      "sha256": "a8d2d6a50bdc02655b3a4f9a19b02eb64ef626556b663640be2f97feadc20057",
+      "language": "sql",
+      "module": "labeller",
+      "binary": false,
+      "generated": false,
+      "lines": 6
+    },
+    {
+      "path": "labeller/store.py",
+      "size": 394,
+      "sha256": "90a0e225b26e7563fa8f516ca27d4899f5b8f29144fd9ae4132a0ec40c78a686",
+      "language": "python",
+      "module": "labeller",
+      "binary": false,
+      "generated": false,
+      "lines": 12,
+      "imports": [],
+      "packages": [
+        "os",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 255,
+      "sha256": "2314a5a674c0abea048b3ed6ccee406d45f5d14e8c1e697c91c49b5e66a5d960",
+      "language": "toml",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 10
+    }
+  ],
+  "modules": {
+    "(root)": {
+      "files": 3,
+      "lines": 36,
+      "languages": [
+        "markdown",
+        "toml"
+      ],
+      "depends_on": [],
+      "external": []
+    },
+    "labeller": {
+      "files": 5,
+      "lines": 94,
+      "languages": [
+        "python",
+        "sql"
+      ],
+      "depends_on": [],
+      "external": [
+        "click",
+        "os",
+        "re",
+        "sqlite3"
+      ]
+    }
+  },
+  "module_cycles": [],
+  "external_imports": {
+    "click": [
+      "labeller/cli.py"
+    ],
+    "os": [
+      "labeller/store.py"
+    ],
+    "re": [
+      "labeller/labels.py"
+    ],
+    "sqlite3": [
+      "labeller/store.py"
+    ]
+  },
+  "import_coverage": {
+    "python": {
+      "files": 4,
+      "method": "parsed (ast)"
+    }
+  },
+  "aliases": {
+    "paths": {},
+    "workspace_packages": {},
+    "go_modules": []
+  },
+  "skipped": {},
+  "nested_repositories": [],
+  "errors": [],
+  "limits_hit": [],
+  "complete": true
+}

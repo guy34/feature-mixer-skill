@@ -1,0 +1,165 @@
+{
+  "app": "TagNotes",
+  "command": "python -m unittest discover -s tests -t . (Feature Mixer harness)",
+  "framework": "unittest",
+  "date": "2026-11-13",
+  "execution": {
+    "run_id": "20261113T192833394486Z-091e7e",
+    "runner": "run_tests.py",
+    "cwd": "app",
+    "started_at": "2026-11-13T19:28:33+00:00",
+    "finished_at": "2026-11-13T19:28:33+00:00",
+    "exit_code": 0,
+    "log": "test-runs/20261113T192833394486Z-091e7e/output.log",
+    "log_sha256": "c3135cd6b66e088f2366cba4b10fefa8dbe1e0c4e06e13d62f7bc8ae5a6b8037",
+    "results": "test-runs/20261113T192833394486Z-091e7e/results.xml",
+    "results_sha256": "ac8651d7230d7017e7f8a2a7c4030a892d3e9887578641df63db3d8153eea3b5",
+    "approval": "A05",
+    "outcome": "exited",
+    "verdict": "passed",
+    "results_status": "ok",
+    "run_record_sha256": "59be43b6de512d5f4d659ffe35f2564bcd0d5fc58d794a98688f75dde0266465",
+    "code_sha256_after": "19ebaf4253ec2fd59678dd0b951dfee7460e70273f60387fab755ea284006319",
+    "timeout_seconds": 1800,
+    "duration_seconds": 0.164
+  },
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "not_executed": 0,
+    "unverified": 0,
+    "verdict": "passed"
+  },
+  "tests": [
+    {
+      "name": "tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete",
+      "level": "journey",
+      "features": [
+        "M01",
+        "M02",
+        "M03",
+        "M04",
+        "M05",
+        "M06"
+      ],
+      "acceptance": [],
+      "expected": "the core loop through the command line, on a real database file",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_journey.JourneyTest.test_errors_are_reported_not_raised",
+      "level": "feature",
+      "features": [
+        "M01",
+        "M04"
+      ],
+      "acceptance": [],
+      "expected": "an empty title or a missing note gives exit code 1 and a message",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_labels.LabelsTest.test_deleting_a_note_removes_its_labels",
+      "level": "feature",
+      "features": [
+        "M03",
+        "M04"
+      ],
+      "acceptance": [],
+      "expected": "no label is left pointing at a deleted note (D01)",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_labels.LabelsTest.test_find_notes_by_label_newest_first",
+      "level": "feature",
+      "features": [
+        "M06"
+      ],
+      "acceptance": [],
+      "expected": "only the notes with the label, newest first",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_labels.LabelsTest.test_labelling_a_missing_note_is_an_error",
+      "level": "feature",
+      "features": [
+        "M04"
+      ],
+      "acceptance": [],
+      "expected": "a label must point at a note that exists (D01)",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_labels.LabelsTest.test_labels_are_normalised_and_added_once",
+      "level": "feature",
+      "features": [
+        "M04"
+      ],
+      "acceptance": [],
+      "expected": "'Work Stuff' becomes work-stuff; adding twice keeps one label; bad names are refused",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_labels.LabelsTest.test_remove_is_harmless_when_missing",
+      "level": "feature",
+      "features": [
+        "M05"
+      ],
+      "acceptance": [],
+      "expected": "removing a label takes it off; removing a missing one does nothing",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_notes.NotesTest.test_add_needs_a_title",
+      "level": "feature",
+      "features": [
+        "M01"
+      ],
+      "acceptance": [],
+      "expected": "a note is saved with its title and body; an empty title is refused",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_notes.NotesTest.test_default_path_follows_the_environment",
+      "level": "feature",
+      "features": [
+        "M01"
+      ],
+      "acceptance": [],
+      "expected": "TAGNOTES_DB wins, else XDG_DATA_HOME/tagnotes.db",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_notes.NotesTest.test_delete",
+      "level": "feature",
+      "features": [
+        "M03"
+      ],
+      "acceptance": [],
+      "expected": "a deleted note is gone; deleting an unknown id is an error",
+      "actual": "as expected",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_notes.NotesTest.test_list_is_newest_first",
+      "level": "feature",
+      "features": [
+        "M02"
+      ],
+      "acceptance": [],
+      "expected": "notes come back newest first",
+      "actual": "as expected",
+      "status": "passed"
+    }
+  ]
+}

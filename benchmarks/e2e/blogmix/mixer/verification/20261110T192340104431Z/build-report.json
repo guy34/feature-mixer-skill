@@ -1,0 +1,76 @@
+{
+ "tool": "verify_build.py",
+ "version": "3.1.0",
+ "id": "20261110T192340104431Z",
+ "cwd": "app",
+ "overall": "incomplete",
+ "code_sha256": "4327c831ffcf8a19694d86e4fa3c699e6b4be0d576f0a890805e6ee82a865223",
+ "plan_sha256": "4a80fa203526828c6b004dc70da2241965eb2084232e07e9bf0137aa5655299a",
+ "checks": {
+  "bandit": {
+   "status": "passed",
+   "category": "security",
+   "exit_code": 0,
+   "duration_seconds": 0.215,
+   "command": "bandit -q -r . -f json -x ./tests,./test,./node_modules",
+   "log": "verification/20261110T192340104431Z/bandit.log",
+   "problems": []
+  },
+  "configuration": {
+   "status": "warnings",
+   "detail": "1 env var(s) read, 0 documented",
+   "problems": [],
+   "warnings": [
+    "the code reads 1 env var(s) and there is no .env.example listing them"
+   ],
+   "category": "configuration"
+  },
+  "dependencies": {
+   "status": "passed",
+   "detail": "3 declared, 3 import(s) satisfied",
+   "problems": [],
+   "warnings": [],
+   "category": "dependencies"
+  },
+  "imports": {
+   "status": "passed",
+   "detail": "25 file(s) indexed",
+   "problems": [],
+   "category": "imports"
+  },
+  "ruff": {
+   "status": "passed",
+   "category": "static-analysis",
+   "exit_code": 0,
+   "duration_seconds": 0.008,
+   "command": "ruff check --no-cache --isolated --select E9,F63,F7,F82 --output-format concise .",
+   "log": "verification/20261110T192340104431Z/ruff.log",
+   "problems": []
+  },
+  "security": {
+   "status": "passed",
+   "detail": "0 confirmed high/critical, 0 potential (bandit merged)",
+   "problems": [],
+   "warnings": [],
+   "category": "security"
+  },
+  "syntax": {
+   "status": "passed",
+   "detail": "11 python, 0 json, 1 toml file(s) parsed",
+   "problems": [],
+   "category": "syntax"
+  },
+  "tests": {
+   "status": "not-run",
+   "detail": "no verified test run (run_tests.py then verify_tests.py)",
+   "category": "tests"
+  }
+ },
+ "not_verified": [
+  "tests"
+ ],
+ "notes": [
+  "passing checks do not prove real-world integration reliability",
+  "in-process checks read files; external tools ran only under approval"
+ ]
+}

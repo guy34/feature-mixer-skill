@@ -1,0 +1,202 @@
+{
+ "style": {
+  "selected": "modular-monolith",
+  "drivers": [
+   "one user",
+   "one local database file",
+   "a command line"
+  ],
+  "alternatives": [
+   {
+    "style": "microservices",
+    "fit": "poor",
+    "reason": "a local single-user tool"
+   },
+   {
+    "style": "service-oriented",
+    "fit": "poor",
+    "reason": "nothing to deploy separately"
+   }
+  ],
+  "reason": "Both sources are one package each with a CLI over SQLite; the merged app keeps that shape."
+ },
+ "stack": {
+  "backend": "Python 3.8+, standard library only",
+  "database": "SQLite (sqlite3)",
+  "reasons": {
+   "backend": "both sources are Python; their only dependency, click, is not needed (D03)",
+   "database": "both sources use sqlite3; one file now (D02)"
+  }
+ },
+ "modules": [
+  {
+   "name": "db",
+   "responsibility": "the database file, schema, foreign keys",
+   "features": [],
+   "depends_on": []
+  },
+  {
+   "name": "notes",
+   "responsibility": "add, list, delete notes",
+   "features": [
+    "M01",
+    "M02",
+    "M03"
+   ],
+   "depends_on": [
+    "db"
+   ],
+   "owns_entities": [
+    "note"
+   ]
+  },
+  {
+   "name": "labels",
+   "responsibility": "label, unlabel, find by label",
+   "features": [
+    "M04",
+    "M05",
+    "M06"
+   ],
+   "depends_on": [
+    "db",
+    "notes"
+   ],
+   "owns_entities": [
+    "label"
+   ]
+  },
+  {
+   "name": "cli",
+   "responsibility": "the tagnotes command",
+   "features": [],
+   "depends_on": [
+    "notes",
+    "labels"
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "name": "note",
+   "merged_from": [
+    "A:note"
+   ],
+   "primary_key": "id integer",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "from": [
+      "A:note.id"
+     ]
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "from": [
+      "A:note.title"
+     ]
+    },
+    {
+     "name": "body",
+     "type": "text",
+     "from": [
+      "A:note.body"
+     ]
+    },
+    {
+     "name": "created",
+     "type": "timestamp",
+     "from": [
+      "A:note.created"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "label",
+   "merged_from": [
+    "B:label"
+   ],
+   "primary_key": "(note_id, name)",
+   "fields": [
+    {
+     "name": "note_id",
+     "type": "integer",
+     "from": [
+      "B:label.item"
+     ],
+     "references": "note.id on delete cascade"
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "from": [
+      "B:label.name"
+     ]
+    },
+    {
+     "name": "added",
+     "type": "timestamp",
+     "from": [
+      "B:label.added"
+     ]
+    }
+   ],
+   "notes": "B's free-text item becomes a note id (D01)"
+  }
+ ],
+ "auth": {
+  "method": "none: a local single-user tool, as both sources",
+  "session": "none",
+  "roles": [
+   "owner"
+  ]
+ },
+ "api": [],
+ "navigation": [],
+ "configuration": {
+  "TAGNOTES_DB": "optional database file",
+  "XDG_DATA_HOME": "base folder when TAGNOTES_DB is unset (D02)"
+ },
+ "slices": [
+  {
+   "id": "V1",
+   "name": "notes and labels",
+   "features": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06"
+   ],
+   "status": "done"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D01",
+   "decision": "Labels reference note ids with a foreign key, ON DELETE CASCADE",
+   "conflicts": [
+    "database:workflow:label-item"
+   ],
+   "reason": "no label can point at a missing note, and deleting a note removes its labels"
+  },
+  {
+   "id": "D02",
+   "decision": "One database file: TAGNOTES_DB, else XDG_DATA_HOME/tagnotes.db",
+   "conflicts": [
+    "deployment:env-collision:XDG_DATA_HOME"
+   ],
+   "reason": "both sources read XDG_DATA_HOME with the same meaning"
+  },
+  {
+   "id": "D03",
+   "decision": "argparse instead of click; no third-party dependency",
+   "not_from_a_conflict": "the user asked for a tool with nothing to install",
+   "reason": "two small commands groups merge into one parser; click adds nothing the app needs"
+  }
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "app": {
+  "id": "A",
+  "name": "Flaskr"
+ },
+ "coverage": "complete",
+ "size": "S",
+ "sources_used": [
+  {
+   "ref": "A-R01",
+   "kind": "local-directory",
+   "location": "sources/flaskr",
+   "accessed": "2026-11-10",
+   "notes": "pallets/flask examples/tutorial, BSD-3-Clause (LICENSE.txt)"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "A-E01",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/schema.sql:7",
+   "summary": "user table: integer id, unique username, password hash"
+  },
+  {
+   "id": "A-E02",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/schema.sql:13",
+   "summary": "post table: integer id, author_id -> user.id, created (default now), title, body"
+  },
+  {
+   "id": "A-E03",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/auth.py:46",
+   "summary": "register: username and password required, password hashed with werkzeug generate_password_hash, duplicate username refused"
+  },
+  {
+   "id": "A-E04",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/auth.py:84",
+   "summary": "login: check_password_hash; on success session['user_id'] is set"
+  },
+  {
+   "id": "A-E05",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/auth.py:19",
+   "summary": "login_required redirects anonymous users to auth.login"
+  },
+  {
+   "id": "A-E06",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/blog.py:16",
+   "summary": "index lists every post, newest first, with the author's username; no login needed"
+  },
+  {
+   "id": "A-E07",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/blog.py:60",
+   "summary": "create post: login required, title required"
+  },
+  {
+   "id": "A-E08",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/blog.py:28",
+   "summary": "get_post: 404 when the post does not exist, 403 when the current user is not the author"
+  },
+  {
+   "id": "A-E09",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/blog.py:86",
+   "summary": "update post: login required, author only, title required"
+  },
+  {
+   "id": "A-E10",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/blog.py:113",
+   "summary": "delete post: POST only, login required, author only"
+  },
+  {
+   "id": "A-E11",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/flaskr/flaskr/auth.py:112",
+   "summary": "logout clears the session"
+  },
+  {
+   "id": "A-E12",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "mixer/sources/A-flaskr/security-audit.json",
+   "summary": "security_audit.py confirmed: literal SECRET_KEY 'dev' at flaskr/__init__.py:11 (overridden by config.py when present)"
+  }
+ ],
+ "stack": {
+  "backend": [
+   "Python 3",
+   "Flask 3"
+  ],
+  "database": [
+   "SQLite (sqlite3)"
+  ],
+  "basis": "observed"
+ },
+ "architecture": {
+  "backend": "Flask app factory with two blueprints (auth, blog), server-rendered Jinja templates",
+  "evidence": [
+   "A-E05",
+   "A-E06"
+  ],
+  "basis": "observed"
+ },
+ "features": [
+  {
+   "id": "A-F01",
+   "name": "Register an account",
+   "description": "Create an account with a username and password.",
+   "evidence": [
+    "A-E01",
+    "A-E03"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "POST /auth/register with username and password; redirects to the login page; a taken username shows an error.",
+   "business_logic": "Both fields required; usernames unique; password stored as a werkzeug hash.",
+   "data": [
+    "user(username, password)"
+   ]
+  },
+  {
+   "id": "A-F02",
+   "name": "Log in and log out",
+   "description": "Sign in with username and password; sign out.",
+   "evidence": [
+    "A-E04",
+    "A-E05",
+    "A-E11"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "POST /auth/login sets session['user_id']; GET /auth/logout clears the session; protected pages redirect to /auth/login.",
+   "business_logic": "Wrong username or password shows 'Incorrect username.' / 'Incorrect password.'",
+   "data": [
+    "user"
+   ],
+   "depends_on": [
+    "A-F01"
+   ]
+  },
+  {
+   "id": "A-F03",
+   "name": "Read all posts",
+   "description": "Everyone sees every post, newest first.",
+   "evidence": [
+    "A-E06"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET / renders all posts with title, body, author and date.",
+   "business_logic": "No pagination; no login needed.",
+   "data": [
+    "post join user"
+   ]
+  },
+  {
+   "id": "A-F04",
+   "name": "Write a post",
+   "description": "Signed-in users publish a post with a title and body.",
+   "evidence": [
+    "A-E07"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET/POST /create; title required.",
+   "business_logic": "Author is the current user.",
+   "data": [
+    "post(title, body, author_id)"
+   ],
+   "depends_on": [
+    "A-F02"
+   ]
+  },
+  {
+   "id": "A-F05",
+   "name": "Edit own post",
+   "description": "The author can change a post's title and body.",
+   "evidence": [
+    "A-E08",
+    "A-E09"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET/POST /<id>/update; someone else's post answers 403, a missing one 404.",
+   "business_logic": "Author only; title required.",
+   "data": [
+    "post"
+   ],
+   "depends_on": [
+    "A-F04"
+   ]
+  },
+  {
+   "id": "A-F06",
+   "name": "Delete own post",
+   "description": "The author can delete a post.",
+   "evidence": [
+    "A-E08",
+    "A-E10"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "POST /<id>/delete; redirects to the index.",
+   "business_logic": "Author only; no confirmation step on the server.",
+   "data": [
+    "post"
+   ],
+   "depends_on": [
+    "A-F04"
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "name": "user",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false
+    },
+    {
+     "name": "username",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "password",
+     "type": "text",
+     "nullable": false
+    }
+   ],
+   "evidence": [
+    "A-E01"
+   ],
+   "basis": "observed",
+   "primary_key": {
+    "name": "id",
+    "type": "integer"
+   }
+  },
+  {
+   "name": "post",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false
+    },
+    {
+     "name": "author_id",
+     "type": "integer",
+     "nullable": false
+    },
+    {
+     "name": "created",
+     "type": "timestamp",
+     "nullable": false
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "body",
+     "type": "text",
+     "nullable": false
+    }
+   ],
+   "evidence": [
+    "A-E02"
+   ],
+   "basis": "observed",
+   "primary_key": {
+    "name": "id",
+    "type": "integer"
+   }
+  }
+ ],
+ "auth": {
+  "mechanism": "server-side Flask session cookie, username + password",
+  "evidence": [
+   "A-E04",
+   "A-E05"
+  ],
+  "basis": "observed"
+ },
+ "unknowns": [
+  "No password rules beyond 'required'",
+  "No account deletion or password change"
+ ],
+ "coverage_detail": {
+  "index": "index.json",
+  "modules_analysed": [
+   "(root)",
+   "flaskr"
+  ],
+  "files_read": 6,
+  "modules_skipped": [
+   {
+    "module": "tests",
+    "reason": "the source's own tests; not run, not needed for the slice"
+   }
+  ]
+ }
+}

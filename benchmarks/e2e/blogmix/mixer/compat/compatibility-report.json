@@ -1,0 +1,153 @@
+{
+  "scope": "kept features only",
+  "apps": [
+    "A",
+    "B"
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 0,
+    "info": 0
+  },
+  "conflicts": [
+    {
+      "id": "database:entity-meaning:user",
+      "category": "database",
+      "kind": "entity-meaning",
+      "subject": "user",
+      "apps": [
+        "A",
+        "B"
+      ],
+      "features": [],
+      "severity": "high",
+      "detail": "user may not mean the same thing in A, B: A and B share 1 of 6 non-generic fields",
+      "solutions": [
+        "Keep them as separate entities with distinct names (for example UserAccount and LedgerAccount)",
+        "Merge them only if the user confirms they describe the same thing"
+      ],
+      "recommended": "Ask the user; never merge entities because their names match",
+      "needs_approval": true,
+      "menu_features": [],
+      "status": "resolved",
+      "resolution": {
+        "decision": "Both mean a member account. The unified user table is A's (id, username, password hash); B's email, about_me, last_seen, message and token fields are not carried over: profiles (M10) are deferred and email is outside the slice (D03).",
+        "approved": true,
+        "by": "e2e operator (stands in for the user)",
+        "date": "2026-11-10"
+      }
+    },
+    {
+      "id": "database:duplicate-entity:user",
+      "category": "database",
+      "kind": "duplicate-entity",
+      "subject": "user",
+      "apps": [
+        "A",
+        "B"
+      ],
+      "features": [],
+      "severity": "medium",
+      "detail": "user exists in A:user, B:user; fields not shared: about_me (only B), email (only B), last_seen (only B), password (only A), password_hash (only B)",
+      "solutions": [
+        "Merge into one table holding the fields kept features need",
+        "Keep separate tables if the two only share a name, and rename one"
+      ],
+      "recommended": "Merge only once it is confirmed they mean the same thing; then list every field's origin in architecture.json",
+      "needs_approval": false,
+      "menu_features": [],
+      "status": "resolved",
+      "resolution": {
+        "decision": "Same as D03: one user table, A's.",
+        "approved": true,
+        "by": "e2e operator (stands in for the user)",
+        "date": "2026-11-10"
+      }
+    }
+  ],
+  "migrations": [
+    {
+      "id": "migration:user",
+      "entity": "user",
+      "apps": [
+        "A",
+        "B"
+      ],
+      "steps": [
+        {
+          "change": "add fields that only some sources have: about_me (only B), email (only B), last_seen (only B), password (only A), password_hash (only B)",
+          "risk": "low",
+          "data_loss": []
+        },
+        {
+          "change": "B.user fields not kept in user: email, about_me, last_seen",
+          "risk": "high",
+          "data_loss": [
+            "email",
+            "about_me",
+            "last_seen"
+          ]
+        }
+      ],
+      "changes": [
+        "add fields that only some sources have: about_me (only B), email (only B), last_seen (only B), password (only A), password_hash (only B)",
+        "B.user fields not kept in user: email, about_me, last_seen"
+      ],
+      "risk": "high",
+      "data_loss": [
+        "about_me",
+        "email",
+        "last_seen"
+      ],
+      "destructive": true,
+      "approved": true,
+      "needs_approval": true
+    },
+    {
+      "id": "migration:post",
+      "entity": "post",
+      "apps": [
+        "A"
+      ],
+      "steps": [
+        {
+          "change": "merge rows from every source into one table",
+          "risk": "low",
+          "data_loss": []
+        }
+      ],
+      "changes": [
+        "merge rows from every source into one table"
+      ],
+      "risk": "low",
+      "data_loss": [],
+      "destructive": false,
+      "approved": false,
+      "needs_approval": false
+    },
+    {
+      "id": "migration:follows",
+      "entity": "follows",
+      "apps": [
+        "B"
+      ],
+      "steps": [
+        {
+          "change": "merge rows from every source into one table",
+          "risk": "low",
+          "data_loss": []
+        }
+      ],
+      "changes": [
+        "merge rows from every source into one table"
+      ],
+      "risk": "low",
+      "data_loss": [],
+      "destructive": false,
+      "approved": false,
+      "needs_approval": false
+    }
+  ]
+}

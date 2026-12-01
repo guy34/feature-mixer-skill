@@ -1,0 +1,2699 @@
+{
+ "tool": "code_intel.py",
+ "version": "3.2.0",
+ "extractor": "3.3.0",
+ "app": "B",
+ "root": "/tmp/claude-0/e2e2/articlemix/sources/realworld",
+ "scanned_at": "2026-11-11T19:18:57+00:00",
+ "totals": {
+  "files": 66,
+  "code_files": 39,
+  "routes": 20,
+  "entities": 11,
+  "symbols": 37,
+  "public_api": 30
+ },
+ "languages": {
+  "javascript": {
+   "files": 1,
+   "lines": 3,
+   "method": "lexical"
+  },
+  "json": {
+   "files": 12,
+   "lines": 10221,
+   "method": "not analysed"
+  },
+  "markdown": {
+   "files": 1,
+   "lines": 74,
+   "method": "not analysed"
+  },
+  "other": {
+   "files": 5,
+   "lines": 74,
+   "method": "not analysed"
+  },
+  "prisma": {
+   "files": 1,
+   "lines": 56,
+   "method": "prisma-blocks"
+  },
+  "sql": {
+   "files": 4,
+   "lines": 163,
+   "method": "ddl-parser"
+  },
+  "toml": {
+   "files": 1,
+   "lines": 3,
+   "method": "not analysed"
+  },
+  "typescript": {
+   "files": 38,
+   "lines": 2371,
+   "method": "lexical"
+  }
+ },
+ "frameworks": [
+  {
+   "name": "bcrypt",
+   "layer": "auth",
+   "evidence": [
+    {
+     "path": "package.json",
+     "line": 0,
+     "via": "manifest (dependencies)",
+     "name": "bcryptjs"
+    },
+    {
+     "path": "src/app/routes/auth/auth.service.ts",
+     "line": 0,
+     "via": "import",
+     "name": "bcryptjs"
+    },
+    {
+     "path": "src/tests/services/auth.service.test.ts",
+     "line": 0,
+     "via": "import",
+     "name": "bcryptjs"
+    }
+   ]
+  },
+  {
+   "name": "jsonwebtoken",
+   "layer": "auth",
+   "evidence": [
+    {
+     "path": "package.json",
+     "line": 0,
+     "via": "manifest (dependencies)",
+     "name": "jsonwebtoken"
+    },
+    {
+     "path": "src/app/routes/auth/token.utils.ts",
+     "line": 0,
+     "via": "import",
+     "name": "jsonwebtoken"
+    }
+   ]
+  },
+  {
+   "name": "Prisma",
+   "layer": "orm",
+   "evidence": [
+    {
+     "path": "package.json",
+     "line": 0,
+     "via": "manifest (dependencies)",
+     "name": "@prisma/client"
+    },
+    {
+     "path": "package.json",
+     "line": 0,
+     "via": "manifest (devDependencies)",
+     "name": "prisma"
+    },
+    {
+     "path": "src/prisma/prisma-client.ts",
+     "line": 0,
+     "via": "import",
+     "name": "@prisma/client"
+    },
+    {
+     "path": "src/prisma/seed.ts",
+     "line": 0,
+     "via": "import",
+     "name": "@prisma/client"
+    }
+   ]
+  },
+  {
+   "name": "Jest",
+   "layer": "test",
+   "evidence": [
+    {
+     "path": "package.json",
+     "line": 0,
+     "via": "manifest (devDependencies)",
+     "name": "jest"
+    }
+   ]
+  },
+  {
+   "name": "Express",
+   "layer": "web",
+   "evidence": [
+    {
+     "path": "package.json",
+     "line": 0,
+     "via": "manifest (dependencies)",
+     "name": "express"
+    },
+    {
+     "path": "src/main.ts",
+     "line": 0,
+     "via": "import",
+     "name": "express"
+    },
+    {
+     "path": "src/app/routes/routes.ts",
+     "line": 0,
+     "via": "import",
+     "name": "express"
+    }
+   ]
+  }
+ ],
+ "architecture": {
+  "patterns": [
+   {
+    "name": "layered (controller / service / data)",
+    "confidence": "high",
+    "basis": "inferred",
+    "evidence": [
+     "models",
+     "routes",
+     "services"
+    ]
+   },
+   {
+    "name": "data access: ORM",
+    "confidence": "medium",
+    "basis": "inferred",
+    "evidence": [
+     "src/prisma/schema.prisma",
+     "src/prisma/schema.prisma",
+     "src/prisma/schema.prisma",
+     "src/prisma/schema.prisma"
+    ]
+   }
+  ],
+  "fingerprint": {
+   "languages": [
+    "javascript",
+    "typescript"
+   ],
+   "web_frameworks": [
+    "Express"
+   ],
+   "frontend_frameworks": [],
+   "orms": [
+    "Prisma"
+   ],
+   "databases": [],
+   "auth": [
+    "jwt",
+    "password-hashing"
+   ],
+   "data_access": "orm",
+   "handler_model": "unknown",
+   "api_style": "rest",
+   "patterns": [
+    "data access: ORM",
+    "layered (controller / service / data)"
+   ]
+  }
+ },
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/",
+   "path_normalized": "/",
+   "handler": "(inline)",
+   "path_file": "src/main.ts",
+   "line": 21,
+   "end_line": 23,
+   "framework": "express-like",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/articles",
+   "path_normalized": "/api/articles",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 30,
+   "end_line": 37,
+   "framework": "express-like",
+   "auth": "optional",
+   "auth_markers": [
+    "auth.optional"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/api/articles",
+   "path_normalized": "/api/articles",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 71,
+   "end_line": 78,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/articles/feed",
+   "path_normalized": "/api/articles/feed",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 45,
+   "end_line": 60,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/articles/:slug",
+   "path_normalized": "/api/articles/{}",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 129,
+   "end_line": 140,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/articles/:slug",
+   "path_normalized": "/api/articles/{}",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 87,
+   "end_line": 98,
+   "framework": "express-like",
+   "auth": "optional",
+   "auth_markers": [
+    "auth.optional"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "PUT",
+   "path": "/api/articles/:slug",
+   "path_normalized": "/api/articles/{}",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 110,
+   "end_line": 121,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/articles/:slug/comments",
+   "path_normalized": "/api/articles/{}/comments",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 149,
+   "end_line": 160,
+   "framework": "express-like",
+   "auth": "optional",
+   "auth_markers": [
+    "auth.optional"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/api/articles/:slug/comments",
+   "path_normalized": "/api/articles/{}/comments",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 170,
+   "end_line": 181,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/articles/:slug/comments/:id",
+   "path_normalized": "/api/articles/{}/comments/{}",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 190,
+   "end_line": 201,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/articles/:slug/favorite",
+   "path_normalized": "/api/articles/{}/favorite",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 230,
+   "end_line": 241,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/api/articles/:slug/favorite",
+   "path_normalized": "/api/articles/{}/favorite",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/article/article.controller.ts",
+   "line": 210,
+   "end_line": 221,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/profiles/:username",
+   "path_normalized": "/api/profiles/{}",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/profile/profile.controller.ts",
+   "line": 14,
+   "end_line": 25,
+   "framework": "express-like",
+   "auth": "optional",
+   "auth_markers": [
+    "auth.optional"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/profiles/:username/follow",
+   "path_normalized": "/api/profiles/{}/follow",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/profile/profile.controller.ts",
+   "line": 54,
+   "end_line": 65,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/api/profiles/:username/follow",
+   "path_normalized": "/api/profiles/{}/follow",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/profile/profile.controller.ts",
+   "line": 34,
+   "end_line": 45,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/tags",
+   "path_normalized": "/api/tags",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/tag/tag.controller.ts",
+   "line": 13,
+   "end_line": 20,
+   "framework": "express-like",
+   "auth": "optional",
+   "auth_markers": [
+    "auth.optional"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/user",
+   "path_normalized": "/api/user",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/auth/auth.controller.ts",
+   "line": 45,
+   "end_line": 52,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "PUT",
+   "path": "/api/user",
+   "path_normalized": "/api/user",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/auth/auth.controller.ts",
+   "line": 61,
+   "end_line": 68,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "auth.required"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/api/users",
+   "path_normalized": "/api/users",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/auth/auth.controller.ts",
+   "line": 14,
+   "end_line": 21,
+   "framework": "express-like",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/api/users/login",
+   "path_normalized": "/api/users/login",
+   "handler": "(inline)",
+   "path_file": "src/app/routes/auth/auth.controller.ts",
+   "line": 30,
+   "end_line": 37,
+   "framework": "express-like",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "lexical",
+   "params": []
+  }
+ ],
+ "test_routes": [],
+ "entities": [
+  {
+   "name": "Article",
+   "table": "Article",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 3,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "SERIAL",
+     "type": "integer"
+    },
+    {
+     "name": "slug",
+     "line": 4,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "title",
+     "line": 5,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "description",
+     "line": 6,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "body",
+     "line": 7,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "createdAt",
+     "line": 8,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    },
+    {
+     "name": "updatedAt",
+     "line": 9,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    },
+    {
+     "name": "authorId",
+     "line": 10,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "User",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "line": 2,
+   "end_line": 13,
+   "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+   "history": [
+    "created src/prisma/migrations/20210924225358_initial/migration.sql:2",
+    "add_fk src/prisma/migrations/20210924225358_initial/migration.sql:90"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "Comment",
+   "table": "Comment",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 25,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "SERIAL",
+     "type": "integer"
+    },
+    {
+     "name": "createdAt",
+     "line": 26,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    },
+    {
+     "name": "updatedAt",
+     "line": 27,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    },
+    {
+     "name": "body",
+     "line": 28,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "articleId",
+     "line": 29,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "Article",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    },
+    {
+     "name": "authorId",
+     "line": 30,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "User",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "line": 24,
+   "end_line": 33,
+   "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+   "history": [
+    "created src/prisma/migrations/20210924225358_initial/migration.sql:24",
+    "add_fk src/prisma/migrations/20210924225358_initial/migration.sql:99",
+    "add_fk src/prisma/migrations/20210924225358_initial/migration.sql:102"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "Tag",
+   "table": "Tag",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 37,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "SERIAL",
+     "type": "integer"
+    },
+    {
+     "name": "name",
+     "line": 38,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    }
+   ],
+   "line": 36,
+   "end_line": 41,
+   "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+   "history": [
+    "created src/prisma/migrations/20210924225358_initial/migration.sql:36"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "User",
+   "table": "User",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 45,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "SERIAL",
+     "type": "integer"
+    },
+    {
+     "name": "email",
+     "line": 46,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "username",
+     "line": 47,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "password",
+     "line": 48,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "image",
+     "line": 49,
+     "nullable": true,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text",
+     "default": "https://api.realworld.io/images/smiley-cyrus.jpeg"
+    },
+    {
+     "name": "bio",
+     "line": 50,
+     "nullable": true,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "demo",
+     "line": 51,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "BOOLEAN",
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "line": 44,
+   "end_line": 54,
+   "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+   "history": [
+    "created src/prisma/migrations/20210924225358_initial/migration.sql:44",
+    "set_default src/prisma/migrations/20211105153605_api_url/migration.sql:2"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "_UserFavorites",
+   "table": "_UserFavorites",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "A",
+     "line": 58,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "Article",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    },
+    {
+     "name": "B",
+     "line": 59,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "User",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "line": 57,
+   "end_line": 60,
+   "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+   "history": [
+    "created src/prisma/migrations/20210924225358_initial/migration.sql:57",
+    "add_fk src/prisma/migrations/20210924225358_initial/migration.sql:105",
+    "add_fk src/prisma/migrations/20210924225358_initial/migration.sql:108"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "_UserFollows",
+   "table": "_UserFollows",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "A",
+     "line": 64,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "User",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    },
+    {
+     "name": "B",
+     "line": 65,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "User",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "line": 63,
+   "end_line": 66,
+   "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+   "history": [
+    "created src/prisma/migrations/20210924225358_initial/migration.sql:63",
+    "add_fk src/prisma/migrations/20210924225358_initial/migration.sql:111",
+    "add_fk src/prisma/migrations/20210924225358_initial/migration.sql:114"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "_ArticleToTag",
+   "table": "_ArticleToTag",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "A",
+     "line": 19,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "Article",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    },
+    {
+     "name": "B",
+     "line": 20,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "Tag",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "line": 18,
+   "end_line": 21,
+   "path": "src/prisma/migrations/20211001143221_implicit_tags/migration.sql",
+   "history": [
+    "created src/prisma/migrations/20211001143221_implicit_tags/migration.sql:18",
+    "add_fk src/prisma/migrations/20211001143221_implicit_tags/migration.sql:33",
+    "add_fk src/prisma/migrations/20211001143221_implicit_tags/migration.sql:36"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "Article",
+   "table": "Article",
+   "kind": "prisma",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 12,
+     "source_type": "Int",
+     "nullable": false,
+     "primary_key": true,
+     "type": "integer",
+     "default": "autoincrement()"
+    },
+    {
+     "name": "slug",
+     "line": 13,
+     "source_type": "String",
+     "nullable": false,
+     "primary_key": false,
+     "type": "text",
+     "unique": true
+    },
+    {
+     "name": "title",
+     "line": 14,
+     "source_type": "String",
+     "nullable": false,
+     "primary_key": false,
+     "type": "text"
+    },
+    {
+     "name": "description",
+     "line": 15,
+     "source_type": "String",
+     "nullable": false,
+     "primary_key": false,
+     "type": "text"
+    },
+    {
+     "name": "body",
+     "line": 16,
+     "source_type": "String",
+     "nullable": false,
+     "primary_key": false,
+     "type": "text"
+    },
+    {
+     "name": "createdAt",
+     "line": 17,
+     "source_type": "DateTime",
+     "nullable": false,
+     "primary_key": false,
+     "type": "timestamp",
+     "default": "now("
+    },
+    {
+     "name": "updatedAt",
+     "line": 18,
+     "source_type": "DateTime",
+     "nullable": false,
+     "primary_key": false,
+     "type": "timestamp",
+     "default": "now("
+    },
+    {
+     "name": "authorId",
+     "line": 21,
+     "source_type": "Int",
+     "nullable": false,
+     "primary_key": false,
+     "type": "integer",
+     "references": {
+      "entity": "User",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "relations": [
+    {
+     "name": "tagList",
+     "entity": "Tag",
+     "list": true
+    },
+    {
+     "name": "author",
+     "entity": "User",
+     "list": false
+    },
+    {
+     "name": "favoritedBy",
+     "entity": "User",
+     "list": true
+    },
+    {
+     "name": "comments",
+     "entity": "Comment",
+     "list": true
+    }
+   ],
+   "line": 11,
+   "end_line": 24,
+   "path": "src/prisma/schema.prisma",
+   "method_extraction": "prisma-blocks"
+  },
+  {
+   "name": "Comment",
+   "table": "Comment",
+   "kind": "prisma",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 27,
+     "source_type": "Int",
+     "nullable": false,
+     "primary_key": true,
+     "type": "integer",
+     "default": "autoincrement()"
+    },
+    {
+     "name": "createdAt",
+     "line": 28,
+     "source_type": "DateTime",
+     "nullable": false,
+     "primary_key": false,
+     "type": "timestamp",
+     "default": "now("
+    },
+    {
+     "name": "updatedAt",
+     "line": 29,
+     "source_type": "DateTime",
+     "nullable": false,
+     "primary_key": false,
+     "type": "timestamp",
+     "default": "now("
+    },
+    {
+     "name": "body",
+     "line": 30,
+     "source_type": "String",
+     "nullable": false,
+     "primary_key": false,
+     "type": "text"
+    },
+    {
+     "name": "articleId",
+     "line": 32,
+     "source_type": "Int",
+     "nullable": false,
+     "primary_key": false,
+     "type": "integer",
+     "references": {
+      "entity": "Article",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    },
+    {
+     "name": "authorId",
+     "line": 34,
+     "source_type": "Int",
+     "nullable": false,
+     "primary_key": false,
+     "type": "integer",
+     "references": {
+      "entity": "User",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "relations": [
+    {
+     "name": "article",
+     "entity": "Article",
+     "list": false
+    },
+    {
+     "name": "author",
+     "entity": "User",
+     "list": false
+    }
+   ],
+   "line": 26,
+   "end_line": 35,
+   "path": "src/prisma/schema.prisma",
+   "method_extraction": "prisma-blocks"
+  },
+  {
+   "name": "Tag",
+   "table": "Tag",
+   "kind": "prisma",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 38,
+     "source_type": "Int",
+     "nullable": false,
+     "primary_key": true,
+     "type": "integer",
+     "default": "autoincrement()"
+    },
+    {
+     "name": "name",
+     "line": 39,
+     "source_type": "String",
+     "nullable": false,
+     "primary_key": false,
+     "type": "text",
+     "unique": true
+    }
+   ],
+   "relations": [
+    {
+     "name": "articles",
+     "entity": "Article",
+     "list": true
+    }
+   ],
+   "line": 37,
+   "end_line": 41,
+   "path": "src/prisma/schema.prisma",
+   "method_extraction": "prisma-blocks"
+  },
+  {
+   "name": "User",
+   "table": "User",
+   "kind": "prisma",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 44,
+     "source_type": "Int",
+     "nullable": false,
+     "primary_key": true,
+     "type": "integer",
+     "default": "autoincrement()"
+    },
+    {
+     "name": "email",
+     "line": 45,
+     "source_type": "String",
+     "nullable": false,
+     "primary_key": false,
+     "type": "text",
+     "unique": true
+    },
+    {
+     "name": "username",
+     "line": 46,
+     "source_type": "String",
+     "nullable": false,
+     "primary_key": false,
+     "type": "text",
+     "unique": true
+    },
+    {
+     "name": "password",
+     "line": 47,
+     "source_type": "String",
+     "nullable": false,
+     "primary_key": false,
+     "type": "text"
+    },
+    {
+     "name": "image",
+     "line": 48,
+     "source_type": "String?",
+     "nullable": true,
+     "primary_key": false,
+     "type": "text"
+    },
+    {
+     "name": "bio",
+     "line": 49,
+     "source_type": "String?",
+     "nullable": true,
+     "primary_key": false,
+     "type": "text"
+    },
+    {
+     "name": "demo",
+     "line": 55,
+     "source_type": "Boolean",
+     "nullable": false,
+     "primary_key": false,
+     "type": "boolean",
+     "default": "false"
+    }
+   ],
+   "relations": [
+    {
+     "name": "articles",
+     "entity": "Article",
+     "list": true
+    },
+    {
+     "name": "favorites",
+     "entity": "Article",
+     "list": true
+    },
+    {
+     "name": "followedBy",
+     "entity": "User",
+     "list": true
+    },
+    {
+     "name": "following",
+     "entity": "User",
+     "list": true
+    },
+    {
+     "name": "comments",
+     "entity": "Comment",
+     "list": true
+    }
+   ],
+   "line": 43,
+   "end_line": 56,
+   "path": "src/prisma/schema.prisma",
+   "method_extraction": "prisma-blocks"
+  }
+ ],
+ "symbols": [
+  {
+   "kind": "class",
+   "name": "HttpException",
+   "qualname": "HttpException",
+   "line": 1,
+   "end_line": 10,
+   "public": true,
+   "exported": true,
+   "decorators": [],
+   "path": "src/app/models/http-exception.model.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "method",
+   "name": "constructor",
+   "qualname": "HttpException.constructor",
+   "line": 3,
+   "end_line": 9,
+   "public": true,
+   "exported": false,
+   "decorators": [],
+   "path": "src/app/models/http-exception.model.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "articleMapper",
+   "qualname": "articleMapper",
+   "line": 3,
+   "end_line": 3,
+   "public": true,
+   "exported": true,
+   "async": false,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.mapper.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "Article",
+   "qualname": "Article",
+   "line": 3,
+   "end_line": 10,
+   "public": true,
+   "exported": true,
+   "decorators": [],
+   "path": "src/app/routes/article/article.model.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "buildFindAllQuery",
+   "qualname": "buildFindAllQuery",
+   "line": 8,
+   "end_line": 67,
+   "public": false,
+   "exported": false,
+   "async": false,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "getArticles",
+   "qualname": "getArticles",
+   "line": 69,
+   "end_line": 111,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "getFeed",
+   "qualname": "getFeed",
+   "line": 113,
+   "end_line": 160,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "createArticle",
+   "qualname": "createArticle",
+   "line": 162,
+   "end_line": 239,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "getArticle",
+   "qualname": "getArticle",
+   "line": 241,
+   "end_line": 274,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "disconnectArticlesTags",
+   "qualname": "disconnectArticlesTags",
+   "line": 276,
+   "end_line": 287,
+   "public": false,
+   "exported": false,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "updateArticle",
+   "qualname": "updateArticle",
+   "line": 289,
+   "end_line": 383,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": true,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "deleteArticle",
+   "qualname": "deleteArticle",
+   "line": 385,
+   "end_line": 414,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": true,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "getCommentsByArticle",
+   "qualname": "getCommentsByArticle",
+   "line": 416,
+   "end_line": 471,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "addComment",
+   "qualname": "addComment",
+   "line": 473,
+   "end_line": 525,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "deleteComment",
+   "qualname": "deleteComment",
+   "line": 527,
+   "end_line": 560,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": true,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "favoriteArticle",
+   "qualname": "favoriteArticle",
+   "line": 562,
+   "end_line": 606,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "unfavoriteArticle",
+   "qualname": "unfavoriteArticle",
+   "line": 608,
+   "end_line": 652,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/article.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "authorMapper",
+   "qualname": "authorMapper",
+   "line": 3,
+   "end_line": 3,
+   "public": true,
+   "exported": true,
+   "async": false,
+   "enforces_auth": false,
+   "path": "src/app/routes/article/author.mapper.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "Comment",
+   "qualname": "Comment",
+   "line": 3,
+   "end_line": 9,
+   "public": true,
+   "exported": true,
+   "decorators": [],
+   "path": "src/app/routes/article/comment.model.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "checkUserUniqueness",
+   "qualname": "checkUserUniqueness",
+   "line": 9,
+   "end_line": 36,
+   "public": false,
+   "exported": false,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/auth/auth.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "login",
+   "qualname": "login",
+   "line": 84,
+   "end_line": 129,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": true,
+   "path": "src/app/routes/auth/auth.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "getCurrentUser",
+   "qualname": "getCurrentUser",
+   "line": 131,
+   "end_line": 149,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/auth/auth.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "updateUser",
+   "qualname": "updateUser",
+   "line": 151,
+   "end_line": 183,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/auth/auth.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "RegisterInput",
+   "qualname": "RegisterInput",
+   "line": 1,
+   "end_line": 8,
+   "public": true,
+   "exported": true,
+   "decorators": [],
+   "path": "src/app/routes/auth/register-input.model.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "RegisteredUser",
+   "qualname": "RegisteredUser",
+   "line": 1,
+   "end_line": 8,
+   "public": true,
+   "exported": true,
+   "decorators": [],
+   "path": "src/app/routes/auth/registered-user.model.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "Request",
+   "qualname": "Request",
+   "line": 2,
+   "end_line": 8,
+   "public": true,
+   "exported": true,
+   "decorators": [],
+   "path": "src/app/routes/auth/user-request.d.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "User",
+   "qualname": "User",
+   "line": 4,
+   "end_line": 17,
+   "public": true,
+   "exported": true,
+   "decorators": [],
+   "path": "src/app/routes/auth/user.model.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "Profile",
+   "qualname": "Profile",
+   "line": 1,
+   "end_line": 6,
+   "public": true,
+   "exported": true,
+   "decorators": [],
+   "path": "src/app/routes/profile/profile.model.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "getProfile",
+   "qualname": "getProfile",
+   "line": 5,
+   "end_line": 20,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/profile/profile.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "followUser",
+   "qualname": "followUser",
+   "line": 22,
+   "end_line": 40,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/profile/profile.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "unfollowUser",
+   "qualname": "unfollowUser",
+   "line": 42,
+   "end_line": 60,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/app/routes/profile/profile.service.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "Tag",
+   "qualname": "Tag",
+   "line": 1,
+   "end_line": 3,
+   "public": true,
+   "exported": true,
+   "decorators": [],
+   "path": "src/app/routes/tag/tag.model.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "Global",
+   "qualname": "Global",
+   "line": 5,
+   "end_line": 5,
+   "public": false,
+   "exported": false,
+   "decorators": [],
+   "path": "src/prisma/prisma-client.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "interface",
+   "name": "CustomNodeJsGlobal",
+   "qualname": "CustomNodeJsGlobal",
+   "line": 10,
+   "end_line": 12,
+   "public": false,
+   "exported": false,
+   "decorators": [],
+   "path": "src/prisma/prisma-client.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "generateArticle",
+   "qualname": "generateArticle",
+   "line": 25,
+   "end_line": 26,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/prisma/seed.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "generateComment",
+   "qualname": "generateComment",
+   "line": 36,
+   "end_line": 37,
+   "public": true,
+   "exported": true,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/prisma/seed.ts",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "main",
+   "qualname": "main",
+   "line": 39,
+   "end_line": 57,
+   "public": false,
+   "exported": false,
+   "async": true,
+   "enforces_auth": false,
+   "path": "src/prisma/seed.ts",
+   "method_extraction": "lexical"
+  }
+ ],
+ "public_api": [
+  {
+   "name": "HttpException",
+   "kind": "class",
+   "path": "src/app/models/http-exception.model.ts",
+   "line": 1
+  },
+  {
+   "name": "articleMapper",
+   "kind": "function",
+   "path": "src/app/routes/article/article.mapper.ts",
+   "line": 3
+  },
+  {
+   "name": "Article",
+   "kind": "interface",
+   "path": "src/app/routes/article/article.model.ts",
+   "line": 3
+  },
+  {
+   "name": "getArticles",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 69
+  },
+  {
+   "name": "getFeed",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 113
+  },
+  {
+   "name": "createArticle",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 162
+  },
+  {
+   "name": "getArticle",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 241
+  },
+  {
+   "name": "updateArticle",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 289
+  },
+  {
+   "name": "deleteArticle",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 385
+  },
+  {
+   "name": "getCommentsByArticle",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 416
+  },
+  {
+   "name": "addComment",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 473
+  },
+  {
+   "name": "deleteComment",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 527
+  },
+  {
+   "name": "favoriteArticle",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 562
+  },
+  {
+   "name": "unfavoriteArticle",
+   "kind": "function",
+   "path": "src/app/routes/article/article.service.ts",
+   "line": 608
+  },
+  {
+   "name": "authorMapper",
+   "kind": "function",
+   "path": "src/app/routes/article/author.mapper.ts",
+   "line": 3
+  },
+  {
+   "name": "Comment",
+   "kind": "interface",
+   "path": "src/app/routes/article/comment.model.ts",
+   "line": 3
+  },
+  {
+   "name": "login",
+   "kind": "function",
+   "path": "src/app/routes/auth/auth.service.ts",
+   "line": 84
+  },
+  {
+   "name": "getCurrentUser",
+   "kind": "function",
+   "path": "src/app/routes/auth/auth.service.ts",
+   "line": 131
+  },
+  {
+   "name": "updateUser",
+   "kind": "function",
+   "path": "src/app/routes/auth/auth.service.ts",
+   "line": 151
+  },
+  {
+   "name": "RegisterInput",
+   "kind": "interface",
+   "path": "src/app/routes/auth/register-input.model.ts",
+   "line": 1
+  },
+  {
+   "name": "RegisteredUser",
+   "kind": "interface",
+   "path": "src/app/routes/auth/registered-user.model.ts",
+   "line": 1
+  },
+  {
+   "name": "Request",
+   "kind": "interface",
+   "path": "src/app/routes/auth/user-request.d.ts",
+   "line": 2
+  },
+  {
+   "name": "User",
+   "kind": "interface",
+   "path": "src/app/routes/auth/user.model.ts",
+   "line": 4
+  },
+  {
+   "name": "Profile",
+   "kind": "interface",
+   "path": "src/app/routes/profile/profile.model.ts",
+   "line": 1
+  },
+  {
+   "name": "getProfile",
+   "kind": "function",
+   "path": "src/app/routes/profile/profile.service.ts",
+   "line": 5
+  },
+  {
+   "name": "followUser",
+   "kind": "function",
+   "path": "src/app/routes/profile/profile.service.ts",
+   "line": 22
+  },
+  {
+   "name": "unfollowUser",
+   "kind": "function",
+   "path": "src/app/routes/profile/profile.service.ts",
+   "line": 42
+  },
+  {
+   "name": "Tag",
+   "kind": "interface",
+   "path": "src/app/routes/tag/tag.model.ts",
+   "line": 1
+  },
+  {
+   "name": "generateArticle",
+   "kind": "function",
+   "path": "src/prisma/seed.ts",
+   "line": 25
+  },
+  {
+   "name": "generateComment",
+   "kind": "function",
+   "path": "src/prisma/seed.ts",
+   "line": 36
+  }
+ ],
+ "env_vars": [
+  {
+   "name": "DATABASE_URL",
+   "locations": [
+    {
+     "path": "src/prisma/schema.prisma",
+     "line": 3
+    }
+   ]
+  },
+  {
+   "name": "HOST",
+   "locations": [
+    {
+     "path": "e2e/src/support/test-setup.ts",
+     "line": 7
+    }
+   ]
+  },
+  {
+   "name": "JWT_SECRET",
+   "locations": [
+    {
+     "path": "src/app/routes/auth/auth.ts",
+     "line": 16
+    },
+    {
+     "path": "src/app/routes/auth/auth.ts",
+     "line": 21
+    },
+    {
+     "path": "src/app/routes/auth/token.utils.ts",
+     "line": 4
+    }
+   ]
+  },
+  {
+   "name": "NODE_ENV",
+   "locations": [
+    {
+     "path": "src/prisma/prisma-client.ts",
+     "line": 19
+    }
+   ]
+  },
+  {
+   "name": "PORT",
+   "locations": [
+    {
+     "path": "e2e/src/support/test-setup.ts",
+     "line": 8
+    },
+    {
+     "path": "src/main.ts",
+     "line": 53
+    }
+   ]
+  }
+ ],
+ "external_services": [
+  {
+   "service": "Database",
+   "evidence": [
+    {
+     "path": "src/prisma/schema.prisma",
+     "line": 3,
+     "via": "env var DATABASE_URL"
+    }
+   ]
+  },
+  {
+   "service": "host:api.realworld.io",
+   "evidence": [
+    {
+     "path": "src/prisma/seed.ts",
+     "line": 21,
+     "via": "URL in code"
+    }
+   ]
+  }
+ ],
+ "auth": {
+  "mechanisms": [
+   {
+    "kind": "jwt",
+    "evidence": [
+     {
+      "path": "src/app/routes/auth/token.utils.ts",
+      "line": 0,
+      "via": "jsonwebtoken"
+     },
+     {
+      "path": "package.json",
+      "line": 0,
+      "via": "jsonwebtoken"
+     }
+    ]
+   },
+   {
+    "kind": "password-hashing",
+    "evidence": [
+     {
+      "path": "src/app/routes/auth/auth.service.ts",
+      "line": 0,
+      "via": "bcryptjs"
+     },
+     {
+      "path": "package.json",
+      "line": 0,
+      "via": "bcryptjs"
+     }
+    ]
+   }
+  ],
+  "app_middleware": []
+ },
+ "deployment": {
+  "dockerfiles": [
+   {
+    "path": "Dockerfile",
+    "from": [
+     "docker.io/node:lts-alpine"
+    ],
+    "expose": [],
+    "user": null,
+    "line": {
+     "from": 7
+    }
+   }
+  ],
+  "compose_services": [],
+  "procfile": [],
+  "platform_files": [],
+  "ci": [],
+  "runtime_pins": [],
+  "env_examples": []
+ },
+ "tasks": [],
+ "cli": [],
+ "integration_points": {
+  "http_routes": 20,
+  "public_api": 30,
+  "tables": [
+   "Article",
+   "Comment",
+   "Tag",
+   "User",
+   "_ArticleToTag",
+   "_UserFavorites",
+   "_UserFollows"
+  ],
+  "env_vars": [
+   "DATABASE_URL",
+   "HOST",
+   "JWT_SECRET",
+   "NODE_ENV",
+   "PORT"
+  ],
+  "background_tasks": [],
+  "cli_commands": [],
+  "external_services": [
+   "Database",
+   "host:api.realworld.io"
+  ]
+ },
+ "duplicates": [
+  {
+   "kind": "exact-clone",
+   "similarity": 1.0,
+   "items": [
+    {
+     "path": "src/app/routes/article/article.service.ts",
+     "symbol": "favoriteArticle",
+     "line": 562,
+     "end_line": 606
+    },
+    {
+     "path": "src/app/routes/article/article.service.ts",
+     "symbol": "unfavoriteArticle",
+     "line": 608,
+     "end_line": 652
+    }
+   ]
+  },
+  {
+   "kind": "exact-clone",
+   "similarity": 1.0,
+   "items": [
+    {
+     "path": "src/app/routes/profile/profile.service.ts",
+     "symbol": "followUser",
+     "line": 22,
+     "end_line": 40
+    },
+    {
+     "path": "src/app/routes/profile/profile.service.ts",
+     "symbol": "unfollowUser",
+     "line": 42,
+     "end_line": 60
+    }
+   ]
+  },
+  {
+   "kind": "entity-defined-twice",
+   "entity": "article",
+   "items": [
+    {
+     "path": "src/prisma/schema.prisma",
+     "line": 11,
+     "kind": "prisma"
+    },
+    {
+     "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+     "line": 2,
+     "kind": "sql-table"
+    }
+   ]
+  },
+  {
+   "kind": "entity-defined-twice",
+   "entity": "comment",
+   "items": [
+    {
+     "path": "src/prisma/schema.prisma",
+     "line": 26,
+     "kind": "prisma"
+    },
+    {
+     "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+     "line": 24,
+     "kind": "sql-table"
+    }
+   ]
+  },
+  {
+   "kind": "entity-defined-twice",
+   "entity": "tag",
+   "items": [
+    {
+     "path": "src/prisma/schema.prisma",
+     "line": 37,
+     "kind": "prisma"
+    },
+    {
+     "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+     "line": 36,
+     "kind": "sql-table"
+    }
+   ]
+  },
+  {
+   "kind": "entity-defined-twice",
+   "entity": "user",
+   "items": [
+    {
+     "path": "src/prisma/schema.prisma",
+     "line": 43,
+     "kind": "prisma"
+    },
+    {
+     "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+     "line": 44,
+     "kind": "sql-table"
+    }
+   ]
+  }
+ ],
+ "documentation": {
+  "documents": [],
+  "documented_routes": [],
+  "drift": []
+ },
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": [],
+  "skipped": {
+   ".vscode": "vendored, generated, metadata or link"
+  },
+  "parse_failures": [],
+  "parse_notes": [],
+  "sql_migration_notes": [
+   "src/prisma/migrations/20211001143221_implicit_tags/migration.sql:15: ArticleTags dropped (created at src/prisma/migrations/20210924225358_initial/migration.sql:16)"
+  ],
+  "unsupported_languages": {},
+  "methods": {
+   "ast": "parsed by a real parser",
+   "ddl-parser": "SQL DDL tokens",
+   "lexical": "tokenizer + brace matching + patterns; not semantic",
+   "file-path": "derived from file location"
+  }
+ },
+ "_clones": {
+  "src/app/routes/article/article.service.ts": [
+   {
+    "symbol": "buildFindAllQuery",
+    "line": 8,
+    "end_line": 67,
+    "exact": "d1e4658dd36250ed",
+    "minhash": [
+     45780553,
+     9757263,
+     65239102,
+     66191279,
+     74453579,
+     112563866,
+     20226283,
+     3900105,
+     9427334,
+     174333916,
+     96308245,
+     15958106,
+     158827231,
+     59067572,
+     174611858,
+     10551264
+    ]
+   },
+   {
+    "symbol": "getArticles",
+    "line": 69,
+    "end_line": 111,
+    "exact": "eb9798271d42068c",
+    "minhash": [
+     69190558,
+     17603557,
+     26447812,
+     66191279,
+     138086280,
+     24490227,
+     93590995,
+     3900105,
+     5527519,
+     18487304,
+     32023932,
+     69856807,
+     34200926,
+     180189999,
+     16333622,
+     30829292
+    ]
+   },
+   {
+    "symbol": "getFeed",
+    "line": 113,
+    "end_line": 160,
+    "exact": "893c3d54d056a25f",
+    "minhash": [
+     47703262,
+     38406753,
+     26447812,
+     9343149,
+     138086280,
+     88631625,
+     93590995,
+     3900105,
+     5527519,
+     18487304,
+     32023932,
+     69856807,
+     34200926,
+     180189999,
+     16333622,
+     30829292
+    ]
+   },
+   {
+    "symbol": "createArticle",
+    "line": 162,
+    "end_line": 239,
+    "exact": "cf46184ece664684",
+    "minhash": [
+     16234935,
+     17603557,
+     61389146,
+     26683702,
+     120627921,
+     24490227,
+     29561982,
+     3900105,
+     9427334,
+     18487304,
+     4777172,
+     15958106,
+     34200926,
+     59067572,
+     9770506,
+     10404783
+    ]
+   },
+   {
+    "symbol": "getArticle",
+    "line": 241,
+    "end_line": 274,
+    "exact": "5528503007d96773",
+    "minhash": [
+     16234935,
+     38406753,
+     214506327,
+     81387617,
+     131381077,
+     88146263,
+     154171678,
+     29173019,
+     9427334,
+     18487304,
+     32023932,
+     117151425,
+     34200926,
+     180189999,
+     16333622,
+     239999748
+    ]
+   },
+   {
+    "symbol": "updateArticle",
+    "line": 289,
+    "end_line": 383,
+    "exact": "b48d472e09ed68b0",
+    "minhash": [
+     16234935,
+     17603557,
+     12604879,
+     16738727,
+     6772271,
+     24490227,
+     26977760,
+     3900105,
+     1294257,
+     13539194,
+     32023932,
+     15958106,
+     4329210,
+     18034134,
+     14183192,
+     10551264
+    ]
+   },
+   {
+    "symbol": "deleteArticle",
+    "line": 385,
+    "end_line": 414,
+    "exact": "347cbfaa69538783",
+    "minhash": [
+     34553299,
+     109342777,
+     12604879,
+     77886848,
+     131381077,
+     88631625,
+     26977760,
+     29173019,
+     1294257,
+     18487304,
+     32023932,
+     31162680,
+     144926696,
+     180189999,
+     50218175,
+     75994296
+    ]
+   },
+   {
+    "symbol": "getCommentsByArticle",
+    "line": 416,
+    "end_line": 471,
+    "exact": "51e02e264b8e09f3",
+    "minhash": [
+     69190558,
+     73309191,
+     61389146,
+     66191279,
+     19210616,
+     24490227,
+     43340485,
+     3900105,
+     9427334,
+     18487304,
+     32023932,
+     20387042,
+     88974440,
+     98911992,
+     36876159,
+     30829292
+    ]
+   },
+   {
+    "symbol": "addComment",
+    "line": 473,
+    "end_line": 525,
+    "exact": "f67e0c449471a10a",
+    "minhash": [
+     34553299,
+     57597026,
+     26447812,
+     66191279,
+     19210616,
+     88146263,
+     43340485,
+     3900105,
+     9427334,
+     18487304,
+     32023932,
+     20387042,
+     144926696,
+     180189999,
+     92870012,
+     30829292
+    ]
+   },
+   {
+    "symbol": "deleteComment",
+    "line": 527,
+    "end_line": 560,
+    "exact": "5aef5489aa431b46",
+    "minhash": [
+     34553299,
+     109342777,
+     12604879,
+     66191279,
+     131381077,
+     88631625,
+     26977760,
+     29173019,
+     9427334,
+     18487304,
+     32023932,
+     31162680,
+     144926696,
+     180189999,
+     50218175,
+     239999748
+    ]
+   },
+   {
+    "symbol": "favoriteArticle",
+    "line": 562,
+    "end_line": 606,
+    "exact": "617cd07b8338b9de",
+    "minhash": [
+     19152227,
+     89985121,
+     62004027,
+     66191279,
+     19210616,
+     51034033,
+     29561982,
+     3900105,
+     9427334,
+     18487304,
+     14733250,
+     20387042,
+     88974440,
+     98911992,
+     9770506,
+     10404783
+    ]
+   },
+   {
+    "symbol": "unfavoriteArticle",
+    "line": 608,
+    "end_line": 652,
+    "exact": "617cd07b8338b9de",
+    "minhash": [
+     19152227,
+     89985121,
+     62004027,
+     66191279,
+     19210616,
+     51034033,
+     29561982,
+     3900105,
+     9427334,
+     18487304,
+     14733250,
+     20387042,
+     88974440,
+     98911992,
+     9770506,
+     10404783
+    ]
+   }
+  ],
+  "src/app/routes/auth/auth.service.ts": [
+   {
+    "symbol": "checkUserUniqueness",
+    "line": 9,
+    "end_line": 36,
+    "exact": "56b1d1bf4bb160f4",
+    "minhash": [
+     34553299,
+     60044424,
+     214506327,
+     81387617,
+     6772271,
+     88631625,
+     43340485,
+     29173019,
+     9427334,
+     13539194,
+     84219629,
+     31162680,
+     4329210,
+     273414984,
+     92870012,
+     30829292
+    ]
+   },
+   {
+    "symbol": "login",
+    "line": 84,
+    "end_line": 129,
+    "exact": "e3cde08e624145d6",
+    "minhash": [
+     34553299,
+     38406753,
+     26447812,
+     26683702,
+     11489486,
+     24490227,
+     36284657,
+     3900105,
+     9427334,
+     18487304,
+     32023932,
+     31162680,
+     11365864,
+     42641949,
+     50218175,
+     10551264
+    ]
+   },
+   {
+    "symbol": "getCurrentUser",
+    "line": 131,
+    "end_line": 149,
+    "exact": "7619ce5f14bb4ebb",
+    "minhash": [
+     107954356,
+     30038859,
+     21667699,
+     117533323,
+     112737758,
+     88631625,
+     43340485,
+     29173019,
+     9427334,
+     18487304,
+     32023932,
+     15722798,
+     120168642,
+     98911992,
+     92870012,
+     100208378
+    ]
+   },
+   {
+    "symbol": "updateUser",
+    "line": 151,
+    "end_line": 183,
+    "exact": "f85ec2ed725dbd41",
+    "minhash": [
+     107954356,
+     38406753,
+     176937200,
+     66191279,
+     6772271,
+     27950105,
+     43340485,
+     29173019,
+     9427334,
+     13539194,
+     32023932,
+     31162680,
+     34200926,
+     76431204,
+     9770506,
+     10551264
+    ]
+   }
+  ],
+  "src/app/routes/profile/profile.service.ts": [
+   {
+    "symbol": "getProfile",
+    "line": 5,
+    "end_line": 20,
+    "exact": "fa58efdbecbf7bb5",
+    "minhash": [
+     16234935,
+     38406753,
+     223090706,
+     66191279,
+     131381077,
+     88631625,
+     154171678,
+     29173019,
+     9427334,
+     276168052,
+     84219629,
+     117151425,
+     34200926,
+     273414984,
+     16333622,
+     239999748
+    ]
+   },
+   {
+    "symbol": "followUser",
+    "line": 22,
+    "end_line": 40,
+    "exact": "7429d2b9971c2338",
+    "minhash": [
+     16234935,
+     38406753,
+     223090706,
+     66191279,
+     153504903,
+     88631625,
+     154171678,
+     29173019,
+     9427334,
+     125253554,
+     85252650,
+     117151425,
+     34200926,
+     273414984,
+     16333622,
+     239999748
+    ]
+   },
+   {
+    "symbol": "unfollowUser",
+    "line": 42,
+    "end_line": 60,
+    "exact": "7429d2b9971c2338",
+    "minhash": [
+     16234935,
+     38406753,
+     223090706,
+     66191279,
+     153504903,
+     88631625,
+     154171678,
+     29173019,
+     9427334,
+     125253554,
+     85252650,
+     117151425,
+     34200926,
+     273414984,
+     16333622,
+     239999748
+    ]
+   }
+  ],
+  "src/prisma/seed.ts": [
+   {
+    "symbol": "main",
+    "line": 39,
+    "end_line": 57,
+    "exact": "2254e2fb01a51908",
+    "minhash": [
+     10346456,
+     36851234,
+     176956481,
+     36948452,
+     19210616,
+     132789663,
+     50354553,
+     87078140,
+     23037791,
+     93648791,
+     10684396,
+     15958106,
+     4329210,
+     11685133,
+     50783682,
+     10551264
+    ]
+   }
+  ]
+ },
+ "cache": null
+}

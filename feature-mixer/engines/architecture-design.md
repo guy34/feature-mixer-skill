@@ -153,6 +153,24 @@ python3 scripts/validate_project.py mixer/ --phase architecture
 They check that every kept feature is in a module and a slice, that no
 module, route or endpoint is duplicated, and that modules have no cycles.
 
+## 7b. Decision records cite their conflicts (3.3)
+
+Every entry in `architecture.json` → `decisions` says which compatibility
+findings it settles:
+
+```json
+{"id": "D01", "decision": "Labels reference note ids with a foreign key, ON DELETE CASCADE",
+ "conflicts": ["database:workflow:label-item"], "reason": "no label can point at a missing note"}
+{"id": "D03", "decision": "argparse instead of click", "not_from_a_conflict": "the user asked for no dependencies",
+ "reason": "..."}
+```
+
+`architecture-design` does not complete while a decision cites nothing (and
+gives no `not_from_a_conflict` reason), cites an id that is not a conflict in
+the compatibility analysis, or settles a conflict differently from another
+decision. A decision without a `conflicts` list may name the conflict ids
+in its `decision` or `reason` text instead.
+
 ## 8. Approval
 
 Show the user: the style and the alternatives considered, the stack and

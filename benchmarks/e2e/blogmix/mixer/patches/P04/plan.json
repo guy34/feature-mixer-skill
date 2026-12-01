@@ -1,0 +1,71 @@
+{
+ "id": "P04",
+ "title": "Generated route-surface and auth-boundary tests",
+ "target": "app",
+ "status": "applied",
+ "created_at": "2026-11-10T19:23:25+00:00",
+ "changes": [
+  {
+   "path": "tests/fm_setup.py",
+   "action": "add",
+   "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+   "features": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "test files only"
+   ]
+  },
+  {
+   "path": "tests/test_fm_routes.py",
+   "action": "add",
+   "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+   "features": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "test files only"
+   ]
+  }
+ ],
+ "base": {
+  "tests/fm_setup.py": null,
+  "tests/test_fm_routes.py": null
+ },
+ "proposed": {
+  "tests/fm_setup.py": "81a329a217b2d977ffc56bc8e2b5323bb0be0a764d4f574fb2f6704da26dd5ad",
+  "tests/test_fm_routes.py": "18ead622265c6fa7ef5438785ef0219fc6b43da5b7e0ee378701096764f996f5"
+ },
+ "impact": [
+  {
+   "path": "tests/fm_setup.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tests/test_fm_routes.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  }
+ ],
+ "patch_sha256": "53d4000b6ac0378adacf039c127d97058b72fcc392e006ac28dce8411bdef562",
+ "built_at": "2026-11-10T19:23:26+00:00",
+ "validation": {
+  "at": "2026-11-10T19:23:26+00:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "patch_sha256": "53d4000b6ac0378adacf039c127d97058b72fcc392e006ac28dce8411bdef562"
+ },
+ "applied_sha256": "7085a0876253ebe1673b0d350d5b1b7bf6bbbe83b0cdd24a2cd958a351cfcb03"
+}

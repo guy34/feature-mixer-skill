@@ -1,6 +1,7 @@
 {
   "name": "<Product name>",
-  "format": 4,
+  "format": 6,
+  "project_id": "FM-0000000000",
   "mode": "full",
   "selection": "manual",
   "audience": "<who it is for>",
@@ -27,9 +28,10 @@
   ],
   "phases": {
     "recon": {
-      "status": "in-progress"
+      "status": "pending"
     }
   },
+  "stages": {},
   "checkpoints": [],
   "approvals": [
     {

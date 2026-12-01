@@ -1,0 +1,30 @@
+test_add_label_find_unlabel_delete (tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete)
+features: M01, M02, M03, M04, M05, M06 ... tagnotes: no note 1
+ok
+test_errors_are_reported_not_raised (tests.test_journey.JourneyTest.test_errors_are_reported_not_raised)
+features: M01, M04 ... tagnotes: a note needs a title
+tagnotes: no note 42
+ok
+test_deleting_a_note_removes_its_labels (tests.test_labels.LabelsTest.test_deleting_a_note_removes_its_labels)
+features: M03, M04 ... ok
+test_find_notes_by_label_newest_first (tests.test_labels.LabelsTest.test_find_notes_by_label_newest_first)
+features: M06 ... ok
+test_labelling_a_missing_note_is_an_error (tests.test_labels.LabelsTest.test_labelling_a_missing_note_is_an_error)
+features: M04 ... ok
+test_labels_are_normalised_and_added_once (tests.test_labels.LabelsTest.test_labels_are_normalised_and_added_once)
+features: M04 ... ok
+test_remove_is_harmless_when_missing (tests.test_labels.LabelsTest.test_remove_is_harmless_when_missing)
+features: M05 ... ok
+test_add_needs_a_title (tests.test_notes.NotesTest.test_add_needs_a_title)
+features: M01 ... ok
+test_default_path_follows_the_environment (tests.test_notes.NotesTest.test_default_path_follows_the_environment)
+features: M01 ... ok
+test_delete (tests.test_notes.NotesTest.test_delete)
+features: M03 ... ok
+test_list_is_newest_first (tests.test_notes.NotesTest.test_list_is_newest_first)
+features: M02 ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.043s
+
+OK

@@ -1,0 +1,9 @@
+ArticleMix adapts and rebuilds code from:
+
+Express examples/auth, Copyright (c) 2009-2014 TJ Holowaychuk and others, MIT.
+  src/sessions.js and src/passwords.js adapt its authenticate(), restrict() and login/logout handlers
+  (session regeneration on sign-in, salted pbkdf2 password check).
+
+node-express-realworld-example-app (gothinkster), MIT as declared in its package.json.
+  src/articles.js and src/comments.js rebuild the rules of its article service (validation, slugs, author checks);
+  no code is copied.

@@ -1,0 +1,560 @@
+{
+ "tool": "code_intel.py compare",
+ "version": "3.1.0",
+ "apps": [
+  "A",
+  "B"
+ ],
+ "languages": {
+  "A": [
+   "python"
+  ],
+  "B": [
+   "python"
+  ]
+ },
+ "architecture": {
+  "A": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [
+    "Flask"
+   ],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [
+    "SQLite"
+   ],
+   "auth": [
+    "password-hashing",
+    "session-cookie"
+   ],
+   "data_access": "raw-sql",
+   "handler_model": "sync",
+   "api_style": "rest",
+   "patterns": [
+    "application factory",
+    "data access: raw SQL"
+   ]
+  },
+  "B": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [
+    "Flask"
+   ],
+   "frontend_frameworks": [],
+   "orms": [
+    "SQLAlchemy"
+   ],
+   "databases": [],
+   "auth": [
+    "basic",
+    "jwt",
+    "password-hashing",
+    "session-cookie"
+   ],
+   "data_access": "orm",
+   "handler_model": "sync",
+   "api_style": "rest",
+   "patterns": [
+    "application factory",
+    "data access: ORM"
+   ]
+  }
+ },
+ "frameworks": {
+  "auth": {
+   "Flask-Login": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "requirements.txt",
+       "line": 0,
+       "via": "manifest (requirements)",
+       "name": "flask_login"
+      },
+      {
+       "path": "app/__init__.py",
+       "line": 7,
+       "via": "import",
+       "name": "flask_login"
+      }
+     ]
+    }
+   ],
+   "PyJWT": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "app/models.py",
+       "line": 12,
+       "via": "import",
+       "name": "jwt"
+      }
+     ]
+    }
+   ]
+  },
+  "cache": {
+   "Redis": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "requirements.txt",
+       "line": 0,
+       "via": "manifest (requirements)",
+       "name": "redis"
+      },
+      {
+       "path": "app/__init__.py",
+       "line": 12,
+       "via": "import",
+       "name": "redis"
+      }
+     ]
+    }
+   ]
+  },
+  "database": {
+   "SQLite": [
+    {
+     "app": "A",
+     "evidence": [
+      {
+       "path": "flaskr/db.py",
+       "line": 1,
+       "via": "import",
+       "name": "sqlite3"
+      },
+      {
+       "path": "tests/test_db.py",
+       "line": 1,
+       "via": "import",
+       "name": "sqlite3"
+      }
+     ]
+    }
+   ]
+  },
+  "orm": {
+   "SQLAlchemy": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "requirements.txt",
+       "line": 0,
+       "via": "manifest (requirements)",
+       "name": "flask_sqlalchemy"
+      },
+      {
+       "path": "requirements.txt",
+       "line": 0,
+       "via": "manifest (requirements)",
+       "name": "sqlalchemy"
+      }
+     ]
+    }
+   ]
+  },
+  "queue": {
+   "RQ": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "requirements.txt",
+       "line": 0,
+       "via": "manifest (requirements)",
+       "name": "rq"
+      },
+      {
+       "path": "app/__init__.py",
+       "line": 13,
+       "via": "import",
+       "name": "rq"
+      }
+     ]
+    }
+   ]
+  },
+  "templating": {
+   "Jinja2": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "requirements.txt",
+       "line": 0,
+       "via": "manifest (requirements)",
+       "name": "jinja2"
+      }
+     ]
+    }
+   ]
+  },
+  "test": {
+   "pytest": [
+    {
+     "app": "A",
+     "evidence": [
+      {
+       "path": "tests/conftest.py",
+       "line": 4,
+       "via": "import",
+       "name": "pytest"
+      },
+      {
+       "path": "tests/test_auth.py",
+       "line": 1,
+       "via": "import",
+       "name": "pytest"
+      }
+     ]
+    }
+   ]
+  },
+  "web": {
+   "Flask": [
+    {
+     "app": "A",
+     "evidence": [
+      {
+       "path": "pyproject.toml",
+       "line": 0,
+       "via": "manifest (pyproject)",
+       "name": "flask"
+      },
+      {
+       "path": "flaskr/__init__.py",
+       "line": 3,
+       "via": "import",
+       "name": "flask"
+      }
+     ]
+    },
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "requirements.txt",
+       "line": 0,
+       "via": "manifest (requirements)",
+       "name": "flask"
+      },
+      {
+       "path": "app/__init__.py",
+       "line": 4,
+       "via": "import",
+       "name": "flask"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "shared_endpoints": [
+  {
+   "method": "GET",
+   "path": "/",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "cross_language": false,
+   "differences": [
+    "auth differs: A=none-detected, B=required"
+   ],
+   "locations": [
+    {
+     "path": "flaskr/__init__.py",
+     "line": 46,
+     "app": "A",
+     "handler": "",
+     "via": "ast"
+    },
+    {
+     "path": "flaskr/blog.py",
+     "line": 16,
+     "app": "A",
+     "handler": "index",
+     "via": "ast"
+    },
+    {
+     "path": "app/main/routes.py",
+     "line": 25,
+     "app": "B",
+     "handler": "index",
+     "via": "ast"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/auth/login",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "cross_language": false,
+   "differences": [
+    "auth differs: A=none-detected, B=in-handler-check"
+   ],
+   "locations": [
+    {
+     "path": "flaskr/auth.py",
+     "line": 84,
+     "app": "A",
+     "handler": "login",
+     "via": "ast"
+    },
+    {
+     "path": "app/auth/routes.py",
+     "line": 14,
+     "app": "B",
+     "handler": "login",
+     "via": "ast"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/auth/logout",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "cross_language": false,
+   "differences": [],
+   "locations": [
+    {
+     "path": "flaskr/auth.py",
+     "line": 112,
+     "app": "A",
+     "handler": "logout",
+     "via": "ast"
+    },
+    {
+     "path": "app/auth/routes.py",
+     "line": 33,
+     "app": "B",
+     "handler": "logout",
+     "via": "ast"
+    }
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/auth/register",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "cross_language": false,
+   "differences": [
+    "auth differs: A=none-detected, B=in-handler-check"
+   ],
+   "locations": [
+    {
+     "path": "flaskr/auth.py",
+     "line": 46,
+     "app": "A",
+     "handler": "register",
+     "via": "ast"
+    },
+    {
+     "path": "app/auth/routes.py",
+     "line": 39,
+     "app": "B",
+     "handler": "register",
+     "via": "ast"
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/auth/login",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "cross_language": false,
+   "differences": [
+    "auth differs: A=none-detected, B=in-handler-check"
+   ],
+   "locations": [
+    {
+     "path": "flaskr/auth.py",
+     "line": 84,
+     "app": "A",
+     "handler": "login",
+     "via": "ast"
+    },
+    {
+     "path": "app/auth/routes.py",
+     "line": 14,
+     "app": "B",
+     "handler": "login",
+     "via": "ast"
+    }
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/auth/register",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "cross_language": false,
+   "differences": [
+    "auth differs: A=none-detected, B=in-handler-check"
+   ],
+   "locations": [
+    {
+     "path": "flaskr/auth.py",
+     "line": 46,
+     "app": "A",
+     "handler": "register",
+     "via": "ast"
+    },
+    {
+     "path": "app/auth/routes.py",
+     "line": 39,
+     "app": "B",
+     "handler": "register",
+     "via": "ast"
+    }
+   ]
+  }
+ ],
+ "shared_entities": [
+  {
+   "entity": "post",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "differences": [],
+   "fields_only_in": {
+    "A": [
+     "author_id",
+     "created",
+     "title"
+    ],
+    "B": [
+     "language",
+     "timestamp",
+     "user_id"
+    ]
+   },
+   "locations": [
+    {
+     "path": "flaskr/schema.sql",
+     "line": 13,
+     "end_line": 20,
+     "app": "A",
+     "kind": "sql-table",
+     "name": "post"
+    },
+    {
+     "path": "app/models.py",
+     "line": 287,
+     "end_line": 300,
+     "app": "B",
+     "kind": "sqlalchemy",
+     "name": "Post"
+    }
+   ]
+  },
+  {
+   "entity": "user",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "differences": [],
+   "fields_only_in": {
+    "A": [
+     "password"
+    ],
+    "B": [
+     "about_me",
+     "email",
+     "last_message_read_time",
+     "last_seen",
+     "password_hash",
+     "token",
+     "token_expiration"
+    ]
+   },
+   "locations": [
+    {
+     "path": "flaskr/schema.sql",
+     "line": 7,
+     "end_line": 11,
+     "app": "A",
+     "kind": "sql-table",
+     "name": "user"
+    },
+    {
+     "path": "app/models.py",
+     "line": 98,
+     "end_line": 279,
+     "app": "B",
+     "kind": "sqlalchemy",
+     "name": "User"
+    }
+   ]
+  }
+ ],
+ "env_collisions": [],
+ "port_collisions": [],
+ "duplicates": [],
+ "auth": {
+  "A": [
+   "password-hashing",
+   "session-cookie"
+  ],
+  "B": [
+   "basic",
+   "jwt",
+   "password-hashing",
+   "session-cookie"
+  ]
+ },
+ "architecture_differences": [
+  {
+   "aspect": "data_access",
+   "values": {
+    "A": "raw-sql",
+    "B": "orm"
+   }
+  },
+  {
+   "aspect": "auth",
+   "values": {
+    "A": [
+     "password-hashing",
+     "session-cookie"
+    ],
+    "B": [
+     "basic",
+     "jwt",
+     "password-hashing",
+     "session-cookie"
+    ]
+   }
+  }
+ ],
+ "coverage": {
+  "A": true,
+  "B": true
+ }
+}

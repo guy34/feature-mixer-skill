@@ -1,0 +1,259 @@
+{
+ "tool": "code_intel.py",
+ "version": "3.2.0",
+ "extractor": "3.3.0",
+ "app": "A",
+ "root": "/tmp/claude-0/e2e2/articlemix/sources/expressauth",
+ "scanned_at": "2026-11-11T19:18:56+00:00",
+ "totals": {
+  "files": 5,
+  "code_files": 1,
+  "routes": 5,
+  "entities": 0,
+  "symbols": 2,
+  "public_api": 0
+ },
+ "languages": {
+  "javascript": {
+   "files": 1,
+   "lines": 134,
+   "method": "lexical"
+  },
+  "other": {
+   "files": 4,
+   "lines": 67,
+   "method": "not analysed"
+  }
+ },
+ "frameworks": [
+  {
+   "name": "express-session",
+   "layer": "auth",
+   "evidence": [
+    {
+     "path": "index.js",
+     "line": 0,
+     "via": "import",
+     "name": "express-session"
+    }
+   ]
+  }
+ ],
+ "architecture": {
+  "patterns": [],
+  "fingerprint": {
+   "languages": [
+    "javascript"
+   ],
+   "web_frameworks": [],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [],
+   "auth": [
+    "session-cookie"
+   ],
+   "data_access": "none-found",
+   "handler_model": "unknown",
+   "api_style": "rest",
+   "patterns": []
+  }
+ },
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/",
+   "path_normalized": "/",
+   "handler": "(inline)",
+   "path_file": "index.js",
+   "line": 84,
+   "end_line": 86,
+   "framework": "express-like",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/login",
+   "path_normalized": "/login",
+   "handler": "(inline)",
+   "path_file": "index.js",
+   "line": 100,
+   "end_line": 102,
+   "framework": "express-like",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/login",
+   "path_normalized": "/login",
+   "handler": "(inline)",
+   "path_file": "index.js",
+   "line": 104,
+   "end_line": 128,
+   "framework": "express-like",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/logout",
+   "path_normalized": "/logout",
+   "handler": "(inline)",
+   "path_file": "index.js",
+   "line": 92,
+   "end_line": 98,
+   "framework": "express-like",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "lexical",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/restricted",
+   "path_normalized": "/restricted",
+   "handler": "(inline)",
+   "path_file": "index.js",
+   "line": 88,
+   "end_line": 90,
+   "framework": "express-like",
+   "auth": "required",
+   "auth_markers": [
+    "restrict"
+   ],
+   "method_extraction": "lexical",
+   "params": []
+  }
+ ],
+ "test_routes": [],
+ "entities": [],
+ "symbols": [
+  {
+   "kind": "function",
+   "name": "authenticate",
+   "qualname": "authenticate",
+   "line": 60,
+   "end_line": 73,
+   "public": false,
+   "exported": false,
+   "async": false,
+   "enforces_auth": false,
+   "path": "index.js",
+   "method_extraction": "lexical"
+  },
+  {
+   "kind": "function",
+   "name": "restrict",
+   "qualname": "restrict",
+   "line": 75,
+   "end_line": 82,
+   "public": false,
+   "exported": false,
+   "async": false,
+   "enforces_auth": true,
+   "path": "index.js",
+   "method_extraction": "lexical"
+  }
+ ],
+ "public_api": [],
+ "env_vars": [],
+ "external_services": [],
+ "auth": {
+  "mechanisms": [
+   {
+    "kind": "session-cookie",
+    "evidence": [
+     {
+      "path": "index.js",
+      "line": 0,
+      "via": "express-session"
+     },
+     {
+      "path": "index.js",
+      "line": 22,
+      "via": "session use"
+     }
+    ]
+   }
+  ],
+  "app_middleware": []
+ },
+ "deployment": {
+  "dockerfiles": [],
+  "compose_services": [],
+  "procfile": [],
+  "platform_files": [],
+  "ci": [],
+  "runtime_pins": [],
+  "env_examples": []
+ },
+ "tasks": [],
+ "cli": [],
+ "integration_points": {
+  "http_routes": 5,
+  "public_api": 0,
+  "tables": [],
+  "env_vars": [],
+  "background_tasks": [],
+  "cli_commands": [],
+  "external_services": []
+ },
+ "duplicates": [],
+ "documentation": {
+  "documents": [],
+  "documented_routes": [],
+  "drift": []
+ },
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": [],
+  "skipped": {},
+  "parse_failures": [],
+  "parse_notes": [],
+  "sql_migration_notes": [],
+  "unsupported_languages": {},
+  "methods": {
+   "ast": "parsed by a real parser",
+   "ddl-parser": "SQL DDL tokens",
+   "lexical": "tokenizer + brace matching + patterns; not semantic",
+   "file-path": "derived from file location"
+  }
+ },
+ "_clones": {
+  "index.js": [
+   {
+    "symbol": "authenticate",
+    "line": 60,
+    "end_line": 73,
+    "exact": "da8612dcb0ff117e",
+    "minhash": [
+     68165033,
+     57597026,
+     17189162,
+     10400835,
+     35962329,
+     27706958,
+     38250865,
+     3900105,
+     9427334,
+     309134,
+     22285762,
+     15958106,
+     6826192,
+     36341890,
+     14183192,
+     70816761
+    ]
+   }
+  ]
+ },
+ "cache": null
+}

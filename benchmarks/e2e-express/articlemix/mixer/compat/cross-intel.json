@@ -1,0 +1,231 @@
+{
+ "tool": "code_intel.py compare",
+ "version": "3.2.0",
+ "apps": [
+  "A",
+  "B"
+ ],
+ "languages": {
+  "A": [
+   "javascript"
+  ],
+  "B": [
+   "javascript",
+   "typescript"
+  ]
+ },
+ "architecture": {
+  "A": {
+   "languages": [
+    "javascript"
+   ],
+   "web_frameworks": [],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [],
+   "auth": [
+    "session-cookie"
+   ],
+   "data_access": "none-found",
+   "handler_model": "unknown",
+   "api_style": "rest",
+   "patterns": []
+  },
+  "B": {
+   "languages": [
+    "javascript",
+    "typescript"
+   ],
+   "web_frameworks": [
+    "Express"
+   ],
+   "frontend_frameworks": [],
+   "orms": [
+    "Prisma"
+   ],
+   "databases": [],
+   "auth": [
+    "jwt",
+    "password-hashing"
+   ],
+   "data_access": "orm",
+   "handler_model": "unknown",
+   "api_style": "rest",
+   "patterns": [
+    "data access: ORM",
+    "layered (controller / service / data)"
+   ]
+  }
+ },
+ "frameworks": {
+  "auth": {
+   "bcrypt": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "package.json",
+       "line": 0,
+       "via": "manifest (dependencies)",
+       "name": "bcryptjs"
+      },
+      {
+       "path": "src/app/routes/auth/auth.service.ts",
+       "line": 0,
+       "via": "import",
+       "name": "bcryptjs"
+      }
+     ]
+    }
+   ],
+   "express-session": [
+    {
+     "app": "A",
+     "evidence": [
+      {
+       "path": "index.js",
+       "line": 0,
+       "via": "import",
+       "name": "express-session"
+      }
+     ]
+    }
+   ],
+   "jsonwebtoken": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "package.json",
+       "line": 0,
+       "via": "manifest (dependencies)",
+       "name": "jsonwebtoken"
+      },
+      {
+       "path": "src/app/routes/auth/token.utils.ts",
+       "line": 0,
+       "via": "import",
+       "name": "jsonwebtoken"
+      }
+     ]
+    }
+   ]
+  },
+  "orm": {
+   "Prisma": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "package.json",
+       "line": 0,
+       "via": "manifest (dependencies)",
+       "name": "@prisma/client"
+      },
+      {
+       "path": "package.json",
+       "line": 0,
+       "via": "manifest (devDependencies)",
+       "name": "prisma"
+      }
+     ]
+    }
+   ]
+  },
+  "test": {
+   "Jest": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "package.json",
+       "line": 0,
+       "via": "manifest (devDependencies)",
+       "name": "jest"
+      }
+     ]
+    }
+   ]
+  },
+  "web": {
+   "Express": [
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "package.json",
+       "line": 0,
+       "via": "manifest (dependencies)",
+       "name": "express"
+      },
+      {
+       "path": "src/main.ts",
+       "line": 0,
+       "via": "import",
+       "name": "express"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "shared_endpoints": [
+  {
+   "method": "GET",
+   "path": "/",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "cross_language": true,
+   "differences": [],
+   "locations": [
+    {
+     "path": "index.js",
+     "line": 84,
+     "app": "A",
+     "handler": "(inline)",
+     "via": "lexical"
+    },
+    {
+     "path": "src/main.ts",
+     "line": 21,
+     "app": "B",
+     "handler": "(inline)",
+     "via": "lexical"
+    }
+   ]
+  }
+ ],
+ "shared_entities": [],
+ "env_collisions": [],
+ "port_collisions": [],
+ "duplicates": [],
+ "auth": {
+  "A": [
+   "session-cookie"
+  ],
+  "B": [
+   "jwt",
+   "password-hashing"
+  ]
+ },
+ "architecture_differences": [
+  {
+   "aspect": "auth",
+   "values": {
+    "A": [
+     "session-cookie"
+    ],
+    "B": [
+     "jwt",
+     "password-hashing"
+    ]
+   }
+  }
+ ],
+ "coverage": {
+  "A": true,
+  "B": true
+ }
+}

@@ -1,0 +1,9 @@
+graph LR
+  app_A["A"]
+  app_B["B"]
+  app_A -->|missing| missing_A_express_session["express-session (missing)"]
+  app_A -->|missing| missing_A_pbkdf2_password["pbkdf2-password (missing)"]
+  app_B -.->|*| runtime_node(["node"])
+  app_B -.->|uses| service_Database(["Database"])
+  app_B -.->|uses| service_host_api_realworld_io(["host:api.realworld.io"])
+  classDef missing fill:#f88

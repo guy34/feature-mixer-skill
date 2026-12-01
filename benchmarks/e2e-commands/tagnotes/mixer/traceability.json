@@ -1,0 +1,404 @@
+{
+ "tool": "traceability.py",
+ "features": [
+  {
+   "id": "U01",
+   "name": "Notes",
+   "requirement": {
+    "behaviour": "Add a note with a required title and an optional body; list notes newest first; delete a note by id (an unknown id is an error), which also removes its labels.",
+    "menu_ids": [
+     "M01",
+     "M02",
+     "M03"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "A",
+     "name": "Add a note",
+     "locations": [
+      {
+       "evidence": "A-E01",
+       "locator": "sources/jotter/jotter/schema.sql:1",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E02",
+       "locator": "sources/jotter/jotter/notes.py:4",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E05",
+       "locator": "sources/jotter/jotter/cli.py:7",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F001"
+    },
+    {
+     "app": "A",
+     "name": "List notes",
+     "locations": [
+      {
+       "evidence": "A-E03",
+       "locator": "sources/jotter/jotter/notes.py:13",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E05",
+       "locator": "sources/jotter/jotter/cli.py:7",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F002"
+    },
+    {
+     "app": "A",
+     "name": "Delete a note",
+     "locations": [
+      {
+       "evidence": "A-E04",
+       "locator": "sources/jotter/jotter/notes.py:17",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E05",
+       "locator": "sources/jotter/jotter/cli.py:7",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F003"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P01",
+     "path": ".env.example",
+     "action": "add",
+     "reason": "the optional settings (D02)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "README.md",
+     "action": "add",
+     "reason": "how to run it and where the data lives",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "pyproject.toml",
+     "action": "add",
+     "reason": "package metadata, no dependencies (D03)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "tagnotes/__init__.py",
+     "action": "add",
+     "reason": "package and version",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "tagnotes/db.py",
+     "action": "add",
+     "reason": "one database file, foreign keys on (D02)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "tagnotes/notes.py",
+     "action": "add",
+     "reason": "add, list, delete, adapted from Jotter's notes.py",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "tagnotes/schema.sql",
+     "action": "add",
+     "reason": "note table (A); label table with the foreign key (D01)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "tests/__init__.py",
+     "action": "add",
+     "reason": "test package",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "tests/test_notes.py",
+     "action": "add",
+     "reason": "behaviour tests",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "README.md",
+     "action": "modify",
+     "reason": "how to run it and where the data lives",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "tagnotes/__main__.py",
+     "action": "add",
+     "reason": "python -m tagnotes",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "tagnotes/cli.py",
+     "action": "add",
+     "reason": "the tagnotes command, argparse (D03)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "tests/test_journey.py",
+     "action": "add",
+     "reason": "behaviour tests",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "tests.test_notes.NotesTest.test_add_needs_a_title",
+    "tests.test_notes.NotesTest.test_list_is_newest_first",
+    "tests.test_notes.NotesTest.test_delete",
+    "tests.test_notes.NotesTest.test_default_path_follows_the_environment",
+    "tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete",
+    "tests.test_journey.JourneyTest.test_errors_are_reported_not_raised",
+    "tests.test_labels.LabelsTest.test_deleting_a_note_removes_its_labels"
+   ],
+   "results": [
+    {
+     "test": "tests.test_notes.NotesTest.test_add_needs_a_title",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_notes.NotesTest.test_list_is_newest_first",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_notes.NotesTest.test_delete",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_notes.NotesTest.test_default_path_follows_the_environment",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_journey.JourneyTest.test_errors_are_reported_not_raised",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_labels.LabelsTest.test_deleting_a_note_removes_its_labels",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  },
+  {
+   "id": "U02",
+   "name": "Labels on notes",
+   "requirement": {
+    "behaviour": "Label a note (normalised: lower case, dashes, at most 30 characters; adding twice has no effect); remove a label; find the notes carrying a label, newest first. Labelling a missing note is an error.",
+    "menu_ids": [
+     "M04",
+     "M05",
+     "M06"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "B",
+     "name": "Label an item",
+     "locations": [
+      {
+       "evidence": "B-E01",
+       "locator": "sources/labeller/labeller/schema.sql:1",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E02",
+       "locator": "sources/labeller/labeller/labels.py:8",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E03",
+       "locator": "sources/labeller/labeller/labels.py:15",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E07",
+       "locator": "sources/labeller/labeller/cli.py:7",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F001"
+    },
+    {
+     "app": "B",
+     "name": "Remove a label",
+     "locations": [
+      {
+       "evidence": "B-E04",
+       "locator": "sources/labeller/labeller/labels.py:21",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E07",
+       "locator": "sources/labeller/labeller/cli.py:7",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F002"
+    },
+    {
+     "app": "B",
+     "name": "Find items by label",
+     "locations": [
+      {
+       "evidence": "B-E05",
+       "locator": "sources/labeller/labeller/labels.py:27",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E07",
+       "locator": "sources/labeller/labeller/cli.py:7",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F003"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P02",
+     "path": "tagnotes/labels.py",
+     "action": "add",
+     "reason": "labels on note ids, rebuilt from Labeller's labels.py (D01)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tagnotes/schema.sql",
+     "action": "modify",
+     "reason": "note table (A); label table with the foreign key (D01)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/test_labels.py",
+     "action": "add",
+     "reason": "behaviour tests",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "README.md",
+     "action": "modify",
+     "reason": "how to run it and where the data lives",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "tagnotes/__main__.py",
+     "action": "add",
+     "reason": "python -m tagnotes",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "tagnotes/cli.py",
+     "action": "add",
+     "reason": "the tagnotes command, argparse (D03)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "tests/test_journey.py",
+     "action": "add",
+     "reason": "behaviour tests",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "tests.test_labels.LabelsTest.test_labels_are_normalised_and_added_once",
+    "tests.test_labels.LabelsTest.test_labelling_a_missing_note_is_an_error",
+    "tests.test_labels.LabelsTest.test_remove_is_harmless_when_missing",
+    "tests.test_labels.LabelsTest.test_find_notes_by_label_newest_first",
+    "tests.test_labels.LabelsTest.test_deleting_a_note_removes_its_labels",
+    "tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete",
+    "tests.test_journey.JourneyTest.test_errors_are_reported_not_raised"
+   ],
+   "results": [
+    {
+     "test": "tests.test_labels.LabelsTest.test_labels_are_normalised_and_added_once",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_labels.LabelsTest.test_labelling_a_missing_note_is_an_error",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_labels.LabelsTest.test_remove_is_harmless_when_missing",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_labels.LabelsTest.test_find_notes_by_label_newest_first",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_labels.LabelsTest.test_deleting_a_note_removes_its_labels",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_journey.JourneyTest.test_errors_are_reported_not_raised",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  }
+ ],
+ "summary": {
+  "verified": 2,
+  "failing": 0,
+  "implemented-unverified": 0,
+  "planned": 0,
+  "untraceable": 0
+ },
+ "gaps": {},
+ "verified_run": "20261113T192833394486Z-091e7e"
+}

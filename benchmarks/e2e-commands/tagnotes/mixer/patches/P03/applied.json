@@ -1,0 +1,32 @@
+{
+ "patch": "P03",
+ "approval": "A04",
+ "applied_at": "2026-11-13T19:28:33+00:00",
+ "files": [
+  {
+   "path": "README.md",
+   "action": "modify",
+   "before_sha256": "425593fb508c391658aa9f82e1627b146177df1ed0bdc24485418b9ca055cf70",
+   "after_sha256": "72dfce005589b6cb373dd66310aad4be12a7f4e03f9f2c827d2b5be3e35f37b8"
+  },
+  {
+   "path": "tagnotes/__main__.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e"
+  },
+  {
+   "path": "tagnotes/cli.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "de6c42743fc0353328b060f9a430df277f832c8f26cd89171751bd7029d9bd52"
+  },
+  {
+   "path": "tests/test_journey.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "f12f961b37ea4e7a5ea221d9ee2bfa549018523bc01f62be5983a16fad81200a"
+  }
+ ],
+ "created_dirs": []
+}

@@ -1,0 +1,91 @@
+{
+ "patch": "P01",
+ "approval": "A03",
+ "applied_at": "2026-11-11T19:14:40+00:00",
+ "files": [
+  {
+   "path": "LICENSE-express.txt",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "95a5762890e5c1c9808921cef095661fc482c5e1f0bba31446ac85595df6237c"
+  },
+  {
+   "path": "NOTICE",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "a11fe4f9aa35dde0b943470f3570aabcccd96a29166f716bed7ea84193294222"
+  },
+  {
+   "path": "db/schema.sql",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "2c27bd1ec5b4941a0d7fbf6b5d07ad6f0fe612ea4f168a45c9c332dd2002d119"
+  },
+  {
+   "path": "package-lock.json",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "d2f57c24e97deff9793e7a4b09257aa9f64d815ccd288181372cd6ddfa0cb5e1"
+  },
+  {
+   "path": "package.json",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "a3c7d169f61e7a254de7749278657db1715fb6656f0e3a9f5819c8d0216d91ee"
+  },
+  {
+   "path": "scripts/add-member.js",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "3a54594953e98dd8ef580799b98d46438581204860c5eaef5f68cfe4cbadea96"
+  },
+  {
+   "path": "src/app.js",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "c32e60b4a2ea915b8306e72db59844207aed232d8262dfd77b138010d41cef43"
+  },
+  {
+   "path": "src/db.js",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "69c1fc8e39f3e0cfba1a83f219a018eeb4421a8b1a9a03639261bdd53883620f"
+  },
+  {
+   "path": "src/passwords.js",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "448b8e4b7872fc0cd5df02680196a20708ff98060ea0577ded62448e3deab1a4"
+  },
+  {
+   "path": "src/server.js",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "e33eb11c5b56e933d32a5e9a3af1d60d3cf3dabe41d1cd6f8bd12fc8f56d0e1f"
+  },
+  {
+   "path": "src/sessions.js",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "ee48495fc928830bef6c51c954fbcf05f40cbae839f0aa84bc2061b6ae0f901e"
+  },
+  {
+   "path": "test/helpers.js",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "67050a6270c4b75ffc4c8fe60aec0aa4b9b4ddd4a33aba9d14e16f6194f0012e"
+  },
+  {
+   "path": "test/sessions.test.js",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "8e916f845cff0fca88c09ed36c3edecefd29cc0082589f384651e02970d3286d"
+  }
+ ],
+ "created_dirs": [
+  "db",
+  "scripts",
+  "src",
+  "test"
+ ]
+}

@@ -1,0 +1,51 @@
+test_no_secret_key_refuses_to_start (tests.test_accounts_posts.AccountsTest.test_no_secret_key_refuses_to_start) ... ok
+test_protected_pages_redirect_to_login (tests.test_accounts_posts.AccountsTest.test_protected_pages_redirect_to_login) ... ok
+test_register_rules (tests.test_accounts_posts.AccountsTest.test_register_rules) ... ok
+test_register_then_login_and_logout (tests.test_accounts_posts.AccountsTest.test_register_then_login_and_logout) ... ok
+test_wrong_credentials (tests.test_accounts_posts.AccountsTest.test_wrong_credentials) ... ok
+test_author_edits_and_deletes (tests.test_accounts_posts.PostsTest.test_author_edits_and_deletes) ... ok
+test_everyone_reads_all_posts_newest_first (tests.test_accounts_posts.PostsTest.test_everyone_reads_all_posts_newest_first) ... ok
+test_missing_post_is_404 (tests.test_accounts_posts.PostsTest.test_missing_post_is_404) ... ok
+test_only_the_author_may_change_a_post (tests.test_accounts_posts.PostsTest.test_only_the_author_may_change_a_post) ... ok
+test_write_requires_a_title (tests.test_accounts_posts.PostsTest.test_write_requires_a_title) ... ok
+test_auth_GET_auth_login (tests.test_fm_routes.RouteSurface.test_auth_GET_auth_login) ... ok
+test_auth_GET_auth_logout (tests.test_fm_routes.RouteSurface.test_auth_GET_auth_logout) ... ok
+test_auth_GET_auth_register (tests.test_fm_routes.RouteSurface.test_auth_GET_auth_register) ... ok
+test_auth_GET_create (tests.test_fm_routes.RouteSurface.test_auth_GET_create) ... ok
+test_auth_GET_feed (tests.test_fm_routes.RouteSurface.test_auth_GET_feed) ... ok
+test_auth_GET_root (tests.test_fm_routes.RouteSurface.test_auth_GET_root) ... ok
+test_auth_GET_update (tests.test_fm_routes.RouteSurface.test_auth_GET_update) ... ok
+test_auth_POST_create (tests.test_fm_routes.RouteSurface.test_auth_POST_create) ... ok
+test_auth_POST_delete (tests.test_fm_routes.RouteSurface.test_auth_POST_delete) ... ok
+test_auth_POST_follow (tests.test_fm_routes.RouteSurface.test_auth_POST_follow) ... ok
+test_auth_POST_unfollow (tests.test_fm_routes.RouteSurface.test_auth_POST_unfollow) ... ok
+test_auth_POST_update (tests.test_fm_routes.RouteSurface.test_auth_POST_update) ... ok
+test_surface_GET_auth_login (tests.test_fm_routes.RouteSurface.test_surface_GET_auth_login) ... ok
+test_surface_GET_auth_logout (tests.test_fm_routes.RouteSurface.test_surface_GET_auth_logout) ... ok
+test_surface_GET_auth_register (tests.test_fm_routes.RouteSurface.test_surface_GET_auth_register) ... ok
+test_surface_GET_create (tests.test_fm_routes.RouteSurface.test_surface_GET_create) ... ok
+test_surface_GET_feed (tests.test_fm_routes.RouteSurface.test_surface_GET_feed) ... ok
+test_surface_GET_root (tests.test_fm_routes.RouteSurface.test_surface_GET_root) ... ok
+test_surface_GET_update (tests.test_fm_routes.RouteSurface.test_surface_GET_update) ... ok
+test_surface_POST_auth_login (tests.test_fm_routes.RouteSurface.test_surface_POST_auth_login) ... ok
+test_surface_POST_auth_register (tests.test_fm_routes.RouteSurface.test_surface_POST_auth_register) ... ok
+test_surface_POST_create (tests.test_fm_routes.RouteSurface.test_surface_POST_create) ... ok
+test_surface_POST_delete (tests.test_fm_routes.RouteSurface.test_surface_POST_delete) ... ok
+test_surface_POST_follow (tests.test_fm_routes.RouteSurface.test_surface_POST_follow) ... ok
+test_surface_POST_unfollow (tests.test_fm_routes.RouteSurface.test_surface_POST_unfollow) ... ok
+test_surface_POST_update (tests.test_fm_routes.RouteSurface.test_surface_POST_update) ... ok
+test_feed_shows_followed_and_own_posts_newest_first (tests.test_social.FeedTest.test_feed_shows_followed_and_own_posts_newest_first) ... ok
+test_public_list_still_shows_everything (tests.test_social.FeedTest.test_public_list_still_shows_everything) ... ok
+test_unfollowed_posts_leave_the_feed (tests.test_social.FeedTest.test_unfollowed_posts_leave_the_feed) ... ok
+test_cannot_follow_yourself_or_nobody (tests.test_social.FollowTest.test_cannot_follow_yourself_or_nobody) ... ok
+test_database_refuses_self_follow_and_cascades_deletes (tests.test_social.FollowTest.test_database_refuses_self_follow_and_cascades_deletes) ... ok
+test_follow_and_unfollow_need_a_login (tests.test_social.FollowTest.test_follow_and_unfollow_need_a_login) ... ok
+test_follow_is_recorded_once (tests.test_social.FollowTest.test_follow_is_recorded_once) ... ok
+test_index_offers_follow_and_unfollow (tests.test_social.FollowTest.test_index_offers_follow_and_unfollow) ... ok
+test_unfollow (tests.test_social.FollowTest.test_unfollow) ... ok
+test_v1_database_gains_follows_and_loses_nothing (tests.test_social.MigrationTest.test_v1_database_gains_follows_and_loses_nothing) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 4.922s
+
+OK

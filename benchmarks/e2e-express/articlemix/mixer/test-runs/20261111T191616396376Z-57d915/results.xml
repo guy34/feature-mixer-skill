@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="strangers read but cannot write" time="0.260254" classname="test"/>
+	<testcase name="write: required fields, slug from title and author, unique" time="0.360102" classname="test"/>
+	<testcase name="list newest first, filter by author, page" time="0.357440" classname="test"/>
+	<testcase name="missing article is 404" time="0.174674" classname="test"/>
+	<testcase name="only the author edits or deletes; a new title gives a new slug" time="0.350001" classname="test"/>
+	<testcase name="everyone reads comments; members comment; body required" time="0.409909" classname="test"/>
+	<testcase name="someone else's comment is 403; a comment of another article is 404 (D05)" time="0.352317" classname="test"/>
+	<testcase name="deleting an article deletes its comments" time="0.344157" classname="test"/>
+	<testcase name="journey: sign in, publish, read and comment, edit, tidy up, strangers read only" time="0.420322" classname="test"/>
+	<testcase name="sign in, see who I am, sign out" time="0.215475" classname="test"/>
+	<testcase name="wrong username or password: 401 and no session" time="0.187660" classname="test"/>
+	<testcase name="sign-in regenerates the session id" time="0.337779" classname="test"/>
+	<testcase name="passwords are stored salted and hashed" time="0.338141" classname="test"/>
+	<testcase name="no session secret: the app refuses to start" time="0.001038" classname="test"/>
+	<!-- tests 14 -->
+	<!-- suites 0 -->
+	<!-- pass 14 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 4463.286092 -->
+</testsuites>

@@ -1,0 +1,125 @@
+{
+ "format": 1,
+ "target": "app",
+ "based_on": {
+  "architecture": "design/architecture.json",
+  "merge_plan": "merge-plan.json",
+  "decisions": [
+   "D01",
+   "D02",
+   "D03"
+  ]
+ },
+ "notes": "Three units in order. Nothing is imported or deployed. Only the standard library is used.",
+ "units": [
+  {
+   "id": "IU001",
+   "title": "Storage and notes",
+   "features": [
+    "U01"
+   ],
+   "slice": "V1",
+   "depends_on": [],
+   "files": {
+    "create": [
+     "tagnotes/__init__.py",
+     "tagnotes/db.py",
+     "tagnotes/schema.sql",
+     "tagnotes/notes.py",
+     "tests/__init__.py",
+     "tests/test_notes.py",
+     "pyproject.toml",
+     "README.md",
+     ".env.example"
+    ],
+    "modify": [],
+    "remove": []
+   },
+   "behaviour": "Add a note (title required), list notes newest first, delete a note by id (unknown id is an error); the database file follows TAGNOTES_DB, else XDG_DATA_HOME (D02)",
+   "tests": [
+    "tests.test_notes.NotesTest"
+   ],
+   "source_reuse": [
+    "A:jotter/notes.py",
+    "A:jotter/schema.sql"
+   ],
+   "approvals": [
+    "apply-patch",
+    "run-tests"
+   ],
+   "status": "done",
+   "patches": [
+    "P01"
+   ]
+  },
+  {
+   "id": "IU002",
+   "title": "Labels on notes",
+   "features": [
+    "U02"
+   ],
+   "slice": "V1",
+   "depends_on": [
+    "IU001"
+   ],
+   "files": {
+    "create": [
+     "tagnotes/labels.py",
+     "tests/test_labels.py"
+    ],
+    "modify": [
+     "tagnotes/schema.sql"
+    ],
+    "remove": []
+   },
+   "behaviour": "Label a note (normalised, added once; a missing note is an error), remove a label, find notes by label newest first; deleting a note removes its labels (D01)",
+   "tests": [
+    "tests.test_labels.LabelsTest"
+   ],
+   "approvals": [
+    "apply-patch",
+    "run-tests"
+   ],
+   "status": "done",
+   "patches": [
+    "P02"
+   ]
+  },
+  {
+   "id": "IU003",
+   "title": "The tagnotes command and the journey test",
+   "features": [
+    "U01",
+    "U02"
+   ],
+   "slice": "V1",
+   "depends_on": [
+    "IU001",
+    "IU002"
+   ],
+   "files": {
+    "create": [
+     "tagnotes/cli.py",
+     "tagnotes/__main__.py",
+     "tests/test_journey.py"
+    ],
+    "modify": [
+     "README.md"
+    ],
+    "remove": []
+   },
+   "behaviour": "tagnotes add/list/delete/label/unlabel on a real database file; errors give exit code 1 and a message (D03: argparse, no click)",
+   "tests": [
+    "tests.test_journey.JourneyTest"
+   ],
+   "approvals": [
+    "apply-patch",
+    "run-tests"
+   ],
+   "status": "done",
+   "patches": [
+    "P03"
+   ]
+  }
+ ]
+}

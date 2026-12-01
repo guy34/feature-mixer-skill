@@ -1,0 +1,37 @@
+{"at": "2026-11-13T19:28:26+00:00", "event": "project-created", "project_id": "FM-b6cfaf5c73"}
+{"at": "2026-11-13T19:28:26+00:00", "event": "source-added", "id": "A", "key": "dir:sources/jotter", "kind": "local-directory"}
+{"at": "2026-11-13T19:28:26+00:00", "event": "source-added", "id": "B", "key": "dir:sources/labeller", "kind": "local-directory"}
+{"at": "2026-11-13T19:28:26+00:00", "event": "begin", "redo": false, "stage": "reconnaissance"}
+{"access": null, "at": "2026-11-13T19:28:28+00:00", "code_reuse": "allowed", "event": "source-updated", "id": "A", "licence": "MIT", "slice": "notes: add, list, delete"}
+{"access": null, "at": "2026-11-13T19:28:28+00:00", "code_reuse": "allowed", "event": "source-updated", "id": "B", "licence": "MIT", "slice": "labels: add, remove, find, counts"}
+{"at": "2026-11-13T19:28:28+00:00", "event": "id-assigned", "id": "A-F001", "name": "Add a note"}
+{"at": "2026-11-13T19:28:28+00:00", "event": "id-assigned", "id": "A-F002", "name": "List notes"}
+{"at": "2026-11-13T19:28:28+00:00", "event": "id-assigned", "id": "A-F003", "name": "Delete a note"}
+{"at": "2026-11-13T19:28:28+00:00", "event": "id-assigned", "id": "B-F001", "name": "Label an item"}
+{"at": "2026-11-13T19:28:28+00:00", "event": "id-assigned", "id": "B-F002", "name": "Remove a label"}
+{"at": "2026-11-13T19:28:28+00:00", "event": "id-assigned", "id": "B-F003", "name": "Find items by label"}
+{"at": "2026-11-13T19:28:29+00:00", "event": "id-assigned", "id": "B-F004", "name": "Label counts"}
+{"at": "2026-11-13T19:28:29+00:00", "event": "complete", "report": "reconnaissance.md", "stage": "reconnaissance"}
+{"at": "2026-11-13T19:28:29+00:00", "event": "begin", "redo": false, "stage": "feature-extraction"}
+{"at": "2026-11-13T19:28:29+00:00", "event": "complete", "report": "feature-inventory.md", "stage": "feature-extraction"}
+{"at": "2026-11-13T19:28:29+00:00", "event": "begin", "redo": false, "stage": "feature-selection"}
+{"at": "2026-11-13T19:28:29+00:00", "clear": [], "conditional": ["B-F002:B-F001"], "defer": ["B-F004"], "event": "selection", "exclude": [], "include": ["A-F001", "A-F002", "A-F003", "B-F001", "B-F003"]}
+{"at": "2026-11-13T19:28:29+00:00", "clear": [], "conditional": [], "defer": [], "event": "selection", "exclude": ["B-F001"], "include": []}
+{"at": "2026-11-13T19:28:29+00:00", "clear": [], "conditional": [], "defer": [], "event": "selection", "exclude": [], "include": ["B-F001"]}
+{"at": "2026-11-13T19:28:30+00:00", "event": "complete", "report": "selected-features.md", "stage": "feature-selection"}
+{"at": "2026-11-13T19:28:30+00:00", "event": "begin", "redo": false, "stage": "compatibility-analysis"}
+{"at": "2026-11-13T19:28:30+00:00", "event": "complete", "report": "compatibility-report.md", "stage": "compatibility-analysis"}
+{"at": "2026-11-13T19:28:30+00:00", "event": "begin", "redo": false, "stage": "architecture-design"}
+{"at": "2026-11-13T19:28:31+00:00", "event": "complete", "report": "architecture.md", "stage": "architecture-design"}
+{"at": "2026-11-13T19:28:31+00:00", "event": "begin", "redo": false, "stage": "implementation-plan"}
+{"at": "2026-11-13T19:28:31+00:00", "event": "failed", "problems": ["the plan still has template placeholders: <A:path/in/source.py, only where project.json code_reuse allows it>, <First feature of the core loop>, <Project skeleton: app factory, configuration, database connection>, <What a user can do after this unit, in terms a test can check>, <anything the user should know before approving: order, risks, what is left out>", "no unit implements U02"], "stage": "implementation-plan"}
+{"at": "2026-11-13T19:28:31+00:00", "event": "failed", "problems": ["the plan (fingerprint 1dcce8d6919a) is waiting for the user's approval. Show them mixer/implementation-plan.md; after their yes: python3 scripts/approvals.py approve-plan --mixer mixer --granted-by \"<name>\" --user-confirmed"], "stage": "implementation-plan"}
+{"at": "2026-11-13T19:28:31+00:00", "event": "complete", "report": "implementation-plan.md", "stage": "implementation-plan"}
+{"at": "2026-11-13T19:28:31+00:00", "event": "begin", "redo": false, "stage": "implementation"}
+{"at": "2026-11-13T19:28:34+00:00", "event": "complete", "report": "implementation-log.md", "stage": "implementation"}
+{"at": "2026-11-13T19:28:34+00:00", "event": "begin", "redo": false, "stage": "security-audit"}
+{"at": "2026-11-13T19:28:34+00:00", "event": "complete", "report": "security-report.md", "stage": "security-audit"}
+{"at": "2026-11-13T19:28:34+00:00", "event": "begin", "redo": false, "stage": "verification"}
+{"at": "2026-11-13T19:28:35+00:00", "event": "complete", "report": "verification-report.md", "stage": "verification"}
+{"at": "2026-11-13T19:28:35+00:00", "event": "begin", "redo": false, "stage": "final-report"}
+{"at": "2026-11-13T19:28:35+00:00", "event": "complete", "report": "final-report.md", "stage": "final-report"}

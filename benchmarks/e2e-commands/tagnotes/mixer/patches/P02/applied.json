@@ -1,0 +1,26 @@
+{
+ "patch": "P02",
+ "approval": "A03",
+ "applied_at": "2026-11-13T19:28:32+00:00",
+ "files": [
+  {
+   "path": "tagnotes/labels.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "8470462788d7c5392c6d90f3e36e2303641bc1e5aacbf6bf7caf0330af4cde1e"
+  },
+  {
+   "path": "tagnotes/schema.sql",
+   "action": "modify",
+   "before_sha256": "152bac70bcccdf6a1c101ba89bc679d29b1c8ce0719108f54ea1e140f2bb445b",
+   "after_sha256": "133ebfd362c3cfc18c1bf439650878ab5440f03438e16dca793ca0ac41321422"
+  },
+  {
+   "path": "tests/test_labels.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "79eeb2bef125a5323729c592b4484b53fbd6553283b82637e9cb37bb001b1f7a"
+  }
+ ],
+ "created_dirs": []
+}

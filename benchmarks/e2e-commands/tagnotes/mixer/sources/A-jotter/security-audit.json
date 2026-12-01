@@ -1,0 +1,43 @@
+{
+ "tool": "security_audit.py",
+ "version": "3.2.0",
+ "root": "/home/claude/demo/tagnotes/sources/jotter",
+ "tree_sha256": "5fc2f89c748c4721df9001d60039d85467890929f6a63eeb3054507498f7dda2",
+ "summary": {
+  "confirmed": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  },
+  "potential": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  }
+ },
+ "findings": [],
+ "stats": {
+  "files": 8,
+  "python_parsed": 4,
+  "python_unparsed": [],
+  "javascript": 0,
+  "config": 0
+ },
+ "external_tools": "none provided",
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": []
+ },
+ "limits": [
+  "confirmed means the weak construct is in the code; exploitability is not shown by running it",
+  "Python taint is followed inside one function only",
+  "JavaScript / TypeScript are read line by line and by tokens, not parsed",
+  "known vulnerabilities in dependencies come only from audit tools you ran (--tool-json)",
+  "findings in test, fixture, example and docs folders are listed but not counted"
+ ]
+}

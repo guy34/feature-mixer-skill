@@ -1,0 +1,65 @@
+{
+  "scope": "kept features only",
+  "apps": [
+    "A",
+    "B"
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  },
+  "conflicts": [],
+  "migrations": [
+    {
+      "id": "migration:article",
+      "entity": "article",
+      "apps": [
+        "B"
+      ],
+      "steps": [
+        {
+          "change": "merge rows from every source into one table",
+          "risk": "low",
+          "data_loss": []
+        }
+      ],
+      "changes": [
+        "merge rows from every source into one table"
+      ],
+      "risk": "low",
+      "data_loss": [],
+      "destructive": false,
+      "approved": false,
+      "needs_approval": false
+    },
+    {
+      "id": "migration:comment",
+      "entity": "comment",
+      "apps": [
+        "B"
+      ],
+      "steps": [
+        {
+          "change": "B.Comment fields not kept in comment: updatedAt",
+          "risk": "high",
+          "data_loss": [
+            "updatedAt"
+          ]
+        }
+      ],
+      "changes": [
+        "B.Comment fields not kept in comment: updatedAt"
+      ],
+      "risk": "high",
+      "data_loss": [
+        "updatedAt"
+      ],
+      "destructive": true,
+      "approved": true,
+      "needs_approval": true
+    }
+  ]
+}

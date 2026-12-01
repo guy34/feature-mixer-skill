@@ -1,0 +1,95 @@
+{
+ "tool": "security_audit.py",
+ "version": "3.2.0",
+ "root": "/tmp/claude-0/e2e2/articlemix/app",
+ "summary": {
+  "confirmed": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  },
+  "potential": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  }
+ },
+ "findings": [
+  {
+   "rule": "hardcoded-secret",
+   "category": "credentials",
+   "severity": "high",
+   "classification": "confirmed",
+   "path": "test/helpers.js",
+   "line": 9,
+   "title": "literal secret in code",
+   "why": "Shared with everyone who can read the code",
+   "fix": "Read it from the environment",
+   "snippet": "const app = createApp({ db, secret: 'test... (11 chars, redacted)' });",
+   "in_test_code": true
+  },
+  {
+   "rule": "hardcoded-secret",
+   "category": "credentials",
+   "severity": "medium",
+   "classification": "confirmed",
+   "path": "test/sessions.test.js",
+   "line": 15,
+   "title": "literal password in code",
+   "why": "Shared with everyone who can read the code",
+   "fix": "Read it from the environment",
+   "snippet": "const login = await c('POST', '/api/login', { username: 'ann', password: 'secret' });",
+   "in_test_code": true
+  },
+  {
+   "rule": "hardcoded-secret",
+   "category": "credentials",
+   "severity": "medium",
+   "classification": "confirmed",
+   "path": "test/sessions.test.js",
+   "line": 39,
+   "title": "literal password in code",
+   "why": "Shared with everyone who can read the code",
+   "fix": "Read it from the environment",
+   "snippet": "const first = (await c('POST', '/api/login', { username: 'ann', password: 'secret' })).cookie;",
+   "in_test_code": true
+  },
+  {
+   "rule": "hardcoded-secret",
+   "category": "credentials",
+   "severity": "medium",
+   "classification": "confirmed",
+   "path": "test/sessions.test.js",
+   "line": 41,
+   "title": "literal password in code",
+   "why": "Shared with everyone who can read the code",
+   "fix": "Read it from the environment",
+   "snippet": "const second = (await c('POST', '/api/login', { username: 'ann', password: 'secret' })).cookie;",
+   "in_test_code": true
+  }
+ ],
+ "stats": {
+  "files": 21,
+  "python_parsed": 0,
+  "python_unparsed": [],
+  "javascript": 13,
+  "config": 0
+ },
+ "external_tools": "none provided",
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": []
+ },
+ "limits": [
+  "confirmed means the weak construct is in the code; exploitability is not shown by running it",
+  "Python taint is followed inside one function only",
+  "JavaScript / TypeScript are read line by line and by tokens, not parsed",
+  "known vulnerabilities in dependencies come only from audit tools you ran (--tool-json)",
+  "findings in test, fixture, example and docs folders are listed but not counted"
+ ]
+}

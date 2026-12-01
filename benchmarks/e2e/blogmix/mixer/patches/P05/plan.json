@@ -1,0 +1,48 @@
+{
+ "id": "P05",
+ "title": "README: run, configuration, upgrade",
+ "target": "app",
+ "status": "applied",
+ "created_at": "2026-11-10T19:25:14+00:00",
+ "changes": [
+  {
+   "path": "README.md",
+   "action": "add",
+   "reason": "documents BLOGMIX_SECRET_KEY (verify_build configuration warning), running, upgrading",
+   "features": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "documentation only"
+   ]
+  }
+ ],
+ "base": {
+  "README.md": null
+ },
+ "proposed": {
+  "README.md": "ea4c59dfbb84b2a207c9608fdc5b1dd15f53763d38277d435a7c401c60233813"
+ },
+ "impact": [
+  {
+   "path": "README.md",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  }
+ ],
+ "patch_sha256": "526bbf8f4c379c5ba52adcf4a266a68dfa67ae519224ea6723c01b1e2e683e9c",
+ "built_at": "2026-11-10T19:25:14+00:00",
+ "validation": {
+  "at": "2026-11-10T19:25:14+00:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "patch_sha256": "526bbf8f4c379c5ba52adcf4a266a68dfa67ae519224ea6723c01b1e2e683e9c"
+ },
+ "applied_sha256": "bff34064487a737ac784131d72df6541f134d634a27452e1eb42f5fe4162b714"
+}

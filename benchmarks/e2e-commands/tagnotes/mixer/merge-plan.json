@@ -1,0 +1,74 @@
+{
+ "unified_features": [
+  {
+   "id": "U01",
+   "name": "Notes",
+   "menu_ids": [
+    "M01",
+    "M02",
+    "M03"
+   ],
+   "source_features": [
+    "A-F001",
+    "A-F002",
+    "A-F003"
+   ],
+   "evidence": [
+    "A-E01",
+    "A-E02",
+    "A-E03",
+    "A-E04"
+   ],
+   "merge_type": "complementary",
+   "rationale": "Jotter's three note functions, adapted as they are; only A has notes.",
+   "behaviour": "Add a note with a required title and an optional body; list notes newest first; delete a note by id (an unknown id is an error), which also removes its labels.",
+   "depends_on": [],
+   "compatibility": "compatible",
+   "validation": "verified",
+   "tests": [
+    "tests.test_notes.NotesTest.test_add_needs_a_title",
+    "tests.test_notes.NotesTest.test_list_is_newest_first",
+    "tests.test_notes.NotesTest.test_delete",
+    "tests.test_notes.NotesTest.test_default_path_follows_the_environment",
+    "tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete"
+   ]
+  },
+  {
+   "id": "U02",
+   "name": "Labels on notes",
+   "menu_ids": [
+    "M04",
+    "M05",
+    "M06"
+   ],
+   "source_features": [
+    "B-F001",
+    "B-F002",
+    "B-F003"
+   ],
+   "evidence": [
+    "B-E01",
+    "B-E02",
+    "B-E03",
+    "B-E04",
+    "B-E05"
+   ],
+   "merge_type": "complementary",
+   "rationale": "Labeller's rules (normalised, added once, removing a missing label is harmless), rebuilt on note ids instead of free-text items (D01).",
+   "behaviour": "Label a note (normalised: lower case, dashes, at most 30 characters; adding twice has no effect); remove a label; find the notes carrying a label, newest first. Labelling a missing note is an error.",
+   "depends_on": [
+    "U01"
+   ],
+   "compatibility": "adaptable",
+   "validation": "verified",
+   "tests": [
+    "tests.test_labels.LabelsTest.test_labels_are_normalised_and_added_once",
+    "tests.test_labels.LabelsTest.test_labelling_a_missing_note_is_an_error",
+    "tests.test_labels.LabelsTest.test_remove_is_harmless_when_missing",
+    "tests.test_labels.LabelsTest.test_find_notes_by_label_newest_first",
+    "tests.test_labels.LabelsTest.test_deleting_a_note_removes_its_labels",
+    "tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete"
+   ]
+  }
+ ]
+}

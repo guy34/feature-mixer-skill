@@ -1,0 +1,30 @@
+
+class RouteSurface(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.app = make_app()
+        cls.app.config.setdefault("TESTING", True)
+        cls.app.config.setdefault("WTF_CSRF_ENABLED", False)
+        cls.adapter = cls.app.url_map.bind("localhost")
+        cls.client = cls.app.test_client()
+
+    def check_surface(self, r):
+        from werkzeug.exceptions import MethodNotAllowed, NotFound
+        from werkzeug.routing import RequestRedirect
+        try:
+            self.adapter.match(r["url"], method=r["method"])
+        except RequestRedirect:
+            pass  # trailing-slash redirect: the route exists
+        except MethodNotAllowed:
+            self.fail(f"{r['method']} {r['path']} no longer accepts {r['method']} (was {r['source']})")
+        except NotFound:
+            self.fail(f"{r['method']} {r['path']} no longer exists (was {r['source']})")
+
+    def check_auth(self, r):
+        resp = self.client.open(r["url"], method=r["method"], follow_redirects=False)
+        status, loc = resp.status_code, resp.headers.get("Location", "")
+        if r["auth"] == "required":
+            self.assertTrue(boundary_ok(status, loc), f"anonymous {r['method']} {r['path']} answered {status} "
+                            f"{loc!r}; login was required ({r['source']})")
+        else:
+            self.assertNotIn(status, (401, 403), f"anonymous GET {r['path']} now asks for a login ({r['source']})")

@@ -1,0 +1,49 @@
+{
+ "apps": {
+  "A": {
+   "features": {
+    "A-F001": {
+     "assigned_at": "2026-11-13T19:28:28+00:00",
+     "name": "Add a note",
+     "status": "active"
+    },
+    "A-F002": {
+     "assigned_at": "2026-11-13T19:28:28+00:00",
+     "name": "List notes",
+     "status": "active"
+    },
+    "A-F003": {
+     "assigned_at": "2026-11-13T19:28:28+00:00",
+     "name": "Delete a note",
+     "status": "active"
+    }
+   },
+   "next": 4
+  },
+  "B": {
+   "features": {
+    "B-F001": {
+     "assigned_at": "2026-11-13T19:28:28+00:00",
+     "name": "Label an item",
+     "status": "active"
+    },
+    "B-F002": {
+     "assigned_at": "2026-11-13T19:28:28+00:00",
+     "name": "Remove a label",
+     "status": "active"
+    },
+    "B-F003": {
+     "assigned_at": "2026-11-13T19:28:28+00:00",
+     "name": "Find items by label",
+     "status": "active"
+    },
+    "B-F004": {
+     "assigned_at": "2026-11-13T19:28:29+00:00",
+     "name": "Label counts",
+     "status": "active"
+    }
+   },
+   "next": 5
+  }
+ }
+}

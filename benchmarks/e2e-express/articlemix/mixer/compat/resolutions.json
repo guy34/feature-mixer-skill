@@ -1,0 +1,44 @@
+{
+ "authentication:auth-mechanism:auth": {
+  "decision": "One mechanism: A's session cookie (express-session) with salted pbkdf2 hashes; B's JWT is not carried over (D01).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-12"
+ },
+ "dependency:missing-dependency:A:express-session": {
+  "decision": "The merged app declares express and express-session in package.json and locks them (D02).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-12"
+ },
+ "dependency:missing-dependency:A:pbkdf2-password": {
+  "decision": "Replaced by node:crypto pbkdf2 with a random salt: the same algorithm, no extra package (D02).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-12"
+ },
+ "security:insecure-code:A:hardcoded-secret:index.js:25": {
+  "decision": "The session secret comes from ARTICLEMIX_SESSION_SECRET; the app refuses to start without it (D03).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-12"
+ },
+ "security:insecure-code:A:hardcoded-secret:index.js:50": {
+  "decision": "No member or password in code: members are added with `npm run add-member` (D04).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-12"
+ },
+ "matrix:insufficient-evidence": {
+  "decision": "Accepted for dependency: A is an example inside the Express repository and its packages are declared in that repository's root package.json, which is not part of the copied folder. Nothing of A's dependency set is reused: the merged app declares and locks its own (D02).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-12"
+ },
+ "migration:comment": {
+  "decision": "Approved as in design/migration-plan.md: B's Comment.updatedAt is not kept (comments are not edited). ArticleMix starts empty, so no comment data is touched in this run.",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-12"
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "patch": "P02",
+ "approval": "A04",
+ "applied_at": "2026-11-10T19:21:35+00:00",
+ "files": [
+  {
+   "path": "LICENSE-flaskr.txt",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea"
+  },
+  {
+   "path": "NOTICE",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "8b6e1a3d41deee3dd399b2451bd054c81a2ceb3cbbed6ac601efc73e6fac6e30"
+  },
+  {
+   "path": "blogmix/__init__.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "35188475fcbbd1a34f5e78b90ad05ac12ef96524908a6ad3fdffc3eaec177876"
+  },
+  {
+   "path": "blogmix/auth.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+  },
+  {
+   "path": "blogmix/blog.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+  },
+  {
+   "path": "blogmix/db.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "c39be2b7e8c4b30aeef648c10386e6f6194d6198024c94243c20778054ea380b"
+  },
+  {
+   "path": "blogmix/schema.sql",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "76fa2ff4e7ffefc7bc3a2601da59d3281707aff023016e39691fc6dfe1d20c8f"
+  },
+  {
+   "path": "blogmix/static/style.css",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "b7724c7981be21b5a13484c8f7eb9df306f06a88406db3dc7619b80aa040e372"
+  },
+  {
+   "path": "blogmix/templates/auth/login.html",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "f0d4ee341a19c8f9d51a66c5da624e687e58de7e3fb2ca41c6f5b8d07e20a6c1"
+  },
+  {
+   "path": "blogmix/templates/auth/register.html",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "53da308c1d62f057613ec8e445eb70e89404288f503156102d1e3e39ec5b2153"
+  },
+  {
+   "path": "blogmix/templates/base.html",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "bc006c280e6a2d4d2c746261fd97d79eb306c48d0aa1af06bee899f2a24306ae"
+  },
+  {
+   "path": "blogmix/templates/blog/create.html",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "f41e3166cfd09d41a88def1896fb93631e707b0d9968b14ccb00953263e20025"
+  },
+  {
+   "path": "blogmix/templates/blog/index.html",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "67cdf10979b06f697953477d0ee8043e56a11ebe87b03b307ada12d13a240617"
+  },
+  {
+   "path": "blogmix/templates/blog/update.html",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "0e16cd0d933914628e890411dcddd7527fb96b5a7c9113390d93b3e79b44b5ad"
+  },
+  {
+   "path": "pyproject.toml",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "5bf919ccbb10a8a85001a7e5cfbd0164b4263013ad517d58e474a10f5d62f46f"
+  },
+  {
+   "path": "tests/__init__.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "tests/support.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "08a27bcc8ae121fde9ab008e357e7a4a892d57f908f1652b60a0270d91920ba9"
+  },
+  {
+   "path": "tests/test_accounts_posts.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "f7d0172fc37e9d7f4036c82c4bef4f04a1c630a4af2c7ec10e8408bf35faed18"
+  }
+ ],
+ "created_dirs": [
+  "blogmix",
+  "blogmix/static",
+  "blogmix/templates",
+  "blogmix/templates/auth",
+  "blogmix/templates/blog",
+  "tests"
+ ]
+}

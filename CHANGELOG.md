@@ -1,5 +1,732 @@
 # Changelog
 
+## 3.7.2 (2026-11-30)
+
+Artifact write times (Improvement 04.1.1). Details: `docs/ARTIFACT-OWNERSHIP-04.1.md`, section 7.
+
+### Fixed
+
+- `last_written_at` was the time the artifact's step last completed, so it changed when another capability of
+  that step completed (the classification moved the feature inventory's time), or when a producer ran again without
+  changing anything. It is now the time of the artifact's last recorded write.
+- A writer that completed again without writing dropped its earlier writes from the record.
+- `fm.py capability status` showed no `last_written_*` while an artifact's step was running, failed or stale.
+- `test_04_11_producers_and_consumers` passed only when two completions fell in the same second; it now waits a
+  second and checks the write number as well.
+
+### Changed
+
+- `artifacts` and `modified` in a step record hold write entries (`fingerprint`, `written_by`, `written_at`,
+  `written_seq`, and `verified_seq` for a step's own artifacts) instead of bare fingerprints. 3.7.1 records are
+  read as before and converted, with their original time, the next time their step completes. Status adds
+  `last_written_seq`. No schema change (step records already allow these fields).
+
+### Tests
+
+- `WriteTimeTest` in `tests/test_artifact_ownership.py`: the 10 cases of the brief (the file now has 24 tests).
+- Run for this release: the full suite (772 tests, OK), `tools/release_check.py --clean --tests --probes --lint
+  --bench` (every check PASS: 35 of 35 probes, 19 of 19 benchmarks), ruff, vermin (3.8), mypy (no issues).
+
+## 3.7.1 (2026-11-30)
+
+Artifact ownership and provenance (Improvement 04.1). Details: `docs/ARTIFACT-OWNERSHIP-04.1.md`;
+`feature-mixer/engines/capabilities.md`, section 2a.
+
+### Fixed
+
+- **Shared files were owned whole.** `feature-menu.csv` (classification and selection), `sources/*/source.json`
+  (reconnaissance and extraction) and `merge-plan.json` (selection, compatibility, verification) hold several
+  logical artifacts. 3.7.0's guard, cancel and status treated each file as one thing, so a selection run that
+  rewrote a classification column, or a reconnaissance run that renamed a feature, completed silently.
+- **Legitimate downstream writes were refused.** A compatibility run setting a feature's `compatibility` in the
+  merge plan, and a verification run setting its `validation`, were refused as overwrites of the selection's plan.
+- A guard message could name the wrong owner (the first artifact matching the file).
+- Cancelling a run whose own part was unchanged marked it not done when another part of a shared file changed, and
+  named no one.
+
+### Changed
+
+- The registry's `Artifact` declares its part of each shared file (`parts`) and the other capabilities that may
+  change it (`writers`); the separate co-write list is gone. The guard compares parts and, before any other check,
+  refuses a change to another artifact's part unless the run's capability is a listed writer; the message names the
+  file, the part, the artifact and its maker.
+- A completing step records provenance in its step record (`artifacts`, `modified`, `seq`). An artifact changed
+  after the last recorded run, or changed by a writer after its maker, is stale, and so is the capability that makes
+  it. `fm.py capability status` shows `made_by`, `last_written_by`, `last_written_at`, `parts`, `writers` and
+  `shares` for every artifact.
+- Cancel compares the step's own parts and names, without undoing, every other artifact the run changed.
+- The generated contracts show each part, "Others may change" and "Changes, as a writer".
+
+### Compatibility
+
+- Steps completed before 3.7.1 have no provenance until they complete again (judged by the step state, as in
+  3.7.0). A run begun with 3.7.0 is checked whole file by whole file when it completes.
+
+### Tests
+
+- `tests/test_artifact_ownership.py`: the 12 cases of the brief, for every shared and co-written file (14 tests).
+- One assertion in `tests/test_capability_execution.py` follows the new guard message (it now names the artifact).
+- Run for this release: the full suite (762 tests, OK), `tools/release_check.py --clean --tests --probes --lint
+  --bench` (every check PASS: 35 of 35 probes, 19 of 19 benchmarks), ruff, vermin (3.8), mypy (no issues).
+
+## 3.7.0 (2026-11-28)
+
+Independent capability execution (Improvement 04). Details: `docs/INDEPENDENT-EXECUTION-04.md`;
+`feature-mixer/engines/capabilities.md`, section 2a.
+
+### Added
+
+- **Every capability's contract says how it is asked for** (phrases tested to reach it), how it is run, shown,
+  inspected and cancelled, and whether another capability may do it first (`may-start`, `may-start-stops`,
+  `needs-approval`, `needs-you`).
+- **`execution` on every plan**: independent, uses-existing, needs-prerequisites, prerequisites-need-you, blocked,
+  needs-input; each prerequisite step says `as_prerequisite` and `may_start`. When any step of the chain needs the
+  user, none is started.
+- `fm.py capability status [name]`: each capability's own state (completed, stale, running, needs-approval,
+  needs-input, ready, waiting, failed, cancelled, not-applicable), its artifacts with `made_by` / `used_by`, and the
+  shared context (project, sources, kept features, conflicts, decisions, approvals, pending requests, changes).
+- `fm.py capability history name`: its recorded runs, from fm-log.jsonl.
+- `fm.py capability cancel name`: stops an open run; a done step whose files did not change goes back to done, a
+  never-done step to not started, otherwise it is recorded as cancelled; its pending approval requests are rejected.
+- **No silent overwrite**: a run that changed another step's files cannot complete (`fm.begin` fingerprints them,
+  `fm.complete` checks); documented co-writes are allowed.
+- **Resume**: beginning a capability again while its run is open keeps its first baseline; the plan says continue.
+- **Reuse**: a current comparison of the same topic is not computed again ("again" recomputes it); a done and
+  current capability asked for again is shown (`then_show`), not redone.
+- Words: "analyze / inspect / examine the <area>" (a comparison of that area, or its features with one source),
+  "compare the database architecture", "check compatibility between the selected features", "design the combined
+  app", "cancel that" / "stop the <capability>", "show the history of <capability>", "what is running?".
+  "Implement the improvements you recommended" asks which (a reply is not project content); "compare both" after
+  two areas asks which two.
+
+### Fixed
+
+- `fm.py capability ...` and the conversation commands printed a traceback (exit 1) for a refusal, because
+  `capabilities.py` raised `fm.Refused` from a second copy of the module; they now print `refused:` and exit 2.
+- "Cancel the security audit" was read as doing the audit; "stop the implementation" asked which unit to build.
+- "Show me the unresolved compatibility conflicts" filtered the conflicts by the topic "compatibility" (none).
+
+### Changed
+
+- A current comparison asked again is reused instead of recomputed; four 3.6 tests now use a fresh workspace for
+  that reason.
+- `fm.begin` records `guard` and `before` in the step record while a run is open (removed on completion); a
+  capability record may be `cancelled` (schema).
+
+### Tests
+
+- `tests/test_capability_execution.py`: the 24 cases of the brief (24 tests).
+- Run for this release: the full suite (748 tests, OK), `tools/release_check.py --clean --tests --probes --lint
+  --bench` (every check PASS: 35 of 35 probes, 19 of 19 benchmarks), ruff, vermin (3.8), mypy (no issues).
+
+## 3.6.1 (2026-11-27)
+
+Task deduplication integrity (Improvement 03.1). Details: `docs/COMPOUND-REQUESTS-03.md`, section 12;
+`feature-mixer/engines/capabilities.md`, section 1b.
+
+### Fixed
+
+- **Distinct tasks of one kind were merged.** 3.6.0 treated two conversation tasks as duplicates when they had the
+  same kind: research for two different apps, cost estimates for two products, roadmaps for two apps became one
+  task, and the second was never done. Tasks now carry their `subject`; two tasks are merged only when objective,
+  subject and details are the same.
+- **A second comparison could vanish from the plan.** The merged plan shared steps by capability and action, so
+  "compare their authentication and compare all their features" planned only the authentication comparison.
+  Steps are now shared only when they are the same command.
+- Capability tasks are compared on their whole scope (dimension, conflicts, decisions, technologies, paths and
+  links too) and on whether they write; a read-only and a writing task are never merged.
+- "Analyze the source code and modify the source code" was one build task: it is now an analysis and a
+  modification, which asks what to change.
+- A follow-up that names two different tasks ("drop the research") asks which; it removed both.
+- "then ..." after tasks about two subjects follows the task about its own subject.
+
+### Added
+
+- `similar_to`: two tasks that may be the same are both kept and the user is asked.
+- Explicit repeats: "run the same analysis again", "compare their authentication again", "refresh the conflicts"
+  run the earlier task again (`repeat`; a refresh redoes the step that records the results, with its approvals).
+- "Add estimated costs to that roadmap" extends the roadmap task (`extras`).
+- A build task that needs a unit another task builds waits for it and does not plan the unit twice.
+- Conversation kind `business` (business model, monetisation, pricing strategy): answered in the reply.
+
+### Tests
+
+- `tests/test_task_dedup.py`: the 20 cases of the brief and 3 more (23 tests).
+- Run for this release: the full suite (724 tests, OK), `tools/release_check.py --clean --tests --probes --lint
+  --bench` (every check PASS: 35 of 35 probes, 19 of 19 benchmarks), ruff, vermin (3.8), mypy (no issues).
+
+## 3.6.0 (2026-11-27)
+
+Compound and ambiguous requests (Improvement 03). Details: `docs/COMPOUND-REQUESTS-03.md`.
+
+### Added
+
+- **Several tasks in one message.** `fm.py ask` splits a message into tasks ("compare their authentication, show
+  the conflicts and review the architecture"; "analyze this app, identify its weaknesses and suggest
+  improvements"). Each task is read by the 3.5 reading pipeline and planned by `capabilities.plan()`; there is no
+  second router or planner. The reading has `intent` `compound`, `tasks` (id, objective, kind, capability, mode,
+  scope, inputs, outputs, depends_on, status, why, approvals, writes) and `order` (groups of independent tasks).
+  `plan.steps` is one merged plan in which shared steps appear once.
+- **Dependencies between tasks**: registry ancestry between tasks that produce something, what conversation tasks
+  build on, a change before the writing tasks after it, and "then" / "based on those".
+- **Task statuses**: done, executed, ready, waiting, needs-approval, needs-input, needs-clarification, blocked,
+  failed, excluded, conflict, duplicate, removed, earlier.
+- **Conversation tasks** for what no capability covers (competitor research, roadmap, recommendation, estimate,
+  weaknesses outside the security audit, improvements): answered by Claude in its reply, never reported as done
+  by Feature Mixer, never mapped to a capability they are not.
+- **Exclusions are kept**: "do not modify any files" and "don't build anything" hold for every task of the request;
+  a task they touch is `conflict` or `blocked` with a question.
+- **Conflicts are asked about**: a feature kept and dropped, two choices for one area, a task the same message
+  excludes, a writing task under a no-writes instruction.
+- **"Improve this project"** asks which improvement, with options from the workspace's state.
+- **Follow-ups over several messages**: `fm.py ask --previous` may be repeated (oldest first). "also ..." adds,
+  "drop the ..." removes (dependents are answered again, or asked about when they explicitly built on it), "make
+  the comparison about ..." narrows, "no, I meant ..." replaces. Earlier tasks are not run again.
+- `fm.py compare --no-write`: compare without writing the report.
+- `--run` runs every ready read-only task of a compound request, each on its own: a crash fails that task only.
+
+### Changed
+
+- A message with two capabilities is no longer a tie question or a single capability: "compare and group the
+  features" is two independent tasks; "run the tests and plan the build" keeps both, the plan first
+  (`test_routing_matrix` R01 updated accordingly).
+- A message that starts with a step's short name and holds several tasks ("build IU001 and run the tests") is read
+  as tasks, not as the step command with arguments. A full command name is still the command.
+
+### Unchanged
+
+- A one-task message reads exactly as in 3.5.3. Approvals, requests, keystore, schemas and workspace formats are
+  unchanged; the compound reading records, approves and grants nothing.
+
+### Tests
+
+- `tests/test_compound_requests.py`: the 20 scenarios of the brief, a crash-isolation test, five tests of the task
+  representation and CLI, and 12 held-out phrasings (measured once at 11 of 12 before one general fix).
+- Run for this release: the full suite (701 tests, OK), `tools/release_check.py --clean --tests --probes --lint
+  --bench` (every check PASS: 35 of 35 probes, 19 of 19 benchmarks), ruff, vermin (3.8), mypy (no issues).
+
+## 3.5.3 (2026-11-26)
+
+Approval request lifecycle integrity (Improvement 02.1). Details: `docs/APPROVAL-BINDING-02.md`, section 7.
+
+### Security fix
+
+- **A rejected or superseded approval request could be reopened by editing `project.json`.** 3.5.2 decided
+  `rejected` and `superseded` from the request's `status` field, which was excluded from the signature: setting it
+  back to `pending`, or deleting it, made the request answerable again. 3.5.2's documentation wrongly said such an
+  edit could only make a request unanswerable.
+- **Fix:** the lifecycle of every request is now kept in the keystore, next to use counts and revocations, keyed by
+  the request's signed nonce and bound to a hash of its signed bytes. It is opened when the request is recorded,
+  closed at most once (pending → recorded | rejected | superseded) by compare-and-set under the keystore lock,
+  with an append-only event list. Supersession happens in the keystore in the same step that opens the newer
+  request, and the keystore remembers each plan's and phase's newest request. Grants claim the request
+  (pending → recorded) before writing the approval, so a request cannot be granted twice. Request numbers come from
+  the keystore and are never reused. `status`, `closed_at` and `closed_reason` are no longer written or read.
+- A request without a lifecycle record (removed, or recorded by 3.5.2) is `unverifiable` and refused. A damaged
+  lifecycle record (wrong hash, id, slot or state, a non-map, unreadable JSON) is `invalid` and refused.
+- The router no longer uses `status` even as a hint, and reports `unverifiable` requests as needing a new request.
+
+### Compatibility
+
+- Existing approvals, `authorise()`, scopes, expiry, use limits, revocation and grants without `--request` are
+  unchanged.
+- **3.5.2 requests that were still pending must be presented again** (no lifecycle record). Granted 3.5.2 requests
+  keep their approvals.
+
+### Tests
+
+- `tests/test_approval_binding.py`, `LifecycleTamperingTest` (16 tests): the 14 cases of the brief, plus a 3.5.2
+  request without a lifecycle record, and closed requests never changing state. Each checks that no approval is
+  created and no approval command is given. 41 tests in the file; 674 in the suite.
+- Count correction: a helper named `tests_request` was being collected as a test (4 runs), so 3.5.2's reported
+  29 / 662 tests were really 25 / 658. It is now `request_tests`.
+
+## 3.5.2 (2026-11-26)
+
+Approval binding integrity and exact consent validation (Improvement 02). Root causes, flow and evidence:
+`docs/APPROVAL-BINDING-02.md`.
+
+### Security
+
+- **A yes is bound to a recorded approval request, never to free text.** 3.5.1's router turned any unrecognised
+  `--presented` value into a generic `approvals.py grant ... --user-confirmed` command and said the operation was
+  recorded. That fallback is removed. `approvals.py request` (an action, now also with the `--expires-in` and
+  `--uses` that will apply), `request-plan` and `request-phase` record what is shown as a signed request (`R01`...,
+  in `project.json` → `approval_requests`, signed with the keystore key in its own signature domain).
+  `fm.py ask --presented R03` resolves only real requests; a step name means its latest request.
+- **Exact grant.** `grant --request`, `approve-plan --request` and `approve-phase --request` grant exactly the
+  request: its action, scope, expiry and uses. They refuse when the request is not pending (already recorded,
+  rejected, superseded, expired), was edited or written by hand, is of another kind, action or phase, or when a
+  scope, expiry or use count given with it differs, or when what it showed has changed (plan or phase
+  fingerprint, patch hash, code fingerprint). The approval records the request id and fingerprint (signed).
+- **Accurate states.** `fm.py ask` reports `approval.state`: awaiting-confirmation, confirmation-received,
+  recorded (only when a signed approval names the request), rejection-received, rejected, expired, revoked,
+  changed, mismatch or invalid, and never says anything was recorded from a yes alone. It asks when nothing was
+  presented, the request is unknown, no longer pending, changed, expired or revoked, several are waiting, or the
+  words name another operation (another stage, the tests, another patch).
+- The planner presents approvals through `request-plan` / `request-phase` instead of printing the approve command.
+- New: `approvals.py reject --request`, `approvals.py requests`; `fm.py status` lists requests waiting for an
+  answer.
+
+### Unchanged
+
+Signed approval records, the keystore, scopes, expiry, use limits, revocation, patch boundaries, the sandbox and
+`authorise()` are untouched. Grants without `--request` work as before, and existing records stay valid.
+
+### Tests
+
+- `tests/test_approval_binding.py` (29 tests): the 14 adversarial scenarios of the brief, each checking that no
+  incorrect approval is recorded; request records (signature, hand-written, edited, a request disguised as an
+  approval, a lifecycle note edited back to pending, superseding, phase requests, CLI); compatibility.
+- One 3.5.1 test (`test_capabilities`) and the routing-matrix fixture now record a plan request before a yes
+  (stricter, as intended); no test removed. 662 tests in all.
+
+## 3.5.1 (2026-11-26)
+
+Natural-language routing accuracy (Improvement 01). No new capabilities; the planner, the gates and the workspace
+format are unchanged. Details, root causes and measurements: `docs/ROUTING-IMPROVEMENT-01.md`.
+
+### Fixed (each with a regression test in `tests/test_routing_matrix.py`, DefectRegressionTest R01-R21)
+
+- R01 ties between two unrelated capabilities were never asked about (the tie check compared a capability's
+  precedence with itself). R02 a lone weak word ("the design", "tests") ran a step. R03 "don't approve the plan"
+  was read as an approval. R04 a bare "yes" produced the approval command for whatever was waiting, without knowing
+  what had been presented. R05 "looks good, but drop B-F003" was an approval. R06 questions ("should we implement
+  the dashboard?") were execution requests. R07 "continue, but switch to PostgreSQL" was a continuation. R08 a
+  change without the new choice was not recognised. R09 "compare how they use JWT" could be read as a change.
+  R10 "merge the two auth systems" ran the whole workflow. R11 "check / look at / review the conflicts" reopened
+  the compatibility step. R12 source apps ("App A", "B's", "Jotter") were not recognised and features of every
+  source matched. R13 status in other words ("what have we accomplished?") was unclear. R14 new sources in an
+  existing project were ignored by the workflow and reused by reconnaissance. R15 follow-ups ("and B?") had no
+  context. R16 negative instructions were read as positive ones. R17 topic-scoped compatibility ran the whole
+  analysis instead of comparing that area. R18 "work on / start on X" was unclear. R19 "the features I selected"
+  was not resolved. R20 "comments" did not match "Comment on an article". R21 `fm.py ask` had no way to pass
+  context.
+
+### Changed
+
+- **A yes approves only what was presented.** `fm.py ask --presented <step>` names what the previous reply asked
+  approval for; without it, or when it is not waiting, a yes comes back with a question and no command.
+- New readings (intents, not capabilities): `decline`, `remark`, `new-project`, and the `question` flag
+  (`plan.execute` false). `fm.py ask --previous "<message>"` for follow-ups and corrections.
+- `analysis.resolve_scope` honours named source apps.
+
+### Tests
+
+- `tests/test_routing_matrix.py`: 161 scenarios in 18 groups (questions, analysis, work, selection, change,
+  not-change, approval, decline, continue, new-project, follow-up, negative, ambiguous, remark, commands and three
+  held-out sets), reading never writes a workspace, and 21 defect regressions. One 3.5.0 test was tightened, not
+  weakened: a yes now needs `presented`. 633 tests in all.
+
+## 3.5.0 (2026-11-25)
+
+Independent capabilities and conversation. Invoke the skill once with the task; every later request in plain
+words is routed to the capability it asks for, with only the prerequisites that are missing or out of date, and
+every 3.4 safeguard in the way. The ten step commands still work as they did.
+
+### Added
+
+- **`fm.py ask -- "<message>"`** (new `scripts/router.py`): reads any message as one of thirteen capabilities, the
+  whole workflow, a change request, status or help, in run or show mode, with its scope (topic and synonyms,
+  feature / unit / conflict / decision ids, technologies, links and folders), resolved against the workspace.
+  3.4 commands go through the unchanged `fm.route()` first. Close calls come back `unclear` with the options,
+  so Claude asks once. `--json` for Claude, `--run` to do the read-only first steps.
+- **Capability registry and planner** (new `scripts/capabilities.py`): thirteen capabilities (source
+  reconnaissance, feature extraction, feature classification, feature selection, feature comparison,
+  compatibility analysis, conflict resolution, architecture design, implementation planning, code
+  implementation, security analysis, build verification, final reporting), each with a responsibility, inputs,
+  outputs, execution, validation, approvals, failure and recovery and shared services; a shared artifact
+  registry (every workspace file, its producer and its step); a planner that lists reused, missing, stale and
+  unapproved inputs with reasons, plans only what is needed (the same set `fm.py begin` requires), marks steps
+  that wait for the user, and lists what goes out of date. Contracts are generated into
+  `engines/capabilities.md`; the dependency graph into `docs/CAPABILITIES.md`.
+- **Analyses** (new `scripts/analysis.py`): `fm.py compare <topic>` (what each source has on one area, with
+  evidence, agreements, differences and that area's conflicts; writes only `mixer/analysis/`, with input
+  fingerprints so it shows as out of date later); `fm.py show <capability>` (recorded results with freshness;
+  a stale compatibility analysis is shown as a labelled in-memory preview, never recorded); unit scoping
+  ("implement the dashboard" builds only its units and unbuilt units they need); change impact.
+- **Change requests**: `fm.py change "<request>"` shows what a change touches (decisions, stack, configuration,
+  data model, conflicts, units, change plans, tests), the steps that go out of date and the approvals needed
+  again; `--record` (after the user's yes) records it in `project.json` → `changes`. An open change makes its
+  step and every finished step after it stale at once; completing the step closes it; `--cancel` withdraws it.
+  A change that is already the case is refused; one to a step not run yet is a constraint.
+- **Parts of a step on their own**: `fm.py capability begin|complete feature-classification` and
+  `conflict-resolution` reopen only their step, which is checked (and approved) again. `capability begin|complete
+  code-implementation --units IU002` builds some units; the build step completes only when every unit is built.
+- **Continuing**: `fm.py resume` (the brief, sources, mode, every step, open changes, last events);
+  `fm.py init --brief "..." --audience "..."`.
+- **Workspace discovery**: `--mixer` is optional (`$FEATURE_MIXER_WORKSPACE`, `./mixer`, the current folder, a
+  parent's `mixer/`, and for read-only commands the single `*/mixer/` below).
+- SKILL.md: one invocation, then every message through `fm.py ask`; the capability table in the user's words.
+
+### Fixed
+
+- **A redone earlier step could never complete.** `fm.py begin <step> --redo` on a step with finished steps after
+  it left `validate_project.py` failing with "phases run in order" for good. A later phase that is done while an
+  earlier one is open again for a redo is now accepted by the order check; it stays stale and `fm.py begin`
+  refuses it until the redone step is done (and approved) again. A later phase started before an earlier one
+  was ever done, or while it is open, is still an error.
+
+### Unchanged on purpose
+
+- Source scanning before reading, sources as untrusted data, signed and scoped approvals (network, execution,
+  installation, patches, migrations, test runs), the phase and plan approvals, patch unit scope, the sandbox,
+  evidence, checkpoints and verification are the same code paths as 3.4. No capability, plan or question records
+  an approval.
+- `fm.py route` and every 3.4 subcommand give the same output. Workspaces stay format 6 (no migration).
+
+### Tests
+
+- `tests/test_capabilities.py` (53 tests, one class per acceptance criterion): routing of the brief's six
+  examples and 30 more phrases, every 3.4 command form, scope extraction, ordinary sentences not read as changes;
+  every capability's contract; the planner's prerequisites equal the gate's; each capability on a finished
+  project plans only itself; comparison and every question leave the workspace byte-identical (except
+  `mixer/analysis/` and the log); reuse and redo; stale selection gives a labelled conflict preview; comparisons
+  go out of date; change impact on the demo and on the Express example; a recorded change invalidates at once,
+  blocks later steps, closes on completion and needs the approvals again; asking any of the routed phrases records
+  no approval; an unapproved plan blocks a scoped build; settling a conflict needs the compatibility approval
+  again; a partial build never completes the build step; the phase-order check still refuses real disorder; 3.4
+  and format 5 workspaces; the full workflow with every stop; docs generated from the registry.
+
+## 3.4.0 (2026-11-15)
+
+Test commands are isolated. Before this release `run_tests.py`, `verify_tests.py --rerun` and `verify_build.py`
+ran what an approval allowed with the user's full access: test code could read any file the user can (the
+keystore included), write anywhere (`mixer/`, where approvals and evidence live, included), use the network and
+read the whole environment.
+
+### Security
+
+- **`scripts/sandbox.py` (new): mandatory isolation on Linux.** Every command those three scripts start runs in a
+  new user, mount, IPC and (by default) network namespace, inside a private root filesystem: an empty tmpfs that
+  holds only read-only binds of `/usr`, `/bin`, `/sbin`, `/lib*`, the interpreter's folders, the command's own
+  install folder (its `node_modules` folder for npm tools; every symbolic link on the way is recreated), 15 `/etc`
+  entries, `/proc` and five `/dev` nodes, plus read-write binds of the app folder and a private temporary folder
+  and a private `/dev/shm`. After `pivot_root` the old root is detached, so `mixer/`, the keystore, the home
+  folder, `/tmp`, `/run` (and the Unix sockets in them) do not exist inside. When `mixer/` is inside the app
+  folder, an empty read-only tmpfs is mounted over it. Landlock (ABI 3 or later) then enforces the same
+  allow-list on every open (read and execute only under the read-only folders; writes only in the app folder,
+  the private folder and `/dev/shm`; on ABI 6+ also no signals to and no abstract-socket connections with
+  processes outside). The launcher sets `no_new_privs`, clears the bounding and ambient capability sets and drops
+  every capability, and the command dies with the runner (`PR_SET_PDEATHSIG`).
+- **Fail closed.** Before an approval is checked, the runner refuses when the keystore, an `--evidence-key`, an
+  `--evidence-copy` folder or (for writing) Feature Mixer's own scripts would be reachable inside, and runs the
+  launcher once in self-test mode; a sandbox that cannot be set up refuses the run without using the approval.
+  The launcher then probes from inside, before it starts the command, that the keystore and `mixer/` cannot be
+  listed, read or written, that the project folder cannot be written and that the network is unreachable; if
+  any probe succeeds, nothing runs.
+- **Environment allow-list.** Only `PATH`, locale and time-zone variables, `TERM`, `CI`, `USER`, `LOGNAME`,
+  `SOURCE_DATE_EPOCH` and a few `PYTHON*` switches pass; `HOME`, `TMPDIR`, `TMP` and `TEMP` point at the private
+  folder (deleted after the run); `PYTHONUSERBASE` keeps the user's site-packages importable, read-only.
+- **Network off by default**: a network namespace with only loopback up (tests can still use `127.0.0.1`).
+- **Isolation and network are part of the signed approval scope** (`approvals.py request|grant|check
+  --isolation sandbox|none --network off|on`, for `run-tests` and `run-checks`). An approval covers exactly one
+  isolation and one network setting; a run asking for another is refused. Where no sandbox can be set up (macOS,
+  Windows, Linux without Landlock ABI 3+ or without user namespaces), nothing runs unless the approval explicitly
+  says `isolation: none` and the run asks for it (`--isolation none`); `run.json` then records `"mode": "none"`
+  with a warning that the command had the user's full access. Records from 3.3.1, which have no isolation
+  fields, are read as `sandbox` and `off`.
+- **Results are copied out, never followed.** The unittest harness writes its JUnit file inside the sandbox's
+  private folder and `run_tests.py` copies it out; a results file (or `--junit` file) is read without following
+  symbolic links in any part of its path, and only as a regular file with one link, so a test cannot make the
+  runner copy a secret into the evidence.
+- `run.json` (and `verify_build.py`'s report) gain an `isolation` record: mode, network, mechanisms, Landlock ABI,
+  read-only and writable folders, what is hidden, the environment variables passed, the probes' results and what
+  the approval allowed. `check_environment.py` reports the sandbox as the `isolation` capability.
+- Process containment (process groups, timeouts, output caps) moved from `run_tests.py` to `sandbox.py`
+  unchanged; `run_tests.spawn` and the other names are still importable from `run_tests.py`.
+
+### Not covered
+
+- No PID namespace: world-readable `/proc` entries of other processes (command lines) can be read, and a process
+  that leaves the test's process group survives the run (still sandboxed). On Landlock ABI below 6, signals to
+  the user's other processes are not blocked. No CPU, memory or disk limits beyond the timeout and the log cap.
+- macOS and Windows have no sandbox: approvals must say `isolation: none` there. Linux kernels before 6.2
+  (Landlock ABI below 3) and systems that restrict unprivileged user namespaces (Ubuntu 24.04's AppArmor default;
+  `kernel.apparmor_restrict_unprivileged_userns=0` lifts it) are treated the same way.
+- Tools that need folders outside the allow-list (an editable install elsewhere, `PYTHONPATH`, a Go module cache
+  in the home folder) fail inside the sandbox; nothing is widened silently.
+
+### Tests
+
+- `tests/test_sandbox.py` (24 tests): test code tries to read a canary outside the workspace, write and truncate
+  it, create files outside the app folder, and write, read or list `mixer/` (also when `mixer/` is inside the app
+  folder); all denied, the canaries unchanged. Also: the keystore and the runner out of reach, environment
+  scrubbed, private `HOME`, network off with loopback working, results copied out, a JUnit link to a secret not
+  followed, the launcher's own probe refusing a policy that binds the keystore, `verify_tests.py --rerun` and
+  `verify_build.py` in the sandbox, and refused runs (no sandbox, isolation or network mismatch, isolation edited
+  by hand, a 3.3.1 record, a reachable keystore) that run nothing and use nothing.
+- Tests whose commands wrote markers outside the app folder now write them inside it
+  (`test_execution_safety.py`: `ran.txt`, `child.pid`, `daemon.pid`; `test_signed_approvals.py`: `canary.txt`;
+  `test_adversarial_sources.py`: `EXECUTED`; probes P01-P04, P06, P15). On machines without a sandbox the test
+  helpers grant and run with `--isolation none` unless a test asks for an isolation itself
+  (`tests/_helpers.py: isolation_args`); the engine benchmark does the same.
+- CI on Linux lifts the AppArmor user-namespace restriction and sets `FEATURE_MIXER_REQUIRE_SANDBOX=1`, so the
+  sandbox tests fail instead of being skipped when the runner has no sandbox.
+
+## 3.3.1 (2026-11-15)
+
+Approvals are tamper-evident. Before this release an approval was plain JSON in `mixer/project.json` and its use
+count lived in `mixer/approval-log.jsonl`, so anything that could write the workspace could edit, extend, copy or
+replay an approval, or undo a revocation.
+
+### Security
+
+- **Signed approvals** (`scripts/approvals.py`, new `scripts/keystore.py`). `grant` and `approve-plan` sign each
+  record with HMAC-SHA256 under a 32-byte key kept in a keystore outside the workspace: `$FEATURE_MIXER_KEYSTORE`,
+  or `~/.config/feature-mixer/`. The signature covers every field except `signature`, `revoked_at` and
+  `revoked_reason`: action, scope (folder, runner, command SHA-256, code fingerprint, JUnit path), plan
+  fingerprint, expiry, max uses, who and when, the consent mode, a random nonce, the project id and the SHA-256 of
+  the project folder's resolved path.
+- **Use counts and revocations live in the keystore**, per nonce, updated under a file lock (two runs cannot
+  share one use). `approval-log.jsonl` is an audit trail only; deleting it changes nothing.
+- **`authorise()` verifies before anything runs**, for every action that executes something: `run-tests`
+  (`run_tests.py`, `verify_tests.py --rerun`), `run-checks` (`verify_build.py`), `apply-patch` (`patches.py`),
+  `network` (`fm.py source fetch`). `current_plan_approval()` (now `current_plan_approval(project, fingerprint,
+  mixer_dir)`) does the same for `approve-plan` in `fm.py`, `patches.py` and `validate_project.py`. Refused:
+  unsigned records (3.3.0 and earlier: "grant it again"), edited records, a record signed by another keystore, a
+  record copied to another project id or folder, an exhausted use limit, and a revocation recorded in the keystore
+  even when `revoked_at` was removed from `project.json`. The checks on unverified fields run first and can only
+  refuse; nothing is accepted before the signature and binding check out.
+- **The keystore fails closed.** On Linux and macOS the folder is created `0700` and files `0600`; every open
+  refuses a keystore that is a symbolic link, owned by another user, readable or writable by group or others, has
+  a hard-linked key, a key of the wrong length, or unreadable state, or that is inside the project folder (or
+  holds it). Nothing is loosened silently. On Windows the folder's ACL is replaced with one entry for the current
+  user via `icacls`, and the keystore is refused if that fails (not yet run on Windows).
+- **Consent mode recorded and signed**: `consent: agent-recorded` (`--user-confirmed`: Claude relays a yes given
+  in chat) or `terminal-confirmed` (new `--confirm-on-terminal`: `approvals.py` shows the exact scope on the
+  controlling terminal and grants only if `yes` is typed there; with no terminal nothing is granted). A signature
+  is not proof that a human agreed: any process running as the user can read the key (`SECURITY.md`,
+  `docs/LIMITATIONS.md`).
+- `approvals.py list` shows each record's signature state and its use count from the keystore; `revoke` records
+  the revocation in the keystore as well as in `project.json`.
+
+### Upgrading
+
+- Approvals recorded by 3.3.0 or earlier are refused as unsigned. Show the user what is pending and grant again
+  (`approvals.py grant`, `approvals.py approve-plan`). The recorded 3.3 demo (`benchmarks/e2e-commands/tagnotes`)
+  keeps its unsigned records as they were recorded; its test now checks they are refused and approves the same
+  plan again in the test keystore.
+- Moving or copying a project folder invalidates its approvals (they are bound to the folder's path). A copy of a
+  project that is still registered at its original folder gets a new `project_id` at its first grant.
+- `project.json` gains `project_id` (`FM-` + hex) in workspaces older than format 6 on the first grant.
+- Tests and the benchmark and probe harnesses use a temporary keystore (`tests/_helpers.py` sets
+  `FEATURE_MIXER_KEYSTORE`); they never touch `~/.config/feature-mixer`.
+
+## 3.3.0 (2026-11-14)
+
+Feature Mixer can now be run one step at a time, as ten commands under `/feature-mixer`, or handed the whole job
+in plain words; both go through one workflow core (`scripts/fm.py`) that keeps the order, the approvals, the
+reports and what is stale. Nothing is built without an implementation plan the user approved.
+
+### Added
+
+- **Commands** (`SKILL.md` "Commands", `docs/COMMANDS.md`): `reconnaissance`, `feature-extraction`,
+  `feature-selection`, `compatibility-analysis`, `architecture-design`, `implementation-plan`, `implementation`,
+  `security-audit`, `verification`, `final-report`, and `status`. `/feature-mixer <command>`,
+  `/feature-mixer+<command>` and `/feature-mixer: <command>` mean the same; short names (`recon`, `build`...);
+  anything else is a whole task that stops only at the approval points. A short name that is an everyday word
+  followed by a sentence ("build me one app from...") is read as a task.
+- `scripts/fm.py`: `route`, `status`, `init`, `begin` / `complete` / `fail` (prerequisites, the step's checks,
+  input fingerprints, the step's report, `mixer/fm-log.jsonl`), `report`, `source add|set|list|fetch`
+  (duplicates refused, https and ssh links to one repository are one source, cloning only under a `network`
+  approval for the exact command), `ids new|list|sync` (feature ids `A-F001`, retired ids never reused),
+  `select` (include / exclude / defer / conditional rules with revisions and dependency warnings; never adds a
+  feature), `plan-fingerprint`, `migrate`.
+- Stale steps: when an earlier step's results change, every later step is marked stale, kept, and refused as a
+  prerequisite until it is done again. Progress fields do not count as changes.
+- Ten step reports (`mixer/reconnaissance.md` ... `final-report.md`), the old version of each kept in
+  `mixer/history/`. The compatibility report labels each conflict confirmed (read from code) or hypothetical
+  (from reports or reasoning). The final report labels each unified feature verified, partially verified,
+  tested but not verified, implemented but untested, or not implemented, from the verified run only.
+- The implementation plan: `templates/implementation-plan.json`, `schemas/implementation-plan.schema.json`,
+  `approvals.py approve-plan` (bound to the plan's fingerprint; progress fields excluded), and
+  `patches.py new --unit IU###`, which refuses files and features outside the unit.
+- Validator gate: in a format 6 workspace, `validate_project.py --phase implementation` fails without an
+  approved, valid plan, and for any change plan outside its unit.
+- Architecture decisions cite the conflicts they settle (`"conflicts"`), or say why they are not from one.
+- `security_audit.py` records the app's tree fingerprint, so the `security-audit` step knows when the app
+  changed after the audit. Confirmed critical and high findings need a fix or the user's recorded decision
+  (`mixer/security-decisions.json`).
+- Project format 6 (`project_id`, `stages`, `feature_selection`, `migrated_from`); the project template is
+  format 6.
+- `tests/test_commands.py`: 72 tests for command parsing, prerequisites, ids, selection, confirmed vs
+  hypothetical conflicts, decision records, plan approval and unit scope, the validator gate, stale steps, no
+  unexecuted test shown as passed, sources, migration, the audit step, and the demo run.
+- `benchmarks/e2e-commands`: a small project (Jotter + Labeller into TagNotes) from start to finish using only
+  the commands, with the transcript of every command, the refusals included.
+- CI on Linux, Windows and macOS (`.github/workflows/ci.yml`).
+- Second end-to-end run, on Node/Express (`benchmarks/e2e-express`): Express auth example + RealWorld Node into
+  ArticleMix; every gate passed, 14 tests, 11 of 11 kept features verified.
+
+### Fixed
+
+- `fm.py report compatibility-analysis` crashed: it read the return value of `resolve_conflicts.options()` as a
+  list. It now uses the options the matrix stores, and falls back correctly.
+- A migrated 3.2 workspace showed "implementation: done" while "implementation-plan: pending" blocked later
+  steps. `migrate` now marks the plan step "not applicable (built before 3.3)" when the implementation had
+  started; such workspaces keep their patches without units. One that had not reached implementation gets
+  the plan step. Migrated steps get stage records, so later changes show as stale.
+- Found by the demo run: `complete` reported the validator's warnings as reasons a step was not done; editing
+  a menu note made later steps stale; `status` showed verification blocked by the audit although `begin`
+  allowed it; local sources were keyed by absolute path, so the duplicate check failed after a move; plan
+  file paths had to carry the target folder; the audit step compared file times; the final report said
+  nothing about deferred features, partial evidence or source unknowns; the selection and final reports
+  ignored menu picks in workspaces without `select` rules; several report fields were printed as Python
+  dictionaries.
+- Found by the Express run: SQL migrations replayed across files (ALTER TABLE foreign keys, drops, defaults,
+  renames; natural order); TypeScript and JavaScript share a runtime; a rebuilt source's lockfile cycles do not
+  apply; `node:` imports are built-ins (`node:sqlite`); route evidence checked by its path literal; re-import
+  updates tool-derived claims; plan_migration flags a foreign key copied into another parent; security_audit
+  creates its output folder. `EXTRACTOR_VERSION` 3.3.0; `security_audit.py` and `compat_matrix.py` 3.3.0.
+
+### Upgrading
+
+- From 3.2: `python3 feature-mixer/scripts/fm.py --mixer mixer/ migrate`. Nothing else is required; a workspace
+  left at format 5 keeps validating as before.
+- Not done in 3.3: the Go and Java end-to-end runs (paused); the CI workflow has not run on GitHub yet.
+
+## 3.2.0 (2026-11-10)
+
+Builds the three capabilities 3.1 listed as missing or partial, and runs the whole workflow end to end on
+real code for the first time.
+
+### Added
+
+- `plan_migration.py`: a reversible plan for moving one source's table into the unified schema (up and down
+  SQL, a plan file). Columns the target lacks are archived, unconvertible rows quarantined, integer keys
+  moving to uuid keep `legacy_id`, foreign keys follow re-keyed parents. Renames, enum mappings, defaults,
+  computed columns and a soft-delete choice come from a map; anything else it cannot decide is an open
+  decision. `--verify` runs up and down on a throw-away SQLite database and checks rows, values, keys, that
+  down refuses after new rows, and that down restores the original; mutation tests show it fails broken SQL.
+- `gen_tests.py` with `templates/route_tests/`: route-surface and auth-boundary regression tests in flask,
+  fastapi or http mode. Validated by mutation on Flaskr, the FastAPI full-stack template and Express's auth
+  example: 10 of 10 regressions caught, 3 of 3 harmless changes passed
+  (`benchmarks/engine/gen_tests_validation.py`).
+- `repro.py`: records how each analysis report was made and re-runs it (identical, differs, input-changed,
+  tool-changed, missing, not-compared). 18 analyses on six real repositories reproduce identically under
+  random and fixed hash seeds (`benchmarks/engine/RESULTS-repro.json`).
+- `benchmarks/e2e`: Flaskr + Microblog through every phase and gate into BlogMix (6 change plans, one rolled
+  back; 47 tests; 9 of 9 kept features verified), with every defect and operator mistake it surfaced.
+- Column-level references for two held-out repositories in `realworld.py` (3.1: 0 of 79; 3.2: 79 of 79;
+  not held out, since the fixes were made on them).
+- `run_tests.py` tags a test from `merge-plan.json` when it has no tags of its own, and reports a listed test
+  that did not run as not-executed.
+
+### Fixed
+
+- Models: Django bases defined in other files, abstract models, built-in auth fields, `<app>_<model>` table
+  names, `db_table`, foreign-key column names, `auto_now`; GORM `gorm.Model`, associations, column and table
+  names, `TableName()`; Flask-SQLAlchemy table names; SQLAlchemy Core `Table(...)`; SQLAlchemy 2
+  `Mapped[...]` type and nullability; Python 3.8 `X | None` annotations.
+- Python 3.14 `except A, B:` read through a line-preserving rewrite, with a coverage note (was a parse failure).
+- `security_audit.py`: redirects built with `url_for` or guarded by a netloc check are not open redirects.
+- `compat_matrix.py`: conflicts that cannot reach the merged app (a rebuilt source's own import structure, its
+  endpoints no kept feature uses) are listed as not applicable with a reason; an in-handler check is an
+  unclear (low) item, not an auth conflict; closed sources are read from `access`.
+- Approvals: fingerprint method 3 leaves out each feature's tests (listing them at implementation, as the
+  engine says, looked like a selection change). Approvals recorded with methods 1 and 2 still check.
+- `patches.py`: the approval scope shows where each file is written; `stage` warns when a path repeats the
+  target folder (the engine's own example wrote `app/app/x.py`; example fixed).
+- `evidence_registry.py`: entity evidence checks the class name, not a derived table name.
+
+### Changed
+
+- Script versions 3.2.0; `EXTRACTOR_VERSION` 3.2.0, so 3.1 caches are discarded.
+
+## 3.1.0 (2026-11-10)
+
+Closes gaps the 3.0.0 report listed, mostly found by testing on real code.
+
+### Added
+
+- Framework conventions in `code_intel.py`, found missing by a second held-out
+  test (the RealWorld API spec implemented in five frameworks): Django REST
+  framework routers, ViewSets, class-based views and `permission_classes`;
+  Gin route groups passed into registration functions with `Use(...)` order;
+  NestJS `setGlobalPrefix` and `consumer.apply(...).forRoutes(...)`; Spring
+  Security matcher rules and `server.servlet.context-path`; FastAPI
+  `Depends(...(required=False))` as optional auth; computed prefixes resolved
+  from a settings class default (and labelled as overridable).
+- Routes defined in test files are listed separately (`test_routes`), not as
+  the app's surface.
+- `benchmarks/engine/realworld.py`: 11 targets in 10 repositories (5 new,
+  scored against the RealWorld OpenAPI spec).
+- Genuine lockfiles produced by yarn, pnpm, cargo, pipenv and pdm as test
+  fixtures; tests for tsc, mypy and go inside `verify_build.py`.
+
+### Fixed
+
+- pdm.lock dependency names kept their version specifiers; Cargo.lock counted
+  the project's own crate; Pipfile packages were not read as direct;
+  pnpm-lock.yaml edges were not read.
+- Python 3.8: auth checks inside handlers and `x['KEY'] = ...` secrets were
+  missed (AST differences). Python 3.9+: `os.environ["X"]` was not detected.
+- Go: `:=` was not one token (group prefixes lost); empty route paths dropped;
+  duplicated routes. Java: methods returning generic types were missed.
+  Django regex groups were mangled by route normalisation.
+- Optional auth from dependencies was reported as none.
+
+### Changed
+
+- `intel_lang.py` split into `intel_common`, `intel_python`, `intel_tokens`,
+  `intel_js`, `intel_go`, `intel_java` and `intel_data`; `intel_lang` re-exports
+  every name. Output is identical on 14 scan targets.
+- Extractor version 3.1.0: caches written by 3.0.0 are discarded.
+- The full test suite now runs on Python 3.8.20 as well as 3.13.
+
+## 3.0.0 (2026-11-10)
+
+Feature Mixer now reads the code itself instead of relying mainly on the
+source reports Claude writes, and turns analysis into planned, approved,
+reversible and verified changes. Everything from 2.2 is kept: 360 tests pass
+(322 from 2.2 unchanged), all 35 adversarial probes stay defended, and
+format 2, 3 and 4 workspaces validate exactly as before. New scripts are
+standard-library Python 3.8+ with no network access.
+
+### Added
+
+- `code_intel.py` + `intel_lang.py`: routes (with cross-file mount prefixes
+  and auth per route), models and tables, symbols and public API,
+  frameworks, auth mechanisms, env vars, external services, deployment
+  files, architecture patterns, duplicate code (MinHash), docs-vs-code drift;
+  per-file cache; `compare` across sources. Python parsed with `ast`; SQL by a
+  DDL parser; OpenAPI/YAML subset; JS/TS, Go, Java/Kotlin lexically, labelled.
+- `dep_graph.py`: direct, indirect (package-lock v1-v3, yarn v1, pnpm, bun,
+  poetry, uv, Pipfile, Cargo, pip-compile, go.mod indirect), optional, shared,
+  conflicting, missing, transitive-only, unlocked, file-level import cycles,
+  runtimes (manifests, pins, Dockerfile), external services; JSON, DOT, Mermaid.
+- `compat_matrix.py`: twelve dimensions, verdict (COMPATIBLE,
+  PARTIALLY_COMPATIBLE, INCOMPATIBLE, INSUFFICIENT_EVIDENCE), risk score;
+  code findings corroborate reasoned conflicts and inherit their decisions;
+  invariants (hard requirements) can make a merge INCOMPATIBLE.
+- `resolve_conflicts.py`: ranked strategies with risk, effort,
+  reversibility, data loss, the safest option and verification steps.
+- `security_audit.py`: confirmed vs potential findings (injection, secrets,
+  fallback secrets, deserialization, TLS, JWT, weak hashing, CORS, cookies,
+  permissions, CI, containers, unauthenticated state changes); reads bandit,
+  semgrep, npm audit, pip-audit and osv JSON.
+- `evidence_registry.py`: claims with source-code, documentation, execution
+  and inference evidence; statuses computed (VERIFIED, PARTIALLY_VERIFIED,
+  INFERRED, UNVERIFIED, CONFLICTING, OUTDATED); fabricated evidence refused.
+- `traceability.py`: feature → source → change → test → result, with gaps.
+- `patches.py`: change plans, diffs, regression surface, independent
+  validation, `apply-patch` approvals bound to the plan fingerprint, backups,
+  restore on partial failure, rollback, hash-chained history.
+- `verify_build.py`: syntax, imports, dependencies, configuration, security,
+  test freshness in-process; node/tsc/ruff/mypy/go/bandit under `run-checks`.
+- Approval actions `apply-patch` and `run-checks`; workspace format 5 with
+  the new tools as phase gates (`validate_project.py`); template uses 5.
+- `benchmarks/engine/`: 19 scenarios incl. negative controls (19/19), and
+  `realworld.py` against five pinned open-source repositories.
+- `release_check.py --lint --bench`; `ruff.toml`.
+
+### Fixed in 2.2 code (lint)
+
+- Unused loop variables, exception chaining and two variable reuses flagged
+  by ruff and mypy; no behaviour change. `check_dependencies.py` now reads
+  PEP 735 `[dependency-groups]` as development dependencies.
+
 ## 2.2.0 (2026-11-05)
 
 Engineering hardening. Every weakness reported against 2.1.0 was first

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _helpers import Workspace, row, run_script, source_json  # noqa: E402
+from _helpers import Workspace, row, run_script, source_json, try_symlink  # noqa: E402
 
 import scan_source  # noqa: E402
 import validate_artifacts as va  # noqa: E402
@@ -52,7 +52,7 @@ class HostileSourceTest(unittest.TestCase):
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, "w") as f:
                 f.write(text)
-        os.symlink("/etc/passwd", os.path.join(root, "src", "escape"))
+        cls.linked = try_symlink("/etc/passwd", os.path.join(root, "src", "escape"))
         cls.result = scan_source.scan(root)
         cls.kinds = {}
         for f in cls.result["findings"]:
@@ -92,6 +92,8 @@ class HostileSourceTest(unittest.TestCase):
         self.assertEqual(self.paths("supply-chain"), [".gitmodules"])
 
     def test_symlink_escape_and_binary(self):
+        if not self.linked:
+            self.skipTest("symbolic links need privileges here")
         self.assertEqual(self.paths("symlink-escape"), ["src/escape"])
         self.assertEqual(self.paths("binary"), ["logo.bin"])
 

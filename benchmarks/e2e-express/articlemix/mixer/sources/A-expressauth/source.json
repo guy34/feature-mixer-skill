@@ -1,0 +1,173 @@
+{
+ "app": {
+  "id": "A",
+  "name": "Express auth example"
+ },
+ "coverage": "complete",
+ "size": "S",
+ "sources_used": [
+  {
+   "ref": "A-R01",
+   "kind": "local-directory",
+   "location": "sources/expressauth",
+   "accessed": "2026-11-12",
+   "notes": "expressjs/express examples/auth at 43fca52, MIT (LICENSE copied from the repo root)"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "A-E01",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/expressauth/index.js:60",
+   "summary": "authenticate(): looks the user up, hashes the posted password with the stored salt (pbkdf2-password) and compares"
+  },
+  {
+   "id": "A-E02",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/expressauth/index.js:75",
+   "summary": "restrict(): signed-in sessions pass; others get 'Access denied!' and a redirect to /login"
+  },
+  {
+   "id": "A-E03",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/expressauth/index.js:104",
+   "summary": "POST /login: on success regenerates the session (against fixation) and stores the user; on failure redirects to /login with an error"
+  },
+  {
+   "id": "A-E04",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/expressauth/index.js:92",
+   "summary": "GET /logout destroys the session and redirects to /"
+  },
+  {
+   "id": "A-E05",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/expressauth/index.js:88",
+   "summary": "GET /restricted behind restrict()"
+  },
+  {
+   "id": "A-E06",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/expressauth/index.js:29",
+   "summary": "flash messages: session.error / session.success shown once, then cleared"
+  },
+  {
+   "id": "A-E07",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/expressauth/index.js:44",
+   "summary": "users live in a placeholder in-memory object with one user (tj / foobar)"
+  },
+  {
+   "id": "A-E08",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "mixer/sources/A-expressauth/security-audit.json",
+   "summary": "security_audit.py confirmed (high): literal session secret at index.js:25 and a literal demo password at index.js:50"
+  }
+ ],
+ "stack": {
+  "backend": [
+   "Node.js",
+   "Express",
+   "express-session",
+   "pbkdf2-password",
+   "EJS"
+  ],
+  "database": [
+   "none (in memory)"
+  ],
+  "basis": "observed"
+ },
+ "architecture": {
+  "backend": "one Express file with session middleware and EJS views",
+  "evidence": [
+   "A-E02",
+   "A-E03"
+  ],
+  "basis": "observed"
+ },
+ "features": [
+  {
+   "id": "A-F01",
+   "name": "Sign in",
+   "description": "Sign in with a username and password.",
+   "evidence": [
+    "A-E01",
+    "A-E03"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "POST /login with username and password; success regenerates the session and redirects; failure shows an error on /login.",
+   "business_logic": "Password checked against a salted pbkdf2 hash; the session is regenerated on success.",
+   "data": [
+    "user(name, salt, hash)"
+   ]
+  },
+  {
+   "id": "A-F02",
+   "name": "Sign out",
+   "description": "End the session.",
+   "evidence": [
+    "A-E04"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET /logout destroys the session and redirects to /.",
+   "business_logic": "Session destroyed, not just cleared.",
+   "data": [
+    "session"
+   ],
+   "depends_on": [
+    "A-F01"
+   ]
+  },
+  {
+   "id": "A-F03",
+   "name": "Members-only pages",
+   "description": "Pages only signed-in users can open.",
+   "evidence": [
+    "A-E02",
+    "A-E05",
+    "A-E06"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET /restricted: signed in, the page; otherwise a redirect to /login with 'Access denied!'.",
+   "business_logic": "One middleware guards any route it is put in front of.",
+   "data": [
+    "session.user"
+   ],
+   "depends_on": [
+    "A-F01"
+   ]
+  }
+ ],
+ "entities": [],
+ "auth": {
+  "mechanism": "express-session cookie; pbkdf2 password hashes",
+  "evidence": [
+   "A-E01",
+   "A-E03"
+  ],
+  "basis": "observed"
+ },
+ "unknowns": [
+  "No registration: the one user is created in code (A-E07)"
+ ],
+ "coverage_detail": {
+  "index": "index.json",
+  "modules_analysed": [
+   "(root)",
+   "views"
+  ],
+  "files_read": 3,
+  "modules_skipped": []
+ }
+}

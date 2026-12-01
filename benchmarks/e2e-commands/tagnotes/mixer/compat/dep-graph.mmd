@@ -1,0 +1,8 @@
+graph LR
+  app_A["A"]
+  app_B["B"]
+  app_A -->|>=8.1| pkg_python_click["click"]
+  app_A -.->|>=3.8| runtime_python(["python"])
+  app_B -->|>=8.1| pkg_python_click["click"]
+  app_B -.->|>=3.8| runtime_python(["python"])
+  classDef missing fill:#f88

@@ -1,0 +1,43 @@
+{
+ "tool": "security_audit.py",
+ "version": "3.2.0",
+ "root": "/home/claude/demo/tagnotes/app",
+ "tree_sha256": "19ebaf4253ec2fd59678dd0b951dfee7460e70273f60387fab755ea284006319",
+ "summary": {
+  "confirmed": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  },
+  "potential": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  }
+ },
+ "findings": [],
+ "stats": {
+  "files": 14,
+  "python_parsed": 10,
+  "python_unparsed": [],
+  "javascript": 0,
+  "config": 0
+ },
+ "external_tools": "none provided",
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": []
+ },
+ "limits": [
+  "confirmed means the weak construct is in the code; exploitability is not shown by running it",
+  "Python taint is followed inside one function only",
+  "JavaScript / TypeScript are read line by line and by tokens, not parsed",
+  "known vulnerabilities in dependencies come only from audit tools you ran (--tool-json)",
+  "findings in test, fixture, example and docs folders are listed but not counted"
+ ]
+}

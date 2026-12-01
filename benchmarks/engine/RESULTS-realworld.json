@@ -1,0 +1,399 @@
+{
+ "summary": {
+  "repositories": 11,
+  "evaluated": 11,
+  "passed": 11,
+  "routes": {
+   "reference": 202,
+   "tp": 202,
+   "fn": 0,
+   "fp": 0
+  },
+  "route_precision": 1.0,
+  "route_recall": 1.0,
+  "auth_accuracy": "202/202",
+  "held_out_first_run_exact_route_recall": "34/148",
+  "unresolved_or_default_prefix_flagged": {
+   "fsft": "23/23",
+   "rw-fastapi": "19/19"
+  },
+  "columns": {
+   "rw-django": "35/35 columns, fp 0, tables 5/5",
+   "rw-gin": "44/44 columns, fp 0, tables 7/7"
+  },
+  "held_out_now": {
+   "microblog": "35/35 routes, auth 35/35",
+   "rw-django": "20/20 routes, auth 20/20",
+   "rw-gin": "20/20 routes, auth 20/20",
+   "rw-spring": "19/19 routes, auth 19/19",
+   "rw-nestjs": "21/21 routes, auth 21/21",
+   "rw-fastapi": "19/19 routes, auth 19/19",
+   "node-realworld": "20/20 routes, auth 20/20"
+  }
+ },
+ "results": [
+  {
+   "name": "flaskr",
+   "held_out": false,
+   "commit_expected": "49943b5a94413a530761350f04e896f76e8d620e",
+   "commit_found": "49943b5a94413a530761350f04e896f76e8d620e",
+   "commit_matches": true,
+   "reference": "hand-written",
+   "routes": {
+    "reference": 12,
+    "found": 12,
+    "tp": 12,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 12,
+    "correct": 12,
+    "false_required": [],
+    "missed_required": []
+   },
+   "tables": {
+    "user": {
+     "expected_key": "integer",
+     "found_key": "integer"
+    },
+    "post": {
+     "expected_key": "integer",
+     "found_key": "integer"
+    }
+   },
+   "tables_ok": true,
+   "status": "pass"
+  },
+  {
+   "name": "fsft",
+   "held_out": false,
+   "commit_expected": "aabb90126964a164e02aff39e7c385bb0598236d",
+   "commit_found": "aabb90126964a164e02aff39e7c385bb0598236d",
+   "commit_matches": true,
+   "reference": "hand-written",
+   "routes": {
+    "reference": 23,
+    "found": 23,
+    "tp": 23,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 23,
+    "correct": 23,
+    "false_required": [],
+    "missed_required": []
+   },
+   "tables": {
+    "user": {
+     "expected_key": "uuid",
+     "found_key": "uuid"
+    },
+    "item": {
+     "expected_key": "uuid",
+     "found_key": "uuid"
+    }
+   },
+   "tables_ok": true,
+   "unresolved_prefix_flagged": "23/23",
+   "status": "pass"
+  },
+  {
+   "name": "express-auth",
+   "held_out": false,
+   "commit_expected": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+   "commit_found": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+   "commit_matches": true,
+   "reference": "hand-written",
+   "routes": {
+    "reference": 5,
+    "found": 5,
+    "tp": 5,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 5,
+    "correct": 5,
+    "false_required": [],
+    "missed_required": []
+   },
+   "status": "pass"
+  },
+  {
+   "name": "express-route-separation",
+   "held_out": false,
+   "commit_expected": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+   "commit_found": "43fca52d28a422c8be48fd489cbd4f2d6152bab6",
+   "commit_matches": true,
+   "reference": "hand-written",
+   "routes": {
+    "reference": 8,
+    "found": 8,
+    "tp": 8,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 8,
+    "correct": 8,
+    "false_required": [],
+    "missed_required": []
+   },
+   "status": "pass"
+  },
+  {
+   "name": "microblog",
+   "held_out": true,
+   "commit_expected": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+   "commit_found": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+   "commit_matches": true,
+   "reference": "text-scan",
+   "routes": {
+    "reference": 35,
+    "found": 35,
+    "tp": 35,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 35,
+    "correct": 35,
+    "false_required": [],
+    "missed_required": []
+   },
+   "first_run_before_fixes": {
+    "reference_routes": 35,
+    "found_any_path": 35,
+    "exact_path_tp": 18,
+    "auth_correct_on_matched": "18/18",
+    "cause": "blueprints imported under aliases and defined in another file: /auth and /api prefixes were not applied"
+   },
+   "status": "pass"
+  },
+  {
+   "name": "rw-django",
+   "held_out": true,
+   "commit_expected": "29c9d42831fa0cfc5a4aa7561f674396eacf20a2",
+   "commit_found": "29c9d42831fa0cfc5a4aa7561f674396eacf20a2",
+   "commit_matches": true,
+   "reference": "openapi-spec",
+   "routes": {
+    "reference": 20,
+    "found": 20,
+    "tp": 20,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 20,
+    "correct": 20,
+    "false_required": [],
+    "missed_required": []
+   },
+   "columns": {
+    "reference": "grep of models.py + Django naming conventions (hand-applied, 3.2)",
+    "before_fix": "3.1 extractor on the same reference: 0/35 columns, 0/5 tables (found only the abstract TimestampedModel; models with a base class in another file missed)",
+    "not_held_out": "the extractor was fixed on these repos before this reference was scored",
+    "tables_expected": 5,
+    "tables_found": 5,
+    "extra_tables": [],
+    "tp": 35,
+    "fn": 0,
+    "fp": 0,
+    "diffs": {}
+   },
+   "tables_ok": true,
+   "first_run_before_fixes": {
+    "reference_routes": 18,
+    "exact_path_tp": 0,
+    "ignoring_prefix_tp": 0,
+    "cause": "regex url() patterns, class-based views (method unknown), DRF router ViewSets"
+   },
+   "note": "ArticleViewSet has no destroy action: DELETE /api/articles/{slug} is not implemented",
+   "status": "pass"
+  },
+  {
+   "name": "rw-gin",
+   "held_out": true,
+   "commit_expected": "a41289b2a4951e7cc09066f86742a27f85121c9b",
+   "commit_found": "a41289b2a4951e7cc09066f86742a27f85121c9b",
+   "commit_matches": true,
+   "reference": "openapi-spec",
+   "routes": {
+    "reference": 20,
+    "found": 20,
+    "tp": 20,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 20,
+    "correct": 20,
+    "false_required": [],
+    "missed_required": []
+   },
+   "columns": {
+    "reference": "grep of models.go + GORM naming conventions (hand-applied, 3.2)",
+    "before_fix": "3.1 extractor on the same reference: 0/44 columns, 0/7 tables (structs found but no table names, Go field names, gorm.Model and associations read as columns)",
+    "not_held_out": "the extractor was fixed on these repos before this reference was scored",
+    "tables_expected": 7,
+    "tables_found": 7,
+    "extra_tables": [],
+    "tp": 44,
+    "fn": 0,
+    "fp": 0,
+    "diffs": {}
+   },
+   "tables_ok": true,
+   "first_run_before_fixes": {
+    "reference_routes": 19,
+    "exact_path_tp": 0,
+    "ignoring_prefix_tp": 0,
+    "cause": "groups passed into registration functions; ':=' not a token; empty paths dropped"
+   },
+   "status": "pass"
+  },
+  {
+   "name": "rw-spring",
+   "held_out": true,
+   "commit_expected": "ee17e31aafe733d98c4853c8b9a74d7f2f6c924a",
+   "commit_found": "ee17e31aafe733d98c4853c8b9a74d7f2f6c924a",
+   "commit_matches": true,
+   "reference": "openapi-spec",
+   "routes": {
+    "reference": 19,
+    "found": 19,
+    "tp": 19,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 19,
+    "correct": 19,
+    "false_required": [],
+    "missed_required": []
+   },
+   "first_run_before_fixes": {
+    "reference_routes": 19,
+    "exact_path_tp": 16,
+    "ignoring_prefix_tp": 16,
+    "auth_on_matched": "6/16",
+    "cause": "methods returning generic types missed; Spring Security rules not read"
+   },
+   "note": "serves the API without the /api prefix (no context path is set)",
+   "status": "pass"
+  },
+  {
+   "name": "rw-nestjs",
+   "held_out": true,
+   "commit_expected": "c1c2cc4e448b279ff083272df1ac50d20c3304fa",
+   "commit_found": "c1c2cc4e448b279ff083272df1ac50d20c3304fa",
+   "commit_matches": true,
+   "reference": "openapi-spec",
+   "routes": {
+    "reference": 21,
+    "found": 21,
+    "tp": 21,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 21,
+    "correct": 21,
+    "false_required": [],
+    "missed_required": []
+   },
+   "first_run_before_fixes": {
+    "reference_routes": 19,
+    "exact_path_tp": 0,
+    "ignoring_prefix_tp": 19,
+    "auth_on_matched": "7/19",
+    "cause": "setGlobalPrefix and consumer.apply(...).forRoutes(...) not read"
+   },
+   "status": "pass"
+  },
+  {
+   "name": "rw-fastapi",
+   "held_out": true,
+   "commit_expected": "029eb7781c60d5f563ee8990a0cbfb79b244538c",
+   "commit_found": "029eb7781c60d5f563ee8990a0cbfb79b244538c",
+   "commit_matches": true,
+   "reference": "openapi-spec",
+   "routes": {
+    "reference": 19,
+    "found": 19,
+    "tp": 19,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 19,
+    "correct": 19,
+    "false_required": [],
+    "missed_required": []
+   },
+   "unresolved_prefix_flagged": "19/19",
+   "first_run_before_fixes": {
+    "reference_routes": 19,
+    "exact_path_tp": 0,
+    "ignoring_prefix_tp": 19,
+    "auth_on_matched": "17/19",
+    "cause": "prefix from a settings default (flagged unresolved); Depends(...(required=False)) read as required"
+   },
+   "status": "pass"
+  },
+  {
+   "name": "node-realworld",
+   "held_out": true,
+   "commit_expected": "30b68e1e881462b2f4164ea09ab4c4f5699c7b0b",
+   "commit_found": "30b68e1e881462b2f4164ea09ab4c4f5699c7b0b",
+   "commit_matches": true,
+   "reference": "text-scan",
+   "routes": {
+    "reference": 20,
+    "found": 20,
+    "tp": 20,
+    "fn": 0,
+    "fp": 0,
+    "missed": [],
+    "extra": []
+   },
+   "auth": {
+    "compared": 20,
+    "correct": 20,
+    "false_required": [],
+    "missed_required": []
+   },
+   "first_run_before_fixes": {
+    "reference_routes": 19,
+    "found_any_path": 19,
+    "exact_path_tp": 0,
+    "auth_correct_on_matched": "n/a (no exact matches)",
+    "cause": "routers mounted through chained Router().use(...) without a path: the /api prefix was not applied; auth.optional would also have been read as required"
+   },
+   "status": "pass"
+  }
+ ]
+}

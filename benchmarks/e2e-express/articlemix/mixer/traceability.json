@@ -1,0 +1,650 @@
+{
+ "tool": "traceability.py",
+ "features": [
+  {
+   "id": "U01",
+   "name": "Member sessions",
+   "requirement": {
+    "behaviour": "POST /api/login {username, password} checks a salted pbkdf2 hash and regenerates the session; POST /api/logout destroys it; member-only routes answer 401 to strangers.",
+    "menu_ids": [
+     "M01",
+     "M02",
+     "M03"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "A",
+     "name": "Sign in",
+     "locations": [
+      {
+       "evidence": "A-E01",
+       "locator": "sources/expressauth/index.js:60",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E03",
+       "locator": "sources/expressauth/index.js:104",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F01"
+    },
+    {
+     "app": "A",
+     "name": "Sign out",
+     "locations": [
+      {
+       "evidence": "A-E04",
+       "locator": "sources/expressauth/index.js:92",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F02"
+    },
+    {
+     "app": "A",
+     "name": "Members-only pages",
+     "locations": [
+      {
+       "evidence": "A-E02",
+       "locator": "sources/expressauth/index.js:75",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E05",
+       "locator": "sources/expressauth/index.js:88",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E06",
+       "locator": "sources/expressauth/index.js:29",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F03"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P01",
+     "path": "LICENSE-express.txt",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "NOTICE",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "db/schema.sql",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "package-lock.json",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "package.json",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "scripts/add-member.js",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "src/app.js",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "src/db.js",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "src/passwords.js",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "src/server.js",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "src/sessions.js",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "test/helpers.js",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P01",
+     "path": "test/sessions.test.js",
+     "action": "add",
+     "reason": "V1: sessions, passwords, app factory, schema, tests (D01-D04, D06)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": ".env.example",
+     "action": "add",
+     "reason": "documents the four environment variables and how to run",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "README.md",
+     "action": "add",
+     "reason": "documents the four environment variables and how to run",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "test.sign in, see who I am, sign out",
+    "test.wrong username or password: 401 and no session",
+    "test.sign-in regenerates the session id",
+    "test.passwords are stored salted and hashed",
+    "test.no session secret: the app refuses to start",
+    "test.journey: sign in, publish, read and comment, edit, tidy up, strangers read only"
+   ],
+   "results": [
+    {
+     "test": "test.sign in, see who I am, sign out",
+     "result": "passed"
+    },
+    {
+     "test": "test.wrong username or password: 401 and no session",
+     "result": "passed"
+    },
+    {
+     "test": "test.sign-in regenerates the session id",
+     "result": "passed"
+    },
+    {
+     "test": "test.passwords are stored salted and hashed",
+     "result": "passed"
+    },
+    {
+     "test": "test.no session secret: the app refuses to start",
+     "result": "passed"
+    },
+    {
+     "test": "test.journey: sign in, publish, read and comment, edit, tidy up, strangers read only",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  },
+  {
+   "id": "U02",
+   "name": "Read articles",
+   "requirement": {
+    "behaviour": "GET /api/articles?author&offset&limit lists newest first; GET /api/articles/:slug, 404 when missing; no login needed.",
+    "menu_ids": [
+     "M04",
+     "M05"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "B",
+     "name": "List articles",
+     "locations": [
+      {
+       "evidence": "B-E03",
+       "locator": "sources/realworld/src/app/routes/article/article.controller.ts:30",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F01"
+    },
+    {
+     "app": "B",
+     "name": "Read an article",
+     "locations": [
+      {
+       "evidence": "B-E05",
+       "locator": "sources/realworld/src/app/routes/article/article.service.ts:241",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F02"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P02",
+     "path": "src/app.js",
+     "action": "modify",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "src/articles.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "src/comments.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "test/articles.test.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "test/comments.test.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "test/journey.test.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": ".env.example",
+     "action": "add",
+     "reason": "documents the four environment variables and how to run",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "README.md",
+     "action": "add",
+     "reason": "documents the four environment variables and how to run",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "test.strangers read but cannot write",
+    "test.list newest first, filter by author, page",
+    "test.missing article is 404",
+    "test.journey: sign in, publish, read and comment, edit, tidy up, strangers read only"
+   ],
+   "results": [
+    {
+     "test": "test.strangers read but cannot write",
+     "result": "passed"
+    },
+    {
+     "test": "test.list newest first, filter by author, page",
+     "result": "passed"
+    },
+    {
+     "test": "test.missing article is 404",
+     "result": "passed"
+    },
+    {
+     "test": "test.journey: sign in, publish, read and comment, edit, tidy up, strangers read only",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  },
+  {
+   "id": "U03",
+   "name": "Write, edit and delete own articles",
+   "requirement": {
+    "behaviour": "Members create articles (title, description, body required, 422 otherwise; slug from title and author id, unique); only the author edits (a new title gives a new slug) or deletes (comments go too); 403 for others, 404 when missing.",
+    "menu_ids": [
+     "M06",
+     "M07",
+     "M08"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "B",
+     "name": "Write an article",
+     "locations": [
+      {
+       "evidence": "B-E04",
+       "locator": "sources/realworld/src/app/routes/article/article.service.ts:162",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E11",
+       "locator": "sources/realworld/src/app/routes/article/article.controller.ts:170",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F03"
+    },
+    {
+     "app": "B",
+     "name": "Edit own article",
+     "locations": [
+      {
+       "evidence": "B-E06",
+       "locator": "sources/realworld/src/app/routes/article/article.service.ts:289",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F04"
+    },
+    {
+     "app": "B",
+     "name": "Delete own article",
+     "locations": [
+      {
+       "evidence": "B-E07",
+       "locator": "sources/realworld/src/app/routes/article/article.service.ts:385",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F05"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P02",
+     "path": "src/app.js",
+     "action": "modify",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "src/articles.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "src/comments.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "test/articles.test.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "test/comments.test.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "test/journey.test.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": ".env.example",
+     "action": "add",
+     "reason": "documents the four environment variables and how to run",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "README.md",
+     "action": "add",
+     "reason": "documents the four environment variables and how to run",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "test.write: required fields, slug from title and author, unique",
+    "test.only the author edits or deletes; a new title gives a new slug",
+    "test.missing article is 404",
+    "test.strangers read but cannot write",
+    "test.journey: sign in, publish, read and comment, edit, tidy up, strangers read only"
+   ],
+   "results": [
+    {
+     "test": "test.write: required fields, slug from title and author, unique",
+     "result": "passed"
+    },
+    {
+     "test": "test.only the author edits or deletes; a new title gives a new slug",
+     "result": "passed"
+    },
+    {
+     "test": "test.missing article is 404",
+     "result": "passed"
+    },
+    {
+     "test": "test.strangers read but cannot write",
+     "result": "passed"
+    },
+    {
+     "test": "test.journey: sign in, publish, read and comment, edit, tidy up, strangers read only",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  },
+  {
+   "id": "U04",
+   "name": "Comments",
+   "requirement": {
+    "behaviour": "Everyone reads an article's comments; members comment (body required); only the author deletes a comment: someone else's answers 403, a comment of another article 404.",
+    "menu_ids": [
+     "M09",
+     "M10",
+     "M11"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "B",
+     "name": "Read comments",
+     "locations": [
+      {
+       "evidence": "B-E08",
+       "locator": "sources/realworld/src/app/routes/article/article.service.ts:416",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F06"
+    },
+    {
+     "app": "B",
+     "name": "Comment on an article",
+     "locations": [
+      {
+       "evidence": "B-E09",
+       "locator": "sources/realworld/src/app/routes/article/article.service.ts:473",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E11",
+       "locator": "sources/realworld/src/app/routes/article/article.controller.ts:170",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F07"
+    },
+    {
+     "app": "B",
+     "name": "Delete own comment",
+     "locations": [
+      {
+       "evidence": "B-E10",
+       "locator": "sources/realworld/src/app/routes/article/article.service.ts:527",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F08"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P02",
+     "path": "src/app.js",
+     "action": "modify",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "src/articles.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "src/comments.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "test/articles.test.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "test/comments.test.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "test/journey.test.js",
+     "action": "add",
+     "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": ".env.example",
+     "action": "add",
+     "reason": "documents the four environment variables and how to run",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "README.md",
+     "action": "add",
+     "reason": "documents the four environment variables and how to run",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "test.everyone reads comments; members comment; body required",
+    "test.someone else's comment is 403; a comment of another article is 404 (D05)",
+    "test.deleting an article deletes its comments",
+    "test.journey: sign in, publish, read and comment, edit, tidy up, strangers read only"
+   ],
+   "results": [
+    {
+     "test": "test.everyone reads comments; members comment; body required",
+     "result": "passed"
+    },
+    {
+     "test": "test.someone else's comment is 403; a comment of another article is 404 (D05)",
+     "result": "passed"
+    },
+    {
+     "test": "test.deleting an article deletes its comments",
+     "result": "passed"
+    },
+    {
+     "test": "test.journey: sign in, publish, read and comment, edit, tidy up, strangers read only",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  }
+ ],
+ "summary": {
+  "verified": 4,
+  "failing": 0,
+  "implemented-unverified": 0,
+  "planned": 0,
+  "untraceable": 0
+ },
+ "gaps": {},
+ "verified_run": "20261111T191616396376Z-57d915"
+}

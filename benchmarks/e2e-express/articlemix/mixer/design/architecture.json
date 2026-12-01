@@ -1,0 +1,362 @@
+{
+ "style": {
+  "selected": "modular-monolith",
+  "drivers": [
+   "one small team",
+   "one SQLite database",
+   "a JSON API"
+  ],
+  "alternatives": [
+   {
+    "style": "microservices",
+    "fit": "poor",
+    "reason": "three small modules and one database"
+   },
+   {
+    "style": "service-oriented",
+    "fit": "poor",
+    "reason": "no second team or deployable to separate"
+   }
+  ],
+  "reason": "Both sources are single Express processes; the merged app is one too."
+ },
+ "stack": {
+  "backend": "Node.js 22+, Express 4, express-session",
+  "database": "SQLite through node:sqlite",
+  "reasons": {
+   "backend": "both sources are Express",
+   "database": "Prisma's engines cannot be downloaded here; node:sqlite needs no package"
+  }
+ },
+ "modules": [
+  {
+   "name": "sessions",
+   "responsibility": "members, sign-in, sign-out, the guard",
+   "features": [
+    "M01",
+    "M02",
+    "M03"
+   ],
+   "depends_on": [],
+   "owns_entities": [
+    "member"
+   ]
+  },
+  {
+   "name": "articles",
+   "responsibility": "list, read, write, edit, delete",
+   "features": [
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08"
+   ],
+   "depends_on": [
+    "sessions"
+   ],
+   "owns_entities": [
+    "article"
+   ]
+  },
+  {
+   "name": "comments",
+   "responsibility": "read, add, delete",
+   "features": [
+    "M09",
+    "M10",
+    "M11"
+   ],
+   "depends_on": [
+    "sessions",
+    "articles"
+   ],
+   "owns_entities": [
+    "comment"
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "name": "member",
+   "merged_from": [
+    "A:users (in memory)"
+   ],
+   "primary_key": "id integer",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer"
+    },
+    {
+     "name": "username",
+     "type": "text",
+     "from": [
+      "A:users.name"
+     ]
+    },
+    {
+     "name": "salt",
+     "type": "text",
+     "from": [
+      "A:users.salt"
+     ]
+    },
+    {
+     "name": "hash",
+     "type": "text",
+     "from": [
+      "A:users.hash"
+     ]
+    }
+   ],
+   "notes": "A kept users in an object in code; here they are rows"
+  },
+  {
+   "name": "article",
+   "merged_from": [
+    "B:Article"
+   ],
+   "primary_key": "id integer",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "from": [
+      "B:Article.id"
+     ]
+    },
+    {
+     "name": "slug",
+     "type": "text",
+     "from": [
+      "B:Article.slug"
+     ]
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "from": [
+      "B:Article.title"
+     ]
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "from": [
+      "B:Article.description"
+     ]
+    },
+    {
+     "name": "body",
+     "type": "text",
+     "from": [
+      "B:Article.body"
+     ]
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp",
+     "from": [
+      "B:Article.createdAt"
+     ]
+    },
+    {
+     "name": "updated_at",
+     "type": "timestamp",
+     "from": [
+      "B:Article.updatedAt"
+     ]
+    },
+    {
+     "name": "author_id",
+     "type": "integer",
+     "from": [
+      "B:Article.authorId"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment",
+   "merged_from": [
+    "B:Comment"
+   ],
+   "primary_key": "id integer",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "from": [
+      "B:Comment.id"
+     ]
+    },
+    {
+     "name": "body",
+     "type": "text",
+     "from": [
+      "B:Comment.body"
+     ]
+    },
+    {
+     "name": "created_at",
+     "type": "timestamp",
+     "from": [
+      "B:Comment.createdAt"
+     ]
+    },
+    {
+     "name": "article_id",
+     "type": "integer",
+     "from": [
+      "B:Comment.articleId"
+     ]
+    },
+    {
+     "name": "author_id",
+     "type": "integer",
+     "from": [
+      "B:Comment.authorId"
+     ]
+    }
+   ],
+   "notes": "B's updatedAt is not kept: comments are not edited"
+  }
+ ],
+ "auth": {
+  "method": "username and password",
+  "session": "express-session cookie, regenerated on sign-in",
+  "roles": [
+   "member"
+  ],
+  "permissions": {
+   "member": [
+    "write articles",
+    "edit and delete own articles",
+    "comment",
+    "delete own comments"
+   ]
+  }
+ },
+ "api": [
+  {
+   "method": "POST",
+   "path": "/api/login",
+   "module": "sessions"
+  },
+  {
+   "method": "POST",
+   "path": "/api/logout",
+   "module": "sessions"
+  },
+  {
+   "method": "GET",
+   "path": "/api/me",
+   "module": "sessions"
+  },
+  {
+   "method": "GET",
+   "path": "/api/articles",
+   "module": "articles"
+  },
+  {
+   "method": "GET",
+   "path": "/api/articles/:slug",
+   "module": "articles"
+  },
+  {
+   "method": "POST",
+   "path": "/api/articles",
+   "module": "articles"
+  },
+  {
+   "method": "PUT",
+   "path": "/api/articles/:slug",
+   "module": "articles"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/articles/:slug",
+   "module": "articles"
+  },
+  {
+   "method": "GET",
+   "path": "/api/articles/:slug/comments",
+   "module": "comments"
+  },
+  {
+   "method": "POST",
+   "path": "/api/articles/:slug/comments",
+   "module": "comments"
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/articles/:slug/comments/:id",
+   "module": "comments"
+  }
+ ],
+ "navigation": [],
+ "configuration": {
+  "ARTICLEMIX_SESSION_SECRET": "required (D03)",
+  "ARTICLEMIX_DB": "SQLite file, default data/articlemix.db"
+ },
+ "slices": [
+  {
+   "id": "V1",
+   "name": "sessions (adapted from A)",
+   "features": [
+    "M01",
+    "M02",
+    "M03"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "V2",
+   "name": "articles and comments (rebuilt from B)",
+   "features": [
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11"
+   ],
+   "status": "done"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D01",
+   "decision": "One auth mechanism: A's session cookie with salted pbkdf2 hashes",
+   "reason": "B's JWT is not needed for one web client"
+  },
+  {
+   "id": "D02",
+   "decision": "Declare express and express-session; node:crypto pbkdf2 instead of pbkdf2-password",
+   "reason": "A's packages lived in the Express repository's root manifest"
+  },
+  {
+   "id": "D03",
+   "decision": "The session secret comes from ARTICLEMIX_SESSION_SECRET; no literal fallback",
+   "reason": "A's secret was a literal; B's JWT secret fell back to one"
+  },
+  {
+   "id": "D04",
+   "decision": "Members are added with npm run add-member; no user or password in code",
+   "reason": "A's demo user and password were literals"
+  },
+  {
+   "id": "D05",
+   "decision": "Deleting someone else's comment answers 403, a comment of another article 404",
+   "reason": "B answered 404 for both and ignored the slug"
+  },
+  {
+   "id": "D06",
+   "decision": "SQLite through node:sqlite",
+   "reason": "Prisma's engine binaries cannot be downloaded in this environment"
+  }
+ ]
+}

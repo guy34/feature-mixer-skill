@@ -1,0 +1,1312 @@
+{
+ "tool": "traceability.py",
+ "features": [
+  {
+   "id": "U01",
+   "name": "Accounts",
+   "requirement": {
+    "behaviour": "Register with a unique username and a password (stored as a werkzeug hash); log in to a session cookie; log out; pages that need a login redirect to /auth/login.",
+    "menu_ids": [
+     "M01",
+     "M02"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "A",
+     "name": "Register an account",
+     "locations": [
+      {
+       "evidence": "A-E01",
+       "locator": "sources/flaskr/flaskr/schema.sql:7",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E03",
+       "locator": "sources/flaskr/flaskr/auth.py:46",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F01"
+    },
+    {
+     "app": "A",
+     "name": "Log in and log out",
+     "locations": [
+      {
+       "evidence": "A-E04",
+       "locator": "sources/flaskr/flaskr/auth.py:84",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E05",
+       "locator": "sources/flaskr/flaskr/auth.py:19",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E11",
+       "locator": "sources/flaskr/flaskr/auth.py:112",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F02"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P01",
+     "path": "app/LICENSE-flaskr.txt",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/NOTICE",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/__init__.py",
+     "action": "add",
+     "reason": "app factory; SECRET_KEY from the environment with no literal fallback (D07)",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/auth.py",
+     "action": "add",
+     "reason": "accounts and login_required, adapted from Flaskr auth.py",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/db.py",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/schema.sql",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/static/style.css",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/auth/login.html",
+     "action": "add",
+     "reason": "login and register pages from Flaskr",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/auth/register.html",
+     "action": "add",
+     "reason": "login and register pages from Flaskr",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/base.html",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/pyproject.toml",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/tests/__init__.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/tests/support.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/tests/test_accounts_posts.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P02",
+     "path": "LICENSE-flaskr.txt",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "NOTICE",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/__init__.py",
+     "action": "add",
+     "reason": "app factory; SECRET_KEY from the environment with no literal fallback (D07)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/auth.py",
+     "action": "add",
+     "reason": "accounts and login_required, adapted from Flaskr auth.py",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/db.py",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/schema.sql",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/static/style.css",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/auth/login.html",
+     "action": "add",
+     "reason": "login and register pages from Flaskr",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/auth/register.html",
+     "action": "add",
+     "reason": "login and register pages from Flaskr",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/base.html",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "pyproject.toml",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/__init__.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/support.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/test_accounts_posts.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/fm_setup.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/test_fm_routes.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P05",
+     "path": "README.md",
+     "action": "add",
+     "reason": "documents BLOGMIX_SECRET_KEY (verify_build configuration warning), running, upgrading",
+     "status": "applied"
+    },
+    {
+     "patch": "P06",
+     "path": "tests/test_journey.py",
+     "action": "add",
+     "reason": "journey-level test (integration gate): the core loop end to end",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "tests.test_accounts_posts.AccountsTest.test_register_then_login_and_logout",
+    "tests.test_accounts_posts.AccountsTest.test_register_rules",
+    "tests.test_accounts_posts.AccountsTest.test_wrong_credentials",
+    "tests.test_accounts_posts.AccountsTest.test_protected_pages_redirect_to_login",
+    "tests.test_accounts_posts.AccountsTest.test_no_secret_key_refuses_to_start",
+    "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow"
+   ],
+   "results": [
+    {
+     "test": "tests.test_accounts_posts.AccountsTest.test_register_then_login_and_logout",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_accounts_posts.AccountsTest.test_register_rules",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_accounts_posts.AccountsTest.test_wrong_credentials",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_accounts_posts.AccountsTest.test_protected_pages_redirect_to_login",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_accounts_posts.AccountsTest.test_no_secret_key_refuses_to_start",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  },
+  {
+   "id": "U02",
+   "name": "Read all posts",
+   "requirement": {
+    "behaviour": "GET / lists every post newest first with author and date, without a login.",
+    "menu_ids": [
+     "M03"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "A",
+     "name": "Read all posts",
+     "locations": [
+      {
+       "evidence": "A-E06",
+       "locator": "sources/flaskr/flaskr/blog.py:16",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F03"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P01",
+     "path": "app/LICENSE-flaskr.txt",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/NOTICE",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/__init__.py",
+     "action": "add",
+     "reason": "app factory; SECRET_KEY from the environment with no literal fallback (D07)",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/blog.py",
+     "action": "add",
+     "reason": "posts: list, create, edit, delete, adapted from Flaskr blog.py",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/db.py",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/schema.sql",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/static/style.css",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/base.html",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/blog/create.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/blog/index.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/blog/update.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/pyproject.toml",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/tests/__init__.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/tests/support.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/tests/test_accounts_posts.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P02",
+     "path": "LICENSE-flaskr.txt",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "NOTICE",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/__init__.py",
+     "action": "add",
+     "reason": "app factory; SECRET_KEY from the environment with no literal fallback (D07)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/blog.py",
+     "action": "add",
+     "reason": "posts: list, create, edit, delete, adapted from Flaskr blog.py",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/db.py",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/schema.sql",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/static/style.css",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/base.html",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/blog/create.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/blog/index.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/blog/update.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "pyproject.toml",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/__init__.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/support.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/test_accounts_posts.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/fm_setup.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/test_fm_routes.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P05",
+     "path": "README.md",
+     "action": "add",
+     "reason": "documents BLOGMIX_SECRET_KEY (verify_build configuration warning), running, upgrading",
+     "status": "applied"
+    },
+    {
+     "patch": "P06",
+     "path": "tests/test_journey.py",
+     "action": "add",
+     "reason": "journey-level test (integration gate): the core loop end to end",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "tests.test_accounts_posts.PostsTest.test_everyone_reads_all_posts_newest_first",
+    "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow"
+   ],
+   "results": [
+    {
+     "test": "tests.test_accounts_posts.PostsTest.test_everyone_reads_all_posts_newest_first",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  },
+  {
+   "id": "U03",
+   "name": "Write, edit and delete own posts",
+   "requirement": {
+    "behaviour": "Signed-in users create posts (title required); only the author may edit or delete a post (403 otherwise, 404 when missing).",
+    "menu_ids": [
+     "M04",
+     "M05",
+     "M06"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "A",
+     "name": "Write a post",
+     "locations": [
+      {
+       "evidence": "A-E07",
+       "locator": "sources/flaskr/flaskr/blog.py:60",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F04"
+    },
+    {
+     "app": "A",
+     "name": "Edit own post",
+     "locations": [
+      {
+       "evidence": "A-E08",
+       "locator": "sources/flaskr/flaskr/blog.py:28",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E09",
+       "locator": "sources/flaskr/flaskr/blog.py:86",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F05"
+    },
+    {
+     "app": "A",
+     "name": "Delete own post",
+     "locations": [
+      {
+       "evidence": "A-E08",
+       "locator": "sources/flaskr/flaskr/blog.py:28",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "A-E10",
+       "locator": "sources/flaskr/flaskr/blog.py:113",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "A-F06"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P01",
+     "path": "app/LICENSE-flaskr.txt",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/NOTICE",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/__init__.py",
+     "action": "add",
+     "reason": "app factory; SECRET_KEY from the environment with no literal fallback (D07)",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/blog.py",
+     "action": "add",
+     "reason": "posts: list, create, edit, delete, adapted from Flaskr blog.py",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/db.py",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/schema.sql",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/static/style.css",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/base.html",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/blog/create.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/blog/index.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/blogmix/templates/blog/update.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/pyproject.toml",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/tests/__init__.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/tests/support.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P01",
+     "path": "app/tests/test_accounts_posts.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "rolled-back"
+    },
+    {
+     "patch": "P02",
+     "path": "LICENSE-flaskr.txt",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "NOTICE",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/__init__.py",
+     "action": "add",
+     "reason": "app factory; SECRET_KEY from the environment with no literal fallback (D07)",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/blog.py",
+     "action": "add",
+     "reason": "posts: list, create, edit, delete, adapted from Flaskr blog.py",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/db.py",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/schema.sql",
+     "action": "add",
+     "reason": "SQLite access and schema; foreign keys on",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/static/style.css",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/base.html",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/blog/create.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/blog/index.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "blogmix/templates/blog/update.html",
+     "action": "add",
+     "reason": "post pages from Flaskr",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "pyproject.toml",
+     "action": "add",
+     "reason": "package metadata, licence notice, shared template and stylesheet",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/__init__.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/support.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "applied"
+    },
+    {
+     "patch": "P02",
+     "path": "tests/test_accounts_posts.py",
+     "action": "add",
+     "reason": "behaviour tests for U01-U03",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/fm_setup.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/test_fm_routes.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P05",
+     "path": "README.md",
+     "action": "add",
+     "reason": "documents BLOGMIX_SECRET_KEY (verify_build configuration warning), running, upgrading",
+     "status": "applied"
+    },
+    {
+     "patch": "P06",
+     "path": "tests/test_journey.py",
+     "action": "add",
+     "reason": "journey-level test (integration gate): the core loop end to end",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "tests.test_accounts_posts.PostsTest.test_write_requires_a_title",
+    "tests.test_accounts_posts.PostsTest.test_author_edits_and_deletes",
+    "tests.test_accounts_posts.PostsTest.test_only_the_author_may_change_a_post",
+    "tests.test_accounts_posts.PostsTest.test_missing_post_is_404",
+    "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow"
+   ],
+   "results": [
+    {
+     "test": "tests.test_accounts_posts.PostsTest.test_write_requires_a_title",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_accounts_posts.PostsTest.test_author_edits_and_deletes",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_accounts_posts.PostsTest.test_only_the_author_may_change_a_post",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_accounts_posts.PostsTest.test_missing_post_is_404",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  },
+  {
+   "id": "U04",
+   "name": "Follow and unfollow",
+   "requirement": {
+    "behaviour": "POST /follow/<username> and /unfollow/<username>, login required; following yourself is refused; following twice or unfollowing someone you do not follow changes nothing; an unknown username answers 404.",
+    "menu_ids": [
+     "M07",
+     "M08"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "B",
+     "name": "Follow a user",
+     "locations": [
+      {
+       "evidence": "B-E01",
+       "locator": "sources/microblog/app/models.py:88",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E03",
+       "locator": "sources/microblog/app/models.py:142",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E05",
+       "locator": "sources/microblog/app/main/routes.py:114",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F01"
+    },
+    {
+     "app": "B",
+     "name": "Unfollow a user",
+     "locations": [
+      {
+       "evidence": "B-E01",
+       "locator": "sources/microblog/app/models.py:88",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E03",
+       "locator": "sources/microblog/app/models.py:142",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E06",
+       "locator": "sources/microblog/app/main/routes.py:135",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F02"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P03",
+     "path": "blogmix/__init__.py",
+     "action": "modify",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/migrations/0001_follows.down.sql",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/migrations/0001_follows.up.sql",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/schema.sql",
+     "action": "modify",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/social.py",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/templates/base.html",
+     "action": "modify",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/templates/blog/index.html",
+     "action": "modify",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/templates/social/feed.html",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "tests/test_social.py",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/fm_setup.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/test_fm_routes.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P05",
+     "path": "README.md",
+     "action": "add",
+     "reason": "documents BLOGMIX_SECRET_KEY (verify_build configuration warning), running, upgrading",
+     "status": "applied"
+    },
+    {
+     "patch": "P06",
+     "path": "tests/test_journey.py",
+     "action": "add",
+     "reason": "journey-level test (integration gate): the core loop end to end",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "tests.test_social.FollowTest.test_follow_and_unfollow_need_a_login",
+    "tests.test_social.FollowTest.test_follow_is_recorded_once",
+    "tests.test_social.FollowTest.test_cannot_follow_yourself_or_nobody",
+    "tests.test_social.FollowTest.test_unfollow",
+    "tests.test_social.FollowTest.test_database_refuses_self_follow_and_cascades_deletes",
+    "tests.test_social.FollowTest.test_index_offers_follow_and_unfollow",
+    "tests.test_social.MigrationTest.test_v1_database_gains_follows_and_loses_nothing",
+    "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow"
+   ],
+   "results": [
+    {
+     "test": "tests.test_social.FollowTest.test_follow_and_unfollow_need_a_login",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_social.FollowTest.test_follow_is_recorded_once",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_social.FollowTest.test_cannot_follow_yourself_or_nobody",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_social.FollowTest.test_unfollow",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_social.FollowTest.test_database_refuses_self_follow_and_cascades_deletes",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_social.FollowTest.test_index_offers_follow_and_unfollow",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_social.MigrationTest.test_v1_database_gains_follows_and_loses_nothing",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  },
+  {
+   "id": "U05",
+   "name": "Feed of followed posts",
+   "requirement": {
+    "behaviour": "GET /feed, login required: posts by people the user follows and the user's own, newest first.",
+    "menu_ids": [
+     "M09"
+    ],
+    "acceptance": []
+   },
+   "source": [
+    {
+     "app": "B",
+     "name": "Feed of followed posts",
+     "locations": [
+      {
+       "evidence": "B-E04",
+       "locator": "sources/microblog/app/models.py:163",
+       "kind": "code",
+       "basis": "observed"
+      },
+      {
+       "evidence": "B-E07",
+       "locator": "sources/microblog/app/main/routes.py:25",
+       "kind": "code",
+       "basis": "observed"
+      }
+     ],
+     "feature": "B-F03"
+    }
+   ],
+   "modifications": [
+    {
+     "patch": "P03",
+     "path": "blogmix/__init__.py",
+     "action": "modify",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/migrations/0001_follows.down.sql",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/migrations/0001_follows.up.sql",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/schema.sql",
+     "action": "modify",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/social.py",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/templates/base.html",
+     "action": "modify",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/templates/blog/index.html",
+     "action": "modify",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "blogmix/templates/social/feed.html",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P03",
+     "path": "tests/test_social.py",
+     "action": "add",
+     "reason": "V2: follows and the feed (D02, D03, D05)",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/fm_setup.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P04",
+     "path": "tests/test_fm_routes.py",
+     "action": "add",
+     "reason": "characterization tests from gen_tests.py: every route keeps its method and its login boundary",
+     "status": "applied"
+    },
+    {
+     "patch": "P05",
+     "path": "README.md",
+     "action": "add",
+     "reason": "documents BLOGMIX_SECRET_KEY (verify_build configuration warning), running, upgrading",
+     "status": "applied"
+    },
+    {
+     "patch": "P06",
+     "path": "tests/test_journey.py",
+     "action": "add",
+     "reason": "journey-level test (integration gate): the core loop end to end",
+     "status": "applied"
+    }
+   ],
+   "tests": [
+    "tests.test_social.FeedTest.test_feed_shows_followed_and_own_posts_newest_first",
+    "tests.test_social.FeedTest.test_unfollowed_posts_leave_the_feed",
+    "tests.test_social.FeedTest.test_public_list_still_shows_everything",
+    "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow"
+   ],
+   "results": [
+    {
+     "test": "tests.test_social.FeedTest.test_feed_shows_followed_and_own_posts_newest_first",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_social.FeedTest.test_unfollowed_posts_leave_the_feed",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_social.FeedTest.test_public_list_still_shows_everything",
+     "result": "passed"
+    },
+    {
+     "test": "tests.test_journey.JourneyTest.test_read_register_post_follow_feed_unfollow",
+     "result": "passed"
+    }
+   ],
+   "claims_needing_attention": [],
+   "gaps": [],
+   "status": "verified"
+  }
+ ],
+ "summary": {
+  "verified": 5,
+  "failing": 0,
+  "implemented-unverified": 0,
+  "planned": 0,
+  "untraceable": 0
+ },
+ "gaps": {},
+ "verified_run": "20261110T192613586298Z-ad0b85"
+}

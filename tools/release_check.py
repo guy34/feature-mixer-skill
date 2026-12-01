@@ -21,6 +21,9 @@ Checks:
                 run time), so a push is not blocked by secret scanning and nothing real ships
   tests         the test suite passes (with --tests)
   probes        every weakness probe in benchmarks/probes is defended (with --probes)
+  lint          ruff with ruff.toml (bug-finding rules) and vermin for Python 3.8 compatibility of the scripts
+                (with --lint; each reported "not run" when the tool is not installed)
+  bench         the 3.0 engine benchmark passes every scenario (with --bench)
 
 Each check prints PASS, FAIL or NOT RUN. Exit code 0 when nothing FAILs.
 Standard library only.
@@ -229,6 +232,33 @@ def run_probes():
            (f"; not defended: {', '.join(bad)}" if bad else ""))
 
 
+def run_lint():
+    import shutil
+    if shutil.which("ruff"):
+        r = subprocess.run(["ruff", "check", ".", "--output-format", "concise"], cwd=ROOT, capture_output=True,
+                           text=True)
+        last = (r.stdout.strip().splitlines() or ["no output"])[-1]
+        report("lint", "PASS" if r.returncode == 0 else "FAIL", f"ruff: {last}")
+    else:
+        report("lint", "NOT RUN", "ruff is not installed")
+    if shutil.which("vermin"):
+        r = subprocess.run(["vermin", "-t=3.8-", "--no-tips", "--violations", os.path.join(SKILL, "scripts")],
+                           cwd=ROOT, capture_output=True, text=True)
+        report("python 3.8", "PASS" if r.returncode == 0 else "FAIL",
+               "vermin: " + (r.stdout.strip().splitlines() or ["no output"])[-1])
+    else:
+        report("python 3.8", "NOT RUN", "vermin is not installed")
+
+
+def run_bench():
+    with tempfile.TemporaryDirectory() as tmp:
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "benchmarks", "engine", "run_engine_bench.py"),
+                            "--out", os.path.join(tmp, "r.json"), "--md", os.path.join(tmp, "r.md")],
+                           capture_output=True, text=True)
+    last = (r.stdout.strip().splitlines() or ["no output"])[-1]
+    report("bench", "PASS" if r.returncode == 0 else "FAIL", last)
+
+
 def run_tests():
     r = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests"], cwd=ROOT,
                        capture_output=True, text=True)
@@ -264,6 +294,8 @@ def main(argv=None):
     parser.add_argument("--tests", action="store_true")
     parser.add_argument("--probes", action="store_true")
     parser.add_argument("--package", metavar="DIR")
+    parser.add_argument("--lint", action="store_true")
+    parser.add_argument("--bench", action="store_true")
     args = parser.parse_args(argv)
     if args.clean:
         clean()
@@ -281,6 +313,10 @@ def main(argv=None):
     check_secrets()
     if args.probes:
         run_probes()
+    if args.lint:
+        run_lint()
+    if args.bench:
+        run_bench()
     if args.clean:
         clean()
     failed = [r for r in results if r[1] == "FAIL"]

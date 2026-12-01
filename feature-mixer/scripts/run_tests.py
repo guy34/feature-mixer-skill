@@ -10,9 +10,29 @@ Usage (any framework that writes JUnit XML: pytest, jest-junit, vitest, go-junit
 
 Nothing runs without an approval that covers exactly this run: action
 run-tests, the same folder, the same harness start/top or the same argument
-list and JUnit path, not expired, not revoked, not used up (approvals.py
-creates and checks them). Every attempt, accepted or refused, is logged in
-mixer/approval-log.jsonl.
+list and JUnit path, the same isolation and network, not expired, not
+revoked, not used up (approvals.py creates and checks them). Every attempt,
+accepted or refused, is logged in mixer/approval-log.jsonl.
+
+Isolation (3.4.0, sandbox.py):
+  --isolation sandbox   the default. The command runs in sandbox.py's sandbox:
+                        it can write only in --cwd and a private temporary
+                        folder (HOME, TMPDIR), read only the system and
+                        interpreter folders and a short /etc list, never sees
+                        mixer/ or the keystore, gets an allow-listed
+                        environment, and has no network unless --network on.
+                        If the sandbox cannot be set up here (not Linux, no
+                        Landlock ABI 3+, no user namespaces), or the keystore
+                        would be reachable inside it, nothing runs (exit 3)
+                        and the approval is not used.
+  --isolation none      runs with the user's full access; only under an
+                        approval whose scope says isolation none. run.json
+                        records it with a warning.
+  --network off|on      off (default): a network namespace, loopback only.
+                        The unittest harness writes its results inside the
+                        sandbox's private folder; run_tests.py copies them out.
+                        Results files (and a --junit file) are read without
+                        following symbolic links and only as regular files.
 
 Limits (all recorded):
   --timeout SECONDS     default 1800. On timeout the whole process group is
@@ -48,13 +68,17 @@ previous-<name> first, so only a file written during this run is accepted.
 
 Test tags (which features a test proves) come from test docstrings in the
 unittest harness ("features: M01, M04", "expect: ...", "level: ...",
-"acceptance: AC01") or from a --tags JSON file:
+"acceptance: AC01"), from a --tags JSON file, or, for a test with neither,
+the merge plan: a test listed under a unified feature in merge-plan.json proves
+its menu rows, and a listed test that does not run is reported as not-executed.
+The tags file looks like this:
     {"tests": {"<test id or name>": {"features": ["M01"], "expect": "...", "level": "api",
                                      "acceptance": ["AC01"]}},
      "expected_tests": ["<test id>", ...]}
 
 Exit codes: 0 verdict passed; 1 any other verdict; 2 bad input (nothing ran);
-3 refused: no valid approval (nothing ran); 130 interrupted.
+3 refused: no valid approval, or no sandbox for an approval that needs one
+(nothing ran); 130 interrupted.
 """
 
 import argparse
@@ -62,16 +86,17 @@ import json
 import os
 import secrets
 import shutil
-import signal
-import subprocess
 import sys
-import threading
-import time
+import tempfile
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
 import approvals
 import evidence
+import keystore
+import sandbox
+# Process containment lives in sandbox.py (3.4.0); these names stay importable from here.
+from sandbox import LogSink, RunInterrupted, _group_alive, _reader, _terminate, spawn  # noqa: F401
 
 DEFAULT_TIMEOUT = 1800
 DEFAULT_MAX_LOG_MB = 50
@@ -142,10 +167,6 @@ sys.exit(0 if res.wasSuccessful() else 1)
 
 class Refused(Exception):
     """No valid approval: nothing was executed."""
-
-
-class RunInterrupted(Exception):
-    pass
 
 
 def sha256(path):
@@ -287,153 +308,6 @@ def decide_verdict(outcome, exit_code, results_status, counts, expect_tests=None
 
 # --- running ------------------------------------------------------------------------------
 
-class LogSink:
-    """Write output to a file, keeping the first and last halves when it is too long."""
-
-    def __init__(self, path, max_bytes):
-        self.f = open(path, "wb")
-        self.head_limit = max_bytes // 2
-        self.tail_limit = max_bytes - self.head_limit
-        self.tail = bytearray()
-        self.total = 0
-        self.head = 0
-        self.lock = threading.Lock()
-        self.closed = False
-
-    def write(self, chunk):
-        with self.lock:
-            if self.closed:
-                return
-            self.total += len(chunk)
-            if self.head < self.head_limit:
-                take = min(len(chunk), self.head_limit - self.head)
-                self.f.write(chunk[:take])
-                self.f.flush()
-                self.head += take
-                chunk = chunk[take:]
-            if chunk:
-                self.tail += chunk
-                if len(self.tail) > self.tail_limit:
-                    del self.tail[:len(self.tail) - self.tail_limit]
-
-    def close(self):
-        with self.lock:
-            if self.closed:
-                return
-            omitted = self.total - self.head - len(self.tail)
-            if omitted > 0:
-                self.f.write(f"\n[... {omitted} bytes of output omitted by run_tests.py ...]\n".encode())
-            self.f.write(bytes(self.tail))
-            self.f.close()
-            self.closed = True
-            self.omitted = max(omitted, 0)
-
-
-def _reader(fd, sink):
-    while True:
-        try:
-            chunk = os.read(fd, 65536)
-        except OSError:
-            break
-        if not chunk:
-            break
-        sink.write(chunk)
-
-
-def _group_alive(pgid):
-    try:
-        os.killpg(pgid, 0)
-    except (ProcessLookupError, PermissionError):
-        return False
-    return True
-
-
-def _terminate(proc, grace):
-    """Terminate the command and everything it started. Returns a description of what was done."""
-    info = {"signals": []}
-    if os.name == "nt":
-        info["method"] = "taskkill /T /F"
-        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
-        info["signals"].append("taskkill")
-        try:
-            proc.wait(grace)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-            info["signals"].append("kill")
-        return info
-    info["method"] = "process group"
-    pgid = proc.pid  # start_new_session made the command the leader of its own group
-    try:
-        os.killpg(pgid, signal.SIGTERM)
-        info["signals"].append("SIGTERM")
-    except ProcessLookupError:
-        return info
-    deadline = time.time() + grace
-    while time.time() < deadline:
-        proc.poll()
-        if proc.returncode is not None and not _group_alive(pgid):
-            break
-        time.sleep(0.05)
-    if proc.poll() is None or _group_alive(pgid):
-        try:
-            os.killpg(pgid, signal.SIGKILL)
-            info["signals"].append("SIGKILL")
-        except ProcessLookupError:
-            pass
-    proc.wait()
-    return info
-
-
-def spawn(argv, cwd, log_path, timeout, grace, max_log_bytes):
-    """Run argv with a timeout and output capture. Returns a dict describing what happened."""
-    kwargs = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else \
-        {"start_new_session": True}
-    sink = LogSink(log_path, max_log_bytes)
-    try:
-        proc = subprocess.Popen(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                stdin=subprocess.DEVNULL, **kwargs)
-    except OSError:
-        sink.close()
-        raise
-    reader = threading.Thread(target=_reader, args=(proc.stdout.fileno(), sink), daemon=True)
-    reader.start()
-    result = {"outcome": "exited", "timeout_seconds": timeout, "termination": None}
-    started = time.time()
-    previous = None
-    if os.name != "nt" and threading.current_thread() is threading.main_thread():
-        def _on_term(signum, frame):
-            raise RunInterrupted()
-        previous = signal.signal(signal.SIGTERM, _on_term)
-    try:
-        proc.wait(timeout=timeout)
-    except subprocess.TimeoutExpired:
-        result["outcome"] = "timed_out"
-        result["termination"] = dict(_terminate(proc, grace), reason=f"timeout after {timeout} s")
-    except (KeyboardInterrupt, RunInterrupted):
-        result["outcome"] = "interrupted"
-        result["termination"] = dict(_terminate(proc, grace), reason="run_tests.py was interrupted")
-    finally:
-        if previous is not None:
-            signal.signal(signal.SIGTERM, previous)
-    if result["outcome"] == "exited" and os.name != "nt" and _group_alive(proc.pid):
-        result["termination"] = dict(_terminate(proc, grace),
-                                     reason="processes the tests started were still running after they finished")
-    result["duration_seconds"] = round(time.time() - started, 3)
-    reader.join(timeout=5)
-    if reader.is_alive():
-        result["output_still_open"] = ("a process outside the command's process group kept the output open; "
-                                       "it may still be running")
-    try:
-        proc.stdout.close()
-    except OSError:
-        pass
-    sink.close()
-    result["exit_code"] = proc.returncode
-    result["log_bytes_total"] = sink.total
-    result["log_bytes_omitted"] = getattr(sink, "omitted", 0)
-    return result
-
-
 def _new_run_dir(mixer_dir):
     for _ in range(5):
         run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + "-" + secrets.token_hex(3)
@@ -446,31 +320,91 @@ def _new_run_dir(mixer_dir):
     raise ValueError("could not create a unique run folder")
 
 
+def _refuse(mixer_dir, approval, scope, by, reason):
+    """Log a refusal that happens outside authorise() (the sandbox), then raise Refused."""
+    approvals.append_log(mixer_dir, {"by": by, "approval": approval, "action": "run-tests", "cwd": scope.get("cwd"),
+                                     "runner": scope.get("runner"), "command": scope.get("argv"),
+                                     "command_sha256": scope.get("argv_sha256"), "unittest": scope.get("unittest"),
+                                     "isolation": scope.get("isolation"), "network": scope.get("network"),
+                                     "decision": "refused", "reason": reason})
+    raise Refused(reason)
+
+
+def make_sandbox(mixer_dir, cwd, network, key_file=None, evidence_copy=None):
+    """The sandbox for a run, with everything that must stay out of its reach. Not prepared yet."""
+    protect = [("the approval keystore", keystore.keystore_path())]
+    if key_file:
+        protect.append(("the evidence key", key_file))
+    if evidence_copy:
+        protect.append(("the evidence copy folder", evidence_copy))
+    return sandbox.Sandbox(mixer_dir, cwd, network, protect=protect,
+                           protect_write=[("Feature Mixer's scripts", sandbox.SCRIPTS_DIR)])
+
+
+def prepare_isolation(mixer_dir, cwd, scope, approval, by, key_file=None, evidence_copy=None):
+    """Set up the isolation a scope asks for, before the approval is checked (so a refusal uses nothing up).
+    Returns a prepared Sandbox, or None for isolation none. Raises Refused: nothing ran."""
+    iso, net = approvals.isolation_of(scope)
+    if iso == "none":
+        return None
+    sb = make_sandbox(mixer_dir, cwd, net, key_file, evidence_copy)
+    try:
+        return sb.prepare()
+    except sandbox.Unavailable as e:
+        sb.cleanup()
+        _refuse(mixer_dir, approval, scope, by,
+                f"the sandbox is not available here ({e}); a run with isolation sandbox cannot start. Running "
+                "without it needs the user's yes to an approval that says isolation none, and --isolation none")
+    except sandbox.Unsafe as e:
+        sb.cleanup()
+        _refuse(mixer_dir, approval, scope, by, f"the sandbox would not be safe for this run: {e}")
+    return None
+
+
 def execute(mixer_dir, cwd, argv, framework, junit=None, unittest_start=None, top=".", approval=None,
             display_command=None, timeout=DEFAULT_TIMEOUT, kill_grace=5, max_log_bytes=None,
             max_results_bytes=None, expect_tests=None, key_file=None, evidence_copy=None,
-            authorised_by="run_tests.py"):
+            authorised_by="run_tests.py", isolation="sandbox", network=None):
     """Authorise, run the command, store the evidence and return the run record.
     Raises Refused (nothing ran) or ValueError (bad input, nothing ran)."""
     if timeout is None or timeout <= 0:
         raise ValueError("--timeout must be a positive number of seconds")
     max_log_bytes = max_log_bytes or DEFAULT_MAX_LOG_MB * 1024 * 1024
     max_results_bytes = max_results_bytes or DEFAULT_MAX_RESULTS_MB * 1024 * 1024
-    key, key_id, key_warning = evidence.load_key(key_file or os.environ.get(KEY_ENV), mixer_dir)
+    key_path = key_file or os.environ.get(KEY_ENV)
+    key, key_id, key_warning = evidence.load_key(key_path, mixer_dir)
     user_argv = list(argv or [])
-    scope = approvals.make_scope(mixer_dir, cwd, unittest_start, top, user_argv, junit)
+    scope = approvals.make_scope(mixer_dir, cwd, unittest_start, top, user_argv, junit, isolation=isolation,
+                                 network=network)
+    sb = prepare_isolation(mixer_dir, cwd, scope, approval, authorised_by, key_path, evidence_copy)
+    private = None
     try:
-        approvals.authorise(mixer_dir, approval, "run-tests", scope, cwd=cwd, by=authorised_by)
-    except approvals.Refused as e:
-        raise Refused(str(e))
+        try:
+            a = approvals.authorise(mixer_dir, approval, "run-tests", scope, cwd=cwd, by=authorised_by)
+        except approvals.Refused as e:
+            raise Refused(str(e)) from None
+        private = sb.private if sb else tempfile.mkdtemp(prefix="fm-run-")
+        return _execute(mixer_dir, cwd, user_argv, framework, junit, unittest_start, top, approval, a,
+                        display_command, timeout, kill_grace, max_log_bytes, max_results_bytes, expect_tests,
+                        key, key_id, key_warning, evidence_copy, authorised_by, scope, sb, private)
+    finally:
+        if sb is not None:
+            sb.cleanup()
+        elif private:
+            shutil.rmtree(private, ignore_errors=True)
 
+
+def _execute(mixer_dir, cwd, user_argv, framework, junit, unittest_start, top, approval, approval_record,
+             display_command, timeout, kill_grace, max_log_bytes, max_results_bytes, expect_tests, key, key_id,
+             key_warning, evidence_copy, authorised_by, scope, sb, private):
     with evidence.RunLock(mixer_dir) as lock:
         run_id, run_dir = _new_run_dir(mixer_dir)
         log_path = os.path.join(run_dir, "output.log")
         results_path = os.path.join(run_dir, "results.xml")
         moved = None
         if unittest_start:
-            exec_argv = [sys.executable, "-c", HARNESS, unittest_start, top, os.path.abspath(results_path)]
+            # the harness writes inside the sandbox's writable area; the file is copied out after the run
+            exec_argv = [sys.executable, "-c", HARNESS, unittest_start, top, os.path.join(private, "results.xml")]
             display_command = display_command or f"python -m unittest discover -s {unittest_start} -t {top} " \
                                                   "(Feature Mixer harness)"
             framework = "unittest"
@@ -483,23 +417,36 @@ def execute(mixer_dir, cwd, argv, framework, junit=None, unittest_start=None, to
         code_before, files_before = approvals.code_fingerprint(mixer_dir, cwd, junit)
         started_at = now()
         try:
-            proc = spawn(exec_argv, cwd, log_path, timeout, kill_grace, max_log_bytes)
+            proc = spawn(exec_argv, cwd, log_path, timeout, kill_grace, max_log_bytes, sandbox=sb)
+        except sandbox.SandboxFailed as e:
+            for name in os.listdir(run_dir):
+                os.remove(os.path.join(run_dir, name))
+            os.rmdir(run_dir)
+            _refuse(mixer_dir, approval, scope, authorised_by,
+                    f"the sandbox could not be set up for this run ({e}); the command was not started")
         except OSError as e:
-            raise ValueError(f"could not run {exec_argv[0]}: {e.strerror}")
+            raise ValueError(f"could not run {exec_argv[0]}: {e.strerror}") from None
         finished_at = now()
         code_after, _ = approvals.code_fingerprint(mixer_dir, cwd, junit)
 
         results_status, problems, warnings = "missing", [], []
-        if not unittest_start:
-            if os.path.isfile(src):
-                if os.path.getsize(src) > max_results_bytes:
-                    results_status = "too-large"
-                    problems = [f"{junit} is {os.path.getsize(src)} bytes, above the limit; not copied"]
-                else:
-                    shutil.copyfile(src, results_path)
-            elif proc["outcome"] == "exited":
-                problems = [f"the command did not write {junit} during this run"
-                            + (" (an older copy was moved aside first)" if moved else "")]
+        if unittest_start:
+            base, rel = private, "results.xml"
+        else:
+            base, rel = (os.path.dirname(junit), os.path.basename(junit)) if os.path.isabs(junit) else (cwd, junit)
+        data, why = sandbox.read_regular_file(base, rel, max_results_bytes)
+        if data is not None:
+            with open(results_path, "wb") as f:
+                f.write(data)
+        elif why.startswith("too-large:"):
+            results_status = "too-large"
+            problems = [f"{junit or 'the results file'} is {why.split(':')[1]} bytes, above the limit; not copied"]
+        elif why != "missing":
+            results_status = "malformed"
+            problems = [f"the results file was not read: {why}"]
+        elif not unittest_start and proc["outcome"] == "exited":
+            problems = [f"the command did not write {junit} during this run"
+                        + (" (an older copy was moved aside first)" if moved else "")]
         cases = []
         if os.path.isfile(results_path):
             cases, results_status, problems, warnings = parse_results(results_path, max_results_bytes)
@@ -508,6 +455,9 @@ def execute(mixer_dir, cwd, argv, framework, junit=None, unittest_start=None, to
         if not os.path.isfile(results_path):
             with open(results_path, "w", encoding="utf-8") as f:  # an empty, valid placeholder: nothing ran
                 f.write('<?xml version="1.0" encoding="utf-8"?>\n<testsuite name="none" tests="0"/>\n')
+        isolation = sb.describe(proc.get("sandbox")) if sb else sandbox.none_record(approval)
+        isolation["approved"] = {"isolation": approvals.isolation_of(approval_record.get("scope"))[0],
+                                 "network": approvals.isolation_of(approval_record.get("scope"))[1]}
         record = {
             "format": 2,
             "run_id": run_id,
@@ -545,6 +495,7 @@ def execute(mixer_dir, cwd, argv, framework, junit=None, unittest_start=None, to
             "approval": approval,
             "unittest": {"start": unittest_start, "top": top} if unittest_start else None,
             "junit": junit,
+            "isolation": isolation,
             "python": sys.version.split()[0],
             "platform": sys.platform,
             "lock_taken_over": lock.took_over,
@@ -576,9 +527,30 @@ EXECUTION_KEYS = ("run_id", "runner", "cwd", "started_at", "finished_at", "exit_
                   "code_sha256_after", "timeout_seconds", "duration_seconds")
 
 
+def merge_plan_tags(mixer_dir):
+    """Tags from merge-plan.json: a test listed under a unified feature proves that feature's menu rows.
+    Used for a test that has no tags of its own (docstring or --tags), so the mapping is written once."""
+    path = os.path.join(mixer_dir, "merge-plan.json")
+    out = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            plan = json.load(f)
+    except (OSError, ValueError):
+        return out
+    for u in plan.get("unified_features", []) if isinstance(plan, dict) else []:
+        if not isinstance(u, dict):
+            continue
+        for tid in u.get("tests") or []:
+            entry = out.setdefault(tid, {"features": [], "unified": []})
+            entry["features"] += [m for m in u.get("menu_ids") or [] if m not in entry["features"]]
+            entry["unified"].append(u.get("id"))
+    return out
+
+
 def build_report(mixer_dir, record, app_name, tags=None):
     tags = tags or {}
     by_test = tags.get("tests", {})
+    from_plan = merge_plan_tags(mixer_dir)
     try:
         results, _, _, _ = parse_results(os.path.join(mixer_dir, record["results"]))
     except OSError:
@@ -589,24 +561,30 @@ def build_report(mixer_dir, record, app_name, tags=None):
         t = by_test.get(r["id"]) or by_test.get(r["name"]) or {}
         p = r["properties"]
         actual = "as expected" if r["status"] == "passed" else (r["message"] or r["status"])
+        planned = from_plan.get(r["id"]) or from_plan.get(r["name"]) or {}
         row = {
             "name": r["id"],
             "level": t.get("level") or p.get("level") or "feature",
-            "features": split_list(t.get("features") or p.get("features")),
+            "features": split_list(t.get("features") or p.get("features")) or list(planned.get("features", [])),
             "acceptance": split_list(t.get("acceptance") or p.get("acceptance")),
             "expected": t.get("expect") or p.get("expect") or "the test passes",
             "actual": actual[:300],
             "status": r["status"],
         }
+        if planned and not (t.get("features") or p.get("features")):
+            row["features_from"] = "merge-plan.json (" + ", ".join(planned["unified"]) + ")"
         if r["status"] == "failed":
             row["error"] = r["message"][:1500]
             row["fix"] = ""
         tests.append(row)
     why = {"timed-out": f"the run timed out after {record.get('timeout_seconds')} s",
            "interrupted": "the run was interrupted", "invalid-results": "the run produced no usable results"}
-    for tid in tags.get("expected_tests", []):
+    expected = list(tags.get("expected_tests", [])) + [tid for tid in sorted(from_plan)
+                                                       if tid not in tags.get("expected_tests", [])]
+    for tid in expected:  # a test the merge plan lists that did not run is reported, not forgotten
         if tid not in seen:
-            t = by_test.get(tid, {})
+            seen.add(tid)
+            t = by_test.get(tid) or {"features": from_plan.get(tid, {}).get("features")}
             tests.append({"name": tid, "level": t.get("level", "feature"), "features": split_list(t.get("features")),
                           "acceptance": split_list(t.get("acceptance")),
                           "expected": t.get("expect") or "the test runs and passes",
@@ -707,6 +685,11 @@ def main(argv=None):
     parser.add_argument("--evidence-copy", help="also copy the run's evidence to this folder")
     parser.add_argument("--not-testable", help="JSON list of [what, why, how to check] rows for the report")
     parser.add_argument("--no-report", action="store_true")
+    parser.add_argument("--isolation", default="sandbox", choices=approvals.ISOLATION_MODES,
+                        help="sandbox (default; nothing runs without it) or none (only under an approval that says "
+                             "isolation none)")
+    parser.add_argument("--network", choices=approvals.NETWORK_MODES,
+                        help="off (default in the sandbox: loopback only) or on; must match the approval")
     args = parser.parse_args(argv)
 
     if not os.path.isdir(args.mixer) or not os.path.isdir(args.cwd):
@@ -728,7 +711,8 @@ def main(argv=None):
                          args.approval, timeout=args.timeout, kill_grace=args.kill_grace,
                          max_log_bytes=int(args.max_log_mb * 1024 * 1024),
                          max_results_bytes=int(args.max_results_mb * 1024 * 1024), expect_tests=args.expect_tests,
-                         key_file=args.evidence_key, evidence_copy=args.evidence_copy)
+                         key_file=args.evidence_key, evidence_copy=args.evidence_copy, isolation=args.isolation,
+                         network=args.network)
     except Refused as e:
         print(f"refused: {e}. Nothing was run. Ask the user, then record the approval with approvals.py grant.")
         return 3

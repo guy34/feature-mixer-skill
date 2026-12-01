@@ -24,6 +24,102 @@ command. Closed products are studied only through public material and your
 own account, and are always rebuilt from scratch. See
 [SECURITY.md](SECURITY.md).
 
+## What's new in 3.5
+
+**Ask once, then talk normally.** Start with `/feature-mixer <the task>`; after that, every request in plain words
+goes to the right capability without the slash command: "compare their authentication systems", "show me the
+unresolved conflicts", "implement the dashboard", "change the database from PostgreSQL to SQLite", "build the
+complete application", "what's next?". Thirteen capabilities can each run on their own; Feature Mixer reuses
+everything that is done and current, runs only the prerequisites that are missing or out of date (and says why),
+and tells you which approvals are ahead. A changed decision is recorded first and puts everything built on it out
+of date at once. Every 3.4 safeguard is the same code path; the ten step commands still work.
+Details: [docs/CAPABILITIES.md](docs/CAPABILITIES.md), [docs/COMMANDS.md](docs/COMMANDS.md),
+[docs/MIGRATION-3.5.md](docs/MIGRATION-3.5.md).
+
+## What's new in 3.4
+
+**Test commands run in a sandbox.** `run_tests.py`, `verify_tests.py --rerun` and `verify_build.py` run every
+command in `scripts/sandbox.py`'s sandbox on Linux: user, mount, IPC and network namespaces, a private root that
+holds only the system and interpreter folders, a few `/etc` files, the app folder and a private `HOME`/`TMPDIR`,
+Landlock on top, no capabilities, an allow-listed environment and the network off. Test code cannot read the
+keystore, see or write `mixer/`, or write anywhere outside the app folder. Isolation and network are part of the
+signed approval; where the sandbox cannot be set up (macOS, Windows, older Linux) nothing runs unless the user
+approves `isolation: none`, and `run.json` says so. Details: [CHANGELOG](CHANGELOG.md), [SECURITY.md](SECURITY.md).
+
+## What's new in 3.3
+
+Run it one step at a time, or hand it the whole job. Details: [docs/COMMANDS.md](docs/COMMANDS.md),
+[CHANGELOG](CHANGELOG.md), [engineering report](docs/ENGINEERING-REPORT-3.3.md).
+
+- **Ten commands**: `/feature-mixer reconnaissance`, `feature-extraction`, `feature-selection`,
+  `compatibility-analysis`, `architecture-design`, `implementation-plan`, `implementation`, `security-audit`,
+  `verification`, `final-report`, plus `status`. `/feature-mixer+feature-extraction` works too. Anything that is
+  not a command is a whole task: Claude runs the steps in order and stops at each approval.
+- **Steps in order, and stale when their inputs change.** A later step is refused until the earlier ones are
+  done and approved; change a pick or a decision and every step built on it is marked stale until redone.
+- **An approved implementation plan before any code.** Units of work with their files, tests and approvals;
+  each change plan may touch only its unit's files.
+- **Stable feature ids** (`A-F001`, never reused), **selection rules** (include, exclude, defer, only-if) with
+  dependency warnings, conflicts labelled **confirmed** or **hypothetical**, decisions that cite the conflicts
+  they settle, and ten readable step reports.
+- **A demo run using only the commands** ([`benchmarks/e2e-commands`](benchmarks/e2e-commands)), with every
+  command and refusal in its transcript.
+
+## What's new in 3.2
+
+3.2 adds three tools and was tested by one full run on real code. Details:
+[CHANGELOG](CHANGELOG.md), [engineering report](docs/ENGINEERING-REPORT-3.0.md#32-update).
+
+- **Migration plans** (`plan_migration.py`): up and down SQL from the models code_intel read, with
+  archive, quarantine and re-keying through `legacy_id`; it refuses to guess (open decisions) and
+  verifies up and down on a throw-away SQLite database, including that down refuses when rows were added
+  after up. Mutation tests show the verifier catches SQL that loses rows, changes values or does not restore.
+- **Generated regression tests** (`gen_tests.py`): one unittest file per app checking that every route
+  keeps its method and its login boundary. On three real apps (Flask, FastAPI, Express) the generated tests
+  caught 10 of 10 deliberate regressions and passed 3 of 3 harmless changes
+  ([`benchmarks/engine/gen_tests_validation.py`](benchmarks/engine/gen_tests_validation.py)). They are
+  characterization tests, not tests of what a feature does.
+- **Reproducible analysis** (`repro.py`): records how each report was made (inputs, versions, normalised
+  outputs) and re-runs it: 18 analyses on six real repositories reproduce identically under random and
+  fixed hash seeds.
+- **An end-to-end run** ([`benchmarks/e2e`](benchmarks/e2e)): Flaskr + Microblog through every phase and
+  gate into a working app (47 tests, 9 of 9 kept features verified). It found 13 defects, all fixed.
+- Model extraction for Django (bases in other files, abstract models, built-in auth fields, `<app>_<model>`
+  tables), GORM (embeds, associations, naming), Flask-SQLAlchemy and SQLAlchemy 2 `Mapped[...]`; column-level
+  references added to the real-world benchmark (3.1: 0 of 79 columns; 3.2: 79 of 79, not held out).
+
+## What's new in 3.0
+
+3.0 makes Feature Mixer read the code itself and turn analysis into planned,
+approved, reversible and verified changes. Details:
+[CHANGELOG](CHANGELOG.md) and the
+[engineering report](docs/ENGINEERING-REPORT-3.0.md).
+
+- **Code intelligence** (`code_intel.py`): routes with their real prefixes and
+  auth, tables and models, public API, frameworks, auth, env vars, services,
+  deployment, duplicate code and docs-vs-code drift, each with file:line.
+  Checked against 10 public repositories at pinned commits (Flask, FastAPI,
+  Express, Django REST framework, Gin, Spring Boot, NestJS): 202 of 202 routes
+  and auth status match, 0 false positives (since 3.1). Seven were held out
+  until the extractor was finished; their first, pre-fix exact-path score was
+  34 of 148, which is the honest measure on unseen code.
+- **Dependency graph** (`dep_graph.py`): lockfiles, transitive and missing
+  dependencies, shared and conflicting versions, import cycles, runtimes,
+  services; Mermaid and DOT.
+- **Twelve-dimension compatibility matrix** (`compat_matrix.py`) with a verdict
+  that can say INCOMPATIBLE or INSUFFICIENT_EVIDENCE, a risk score, and per
+  conflict: where, why, fixes, verification and the safest strategy
+  (`resolve_conflicts.py`).
+- **Security audit** (`security_audit.py`): confirmed vs potential.
+- **Evidence registry** (`evidence_registry.py`): claim statuses computed from
+  evidence; edits to a cited file make claims OUTDATED.
+- **Traceability** (`traceability.py`): feature → source → change → test → result.
+- **Change plans** (`patches.py`): every change approved against its
+  fingerprint, backed up, reversible, with a hash-chained history.
+- **Build verification** (`verify_build.py`): never "passed" for a check that
+  did not run.
+- Workspace format 5 makes these phase gates. Format 2-4 workspaces are unchanged.
+
 ## What's new in 2.2
 
 2.2 is an engineering-hardening release. Each weakness reported against 2.1.0
@@ -157,6 +253,27 @@ that project's `.claude/skills/` instead.
 
 ## Usage
 
+Invoke it once with the job, then keep talking in plain words:
+
+```
+/feature-mixer mix ~/code/taskboard and https://github.com/acme/approvals into one team tool
+extract all features from these two repositories
+compare their authentication systems
+keep A-F001 and A-F002, defer B-F003
+show me the unresolved conflicts
+implement the selected dashboard
+change the database from PostgreSQL to SQLite
+what's next?
+```
+
+Each request runs only what it needs: a comparison runs no step at all, a question reads the recorded results,
+"implement the dashboard" builds only the units that implement it, and "build the complete application" runs
+everything not yet done, stopping at each approval. The 3.3 step commands still work
+(`/feature-mixer feature-extraction`, `/feature-mixer status` ...).
+
+Every request form, command and subcommand: [docs/COMMANDS.md](docs/COMMANDS.md). The capabilities and how they
+depend on each other: [docs/CAPABILITIES.md](docs/CAPABILITIES.md).
+
 Name the sources, what you want from each, and who the app is for.
 
 ```
@@ -204,7 +321,8 @@ approval still applies). It works with either mode.
 | 3 | selection | your picks, checked, and the merge plan | **yes** |
 | 4 | compatibility | conflicts and migrations with data-loss risk | **yes** |
 | 5 | architecture | style, PRD, schema, API, roadmap | **yes** |
-| 6 | implementation | the app, built and tested slice by slice | installs, test runs, migrations |
+| 5b | implementation plan (3.3) | units of work: files, tests, migrations, approvals | **yes** |
+| 6 | implementation | the app, built and tested unit by unit | patches, installs, test runs, migrations |
 | 7 | integration | verified proof per feature | |
 | 8 | deployment | only if you ask | **always** |
 
@@ -231,7 +349,10 @@ python3 feature-mixer/scripts/validate_feature_menu.py mixer/feature-menu.csv --
 
 ```
 mixer/
-  project.json                sources and rights, mode, phases, approvals, checkpoints
+  project.json                sources and rights, mode, phases, stages, approvals, checkpoints
+  reconnaissance.md ... final-report.md   the ten step reports (old versions in history/)
+  fm-log.jsonl, feature-ids.json          command log; the feature id registry
+  implementation-plan.json    the units of work you approved
   capabilities.json           what the session could do
   mixer-log.md                decision history and integration log
   sources/A-taskboard/        security-scan.json, index.json, summaries/, report.md, source.json
@@ -264,6 +385,22 @@ network, runnable from any folder. Full reference:
 | `verify_tests.py` | check the report against the evidence, the ledger and the code; regressions; acceptance criteria; decisions' tests |
 | `validate_artifacts.py` | check every file a run writes |
 | `validate_project.py` | check a phase is complete |
+| `code_intel.py` (`intel_lang.py`) | 3.0: read routes, models, symbols, frameworks, auth, config and duplicates from code; compare sources |
+| `dep_graph.py` | 3.0: classified dependency graph across sources (lockfiles, missing, cycles, runtimes, services) |
+| `security_audit.py` | 3.0: code weaknesses, confirmed vs potential |
+| `compat_matrix.py` | 3.0: twelve-dimension matrix, verdict and risk score |
+| `resolve_conflicts.py` | 3.0: ranked strategies, safest option, verification |
+| `evidence_registry.py` | 3.0: claims and computed statuses |
+| `traceability.py` | 3.0: feature → source → change → test → result |
+| `patches.py` | 3.0: change plans, approval-gated apply, rollback, history |
+| `verify_build.py` | 3.0: syntax, imports, dependencies, config, static analysis, security, test freshness |
+| `plan_migration.py` | 3.2: reversible migration plan between two sources' tables, verified on throw-away SQLite |
+| `gen_tests.py` | 3.2: route-surface and auth-boundary regression tests (flask, fastapi, or http for any stack) |
+| `repro.py` | 3.2: record how each report was made; re-run and compare |
+| `fm.py` | 3.3: the step commands; 3.5: `ask`, `show`, `compare`, `change`, `resume`, `capability` |
+| `router.py` | 3.5: read a plain-language request as a capability, workflow, change, status or help, with its scope |
+| `capabilities.py` | 3.5: the thirteen capability contracts, the artifact registry and the dependency planner |
+| `analysis.py` | 3.5: comparison, conflict view and preview, unit scope, change impact (read-only on the workflow) |
 
 The scripts check structure, references, evidence and rules. Whether a
 feature was understood correctly, and whether the code is good, is Claude's
@@ -290,6 +427,18 @@ cd examples/team-hub/app && python3 -m teamhub serve
 
 [`benchmarks/`](benchmarks) has:
 
+- **Engine benchmark (3.0)** ([`engine/run_engine_bench.py`](benchmarks/engine/run_engine_bench.py)):
+  19 deterministic scenarios (compatible, partial and incompatible merges,
+  version conflicts, missing and circular dependencies, contract, schema and
+  auth conflicts, security-sensitive code, three-source and cross-language
+  merges, wrong documentation, missing files, ambiguous requirements, a
+  hostile repository, a failed build, failed tests, rollback), with negative
+  controls; and [`engine/realworld.py`](benchmarks/engine/realworld.py), which
+  checks routes, auth, tables and columns against ten public repositories.
+- **Generated-test validation (3.2)** ([`engine/gen_tests_validation.py`](benchmarks/engine/gen_tests_validation.py)):
+  mutation check of `gen_tests.py` on three real apps; **reproducibility (3.2)**: `RESULTS-repro.json`;
+  **end-to-end run (3.2)**: [`e2e/`](benchmarks/e2e); **on Node/Express (3.3)**: [`e2e-express/`](benchmarks/e2e-express);
+  **using only the commands (3.3)**: [`e2e-commands/`](benchmarks/e2e-commands).
 - **Probes** ([`probes/run_probes.py`](benchmarks/probes/run_probes.py)): 35
   deterministic attacks (approvals, timeouts, false-green reports, forged
   evidence, scanner evasion, version ranges, meaning). They run the same way
@@ -329,9 +478,15 @@ docs/                         architecture, testing report, limitations
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 tools/release_check.py --clean --tests --probes
+python3 tools/release_check.py --clean --tests --probes --lint --bench
 python3 tools/release_check.py --clean --package dist/
+python3 benchmarks/engine/realworld.py --repos <folder with the five clones>   # optional, needs the clones
 ```
+
+3.0: what changed and why, test and benchmark results, the security
+findings, performance and the rating are in
+[`docs/ENGINEERING-REPORT-3.0.md`](docs/ENGINEERING-REPORT-3.0.md); the audit
+of 2.2 that started it is in [`docs/AUDIT-3.0.md`](docs/AUDIT-3.0.md).
 
 The current numbers are in [`docs/TESTING-REPORT.md`](docs/TESTING-REPORT.md). What changed in 2.2 and
 why, the security findings and the remaining work are in
@@ -339,6 +494,14 @@ why, the security findings and the remaining work are in
 failure scenarios is in [`docs/WORKFLOW-REVIEW.md`](docs/WORKFLOW-REVIEW.md).
 
 ## Upgrading
+
+**From 3.4:** nothing to do. Workspaces stay format 6; 3.5 adds optional keys only when you use a new feature.
+See [docs/MIGRATION-3.5.md](docs/MIGRATION-3.5.md).
+
+**From 3.2:** run `python3 feature-mixer/scripts/fm.py --mixer mixer/ migrate`. It keeps every id, approval and
+result and moves the workspace to format 6. If the app was already being built, the plan step is marked "not
+applicable (built before 3.3)" and your change plans keep working; otherwise the next step is
+`/feature-mixer implementation-plan`. Without migrating, a format 5 workspace validates as before.
 
 **From 2.1:** your workspace (`"format": 3`) keeps validating. To run tests
 again, record a scoped approval with `approvals.py grant` (2.1's unscoped

@@ -428,7 +428,7 @@ class Scanner:
         literals = list(QUOTED.finditer(text))
         flagged_random = set()
         group = []
-        for i, q in enumerate(literals):
+        for _i, q in enumerate(literals):
             n = line_of(q.start())
             if n not in secret_lines and n not in weak_lines and n not in flagged_random and looks_random(q.group(2)):
                 flagged_random.add(n)
@@ -441,7 +441,7 @@ class Scanner:
                 group = [q]
         self._joined(rel, group, line_of, secret_lines)
         # base64 that decodes to text: secrets or instructions inside
-        for tok, decoded, pos in _decoded_tokens(text):
+        for _tok, decoded, pos in _decoded_tokens(text):
             n = line_of(pos)
             for kind_name, value, placeholder in find_secrets(decoded):
                 self._secret(rel, f"{kind_name} (base64-encoded)", value, n, placeholder)

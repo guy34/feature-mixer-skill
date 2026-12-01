@@ -1,0 +1,1924 @@
+{
+ "tool": "evidence_registry.py",
+ "checked_at": "2026-11-10T19:26:45+00:00",
+ "summary": {
+  "VERIFIED": 59,
+  "PARTIALLY_VERIFIED": 12,
+  "INFERRED": 0,
+  "UNVERIFIED": 0,
+  "CONFLICTING": 0,
+  "OUTDATED": 0
+ },
+ "claims": [
+  {
+   "id": "C0001",
+   "statement": "A has the feature 'Register an account'",
+   "type": "existence",
+   "subject": "A-F01",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/schema.sql:7",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/auth.py:46",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0002",
+   "statement": "A has the feature 'Log in and log out'",
+   "type": "existence",
+   "subject": "A-F02",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 3,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/auth.py:84",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/auth.py:19",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/auth.py:112",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0003",
+   "statement": "A has the feature 'Read all posts'",
+   "type": "existence",
+   "subject": "A-F03",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/blog.py:16",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0004",
+   "statement": "A has the feature 'Write a post'",
+   "type": "existence",
+   "subject": "A-F04",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/blog.py:60",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0005",
+   "statement": "A has the feature 'Edit own post'",
+   "type": "existence",
+   "subject": "A-F05",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/blog.py:28",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/blog.py:86",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0006",
+   "statement": "A has the feature 'Delete own post'",
+   "type": "existence",
+   "subject": "A-F06",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/blog.py:28",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/flaskr/flaskr/blog.py:113",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0007",
+   "statement": "A serves GET / (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/__init__.py:46",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0008",
+   "statement": "A serves GET /auth/login (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /auth/login",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/auth.py:84-109 login",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0009",
+   "statement": "A serves POST /auth/login (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:POST /auth/login",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/auth.py:84-109 login",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0010",
+   "statement": "A serves GET /auth/logout (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /auth/logout",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/auth.py:112-116 logout",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0011",
+   "statement": "A serves GET /auth/register (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /auth/register",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/auth.py:46-81 register",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0012",
+   "statement": "A serves POST /auth/register (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:POST /auth/register",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/auth.py:46-81 register",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0013",
+   "statement": "A serves GET /create (auth: required)",
+   "type": "existence",
+   "subject": "A:GET /create",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/blog.py:60-83 create",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0014",
+   "statement": "A serves POST /create (auth: required)",
+   "type": "existence",
+   "subject": "A:POST /create",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/blog.py:60-83 create",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0015",
+   "statement": "A serves GET /hello (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /hello",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/__init__.py:26-28 hello",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0016",
+   "statement": "A serves POST /<int:id>/delete (auth: required)",
+   "type": "existence",
+   "subject": "A:POST /<int:id>/delete",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/blog.py:113-125 delete",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0017",
+   "statement": "A serves GET /<int:id>/update (auth: required)",
+   "type": "existence",
+   "subject": "A:GET /<int:id>/update",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/blog.py:86-110 update",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0018",
+   "statement": "A serves POST /<int:id>/update (auth: required)",
+   "type": "existence",
+   "subject": "A:POST /<int:id>/update",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/blog.py:86-110 update",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0019",
+   "statement": "A stores user (3 fields)",
+   "type": "structure",
+   "subject": "A:entity:user",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/schema.sql:7-11 user",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0020",
+   "statement": "A stores post (5 fields)",
+   "type": "structure",
+   "subject": "A:entity:post",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/flaskr/flaskr/schema.sql:13-20 post",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0021",
+   "statement": "B has the feature 'Follow a user'",
+   "type": "existence",
+   "subject": "B-F01",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 3,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/models.py:88",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/models.py:142",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/main/routes.py:114",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0022",
+   "statement": "B has the feature 'Unfollow a user'",
+   "type": "existence",
+   "subject": "B-F02",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 3,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/models.py:88",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/models.py:142",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/main/routes.py:135",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0023",
+   "statement": "B has the feature 'Feed of followed posts'",
+   "type": "existence",
+   "subject": "B-F03",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/models.py:163",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/main/routes.py:25",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0024",
+   "statement": "B has the feature 'Follower and following counts'",
+   "type": "existence",
+   "subject": "B-F04",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/main/routes.py:71",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/models.py:155",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0025",
+   "statement": "B has the feature 'Explore all posts'",
+   "type": "existence",
+   "subject": "B-F05",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/microblog/app/main/routes.py:54",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0026",
+   "statement": "B serves GET / (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:25-51 index",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0027",
+   "statement": "B serves POST / (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:25-51 index",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0028",
+   "statement": "B serves DELETE /api/tokens (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/tokens",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/api/tokens.py:14-19 revoke_token",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0029",
+   "statement": "B serves POST /api/tokens (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/tokens",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/api/tokens.py:6-11 get_token",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0030",
+   "statement": "B serves GET /api/users (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/users",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/api/users.py:16-22 get_users",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0031",
+   "statement": "B serves POST /api/users (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:POST /api/users",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/api/users.py:45-61 create_user",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0032",
+   "statement": "B serves GET /api/users/<int:id> (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/users/<int:id>",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/api/users.py:10-13 get_user",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0033",
+   "statement": "B serves PUT /api/users/<int:id> (auth: required)",
+   "type": "existence",
+   "subject": "B:PUT /api/users/<int:id>",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/api/users.py:64-81 update_user",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0034",
+   "statement": "B serves GET /api/users/<int:id>/followers (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/users/<int:id>/followers",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/api/users.py:25-32 get_followers",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0035",
+   "statement": "B serves GET /api/users/<int:id>/following (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/users/<int:id>/following",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/api/users.py:35-42 get_following",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0036",
+   "statement": "B serves GET /auth/login (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:GET /auth/login",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/auth/routes.py:14-30 login",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0037",
+   "statement": "B serves POST /auth/login (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:POST /auth/login",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/auth/routes.py:14-30 login",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0038",
+   "statement": "B serves GET /auth/logout (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:GET /auth/logout",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/auth/routes.py:33-36 logout",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0039",
+   "statement": "B serves GET /auth/register (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:GET /auth/register",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/auth/routes.py:39-52 register",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0040",
+   "statement": "B serves POST /auth/register (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:POST /auth/register",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/auth/routes.py:39-52 register",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0041",
+   "statement": "B serves GET /auth/reset_password/<token> (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:GET /auth/reset_password/<token>",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/auth/routes.py:72-85 reset_password",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0042",
+   "statement": "B serves POST /auth/reset_password/<token> (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:POST /auth/reset_password/<token>",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/auth/routes.py:72-85 reset_password",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0043",
+   "statement": "B serves GET /auth/reset_password_request (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:GET /auth/reset_password_request",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/auth/routes.py:55-69 reset_password_request",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0044",
+   "statement": "B serves POST /auth/reset_password_request (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:POST /auth/reset_password_request",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/auth/routes.py:55-69 reset_password_request",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0045",
+   "statement": "B serves GET /edit_profile (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /edit_profile",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:97-111 edit_profile",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0046",
+   "statement": "B serves POST /edit_profile (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /edit_profile",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:97-111 edit_profile",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0047",
+   "statement": "B serves GET /explore (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /explore",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:54-68 explore",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0048",
+   "statement": "B serves GET /export_posts (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /export_posts",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:219-227 export_posts",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0049",
+   "statement": "B serves POST /follow/<username> (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /follow/<username>",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:114-132 follow",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0050",
+   "statement": "B serves GET /index (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /index",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:26-51 index",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0051",
+   "statement": "B serves POST /index (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /index",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:26-51 index",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0052",
+   "statement": "B serves GET /messages (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /messages",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:199-216 messages",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0053",
+   "statement": "B serves GET /notifications (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /notifications",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:230-241 notifications",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0054",
+   "statement": "B serves GET /search (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /search",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:165-178 search",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0055",
+   "statement": "B serves GET /send_message/<recipient> (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /send_message/<recipient>",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:181-196 send_message",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0056",
+   "statement": "B serves POST /send_message/<recipient> (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /send_message/<recipient>",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:181-196 send_message",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0057",
+   "statement": "B serves POST /translate (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /translate",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:156-162 translate_text",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0058",
+   "statement": "B serves POST /unfollow/<username> (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /unfollow/<username>",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:135-153 unfollow",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0059",
+   "statement": "B serves GET /user/<username> (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /user/<username>",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:71-86 user",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0060",
+   "statement": "B serves GET /user/<username>/popup (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /user/<username>/popup",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/main/routes.py:89-94 user_popup",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0061",
+   "statement": "B stores followers (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:followers",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/models.py:88-95 followers",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0062",
+   "statement": "B stores user (9 fields)",
+   "type": "structure",
+   "subject": "B:entity:user",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/models.py:98-279 user",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0063",
+   "statement": "U01 'Accounts' works in the built app",
+   "type": "behaviour",
+   "subject": "U01",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 5,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.AccountsTest.test_register_then_login_and_logout",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.AccountsTest.test_register_rules",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.AccountsTest.test_wrong_credentials",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.AccountsTest.test_protected_pages_redirect_to_login",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.AccountsTest.test_no_secret_key_refuses_to_start",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  },
+  {
+   "id": "C0064",
+   "statement": "U02 'Read all posts' works in the built app",
+   "type": "behaviour",
+   "subject": "U02",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.PostsTest.test_everyone_reads_all_posts_newest_first",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  },
+  {
+   "id": "C0065",
+   "statement": "U03 'Write, edit and delete own posts' works in the built app",
+   "type": "behaviour",
+   "subject": "U03",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 4,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.PostsTest.test_write_requires_a_title",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.PostsTest.test_author_edits_and_deletes",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.PostsTest.test_only_the_author_may_change_a_post",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_accounts_posts.PostsTest.test_missing_post_is_404",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  },
+  {
+   "id": "C0066",
+   "statement": "U04 'Follow and unfollow' works in the built app",
+   "type": "behaviour",
+   "subject": "U04",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 7,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.FollowTest.test_follow_and_unfollow_need_a_login",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.FollowTest.test_follow_is_recorded_once",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.FollowTest.test_cannot_follow_yourself_or_nobody",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.FollowTest.test_unfollow",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.FollowTest.test_database_refuses_self_follow_and_cascades_deletes",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.FollowTest.test_index_offers_follow_and_unfollow",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.MigrationTest.test_v1_database_gains_follows_and_loses_nothing",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  },
+  {
+   "id": "C0067",
+   "statement": "U05 'Feed of followed posts' works in the built app",
+   "type": "behaviour",
+   "subject": "U05",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 3,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.FeedTest.test_feed_shows_followed_and_own_posts_newest_first",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.FeedTest.test_unfollowed_posts_leave_the_feed",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261110T192613586298Z-ad0b85 test tests.test_social.FeedTest.test_public_list_still_shows_everything",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  },
+  {
+   "id": "C0068",
+   "statement": "B stores post (5 fields)",
+   "type": "structure",
+   "subject": "B:entity:post",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/models.py:287-300 Post",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0069",
+   "statement": "B stores message (5 fields)",
+   "type": "structure",
+   "subject": "B:entity:message",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/models.py:303-321 Message",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0070",
+   "statement": "B stores notification (5 fields)",
+   "type": "structure",
+   "subject": "B:entity:notification",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/models.py:324-335 Notification",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0071",
+   "statement": "B stores task (5 fields)",
+   "type": "structure",
+   "subject": "B:entity:task",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/microblog/app/models.py:338-356 Task",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  }
+ ]
+}

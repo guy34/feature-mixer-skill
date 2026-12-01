@@ -1,0 +1,177 @@
+{
+ "id": "P02",
+ "title": "V2: articles and comments (rebuilt from RealWorld)",
+ "target": "app",
+ "status": "applied",
+ "created_at": "2026-11-11T19:14:40+00:00",
+ "changes": [
+  {
+   "path": "src/app.js",
+   "action": "modify",
+   "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+   "features": [
+    "U02",
+    "U03",
+    "U04"
+   ],
+   "regression_risks": [
+    "registers two routers in src/app.js"
+   ]
+  },
+  {
+   "path": "src/articles.js",
+   "action": "add",
+   "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+   "features": [
+    "U02",
+    "U03",
+    "U04"
+   ],
+   "regression_risks": [
+    "registers two routers in src/app.js"
+   ]
+  },
+  {
+   "path": "src/comments.js",
+   "action": "add",
+   "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+   "features": [
+    "U02",
+    "U03",
+    "U04"
+   ],
+   "regression_risks": [
+    "registers two routers in src/app.js"
+   ]
+  },
+  {
+   "path": "test/articles.test.js",
+   "action": "add",
+   "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+   "features": [
+    "U02",
+    "U03",
+    "U04"
+   ],
+   "regression_risks": [
+    "registers two routers in src/app.js"
+   ]
+  },
+  {
+   "path": "test/comments.test.js",
+   "action": "add",
+   "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+   "features": [
+    "U02",
+    "U03",
+    "U04"
+   ],
+   "regression_risks": [
+    "registers two routers in src/app.js"
+   ]
+  },
+  {
+   "path": "test/journey.test.js",
+   "action": "add",
+   "reason": "V2: articles and comments routers, app wiring, tests (D05)",
+   "features": [
+    "U02",
+    "U03",
+    "U04"
+   ],
+   "regression_risks": [
+    "registers two routers in src/app.js"
+   ]
+  }
+ ],
+ "base": {
+  "src/app.js": "c32e60b4a2ea915b8306e72db59844207aed232d8262dfd77b138010d41cef43",
+  "src/articles.js": null,
+  "src/comments.js": null,
+  "test/articles.test.js": null,
+  "test/comments.test.js": null,
+  "test/journey.test.js": null
+ },
+ "proposed": {
+  "src/app.js": "244d7fadd6455fc3233f83eea189f8439430cc23e3782695d7a4a593642833ba",
+  "src/articles.js": "e8f161d1a2d0b05c87a8072ebdd1fb61891f73c8aa559bcd58bec2a0f2b01e18",
+  "src/comments.js": "4729330ae9a171f514643a6bb9ffe3fa7b151700ffc09e92dc84a15c4000ebc0",
+  "test/articles.test.js": "34c0637293ad9109b800a671690f5a04bee06032efe4d005acc40ea00dab025a",
+  "test/comments.test.js": "3b490be3732225019a076e181a803c1a9df00b7094800e3dd68cfc1c50d66bd5",
+  "test/journey.test.js": "20ac4cbddfcb2835d0ef9412b497d2ab26668d532b0c24d661da57f580ab3453"
+ },
+ "impact": [
+  {
+   "path": "src/app.js",
+   "action": "modify",
+   "imported_by": [
+    "src/server.js",
+    "test/helpers.js",
+    "test/sessions.test.js"
+   ],
+   "tests": [
+    "test/helpers.js",
+    "test/sessions.test.js"
+   ]
+  },
+  {
+   "path": "src/articles.js",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "src/comments.js",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "test/articles.test.js",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "test/comments.test.js",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "test/journey.test.js",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  }
+ ],
+ "patch_sha256": "0dadbb5817ef93fab25a3bff1d6a76b9af9e829cc540ffed26886860d0bed3ae",
+ "built_at": "2026-11-11T19:14:40+00:00",
+ "validation": {
+  "at": "2026-11-11T19:14:41+00:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "src/app.js: feature U02 has no tests in merge-plan.json",
+   "src/app.js: feature U03 has no tests in merge-plan.json",
+   "src/app.js: feature U04 has no tests in merge-plan.json",
+   "src/articles.js: feature U02 has no tests in merge-plan.json",
+   "src/articles.js: feature U03 has no tests in merge-plan.json",
+   "src/articles.js: feature U04 has no tests in merge-plan.json",
+   "src/comments.js: feature U02 has no tests in merge-plan.json",
+   "src/comments.js: feature U03 has no tests in merge-plan.json",
+   "src/comments.js: feature U04 has no tests in merge-plan.json",
+   "test/articles.test.js: feature U02 has no tests in merge-plan.json",
+   "test/articles.test.js: feature U03 has no tests in merge-plan.json",
+   "test/articles.test.js: feature U04 has no tests in merge-plan.json",
+   "test/comments.test.js: feature U02 has no tests in merge-plan.json",
+   "test/comments.test.js: feature U03 has no tests in merge-plan.json",
+   "test/comments.test.js: feature U04 has no tests in merge-plan.json",
+   "test/journey.test.js: feature U02 has no tests in merge-plan.json",
+   "test/journey.test.js: feature U03 has no tests in merge-plan.json",
+   "test/journey.test.js: feature U04 has no tests in merge-plan.json"
+  ],
+  "patch_sha256": "0dadbb5817ef93fab25a3bff1d6a76b9af9e829cc540ffed26886860d0bed3ae"
+ },
+ "applied_sha256": "a0ef8b002ca631687d49ca05bab388849a17879003e6fce85de4ce7aaaea3353"
+}

@@ -1,0 +1,203 @@
+{
+ "tool": "dep_graph.py",
+ "version": "3.2.0",
+ "apps": [
+  "A",
+  "B"
+ ],
+ "summary": {
+  "A": {
+   "direct": 1,
+   "indirect": 0,
+   "optional": 0,
+   "missing": 0,
+   "transitive_only": 0,
+   "unlocked": 0,
+   "module_cycles": 0,
+   "file_cycles": 0,
+   "lockfiles": {}
+  },
+  "B": {
+   "direct": 1,
+   "indirect": 0,
+   "optional": 0,
+   "missing": 0,
+   "transitive_only": 0,
+   "unlocked": 0,
+   "module_cycles": 0,
+   "file_cycles": 0,
+   "lockfiles": {}
+  }
+ },
+ "per_app": {
+  "A": {
+   "direct": {
+    "click": {
+     "name": "click",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      ">=8.1"
+     ],
+     "files": [
+      "pyproject.toml"
+     ]
+    }
+   },
+   "indirect": {},
+   "optional": [],
+   "missing": [],
+   "transitive_only": [],
+   "unlocked": [],
+   "imports_satisfied": 1,
+   "module_cycles": [],
+   "file_cycles": [],
+   "package_cycles": [],
+   "lockfiles": {},
+   "import_coverage": {
+    "python": {
+     "files": 4,
+     "method": "parsed (ast)"
+    }
+   },
+   "index_complete": true
+  },
+  "B": {
+   "direct": {
+    "click": {
+     "name": "click",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      ">=8.1"
+     ],
+     "files": [
+      "pyproject.toml"
+     ]
+    }
+   },
+   "indirect": {},
+   "optional": [],
+   "missing": [],
+   "transitive_only": [],
+   "unlocked": [],
+   "imports_satisfied": 1,
+   "module_cycles": [],
+   "file_cycles": [],
+   "package_cycles": [],
+   "lockfiles": {},
+   "import_coverage": {
+    "python": {
+     "files": 4,
+     "method": "parsed (ast)"
+    }
+   },
+   "index_complete": true
+  }
+ },
+ "shared": [
+  {
+   "package": "click",
+   "ecosystem": "python",
+   "apps": {
+    "A": {
+     "how": "direct",
+     "specs": [
+      ">=8.1"
+     ],
+     "kinds": [
+      "dependency"
+     ]
+    },
+    "B": {
+     "how": "direct",
+     "specs": [
+      ">=8.1"
+     ],
+     "kinds": [
+      "dependency"
+     ]
+    }
+   }
+  }
+ ],
+ "runtimes": {
+  "A": {
+   "python": [
+    ">=3.8"
+   ]
+  },
+  "B": {
+   "python": [
+    ">=3.8"
+   ]
+  }
+ },
+ "external_services": {},
+ "conflicts": [],
+ "graph": {
+  "nodes": [
+   {
+    "id": "app:A",
+    "kind": "app",
+    "label": "A"
+   },
+   {
+    "id": "app:B",
+    "kind": "app",
+    "label": "B"
+   },
+   {
+    "id": "pkg:python:click",
+    "kind": "package",
+    "label": "click",
+    "ecosystem": "python"
+   },
+   {
+    "id": "runtime:python",
+    "kind": "runtime",
+    "label": "python"
+   }
+  ],
+  "edges": [
+   {
+    "from": "app:A",
+    "to": "pkg:python:click",
+    "kind": "direct",
+    "spec": ">=8.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:A",
+    "to": "runtime:python",
+    "kind": "runtime",
+    "spec": ">=3.8",
+    "file": "pyproject.toml"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:click",
+    "kind": "direct",
+    "spec": ">=8.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "runtime:python",
+    "kind": "runtime",
+    "spec": ">=3.8",
+    "file": "pyproject.toml"
+   }
+  ]
+ },
+ "limits": [
+  "imports are static (index_repo.py): plugins, config-loaded and computed imports are not seen",
+  "Java and Rust imports are not mapped to artifacts, so nothing is called missing for them",
+  "pnpm-lock.yaml is read for names and versions only (no edges)",
+  "a lockfile records what was resolved once; it is not re-resolved here (no network)"
+ ]
+}

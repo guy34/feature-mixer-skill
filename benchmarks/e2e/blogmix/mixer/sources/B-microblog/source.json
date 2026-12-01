@@ -1,0 +1,330 @@
+{
+ "app": {
+  "id": "B",
+  "name": "Microblog"
+ },
+ "coverage": "partial",
+ "size": "L",
+ "sources_used": [
+  {
+   "ref": "B-R01",
+   "kind": "local-directory",
+   "location": "sources/microblog",
+   "accessed": "2026-11-10",
+   "notes": "miguelgrinberg/microblog at a975ef6, MIT (LICENSE); slice: following and the followed feed"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "B-E01",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/models.py:88",
+   "summary": "followers association table: (follower_id, followed_id), both -> user.id, composite primary key"
+  },
+  {
+   "id": "B-E02",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/models.py:98",
+   "summary": "User model: id, username, email, password_hash, about_me, last_seen, message and token fields"
+  },
+  {
+   "id": "B-E03",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/models.py:142",
+   "summary": "follow() adds only when not already following; unfollow() removes only when following"
+  },
+  {
+   "id": "B-E04",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/models.py:163",
+   "summary": "following_posts(): posts by followed users and by the user themself, newest first"
+  },
+  {
+   "id": "B-E05",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/main/routes.py:114",
+   "summary": "POST /follow/<username>: login required; unknown user -> flash + redirect to index; following yourself refused"
+  },
+  {
+   "id": "B-E06",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/main/routes.py:135",
+   "summary": "POST /unfollow/<username>: same checks as follow"
+  },
+  {
+   "id": "B-E07",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/main/routes.py:25",
+   "summary": "GET/POST / and /index: login required; shows following_posts(); POST writes a post"
+  },
+  {
+   "id": "B-E08",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/main/routes.py:71",
+   "summary": "GET /user/<username>: profile with the user's posts and follow / unfollow form"
+  },
+  {
+   "id": "B-E09",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/models.py:155",
+   "summary": "followers_count() and following_count()"
+  },
+  {
+   "id": "B-E10",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/microblog/app/main/routes.py:54",
+   "summary": "GET /explore: every post, login required"
+  },
+  {
+   "id": "B-E11",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "mixer/sources/B-microblog/security-audit.json",
+   "summary": "security_audit.py confirmed: SECRET_KEY falls back to a literal at config.py:9; potential: shell command with a CLI argument at app/cli.py:20"
+  },
+  {
+   "id": "B-E12",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "mixer/sources/B-microblog/intel.json",
+   "summary": "out of the slice (seen, not studied): private messages, notifications, full-text search (Elasticsearch), translation, REST API with tokens, password reset by email, background export (RQ)"
+  }
+ ],
+ "stack": {
+  "backend": [
+   "Python 3",
+   "Flask 3",
+   "Flask-SQLAlchemy 3",
+   "Flask-Login",
+   "Flask-WTF"
+  ],
+  "database": [
+   "SQLAlchemy (SQLite or PostgreSQL)"
+  ],
+  "basis": "observed"
+ },
+ "architecture": {
+  "backend": "Flask app factory, blueprints (main, auth, api, errors), SQLAlchemy models, Jinja templates",
+  "evidence": [
+   "B-E02",
+   "B-E07"
+  ],
+  "basis": "observed"
+ },
+ "features": [
+  {
+   "id": "B-F01",
+   "name": "Follow a user",
+   "description": "Follow another member to see their posts in your feed.",
+   "evidence": [
+    "B-E01",
+    "B-E03",
+    "B-E05"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "POST /follow/<username> from the profile page; flash 'You are following X!'.",
+   "business_logic": "Cannot follow yourself; following twice has no effect; unknown username refused.",
+   "data": [
+    "followers(follower_id, followed_id)"
+   ]
+  },
+  {
+   "id": "B-F02",
+   "name": "Unfollow a user",
+   "description": "Stop following a member.",
+   "evidence": [
+    "B-E01",
+    "B-E03",
+    "B-E06"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "POST /unfollow/<username>.",
+   "business_logic": "Unfollowing someone you do not follow has no effect.",
+   "data": [
+    "followers"
+   ],
+   "depends_on": [
+    "B-F01"
+   ]
+  },
+  {
+   "id": "B-F03",
+   "name": "Feed of followed posts",
+   "description": "The home page shows posts by people you follow and your own.",
+   "evidence": [
+    "B-E04",
+    "B-E07"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET / when signed in.",
+   "business_logic": "Own posts included; newest first; paginated.",
+   "data": [
+    "post join followers"
+   ],
+   "depends_on": [
+    "B-F01"
+   ]
+  },
+  {
+   "id": "B-F04",
+   "name": "Follower and following counts",
+   "description": "Profiles show how many follow the user and how many they follow.",
+   "evidence": [
+    "B-E08",
+    "B-E09"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET /user/<username>.",
+   "business_logic": "Counts from the followers table.",
+   "data": [
+    "followers"
+   ],
+   "depends_on": [
+    "B-F01"
+   ]
+  },
+  {
+   "id": "B-F05",
+   "name": "Explore all posts",
+   "description": "Signed-in users can browse every post.",
+   "evidence": [
+    "B-E10"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET /explore; login required (A shows all posts without login).",
+   "business_logic": "Newest first; paginated.",
+   "data": [
+    "post"
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "name": "followers",
+   "fields": [
+    {
+     "name": "follower_id",
+     "type": "integer",
+     "nullable": false
+    },
+    {
+     "name": "followed_id",
+     "type": "integer",
+     "nullable": false
+    }
+   ],
+   "evidence": [
+    "B-E01"
+   ],
+   "basis": "observed"
+  },
+  {
+   "name": "user",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false
+    },
+    {
+     "name": "username",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "email",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "password_hash",
+     "type": "text",
+     "nullable": true
+    },
+    {
+     "name": "about_me",
+     "type": "text",
+     "nullable": true
+    },
+    {
+     "name": "last_seen",
+     "type": "timestamp",
+     "nullable": true
+    }
+   ],
+   "evidence": [
+    "B-E02"
+   ],
+   "basis": "observed",
+   "primary_key": {
+    "name": "id",
+    "type": "integer"
+   }
+  }
+ ],
+ "auth": {
+  "mechanism": "Flask-Login session cookie (web); bearer tokens for the API (out of slice)",
+  "evidence": [
+   "B-E07"
+  ],
+  "basis": "observed"
+ },
+ "unknowns": [
+  "Features outside the slice were listed from intel.json, not studied (B-E12)"
+ ],
+ "coverage_detail": {
+  "index": "index.json",
+  "modules_analysed": [
+   "(root)",
+   "app",
+   "app/main",
+   "app/auth"
+  ],
+  "files_read": 6,
+  "modules_skipped": [
+   {
+    "module": "app/api",
+    "reason": "REST API with tokens: outside the slice"
+   },
+   {
+    "module": "app/errors",
+    "reason": "error pages: not part of the slice"
+   },
+   {
+    "module": "app/static",
+    "reason": "static assets: rebuilt, not reused"
+   },
+   {
+    "module": "app/templates",
+    "reason": "templates: the unified app renders its own"
+   },
+   {
+    "module": "app/translations",
+    "reason": "translations: outside the slice"
+   },
+   {
+    "module": "deployment",
+    "reason": "deployment files: no deployment in this run"
+   },
+   {
+    "module": "migrations",
+    "reason": "Alembic history: the unified app has its own schema"
+   }
+  ]
+ }
+}

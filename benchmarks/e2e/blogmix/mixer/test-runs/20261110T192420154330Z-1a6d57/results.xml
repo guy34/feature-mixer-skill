@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="unittest" tests="46" failures="0" skipped="0">
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_no_secret_key_refuses_to_start" time="0.022">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_protected_pages_redirect_to_login" time="0.014">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_register_rules" time="0.171">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_register_then_login_and_logout" time="0.134">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_wrong_credentials" time="0.145">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_author_edits_and_deletes" time="0.219">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_everyone_reads_all_posts_newest_first" time="0.228">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_missing_post_is_404" time="0.303">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_only_the_author_may_change_a_post" time="0.339">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_write_requires_a_title" time="0.223">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_GET_auth_login" time="0.004">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_GET_auth_logout" time="0.001">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_GET_auth_register" time="0.001">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_GET_create" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_GET_feed" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_GET_root" time="0.005">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_GET_update" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_POST_create" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_POST_delete" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_POST_follow" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_POST_unfollow" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_auth_POST_update" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_GET_auth_login" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_GET_auth_logout" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_GET_auth_register" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_GET_create" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_GET_feed" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_GET_root" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_GET_update" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_POST_auth_login" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_POST_auth_register" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_POST_create" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_POST_delete" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_POST_follow" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_POST_unfollow" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_fm_routes.RouteSurface" name="test_surface_POST_update" time="0.000">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.FeedTest" name="test_feed_shows_followed_and_own_posts_newest_first" time="0.590">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.FeedTest" name="test_public_list_still_shows_everything" time="0.474">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.FeedTest" name="test_unfollowed_posts_leave_the_feed" time="0.507">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.FollowTest" name="test_cannot_follow_yourself_or_nobody" time="0.287">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.FollowTest" name="test_database_refuses_self_follow_and_cascades_deletes" time="0.293">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.FollowTest" name="test_follow_and_unfollow_need_a_login" time="0.262">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.FollowTest" name="test_follow_is_recorded_once" time="0.259">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.FollowTest" name="test_index_offers_follow_and_unfollow" time="0.375">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.FollowTest" name="test_unfollow" time="0.252">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_social.MigrationTest" name="test_v1_database_gains_follows_and_loses_nothing" time="0.005">
+    <properties>
+    </properties>
+  </testcase>
+</testsuite>

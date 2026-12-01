@@ -1,0 +1,211 @@
+{
+ "id": "P03",
+ "title": "V2: follows and the feed (rebuilt from Microblog)",
+ "target": "app",
+ "status": "applied",
+ "created_at": "2026-11-10T19:22:50+00:00",
+ "changes": [
+  {
+   "path": "blogmix/__init__.py",
+   "action": "modify",
+   "reason": "V2: follows and the feed (D02, D03, D05)",
+   "features": [
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "registers the social blueprint; follow buttons on the index; follows table in the schema"
+   ]
+  },
+  {
+   "path": "blogmix/migrations/0001_follows.down.sql",
+   "action": "add",
+   "reason": "V2: follows and the feed (D02, D03, D05)",
+   "features": [
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "registers the social blueprint; follow buttons on the index; follows table in the schema"
+   ]
+  },
+  {
+   "path": "blogmix/migrations/0001_follows.up.sql",
+   "action": "add",
+   "reason": "V2: follows and the feed (D02, D03, D05)",
+   "features": [
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "registers the social blueprint; follow buttons on the index; follows table in the schema"
+   ]
+  },
+  {
+   "path": "blogmix/schema.sql",
+   "action": "modify",
+   "reason": "V2: follows and the feed (D02, D03, D05)",
+   "features": [
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "registers the social blueprint; follow buttons on the index; follows table in the schema"
+   ]
+  },
+  {
+   "path": "blogmix/social.py",
+   "action": "add",
+   "reason": "V2: follows and the feed (D02, D03, D05)",
+   "features": [
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "registers the social blueprint; follow buttons on the index; follows table in the schema"
+   ]
+  },
+  {
+   "path": "blogmix/templates/base.html",
+   "action": "modify",
+   "reason": "V2: follows and the feed (D02, D03, D05)",
+   "features": [
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "registers the social blueprint; follow buttons on the index; follows table in the schema"
+   ]
+  },
+  {
+   "path": "blogmix/templates/blog/index.html",
+   "action": "modify",
+   "reason": "V2: follows and the feed (D02, D03, D05)",
+   "features": [
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "registers the social blueprint; follow buttons on the index; follows table in the schema"
+   ]
+  },
+  {
+   "path": "blogmix/templates/social/feed.html",
+   "action": "add",
+   "reason": "V2: follows and the feed (D02, D03, D05)",
+   "features": [
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "registers the social blueprint; follow buttons on the index; follows table in the schema"
+   ]
+  },
+  {
+   "path": "tests/test_social.py",
+   "action": "add",
+   "reason": "V2: follows and the feed (D02, D03, D05)",
+   "features": [
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "registers the social blueprint; follow buttons on the index; follows table in the schema"
+   ]
+  }
+ ],
+ "base": {
+  "blogmix/__init__.py": "35188475fcbbd1a34f5e78b90ad05ac12ef96524908a6ad3fdffc3eaec177876",
+  "blogmix/migrations/0001_follows.down.sql": null,
+  "blogmix/migrations/0001_follows.up.sql": null,
+  "blogmix/schema.sql": "76fa2ff4e7ffefc7bc3a2601da59d3281707aff023016e39691fc6dfe1d20c8f",
+  "blogmix/social.py": null,
+  "blogmix/templates/base.html": "bc006c280e6a2d4d2c746261fd97d79eb306c48d0aa1af06bee899f2a24306ae",
+  "blogmix/templates/blog/index.html": "67cdf10979b06f697953477d0ee8043e56a11ebe87b03b307ada12d13a240617",
+  "blogmix/templates/social/feed.html": null,
+  "tests/test_social.py": null
+ },
+ "proposed": {
+  "blogmix/__init__.py": "b422ea96c309b2cfe57ebd778461665f9f94abbb70434211bf1e93a9c5c2dd6a",
+  "blogmix/migrations/0001_follows.down.sql": "d11c447d7a4b2044882a37e7c1949ee79076540899615cd93de3de09035ddf6f",
+  "blogmix/migrations/0001_follows.up.sql": "4d996c4d3a529717651d524b230842553862db501dc8b6d4becbf31c7272acb9",
+  "blogmix/schema.sql": "bad1feb4924105a2ed8e6b0129fd994164e9794975636b523a877c9aef2903e3",
+  "blogmix/social.py": "963da40cc36e4973b3f99166d8253827616772ae4100e6a2d1e0fa038c9f5ceb",
+  "blogmix/templates/base.html": "7a7df77fcc01940172ebe5b50e74dcb68a6dc04adbb5f9159b90e0fa3b1c852e",
+  "blogmix/templates/blog/index.html": "543bc418a7dadd8b1e3cee874a549d5e0ad3515dd0ecb8d76649e4181c341a4c",
+  "blogmix/templates/social/feed.html": "d125fe65dc61a735aced8407ba329185d4e2f5dadfce313b688ac3ee492224f6",
+  "tests/test_social.py": "90c2297392e7a25d4a743ab17b5f426e88285c36e25397a0e91f809682c2d55d"
+ },
+ "impact": [
+  {
+   "path": "blogmix/__init__.py",
+   "action": "modify",
+   "imported_by": [
+    "tests/support.py",
+    "tests/test_accounts_posts.py"
+   ],
+   "tests": [
+    "tests/support.py",
+    "tests/test_accounts_posts.py"
+   ]
+  },
+  {
+   "path": "blogmix/migrations/0001_follows.down.sql",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/migrations/0001_follows.up.sql",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/schema.sql",
+   "action": "modify",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/social.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/templates/base.html",
+   "action": "modify",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/templates/blog/index.html",
+   "action": "modify",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/templates/social/feed.html",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tests/test_social.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  }
+ ],
+ "patch_sha256": "779362e3b789769e68702cb6f4e5394d3a66ca533c825c5dafb1d5f907f2208f",
+ "built_at": "2026-11-10T19:22:51+00:00",
+ "validation": {
+  "at": "2026-11-10T19:23:02+00:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "patch_sha256": "779362e3b789769e68702cb6f4e5394d3a66ca533c825c5dafb1d5f907f2208f"
+ },
+ "applied_sha256": "5534fc6cbb7a71dcef70edbb89d88fae2275bfe43e7e1e2f6fc1c0911d382887"
+}

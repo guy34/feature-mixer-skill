@@ -1,0 +1,393 @@
+{
+ "id": "P02",
+ "title": "V1: accounts and posts (adapted from Flaskr)",
+ "target": "app",
+ "status": "applied",
+ "created_at": "2026-11-10T19:21:34+00:00",
+ "changes": [
+  {
+   "path": "LICENSE-flaskr.txt",
+   "action": "add",
+   "reason": "package metadata, licence notice, shared template and stylesheet",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "NOTICE",
+   "action": "add",
+   "reason": "package metadata, licence notice, shared template and stylesheet",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/__init__.py",
+   "action": "add",
+   "reason": "app factory; SECRET_KEY from the environment with no literal fallback (D07)",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/auth.py",
+   "action": "add",
+   "reason": "accounts and login_required, adapted from Flaskr auth.py",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/blog.py",
+   "action": "add",
+   "reason": "posts: list, create, edit, delete, adapted from Flaskr blog.py",
+   "features": [
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/db.py",
+   "action": "add",
+   "reason": "SQLite access and schema; foreign keys on",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/schema.sql",
+   "action": "add",
+   "reason": "SQLite access and schema; foreign keys on",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/static/style.css",
+   "action": "add",
+   "reason": "package metadata, licence notice, shared template and stylesheet",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/templates/auth/login.html",
+   "action": "add",
+   "reason": "login and register pages from Flaskr",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/templates/auth/register.html",
+   "action": "add",
+   "reason": "login and register pages from Flaskr",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/templates/base.html",
+   "action": "add",
+   "reason": "package metadata, licence notice, shared template and stylesheet",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/templates/blog/create.html",
+   "action": "add",
+   "reason": "post pages from Flaskr",
+   "features": [
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/templates/blog/index.html",
+   "action": "add",
+   "reason": "post pages from Flaskr",
+   "features": [
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "blogmix/templates/blog/update.html",
+   "action": "add",
+   "reason": "post pages from Flaskr",
+   "features": [
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "pyproject.toml",
+   "action": "add",
+   "reason": "package metadata, licence notice, shared template and stylesheet",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "tests/__init__.py",
+   "action": "add",
+   "reason": "behaviour tests for U01-U03",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "tests/support.py",
+   "action": "add",
+   "reason": "behaviour tests for U01-U03",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "tests/test_accounts_posts.py",
+   "action": "add",
+   "reason": "behaviour tests for U01-U03",
+   "features": [
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  }
+ ],
+ "base": {
+  "LICENSE-flaskr.txt": null,
+  "NOTICE": null,
+  "blogmix/__init__.py": null,
+  "blogmix/auth.py": null,
+  "blogmix/blog.py": null,
+  "blogmix/db.py": null,
+  "blogmix/schema.sql": null,
+  "blogmix/static/style.css": null,
+  "blogmix/templates/auth/login.html": null,
+  "blogmix/templates/auth/register.html": null,
+  "blogmix/templates/base.html": null,
+  "blogmix/templates/blog/create.html": null,
+  "blogmix/templates/blog/index.html": null,
+  "blogmix/templates/blog/update.html": null,
+  "pyproject.toml": null,
+  "tests/__init__.py": null,
+  "tests/support.py": null,
+  "tests/test_accounts_posts.py": null
+ },
+ "proposed": {
+  "LICENSE-flaskr.txt": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+  "NOTICE": "8b6e1a3d41deee3dd399b2451bd054c81a2ceb3cbbed6ac601efc73e6fac6e30",
+  "blogmix/__init__.py": "35188475fcbbd1a34f5e78b90ad05ac12ef96524908a6ad3fdffc3eaec177876",
+  "blogmix/auth.py": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167",
+  "blogmix/blog.py": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7",
+  "blogmix/db.py": "c39be2b7e8c4b30aeef648c10386e6f6194d6198024c94243c20778054ea380b",
+  "blogmix/schema.sql": "76fa2ff4e7ffefc7bc3a2601da59d3281707aff023016e39691fc6dfe1d20c8f",
+  "blogmix/static/style.css": "b7724c7981be21b5a13484c8f7eb9df306f06a88406db3dc7619b80aa040e372",
+  "blogmix/templates/auth/login.html": "f0d4ee341a19c8f9d51a66c5da624e687e58de7e3fb2ca41c6f5b8d07e20a6c1",
+  "blogmix/templates/auth/register.html": "53da308c1d62f057613ec8e445eb70e89404288f503156102d1e3e39ec5b2153",
+  "blogmix/templates/base.html": "bc006c280e6a2d4d2c746261fd97d79eb306c48d0aa1af06bee899f2a24306ae",
+  "blogmix/templates/blog/create.html": "f41e3166cfd09d41a88def1896fb93631e707b0d9968b14ccb00953263e20025",
+  "blogmix/templates/blog/index.html": "67cdf10979b06f697953477d0ee8043e56a11ebe87b03b307ada12d13a240617",
+  "blogmix/templates/blog/update.html": "0e16cd0d933914628e890411dcddd7527fb96b5a7c9113390d93b3e79b44b5ad",
+  "pyproject.toml": "5bf919ccbb10a8a85001a7e5cfbd0164b4263013ad517d58e474a10f5d62f46f",
+  "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/support.py": "08a27bcc8ae121fde9ab008e357e7a4a892d57f908f1652b60a0270d91920ba9",
+  "tests/test_accounts_posts.py": "f7d0172fc37e9d7f4036c82c4bef4f04a1c630a4af2c7ec10e8408bf35faed18"
+ },
+ "impact": [
+  {
+   "path": "LICENSE-flaskr.txt",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "NOTICE",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/__init__.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/auth.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/blog.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/db.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/schema.sql",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/static/style.css",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/templates/auth/login.html",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/templates/auth/register.html",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/templates/base.html",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/templates/blog/create.html",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/templates/blog/index.html",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "blogmix/templates/blog/update.html",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "pyproject.toml",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tests/__init__.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tests/support.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tests/test_accounts_posts.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  }
+ ],
+ "patch_sha256": "a02c251331ca109c7050e8768aa96ad9a8077ac75c8068b0ec52005b84dfda23",
+ "built_at": "2026-11-10T19:21:35+00:00",
+ "validation": {
+  "at": "2026-11-10T19:21:35+00:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "patch_sha256": "a02c251331ca109c7050e8768aa96ad9a8077ac75c8068b0ec52005b84dfda23"
+ },
+ "applied_sha256": "d4fa0cecd31cb4e226b19472203ea6d2e156e3583229a55c44b1eaf021d3284c"
+}

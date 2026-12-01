@@ -1,0 +1,178 @@
+{
+ "app": {
+  "id": "A",
+  "name": "Jotter"
+ },
+ "coverage": "complete",
+ "size": "S",
+ "sources_used": [
+  {
+   "ref": "A-R01",
+   "kind": "local-directory",
+   "location": "sources/jotter",
+   "accessed": "2026-11-14",
+   "notes": "the user's own code, MIT (LICENSE)"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "A-E01",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/jotter/jotter/schema.sql:1",
+   "summary": "note table: integer id, title (required), body, created"
+  },
+  {
+   "id": "A-E02",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/jotter/jotter/notes.py:4",
+   "summary": "add_note: title trimmed and required, ValueError otherwise"
+  },
+  {
+   "id": "A-E03",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/jotter/jotter/notes.py:13",
+   "summary": "list_notes: newest first (created, then id)"
+  },
+  {
+   "id": "A-E04",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/jotter/jotter/notes.py:17",
+   "summary": "delete_note: KeyError when the note does not exist"
+  },
+  {
+   "id": "A-E05",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "sources/jotter/jotter/cli.py:7",
+   "summary": "click CLI: add, list, delete; database from --db or JOTTER_DB"
+  },
+  {
+   "id": "A-E06",
+   "source": "A-R01",
+   "basis": "observed",
+   "locator": "mixer/sources/A-jotter/security-audit.json",
+   "summary": "security_audit.py: no findings"
+  }
+ ],
+ "stack": {
+  "backend": [
+   "Python 3",
+   "click 8",
+   "sqlite3"
+  ],
+  "database": [
+   "SQLite"
+  ],
+  "basis": "observed"
+ },
+ "architecture": {
+  "backend": "a click command group over three functions in notes.py and a SQLite file",
+  "evidence": [
+   "A-E05"
+  ],
+  "basis": "observed"
+ },
+ "features": [
+  {
+   "id": "A-F001",
+   "name": "Add a note",
+   "description": "Save a note with a title and an optional body.",
+   "evidence": [
+    "A-E01",
+    "A-E02",
+    "A-E05"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "`jot add TITLE [--body B]` prints the new id.",
+   "business_logic": "Title required after trimming.",
+   "data": [
+    "note(title, body)"
+   ]
+  },
+  {
+   "id": "A-F002",
+   "name": "List notes",
+   "description": "Show every note, newest first.",
+   "evidence": [
+    "A-E03",
+    "A-E05"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "`jot list` prints id, date and title per line.",
+   "business_logic": "Newest first; ties by id.",
+   "data": [
+    "note"
+   ]
+  },
+  {
+   "id": "A-F003",
+   "name": "Delete a note",
+   "description": "Remove a note by id.",
+   "evidence": [
+    "A-E04",
+    "A-E05"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "`jot delete ID`; an unknown id is an error.",
+   "business_logic": "Missing id raises KeyError.",
+   "data": [
+    "note"
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "name": "note",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "body",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "created",
+     "type": "timestamp",
+     "nullable": false
+    }
+   ],
+   "evidence": [
+    "A-E01"
+   ],
+   "basis": "observed"
+  }
+ ],
+ "auth": {
+  "mechanism": "none: a local, single-user tool",
+  "evidence": [
+   "A-E05"
+  ],
+  "basis": "observed"
+ },
+ "unknowns": [],
+ "coverage_detail": {
+  "index": "index.json",
+  "modules_analysed": [
+   "(root)",
+   "jotter"
+  ],
+  "files_read": 6,
+  "modules_skipped": []
+ }
+}

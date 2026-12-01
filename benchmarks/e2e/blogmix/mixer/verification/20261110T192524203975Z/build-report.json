@@ -1,0 +1,75 @@
+{
+ "tool": "verify_build.py",
+ "version": "3.1.0",
+ "id": "20261110T192524203975Z",
+ "cwd": "app",
+ "overall": "passed",
+ "code_sha256": "9ed05108faaf51fd00218eea28c4dc61ef1057a708bd17591647d8c694346a05",
+ "plan_sha256": "4a80fa203526828c6b004dc70da2241965eb2084232e07e9bf0137aa5655299a",
+ "checks": {
+  "bandit": {
+   "status": "passed",
+   "category": "security",
+   "exit_code": 0,
+   "duration_seconds": 0.164,
+   "command": "bandit -q -r . -f json -x ./tests,./test,./node_modules",
+   "log": "verification/20261110T192524203975Z/bandit.log",
+   "problems": []
+  },
+  "configuration": {
+   "status": "warnings",
+   "detail": "1 env var(s) read, 0 documented",
+   "problems": [],
+   "warnings": [
+    "the code reads 1 env var(s) and there is no .env.example listing them"
+   ],
+   "category": "configuration"
+  },
+  "dependencies": {
+   "status": "passed",
+   "detail": "3 declared, 3 import(s) satisfied",
+   "problems": [],
+   "warnings": [],
+   "category": "dependencies"
+  },
+  "imports": {
+   "status": "passed",
+   "detail": "26 file(s) indexed",
+   "problems": [],
+   "category": "imports"
+  },
+  "ruff": {
+   "status": "passed",
+   "category": "static-analysis",
+   "exit_code": 0,
+   "duration_seconds": 0.007,
+   "command": "ruff check --no-cache --isolated --select E9,F63,F7,F82 --output-format concise .",
+   "log": "verification/20261110T192524203975Z/ruff.log",
+   "problems": []
+  },
+  "security": {
+   "status": "passed",
+   "detail": "0 confirmed high/critical, 0 potential (bandit merged)",
+   "problems": [],
+   "warnings": [],
+   "category": "security"
+  },
+  "syntax": {
+   "status": "passed",
+   "detail": "11 python, 0 json, 1 toml file(s) parsed",
+   "problems": [],
+   "category": "syntax"
+  },
+  "tests": {
+   "status": "passed",
+   "detail": "46 passed, 0 failed in verified run 20261110T192514501714Z-df502e",
+   "problems": [],
+   "category": "tests"
+  }
+ },
+ "not_verified": [],
+ "notes": [
+  "passing checks do not prove real-world integration reliability",
+  "in-process checks read files; external tools ran only under approval"
+ ]
+}

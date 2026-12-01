@@ -1,0 +1,10 @@
+[project]
+name = "tagnotes"
+version = "1.0.0"
+description = "Short notes with labels, in one local SQLite file"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+tagnotes = "tagnotes.cli:main"

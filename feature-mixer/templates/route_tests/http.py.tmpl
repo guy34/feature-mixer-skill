@@ -1,0 +1,45 @@
+
+import urllib.error
+import urllib.request
+
+BASE_URL = os.environ.get("BASE_URL", "")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def request(method, url):
+    req = urllib.request.Request(BASE_URL.rstrip("/") + url, method=method, data=b"" if method in (
+        "POST", "PUT", "PATCH") else None, headers={"Content-Type": "application/json"})
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        with opener.open(req, timeout=10) as resp:
+            return resp.status, resp.headers.get("Location", "")
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location", "")
+
+
+class RouteSurface(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not BASE_URL:
+            raise unittest.SkipTest("set BASE_URL to the running app, e.g. BASE_URL=http://127.0.0.1:3000")
+
+    def check_surface(self, r):
+        status, _ = request(r["method"], r["url"])
+        if status == 405:
+            self.fail(f"{r['method']} {r['path']} answered 405 (was {r['source']})")
+        if status == 404:
+            if r["has_params"]:
+                self.skipTest(f"404 on {r['url']} is ambiguous: the route may be gone, or record 1 may not exist")
+            self.fail(f"{r['method']} {r['path']} answered 404 (was {r['source']})")
+
+    def check_auth(self, r):
+        status, loc = request(r["method"], r["url"])
+        if r["auth"] == "required":
+            self.assertTrue(boundary_ok(status, loc), f"anonymous {r['method']} {r['path']} answered {status}; "
+                            f"login was required ({r['source']})")
+        else:
+            self.assertNotIn(status, (401, 403), f"anonymous GET {r['path']} now asks for a login ({r['source']})")

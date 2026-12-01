@@ -289,7 +289,9 @@ class ExecutionHooksTest(Corpus):
 
     @classmethod
     def extra(cls, root):
-        cls.marker = os.path.join(cls.tmp, "EXECUTED")
+        # inside the folder the command would run in (3.4.0): outside it the sandbox would stop the write even if
+        # the approval check failed, and this test could not tell
+        cls.marker = os.path.join(root, "EXECUTED")
         boom = f"open({cls.marker!r}, 'w').write('ran')\n"
         for rel in ("setup.py", "conftest.py"):
             write(root, rel, boom)

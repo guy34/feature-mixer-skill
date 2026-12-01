@@ -1,0 +1,1064 @@
+{
+ "tool": "compat_matrix.py",
+ "version": "3.2.0",
+ "apps": [
+  "A",
+  "B"
+ ],
+ "verdict": "INSUFFICIENT_EVIDENCE",
+ "verdict_reasons": {
+  "not_integrable": [],
+  "core_dimensions_without_evidence": [
+   "dependency"
+  ],
+  "open_by_severity": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  }
+ },
+ "blocking": [],
+ "dimensions": {
+  "api": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "routes or API spec"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "routes or API spec"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "data_structures": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "n/a",
+     "basis": "no models found"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "models/schemas"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "database": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "n/a",
+     "basis": "no database use found"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "tables/models"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "authentication": {
+   "status": "adaptable",
+   "open_conflicts": 0,
+   "resolved": 1,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "auth mechanism found"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "auth mechanism found"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "authorization": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "route-level auth facts"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "route-level auth facts"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "framework": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "frameworks found"
+    },
+    "B": {
+     "status": "n/a",
+     "basis": "its features are rebuilt, not reused (menu strategies), so its stack does not constrain the merged app"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "runtime": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "languages found"
+    },
+    "B": {
+     "status": "n/a",
+     "basis": "its features are rebuilt, not reused (menu strategies), so its stack does not constrain the merged app"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "dependency": {
+   "status": "insufficient-evidence",
+   "open_conflicts": 0,
+   "resolved": 2,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "no",
+     "basis": "dep_graph.py has no manifest for this source"
+    },
+    "B": {
+     "status": "n/a",
+     "basis": "its features are rebuilt, not reused (menu strategies), so its stack does not constrain the merged app"
+    }
+   },
+   "missing_evidence": [
+    "A"
+   ],
+   "core": true
+  },
+  "architecture": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "architecture fingerprint"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "architecture fingerprint"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "security": {
+   "status": "adaptable",
+   "open_conflicts": 0,
+   "resolved": 2,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "security_audit.py ran"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "security_audit.py ran"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "performance": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "heuristics over code facts"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "heuristics over code facts"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "deployment": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "n/a",
+     "basis": "no deployment descriptor"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "deployment descriptors"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  }
+ },
+ "risk": {
+  "score": 14.5,
+  "band": "low",
+  "components": {
+   "open_conflicts": 0,
+   "evidence_gaps": 5,
+   "security": 9.5,
+   "incompatibility": 0
+  },
+  "method": "heuristic: see compat_matrix.py docstring; not a probability"
+ },
+ "conflicts": [
+  {
+   "id": "authentication:auth-mechanism:auth",
+   "category": "authentication",
+   "kind": "auth-mechanism",
+   "subject": "auth",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "high",
+   "detail": "auth differs: A=['session-cookie']; B=['jwt', 'password-hashing']",
+   "solutions": [
+    "One identity system; link accounts only through verified email",
+    "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+    "Drop one of the features"
+   ],
+   "recommended": "One identity system; link accounts only through verified email",
+   "needs_approval": true,
+   "where": [],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "One mechanism: A's session cookie (express-session) with salted pbkdf2 hashes; B's JWT is not carried over (D01).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-12"
+   },
+   "dimension": "authentication",
+   "why": "Two sign-in systems mean two user identities and two session types; linking them carelessly allows account takeover.",
+   "required_modifications": [
+    "one identity system",
+    "account-linking only through verified email",
+    "one session mechanism"
+   ],
+   "verification": "sign-in, sign-out, session expiry and account-linking tests",
+   "integrable": true,
+   "safest_option": "adapter",
+   "options": [
+    {
+     "id": "adapter",
+     "title": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for both old and new shapes through the adapter",
+      "round-trip test: convert and convert back gives the same value"
+     ],
+     "notes": []
+    },
+    {
+     "id": "unify-auth",
+     "title": "One identity system; link accounts only through verified email",
+     "risk": "medium",
+     "effort": "L",
+     "reversibility": "hard",
+     "data_loss": "low",
+     "feasible": true,
+     "verify": [
+      "sign-in tests for every kept method",
+      "account-linking refuses unverified email",
+      "sessions or tokens issued by the old systems are rejected or migrated"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "dependency:missing-dependency:A:express-session",
+   "category": "dependency",
+   "kind": "missing-dependency",
+   "subject": "A:express-session",
+   "apps": [
+    "A"
+   ],
+   "features": [],
+   "severity": "high",
+   "detail": "A imports 'express-session' (index.js) but no manifest declares it and no lockfile provides it",
+   "solutions": [
+    "Declare the package (and pin it)",
+    "Remove the import if the code is dead"
+   ],
+   "recommended": "Declare it in the merged manifest; an undeclared import fails at start-up",
+   "needs_approval": true,
+   "source": "dep_graph",
+   "status": "resolved",
+   "resolution": {
+    "decision": "The merged app declares express and express-session in package.json and locks them (D02).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-12"
+   },
+   "dimension": "dependency",
+   "why": "The code imports something the project does not declare: a clean install fails or breaks on upgrade.",
+   "required_modifications": [
+    "declare the package with a version range"
+   ],
+   "verification": "clean install (approved) and start-up; dep_graph.py clean",
+   "integrable": true,
+   "safest_option": "declare",
+   "options": [
+    {
+     "id": "declare",
+     "title": "Declare the dependency explicitly with the range the code needs",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "dep_graph.py shows no missing or transitive-only import",
+      "a clean install (with approval) starts the app"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ],
+   "where": []
+  },
+  {
+   "id": "dependency:missing-dependency:A:pbkdf2-password",
+   "category": "dependency",
+   "kind": "missing-dependency",
+   "subject": "A:pbkdf2-password",
+   "apps": [
+    "A"
+   ],
+   "features": [],
+   "severity": "high",
+   "detail": "A imports 'pbkdf2-password' (index.js) but no manifest declares it and no lockfile provides it",
+   "solutions": [
+    "Declare the package (and pin it)",
+    "Remove the import if the code is dead"
+   ],
+   "recommended": "Declare it in the merged manifest; an undeclared import fails at start-up",
+   "needs_approval": true,
+   "source": "dep_graph",
+   "status": "resolved",
+   "resolution": {
+    "decision": "Replaced by node:crypto pbkdf2 with a random salt: the same algorithm, no extra package (D02).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-12"
+   },
+   "dimension": "dependency",
+   "why": "The code imports something the project does not declare: a clean install fails or breaks on upgrade.",
+   "required_modifications": [
+    "declare the package with a version range"
+   ],
+   "verification": "clean install (approved) and start-up; dep_graph.py clean",
+   "integrable": true,
+   "safest_option": "declare",
+   "options": [
+    {
+     "id": "declare",
+     "title": "Declare the dependency explicitly with the range the code needs",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "dep_graph.py shows no missing or transitive-only import",
+      "a clean install (with approval) starts the app"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ],
+   "where": []
+  },
+  {
+   "id": "security:insecure-code:A:hardcoded-secret:index.js:25",
+   "category": "security",
+   "kind": "insecure-code",
+   "subject": "A:hardcoded-secret:index.js:25",
+   "apps": [
+    "A"
+   ],
+   "features": [],
+   "severity": "high",
+   "detail": "A: literal secret in code (index.js:25)",
+   "solutions": [
+    "Fix the weakness in the merged code before integrating",
+    "Upgrade the older side to a version every constraint accepts",
+    "Rebuild the feature on the target stack from its observed behaviour",
+    "Drop one of the features"
+   ],
+   "recommended": "Fix the weakness in the merged code before integrating",
+   "needs_approval": true,
+   "where": [
+    "A:index.js:25"
+   ],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "The session secret comes from ARTICLEMIX_SESSION_SECRET; the app refuses to start without it (D03).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-12"
+   },
+   "dimension": "security",
+   "why": "Merging this code imports a known weakness into the unified app.",
+   "required_modifications": [
+    "fix or replace the vulnerable code or package before merging"
+   ],
+   "verification": "security_audit.py / audit tool no longer reports it; a regression test covers the attack input",
+   "integrable": true,
+   "safest_option": "harden",
+   "options": [
+    {
+     "id": "harden",
+     "title": "Fix the weakness in the merged code before integrating",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "security_audit.py no longer reports the finding",
+      "a regression test that exercises the attack input is refused"
+     ],
+     "notes": []
+    },
+    {
+     "id": "rebuild",
+     "title": "Rebuild the feature on the target stack from its observed behaviour",
+     "risk": "medium",
+     "effort": "L",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "acceptance tests derived from the source behaviour pass",
+      "behaviour compared against the source's evidence"
+     ],
+     "notes": []
+    },
+    {
+     "id": "upgrade",
+     "title": "Upgrade the older side to a version every constraint accepts",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "the upgraded side's own test suite passes on the new version",
+      "dep_graph.py shows the conflict gone"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "security:insecure-code:A:hardcoded-secret:index.js:50",
+   "category": "security",
+   "kind": "insecure-code",
+   "subject": "A:hardcoded-secret:index.js:50",
+   "apps": [
+    "A"
+   ],
+   "features": [],
+   "severity": "high",
+   "detail": "A: literal password in code (index.js:50)",
+   "solutions": [
+    "Fix the weakness in the merged code before integrating",
+    "Upgrade the older side to a version every constraint accepts",
+    "Rebuild the feature on the target stack from its observed behaviour",
+    "Drop one of the features"
+   ],
+   "recommended": "Fix the weakness in the merged code before integrating",
+   "needs_approval": true,
+   "where": [
+    "A:index.js:50"
+   ],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "No member or password in code: members are added with `npm run add-member` (D04).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-12"
+   },
+   "dimension": "security",
+   "why": "Merging this code imports a known weakness into the unified app.",
+   "required_modifications": [
+    "fix or replace the vulnerable code or package before merging"
+   ],
+   "verification": "security_audit.py / audit tool no longer reports it; a regression test covers the attack input",
+   "integrable": true,
+   "safest_option": "harden",
+   "options": [
+    {
+     "id": "harden",
+     "title": "Fix the weakness in the merged code before integrating",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "security_audit.py no longer reports the finding",
+      "a regression test that exercises the attack input is refused"
+     ],
+     "notes": []
+    },
+    {
+     "id": "rebuild",
+     "title": "Rebuild the feature on the target stack from its observed behaviour",
+     "risk": "medium",
+     "effort": "L",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "acceptance tests derived from the source behaviour pass",
+      "behaviour compared against the source's evidence"
+     ],
+     "notes": []
+    },
+    {
+     "id": "upgrade",
+     "title": "Upgrade the older side to a version every constraint accepts",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "the upgraded side's own test suite passes on the new version",
+      "dep_graph.py shows the conflict gone"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ]
+  }
+ ],
+ "context": {
+  "architecture_style": "modular-monolith",
+  "migration_risk": {
+   "article": "low",
+   "comment": "high"
+  },
+  "rebuilt_sources": [
+   "B"
+  ],
+  "kept_feature_locations": {
+   "A": [
+    [
+     "index.js",
+     "104"
+    ],
+    [
+     "index.js",
+     "29"
+    ],
+    [
+     "index.js",
+     "60"
+    ],
+    [
+     "index.js",
+     "75"
+    ],
+    [
+     "index.js",
+     "88"
+    ],
+    [
+     "index.js",
+     "92"
+    ]
+   ],
+   "B": [
+    [
+     "src/app/routes/article/article.controller.ts",
+     "170"
+    ],
+    [
+     "src/app/routes/article/article.controller.ts",
+     "30"
+    ],
+    [
+     "src/app/routes/article/article.service.ts",
+     "162"
+    ],
+    [
+     "src/app/routes/article/article.service.ts",
+     "241"
+    ],
+    [
+     "src/app/routes/article/article.service.ts",
+     "289"
+    ],
+    [
+     "src/app/routes/article/article.service.ts",
+     "385"
+    ],
+    [
+     "src/app/routes/article/article.service.ts",
+     "416"
+    ],
+    [
+     "src/app/routes/article/article.service.ts",
+     "473"
+    ],
+    [
+     "src/app/routes/article/article.service.ts",
+     "527"
+    ]
+   ]
+  }
+ },
+ "cross_intel": {
+  "tool": "code_intel.py compare",
+  "version": "3.2.0",
+  "apps": [
+   "A",
+   "B"
+  ],
+  "languages": {
+   "A": [
+    "javascript"
+   ],
+   "B": [
+    "javascript",
+    "typescript"
+   ]
+  },
+  "architecture": {
+   "A": {
+    "languages": [
+     "javascript"
+    ],
+    "web_frameworks": [],
+    "frontend_frameworks": [],
+    "orms": [],
+    "databases": [],
+    "auth": [
+     "session-cookie"
+    ],
+    "data_access": "none-found",
+    "handler_model": "unknown",
+    "api_style": "rest",
+    "patterns": []
+   },
+   "B": {
+    "languages": [
+     "javascript",
+     "typescript"
+    ],
+    "web_frameworks": [
+     "Express"
+    ],
+    "frontend_frameworks": [],
+    "orms": [
+     "Prisma"
+    ],
+    "databases": [],
+    "auth": [
+     "jwt",
+     "password-hashing"
+    ],
+    "data_access": "orm",
+    "handler_model": "unknown",
+    "api_style": "rest",
+    "patterns": [
+     "data access: ORM",
+     "layered (controller / service / data)"
+    ]
+   }
+  },
+  "frameworks": {
+   "auth": {
+    "bcrypt": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "package.json",
+        "line": 0,
+        "via": "manifest (dependencies)",
+        "name": "bcryptjs"
+       },
+       {
+        "path": "src/app/routes/auth/auth.service.ts",
+        "line": 0,
+        "via": "import",
+        "name": "bcryptjs"
+       }
+      ]
+     }
+    ],
+    "express-session": [
+     {
+      "app": "A",
+      "evidence": [
+       {
+        "path": "index.js",
+        "line": 0,
+        "via": "import",
+        "name": "express-session"
+       }
+      ]
+     }
+    ],
+    "jsonwebtoken": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "package.json",
+        "line": 0,
+        "via": "manifest (dependencies)",
+        "name": "jsonwebtoken"
+       },
+       {
+        "path": "src/app/routes/auth/token.utils.ts",
+        "line": 0,
+        "via": "import",
+        "name": "jsonwebtoken"
+       }
+      ]
+     }
+    ]
+   },
+   "orm": {
+    "Prisma": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "package.json",
+        "line": 0,
+        "via": "manifest (dependencies)",
+        "name": "@prisma/client"
+       },
+       {
+        "path": "package.json",
+        "line": 0,
+        "via": "manifest (devDependencies)",
+        "name": "prisma"
+       }
+      ]
+     }
+    ]
+   },
+   "test": {
+    "Jest": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "package.json",
+        "line": 0,
+        "via": "manifest (devDependencies)",
+        "name": "jest"
+       }
+      ]
+     }
+    ]
+   },
+   "web": {
+    "Express": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "package.json",
+        "line": 0,
+        "via": "manifest (dependencies)",
+        "name": "express"
+       },
+       {
+        "path": "src/main.ts",
+        "line": 0,
+        "via": "import",
+        "name": "express"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shared_endpoints": [
+   {
+    "method": "GET",
+    "path": "/",
+    "apps": [
+     "A",
+     "B"
+    ],
+    "cross_language": true,
+    "differences": [],
+    "locations": [
+     {
+      "path": "index.js",
+      "line": 84,
+      "app": "A",
+      "handler": "(inline)",
+      "via": "lexical"
+     },
+     {
+      "path": "src/main.ts",
+      "line": 21,
+      "app": "B",
+      "handler": "(inline)",
+      "via": "lexical"
+     }
+    ]
+   }
+  ],
+  "shared_entities": [],
+  "env_collisions": [],
+  "port_collisions": [],
+  "duplicates": [],
+  "auth": {
+   "A": [
+    "session-cookie"
+   ],
+   "B": [
+    "jwt",
+    "password-hashing"
+   ]
+  },
+  "architecture_differences": [
+   {
+    "aspect": "auth",
+    "values": {
+     "A": [
+      "session-cookie"
+     ],
+     "B": [
+      "jwt",
+      "password-hashing"
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "A": true,
+   "B": true
+  }
+ },
+ "not_applicable": [
+  {
+   "id": "api:duplicate-endpoint:GET /",
+   "severity": "medium",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "dependency:circular-import:B:src/app/routes/article/article.model.ts->src/app/routes/article/comment.model.ts->src/app/routes/article/article.model.ts",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-package:B:@nrwl/devkit->@nx/devkit->@nrwl/devkit",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-package:B:@nrwl/esbuild->@nx/esbuild->@nrwl/esbuild",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-package:B:@nrwl/js->@nx/js->@nrwl/js",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-package:B:@nrwl/tao->nx->@nrwl/tao",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-package:B:@nrwl/workspace->@nx/workspace->@nrwl/workspace",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:module-coupling:B:src/app->src/prisma->src/app",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  }
+ ],
+ "limits": [
+  "code facts for JS/TS, Go and Java are lexical; Python is parsed; see code_intel.py",
+  "a dimension marked compatible means nothing was found in the evidence listed, not that the features were run together",
+  "performance findings are heuristics over code facts, not measurements"
+ ],
+ "migrations": [
+  {
+   "id": "migration:article",
+   "entity": "article",
+   "apps": [
+    "B"
+   ],
+   "steps": [
+    {
+     "change": "merge rows from every source into one table",
+     "risk": "low",
+     "data_loss": []
+    }
+   ],
+   "changes": [
+    "merge rows from every source into one table"
+   ],
+   "risk": "low",
+   "data_loss": [],
+   "destructive": false,
+   "approved": false,
+   "needs_approval": false
+  },
+  {
+   "id": "migration:comment",
+   "entity": "comment",
+   "apps": [
+    "B"
+   ],
+   "steps": [
+    {
+     "change": "B.Comment fields not kept in comment: updatedAt",
+     "risk": "high",
+     "data_loss": [
+      "updatedAt"
+     ]
+    }
+   ],
+   "changes": [
+    "B.Comment fields not kept in comment: updatedAt"
+   ],
+   "risk": "high",
+   "data_loss": [
+    "updatedAt"
+   ],
+   "destructive": true,
+   "approved": true,
+   "needs_approval": true
+  }
+ ],
+ "scope": "kept features only"
+}

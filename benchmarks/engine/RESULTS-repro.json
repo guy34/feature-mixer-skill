@@ -1,0 +1,41 @@
+{
+ "what": "repro.py record + check on six pinned real repositories (code_intel, security_audit, dep_graph each)",
+ "entries": 18,
+ "checks": [
+  {
+   "run": "PYTHONHASHSEED unset (random per process)",
+   "result": "18 identical"
+  },
+  {
+   "run": "PYTHONHASHSEED=1",
+   "result": "18 identical"
+  },
+  {
+   "run": "PYTHONHASHSEED=987654",
+   "result": "18 identical"
+  }
+ ],
+ "negative_controls": [
+  {
+   "case": "a source file edited",
+   "result": "input-changed on the 3 entries reading it"
+  },
+  {
+   "case": "recorded output hash replaced",
+   "result": "differs, exit 1"
+  },
+  {
+   "case": "recorded report edited (a route removed)",
+   "result": "differs, exit 1, first differing JSON paths listed"
+  }
+ ],
+ "repositories": [
+  "django-realworld-example-app",
+  "express",
+  "flask",
+  "full-stack-fastapi-template",
+  "golang-gin-realworld-example-app",
+  "nestjs-realworld-example-app"
+ ],
+ "note": "commit ids of these checkouts are in benchmarks/engine/realworld.py; the manifest is next to this file"
+}

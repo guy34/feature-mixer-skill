@@ -1,0 +1,121 @@
+{
+ "tool": "security_audit.py",
+ "version": "3.2.0",
+ "root": "/tmp/claude-0/e2e2/articlemix/sources/realworld",
+ "summary": {
+  "confirmed": {
+   "critical": 0,
+   "high": 0,
+   "medium": 3,
+   "low": 0,
+   "info": 0
+  },
+  "potential": {
+   "critical": 0,
+   "high": 0,
+   "medium": 2,
+   "low": 1,
+   "info": 0
+  }
+ },
+ "findings": [
+  {
+   "rule": "fallback-secret",
+   "category": "credentials",
+   "severity": "medium",
+   "classification": "confirmed",
+   "path": "src/app/routes/auth/auth.ts",
+   "line": 16,
+   "title": "JWT_SECRET falls back to a literal",
+   "why": "A missing variable silently uses a known secret",
+   "fix": "Fail at start-up when the variable is missing",
+   "snippet": "secret: process.env.JWT_SECRET || 'superSecret',",
+   "in_test_code": false
+  },
+  {
+   "rule": "fallback-secret",
+   "category": "credentials",
+   "severity": "medium",
+   "classification": "confirmed",
+   "path": "src/app/routes/auth/auth.ts",
+   "line": 21,
+   "title": "JWT_SECRET falls back to a literal",
+   "why": "A missing variable silently uses a known secret",
+   "fix": "Fail at start-up when the variable is missing",
+   "snippet": "secret: process.env.JWT_SECRET || 'superSecret',",
+   "in_test_code": false
+  },
+  {
+   "rule": "fallback-secret",
+   "category": "credentials",
+   "severity": "medium",
+   "classification": "confirmed",
+   "path": "src/app/routes/auth/token.utils.ts",
+   "line": 4,
+   "title": "JWT_SECRET falls back to a literal",
+   "why": "A missing variable silently uses a known secret",
+   "fix": "Fail at start-up when the variable is missing",
+   "snippet": "jwt.sign({ user: { id } }, process.env.JWT_SECRET || 'superSecret', {",
+   "in_test_code": false
+  },
+  {
+   "rule": "container-root",
+   "category": "permissions",
+   "severity": "medium",
+   "classification": "potential",
+   "path": "Dockerfile",
+   "line": 1,
+   "title": "container runs as root (no USER instruction)",
+   "why": "A compromise of the app is a compromise of the container's root",
+   "fix": "Add a non-root USER",
+   "snippet": "",
+   "in_test_code": false
+  },
+  {
+   "rule": "unauthenticated-state-change",
+   "category": "authorization",
+   "severity": "medium",
+   "classification": "potential",
+   "path": "src/app/routes/auth/auth.controller.ts",
+   "line": 14,
+   "title": "POST /api/users has no auth marker",
+   "why": "A state-changing endpoint without authentication can be called by anyone",
+   "fix": "Protect it, or record why it is public",
+   "snippet": "POST /api/users",
+   "in_test_code": false
+  },
+  {
+   "rule": "cors-open",
+   "category": "configuration",
+   "severity": "low",
+   "classification": "potential",
+   "path": "src/main.ts",
+   "line": 13,
+   "title": "cors() with defaults (any origin)",
+   "why": "Any site can call the API from a browser (without credentials)",
+   "fix": "Pass an explicit origin list",
+   "snippet": "cors()",
+   "in_test_code": false
+  }
+ ],
+ "stats": {
+  "files": 63,
+  "python_parsed": 0,
+  "python_unparsed": [],
+  "javascript": 39,
+  "config": 0
+ },
+ "external_tools": "none provided",
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": []
+ },
+ "limits": [
+  "confirmed means the weak construct is in the code; exploitability is not shown by running it",
+  "Python taint is followed inside one function only",
+  "JavaScript / TypeScript are read line by line and by tokens, not parsed",
+  "known vulnerabilities in dependencies come only from audit tools you ran (--tool-json)",
+  "findings in test, fixture, example and docs folders are listed but not counted"
+ ]
+}

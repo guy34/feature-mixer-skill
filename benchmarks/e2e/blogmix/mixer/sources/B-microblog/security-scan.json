@@ -1,0 +1,42 @@
+{
+  "root": "../../../sources/microblog",
+  "scanned_at": "2026-11-10T19:14:09+00:00",
+  "scanner": "scan_source.py",
+  "files_scanned": 72,
+  "files_partially_scanned": 0,
+  "complete": true,
+  "limits": {
+    "max_file_bytes": 5242880,
+    "max_files": 200000,
+    "max_depth": 64
+  },
+  "skipped": {},
+  "errors": [],
+  "summary": {
+    "execution-hook": 1,
+    "binary": 1,
+    "possible-secret": 1
+  },
+  "high": 0,
+  "findings": [
+    {
+      "kind": "execution-hook",
+      "severity": "medium",
+      "path": "Dockerfile",
+      "detail": "runs code when built, tested or installed; needs approval"
+    },
+    {
+      "kind": "binary",
+      "severity": "info",
+      "path": "app/static/loading.gif",
+      "detail": "binary file, not scanned as text"
+    },
+    {
+      "kind": "possible-secret",
+      "severity": "low",
+      "path": "app/templates/base.html",
+      "detail": "random-looking string literal: sha3... (71 chars, redacted) (entropy check; may be harmless)",
+      "line": 92
+    }
+  ]
+}

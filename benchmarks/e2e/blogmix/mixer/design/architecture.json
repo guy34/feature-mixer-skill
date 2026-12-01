@@ -1,0 +1,352 @@
+{
+ "style": {
+  "selected": "modular-monolith",
+  "drivers": [
+   "one small team",
+   "one database",
+   "server-rendered pages"
+  ],
+  "alternatives": [
+   {
+    "style": "microservices",
+    "fit": "poor",
+    "reason": "three small modules sharing one user table gain nothing from separate services"
+   },
+   {
+    "style": "service-oriented",
+    "fit": "poor",
+    "reason": "no second team or deployable to separate"
+   }
+  ],
+  "reason": "Both sources are Flask monoliths with blueprints; the merged app keeps that shape."
+ },
+ "stack": {
+  "backend": "Python 3.8+, Flask 3",
+  "database": "SQLite (sqlite3)",
+  "templates": "Jinja",
+  "reasons": {
+   "backend": "both sources are Flask; A's code is adapted (BSD-3-Clause)",
+   "database": "A's raw sqlite3 access kept (D05); no ORM dependency added"
+  }
+ },
+ "modules": [
+  {
+   "name": "auth",
+   "responsibility": "accounts, sessions, login_required",
+   "features": [
+    "M01",
+    "M02"
+   ],
+   "depends_on": [],
+   "owns_entities": [
+    "user"
+   ]
+  },
+  {
+   "name": "blog",
+   "responsibility": "posts: list, create, edit, delete",
+   "features": [
+    "M03",
+    "M04",
+    "M05",
+    "M06"
+   ],
+   "depends_on": [
+    "auth"
+   ],
+   "owns_entities": [
+    "post"
+   ]
+  },
+  {
+   "name": "social",
+   "responsibility": "follow, unfollow, feed",
+   "features": [
+    "M07",
+    "M08",
+    "M09"
+   ],
+   "depends_on": [
+    "auth",
+    "blog"
+   ],
+   "owns_entities": [
+    "follows"
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "name": "user",
+   "merged_from": [
+    "A:user",
+    "B:user"
+   ],
+   "primary_key": "id integer",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "from": [
+      "A:user.id",
+      "B:user.id"
+     ]
+    },
+    {
+     "name": "username",
+     "type": "text",
+     "from": [
+      "A:user.username",
+      "B:user.username"
+     ]
+    },
+    {
+     "name": "password",
+     "type": "text",
+     "from": [
+      "A:user.password",
+      "B:user.password_hash"
+     ]
+    }
+   ],
+   "notes": "B's email, about_me, last_seen, message and token fields not carried over (D03)"
+  },
+  {
+   "name": "post",
+   "merged_from": [
+    "A:post",
+    "B:post"
+   ],
+   "primary_key": "id integer",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer"
+    },
+    {
+     "name": "author_id",
+     "type": "integer",
+     "from": [
+      "A:post.author_id",
+      "B:post.user_id"
+     ]
+    },
+    {
+     "name": "created",
+     "type": "timestamp",
+     "from": [
+      "A:post.created",
+      "B:post.timestamp"
+     ]
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "from": [
+      "A:post.title"
+     ]
+    },
+    {
+     "name": "body",
+     "type": "text",
+     "from": [
+      "A:post.body",
+      "B:post.body"
+     ]
+    }
+   ],
+   "notes": "imported B posts get a title computed from the body (design/migrations/0002_post)"
+  },
+  {
+   "name": "follows",
+   "merged_from": [
+    "B:followers"
+   ],
+   "primary_key": "(follower_id, followed_id)",
+   "fields": [
+    {
+     "name": "follower_id",
+     "type": "integer",
+     "from": [
+      "B:followers.follower_id"
+     ]
+    },
+    {
+     "name": "followed_id",
+     "type": "integer",
+     "from": [
+      "B:followers.followed_id"
+     ]
+    }
+   ],
+   "notes": "both columns reference user.id with ON DELETE CASCADE; a CHECK forbids following yourself"
+  }
+ ],
+ "auth": {
+  "method": "username and password",
+  "session": "Flask signed session cookie (session['user_id'])",
+  "roles": [
+   "member"
+  ],
+  "permissions": {
+   "member": [
+    "post",
+    "edit own posts",
+    "delete own posts",
+    "follow",
+    "unfollow",
+    "read feed"
+   ]
+  }
+ },
+ "api": [
+  {
+   "method": "GET",
+   "path": "/",
+   "module": "blog"
+  },
+  {
+   "method": "GET",
+   "path": "/create",
+   "module": "blog"
+  },
+  {
+   "method": "POST",
+   "path": "/create",
+   "module": "blog"
+  },
+  {
+   "method": "GET",
+   "path": "/<id>/update",
+   "module": "blog"
+  },
+  {
+   "method": "POST",
+   "path": "/<id>/update",
+   "module": "blog"
+  },
+  {
+   "method": "POST",
+   "path": "/<id>/delete",
+   "module": "blog"
+  },
+  {
+   "method": "GET",
+   "path": "/auth/register",
+   "module": "auth"
+  },
+  {
+   "method": "POST",
+   "path": "/auth/register",
+   "module": "auth"
+  },
+  {
+   "method": "GET",
+   "path": "/auth/login",
+   "module": "auth"
+  },
+  {
+   "method": "POST",
+   "path": "/auth/login",
+   "module": "auth"
+  },
+  {
+   "method": "GET",
+   "path": "/auth/logout",
+   "module": "auth"
+  },
+  {
+   "method": "POST",
+   "path": "/follow/<username>",
+   "module": "social"
+  },
+  {
+   "method": "POST",
+   "path": "/unfollow/<username>",
+   "module": "social"
+  },
+  {
+   "method": "GET",
+   "path": "/feed",
+   "module": "social"
+  }
+ ],
+ "navigation": [
+  {
+   "route": "/",
+   "screen": "all posts",
+   "module": "blog"
+  },
+  {
+   "route": "/feed",
+   "screen": "feed",
+   "module": "social"
+  }
+ ],
+ "configuration": {
+  "SECRET_KEY": "from the environment (BLOGMIX_SECRET_KEY); the app refuses to start without one outside testing",
+  "DATABASE": "instance/blogmix.sqlite"
+ },
+ "slices": [
+  {
+   "id": "V1",
+   "name": "accounts and posts (adapted from A)",
+   "features": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06"
+   ],
+   "status": "done"
+  },
+  {
+   "id": "V2",
+   "name": "follows and the feed (rebuilt from B)",
+   "features": [
+    "M07",
+    "M08",
+    "M09"
+   ],
+   "status": "done"
+  }
+ ],
+ "decisions": [
+  {
+   "id": "D01",
+   "decision": "One auth mechanism: A's session cookie with werkzeug hashes",
+   "reason": "B's tokens belong to its API, which is not kept"
+  },
+  {
+   "id": "D02",
+   "decision": "/ stays the public list of all posts; the feed is /feed",
+   "reason": "keeps A's public reading and B's feed"
+  },
+  {
+   "id": "D03",
+   "decision": "One user table, A's",
+   "reason": "B's extra fields serve features not kept"
+  },
+  {
+   "id": "D04",
+   "decision": "One post table, A's; B's timestamp is created, user_id is author_id; imported posts get a title from the body",
+   "reason": "the same data with other names; A requires a title"
+  },
+  {
+   "id": "D05",
+   "decision": "Raw sqlite3 access, no ORM",
+   "reason": "A's code is adapted; B's two queries are rewritten as SQL"
+  },
+  {
+   "id": "D06",
+   "decision": "Declare click and werkzeug directly",
+   "reason": "the app imports them; they should not arrive only through flask"
+  },
+  {
+   "id": "D07",
+   "decision": "SECRET_KEY comes from the environment, no literal fallback",
+   "reason": "both sources had a confirmed hard-coded or fallback secret"
+  }
+ ]
+}

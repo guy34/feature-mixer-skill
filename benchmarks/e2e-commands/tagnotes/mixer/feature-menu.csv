@@ -1,0 +1,8 @@
+id,feature,area,source_app,priority,complexity,depends_on,conflicts_with,pick,notes,merge_group,merge_type,evidence_refs,compatibility,implementation_strategy,confidence,integration_notes,description,source_features
+M01,Add a note,notes,A,must,S,,,keep,,,unique,A-E01;A-E02,compatible,adapt,high,,"Title required, body optional",A-F001
+M02,List notes,notes,A,must,S,M01,,keep,,,unique,A-E03,compatible,adapt,high,,Newest first,A-F002
+M03,Delete a note,notes,A,should,S,M01,,keep,,,unique,A-E04,compatible,adapt,high,Deleting a note must also remove its labels (B has no notes),By id; unknown id is an error,A-F003
+M04,Label a note,labels,B,must,S,M01,,keep,,,unique,B-E01;B-E02;B-E03,adaptable,rebuild,high,B labels free-text items; here the item is a note id,"Normalised labels, added once",B-F001
+M05,Remove a label,labels,B,should,S,M04,,keep,,,unique,B-E04,adaptable,rebuild,high,,Removing a missing label has no effect,B-F002
+M06,Find notes by label,labels,B,must,S,M04;M02,,keep,,,unique,B-E05,adaptable,rebuild,high,"Returns notes, newest first, instead of item names",Notes carrying a label,B-F003
+M07,Label counts,labels,B,could,S,M04,,later,,,unique,B-E06,adaptable,rebuild,high,,Most used labels first,B-F004

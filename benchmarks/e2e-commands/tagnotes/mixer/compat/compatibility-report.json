@@ -1,0 +1,99 @@
+{
+  "scope": "kept features only",
+  "apps": [
+    "A",
+    "B"
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0,
+    "info": 0
+  },
+  "conflicts": [
+    {
+      "id": "database:workflow:label-item",
+      "category": "database",
+      "kind": "workflow",
+      "subject": "label-item",
+      "apps": [
+        "A",
+        "B"
+      ],
+      "features": [
+        "A-F003",
+        "B-F001"
+      ],
+      "severity": "high",
+      "detail": "B labels free-text items that nothing checks; A deletes notes by id. Merged as they are, labels would point at notes that no longer exist, and a typo would label a note that does not exist",
+      "solutions": [
+        "Labels reference note ids with a foreign key, ON DELETE CASCADE",
+        "Keep free-text items and clean up labels on delete in code"
+      ],
+      "recommended": "Labels reference note ids with a foreign key, ON DELETE CASCADE",
+      "needs_approval": true,
+      "menu_features": [
+        "M03",
+        "M04"
+      ],
+      "status": "resolved",
+      "resolution": {
+        "decision": "Labels reference note ids (label.note_id -> note.id, ON DELETE CASCADE); labelling a missing note is an error (D01)",
+        "approved": true,
+        "by": "demo operator (stands in for the user)",
+        "date": "2026-11-14"
+      }
+    }
+  ],
+  "migrations": [
+    {
+      "id": "migration:note",
+      "entity": "note",
+      "apps": [
+        "A"
+      ],
+      "steps": [
+        {
+          "change": "merge rows from every source into one table",
+          "risk": "low",
+          "data_loss": []
+        }
+      ],
+      "changes": [
+        "merge rows from every source into one table"
+      ],
+      "risk": "low",
+      "data_loss": [],
+      "destructive": false,
+      "approved": false,
+      "needs_approval": false
+    },
+    {
+      "id": "migration:label",
+      "entity": "label",
+      "apps": [
+        "B"
+      ],
+      "steps": [
+        {
+          "change": "B.label.item: text to integer can lose or reject values",
+          "risk": "high",
+          "data_loss": [
+            "item"
+          ]
+        }
+      ],
+      "changes": [
+        "B.label.item: text to integer can lose or reject values"
+      ],
+      "risk": "high",
+      "data_loss": [
+        "item"
+      ],
+      "destructive": true,
+      "approved": true,
+      "needs_approval": true
+    }
+  ]
+}

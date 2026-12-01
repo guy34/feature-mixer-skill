@@ -1,0 +1,113 @@
+{
+  "root": "../../../sources/expressauth",
+  "indexed_at": "2026-11-11T19:18:56+00:00",
+  "indexer": "index_repo.py",
+  "totals": {
+    "files": 5,
+    "lines": 201,
+    "modules": 2
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1249,
+      "sha256": "95a5762890e5c1c9808921cef095661fc482c5e1f0bba31446ac85595df6237c",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 24
+    },
+    {
+      "path": "index.js",
+      "size": 3570,
+      "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+      "language": "javascript",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 134,
+      "imports": [],
+      "packages": [
+        "express-session",
+        "pbkdf2-password"
+      ]
+    },
+    {
+      "path": "views/foot.ejs",
+      "size": 18,
+      "sha256": "54bbe1aeb30189a95ce443406ef57387be82b4d8b312b1da421a17d82899572e",
+      "language": "other",
+      "module": "views",
+      "binary": false,
+      "generated": false,
+      "lines": 2
+    },
+    {
+      "path": "views/head.ejs",
+      "size": 394,
+      "sha256": "22ac7a2bb27c350482757a0047aeb13f00212d4e006fa99be6022175ec281600",
+      "language": "other",
+      "module": "views",
+      "binary": false,
+      "generated": false,
+      "lines": 20
+    },
+    {
+      "path": "views/login.ejs",
+      "size": 533,
+      "sha256": "e369b6cffc4e585c8f3b08ae88542f5f931f329d505142e90373ea204ef377fa",
+      "language": "other",
+      "module": "views",
+      "binary": false,
+      "generated": false,
+      "lines": 21
+    }
+  ],
+  "modules": {
+    "(root)": {
+      "files": 2,
+      "lines": 158,
+      "languages": [
+        "javascript"
+      ],
+      "depends_on": [],
+      "external": [
+        "express-session",
+        "pbkdf2-password"
+      ]
+    },
+    "views": {
+      "files": 3,
+      "lines": 43,
+      "languages": [],
+      "depends_on": [],
+      "external": []
+    }
+  },
+  "module_cycles": [],
+  "external_imports": {
+    "express-session": [
+      "index.js"
+    ],
+    "pbkdf2-password": [
+      "index.js"
+    ]
+  },
+  "import_coverage": {
+    "javascript": {
+      "files": 1,
+      "method": "patterns"
+    }
+  },
+  "aliases": {
+    "paths": {},
+    "workspace_packages": {},
+    "go_modules": []
+  },
+  "skipped": {},
+  "nested_repositories": [],
+  "errors": [],
+  "limits_hit": [],
+  "complete": true
+}

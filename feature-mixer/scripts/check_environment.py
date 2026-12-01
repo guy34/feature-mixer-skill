@@ -74,8 +74,20 @@ def detect(target=None, base=None):
     caps["test_execution"] = (row("available", "can run tests with: " + ", ".join(runners)) if runners
                               else row("unavailable", "no test runner found"))
     iso = [n for n in ("docker", "podman") if found.get(n)]
-    caps["isolation"] = (row("available", "containers possible with " + "/".join(iso)) if iso
-                         else row("unavailable", "no container runtime; prefer a disposable VM or cloud sandbox"))
+    try:  # 3.4.0: the sandbox run_tests.py, verify_tests.py --rerun and verify_build.py run every command in
+        import sandbox
+        box = sandbox.detect()
+    except Exception as e:  # a failed check reports unavailable, never available
+        box = {"available": False, "reason": f"{type(e).__name__}: {e}"}
+    if box["available"]:
+        caps["isolation"] = row("available", "Feature Mixer's sandbox (sandbox.py): " + box["reason"]
+                                + ("; containers also possible with " + "/".join(iso) if iso else ""))
+    else:
+        caps["isolation"] = row("partial" if iso else "unavailable",
+                                f"no sandbox here ({box['reason']}): run_tests.py and verify_build.py run nothing "
+                                "unless the user approves isolation none; "
+                                + ("containers possible with " + "/".join(iso) if iso else
+                                   "no container runtime; prefer a disposable VM or cloud sandbox"))
     caps["vulnerability_audit"] = (
         row("partial", "audit tools present: " + ", ".join(n for n in ("npm", "pip-audit", "osv-scanner") if found.get(n))
             + " (they need network; run only with approval)")

@@ -1,0 +1,329 @@
+--- a/src/app.js
++++ b/src/app.js
+@@ -2,6 +2,8 @@
+ const express = require('express');
+ const session = require('express-session');
+ const { sessionsRouter } = require('./sessions');
++const { articlesRouter } = require('./articles');
++const { commentsRouter } = require('./comments');
+ 
+ function createApp({ db, secret }) {
+   if (!secret) throw new Error('set ARTICLEMIX_SESSION_SECRET'); // D03: no literal fallback
+@@ -10,6 +12,8 @@
+   app.use(express.json());
+   app.use(session({ secret, resave: false, saveUninitialized: false, cookie: { httpOnly: true, sameSite: 'lax' } }));
+   app.use('/api', sessionsRouter(db));
++  app.use('/api', articlesRouter(db));
++  app.use('/api', commentsRouter(db));
+   app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
+     if (err.type === 'entity.parse.failed') return res.status(400).json({ errors: { body: ['not valid JSON'] } });
+     res.status(500).json({ errors: { server: ['unexpected error'] } });
+--- /dev/null
++++ b/src/articles.js
+@@ -0,0 +1,93 @@
++'use strict';
++// Articles (U02 read, U03 write / edit / delete own), rebuilt from the rules of RealWorld's article.service.ts:
++// title, description and body required (422); slug = slugify(title)-authorId, unique; author-only changes (403),
++// 404 when missing; a new title gives a new slug; deleting an article deletes its comments (foreign key cascade).
++const express = require('express');
++const { requireMember } = require('./sessions');
++
++function slugify(title) {
++  return String(title).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
++    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'article';
++}
++
++function invalid(res, errors) {
++  return res.status(422).json({ errors });
++}
++
++const SELECT = 'SELECT a.id, a.slug, a.title, a.description, a.body, a.created_at AS createdAt, '
++  + 'a.updated_at AS updatedAt, m.username AS author FROM article a JOIN member m ON m.id = a.author_id';
++
++function articlesRouter(db) {
++  const router = express.Router();
++  const bySlug = (slug) => db.prepare(`${SELECT} WHERE a.slug = ?`).get(slug);
++
++  router.get('/articles', (req, res) => {
++    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 20, 1), 100);
++    const offset = Math.max(parseInt(req.query.offset, 10) || 0, 0);
++    const where = req.query.author ? ' WHERE m.username = ?' : '';
++    const args = req.query.author ? [req.query.author] : [];
++    const articles = db.prepare(`${SELECT}${where} ORDER BY a.created_at DESC, a.id DESC LIMIT ? OFFSET ?`)
++      .all(...args, limit, offset);
++    const { n } = db.prepare(`SELECT count(*) AS n FROM article a JOIN member m ON m.id = a.author_id${where}`).get(...args);
++    res.json({ articles, articlesCount: n });
++  });
++
++  router.get('/articles/:slug', (req, res) => {
++    const article = bySlug(req.params.slug);
++    if (!article) return res.status(404).json({ errors: { article: ['not found'] } });
++    res.json({ article });
++  });
++
++  router.post('/articles', requireMember, (req, res) => {
++    const { title, description, body } = req.body || {};
++    for (const [k, v] of Object.entries({ title, description, body })) {
++      if (!v || typeof v !== 'string') return invalid(res, { [k]: ["can't be blank"] });
++    }
++    const slug = `${slugify(title)}-${req.session.memberId}`;
++    if (db.prepare('SELECT 1 FROM article WHERE slug = ?').get(slug)) return invalid(res, { title: ['must be unique'] });
++    db.prepare('INSERT INTO article (slug, title, description, body, author_id) VALUES (?, ?, ?, ?, ?)')
++      .run(slug, title, description, body, req.session.memberId);
++    res.status(201).json({ article: bySlug(slug) });
++  });
++
++  function own(req, res) {
++    const row = db.prepare('SELECT id, author_id FROM article WHERE slug = ?').get(req.params.slug);
++    if (!row) { res.status(404).json({ errors: { article: ['not found'] } }); return null; }
++    if (row.author_id !== req.session.memberId) { res.status(403).json({ errors: { article: ['not yours'] } }); return null; }
++    return row;
++  }
++
++  router.put('/articles/:slug', requireMember, (req, res) => {
++    const row = own(req, res);
++    if (!row) return;
++    const cur = db.prepare('SELECT title, description, body FROM article WHERE id = ?').get(row.id);
++    const next = { ...cur };
++    for (const k of ['title', 'description', 'body']) {
++      if (req.body && k in req.body) {
++        if (!req.body[k] || typeof req.body[k] !== 'string') return invalid(res, { [k]: ["can't be blank"] });
++        next[k] = req.body[k];
++      }
++    }
++    let slug = req.params.slug;
++    if (next.title !== cur.title) {
++      slug = `${slugify(next.title)}-${req.session.memberId}`;
++      if (slug !== req.params.slug && db.prepare('SELECT 1 FROM article WHERE slug = ?').get(slug)) {
++        return invalid(res, { title: ['must be unique'] });
++      }
++    }
++    db.prepare("UPDATE article SET slug = ?, title = ?, description = ?, body = ?, updated_at = datetime('now') WHERE id = ?")
++      .run(slug, next.title, next.description, next.body, row.id);
++    res.json({ article: bySlug(slug) });
++  });
++
++  router.delete('/articles/:slug', requireMember, (req, res) => {
++    const row = own(req, res);
++    if (!row) return;
++    db.prepare('DELETE FROM article WHERE id = ?').run(row.id);
++    res.status(204).end();
++  });
++
++  return router;
++}
++
++module.exports = { articlesRouter, slugify };
+--- /dev/null
++++ b/src/comments.js
+@@ -0,0 +1,44 @@
++'use strict';
++// Comments (U04), rebuilt from RealWorld's getCommentsByArticle / addComment / deleteComment, with D05: someone
++// else's comment answers 403 (RealWorld looked the comment up by id and author, so it answered 404), and a comment
++// id that belongs to another article answers 404 (RealWorld ignored the slug).
++const express = require('express');
++const { requireMember } = require('./sessions');
++
++function commentsRouter(db) {
++  const router = express.Router();
++  const article = (slug) => db.prepare('SELECT id FROM article WHERE slug = ?').get(slug);
++  const notFound = (res, what) => res.status(404).json({ errors: { [what]: ['not found'] } });
++
++  router.get('/articles/:slug/comments', (req, res) => {
++    const a = article(req.params.slug);
++    if (!a) return notFound(res, 'article');
++    const comments = db.prepare('SELECT c.id, c.body, c.created_at AS createdAt, m.username AS author FROM comment c '
++      + 'JOIN member m ON m.id = c.author_id WHERE c.article_id = ? ORDER BY c.created_at DESC, c.id DESC').all(a.id);
++    res.json({ comments });
++  });
++
++  router.post('/articles/:slug/comments', requireMember, (req, res) => {
++    const a = article(req.params.slug);
++    if (!a) return notFound(res, 'article');
++    const body = req.body && req.body.body;
++    if (!body || typeof body !== 'string') return res.status(422).json({ errors: { body: ["can't be blank"] } });
++    const id = db.prepare('INSERT INTO comment (body, article_id, author_id) VALUES (?, ?, ?)')
++      .run(body, a.id, req.session.memberId).lastInsertRowid;
++    res.status(201).json({ comment: { id: Number(id), body, author: req.session.username } });
++  });
++
++  router.delete('/articles/:slug/comments/:id', requireMember, (req, res) => {
++    const a = article(req.params.slug);
++    if (!a) return notFound(res, 'article');
++    const c = db.prepare('SELECT id, author_id FROM comment WHERE id = ? AND article_id = ?').get(Number(req.params.id), a.id);
++    if (!c) return notFound(res, 'comment');
++    if (c.author_id !== req.session.memberId) return res.status(403).json({ errors: { comment: ['not yours'] } });
++    db.prepare('DELETE FROM comment WHERE id = ?').run(c.id);
++    res.status(204).end();
++  });
++
++  return router;
++}
++
++module.exports = { commentsRouter };
+--- /dev/null
++++ b/test/articles.test.js
+@@ -0,0 +1,81 @@
++'use strict';
++// U02 read articles (M04, M05); U03 write, edit and delete own articles (M06, M07, M08)
++const test = require('node:test');
++const assert = require('node:assert');
++const { start, client } = require('./helpers');
++
++async function signedIn(s, name) {
++  s.addMember(name, 'pw');
++  const c = client(s.base);
++  await c('POST', '/api/login', { username: name, password: 'pw' });
++  return c;
++}
++const A = { title: 'Hello World', description: 'd', body: 'b' };
++
++test('strangers read but cannot write', async (t) => {
++  const s = await start(); t.after(s.close);
++  const ann = await signedIn(s, 'ann');
++  await ann('POST', '/api/articles', A);
++  const anon = client(s.base);
++  const list = await anon('GET', '/api/articles');
++  assert.strictEqual(list.status, 200);
++  assert.strictEqual(list.json.articlesCount, 1);
++  assert.strictEqual((await anon('GET', '/api/articles/hello-world-1')).json.article.author, 'ann');
++  for (const [m, u] of [['POST', '/api/articles'], ['PUT', '/api/articles/hello-world-1'], ['DELETE', '/api/articles/hello-world-1']]) {
++    assert.strictEqual((await anon(m, u, A)).status, 401, `${m} ${u}`);
++  }
++});
++
++test('write: required fields, slug from title and author, unique', async (t) => {
++  const s = await start(); t.after(s.close);
++  const ann = await signedIn(s, 'ann');
++  for (const k of ['title', 'description', 'body']) {
++    const r = await ann('POST', '/api/articles', { ...A, [k]: '' });
++    assert.strictEqual(r.status, 422);
++    assert.deepStrictEqual(r.json.errors, { [k]: ["can't be blank"] });
++  }
++  const r = await ann('POST', '/api/articles', A);
++  assert.strictEqual(r.status, 201);
++  assert.strictEqual(r.json.article.slug, 'hello-world-1');
++  assert.deepStrictEqual((await ann('POST', '/api/articles', A)).json.errors, { title: ['must be unique'] });
++  const bob = await signedIn(s, 'bob');
++  assert.strictEqual((await bob('POST', '/api/articles', A)).json.article.slug, 'hello-world-2');
++});
++
++test('list newest first, filter by author, page', async (t) => {
++  const s = await start(); t.after(s.close);
++  const ann = await signedIn(s, 'ann');
++  const bob = await signedIn(s, 'bob');
++  await ann('POST', '/api/articles', { ...A, title: 'one' });
++  await bob('POST', '/api/articles', { ...A, title: 'two' });
++  await ann('POST', '/api/articles', { ...A, title: 'three' });
++  s.db.exec("UPDATE article SET created_at = '2026-01-0' || id || ' 10:00:00'");
++  const all = (await ann('GET', '/api/articles')).json;
++  assert.deepStrictEqual(all.articles.map((a) => a.title), ['three', 'two', 'one']);
++  assert.deepStrictEqual((await ann('GET', '/api/articles?author=ann')).json.articles.map((a) => a.title), ['three', 'one']);
++  const page = (await ann('GET', '/api/articles?limit=1&offset=1')).json;
++  assert.deepStrictEqual([page.articles.map((a) => a.title), page.articlesCount], [['two'], 3]);
++});
++
++test('missing article is 404', async (t) => {
++  const s = await start(); t.after(s.close);
++  const ann = await signedIn(s, 'ann');
++  assert.strictEqual((await ann('GET', '/api/articles/nope')).status, 404);
++  assert.strictEqual((await ann('PUT', '/api/articles/nope', A)).status, 404);
++  assert.strictEqual((await ann('DELETE', '/api/articles/nope')).status, 404);
++});
++
++test('only the author edits or deletes; a new title gives a new slug', async (t) => {
++  const s = await start(); t.after(s.close);
++  const ann = await signedIn(s, 'ann');
++  const bob = await signedIn(s, 'bob');
++  await ann('POST', '/api/articles', A);
++  assert.strictEqual((await bob('PUT', '/api/articles/hello-world-1', { body: 'x' })).status, 403);
++  assert.strictEqual((await bob('DELETE', '/api/articles/hello-world-1')).status, 403);
++  const r = await ann('PUT', '/api/articles/hello-world-1', { title: 'New Title' });
++  assert.strictEqual(r.json.article.slug, 'new-title-1');
++  assert.strictEqual((await ann('GET', '/api/articles/hello-world-1')).status, 404);
++  assert.strictEqual((await ann('PUT', '/api/articles/new-title-1', { body: '' })).status, 422);
++  assert.strictEqual((await ann('DELETE', '/api/articles/new-title-1')).status, 204);
++  assert.strictEqual((await ann('GET', '/api/articles')).json.articlesCount, 0);
++});
+--- /dev/null
++++ b/test/comments.test.js
+@@ -0,0 +1,48 @@
++'use strict';
++// U04 comments (M09 read, M10 comment, M11 delete own)
++const test = require('node:test');
++const assert = require('node:assert');
++const { start, client } = require('./helpers');
++
++async function setup() {
++  const s = await start();
++  const who = {};
++  for (const n of ['ann', 'bob']) {
++    s.addMember(n, 'pw');
++    who[n] = client(s.base);
++    await who[n]('POST', '/api/login', { username: n, password: 'pw' });
++  }
++  await who.ann('POST', '/api/articles', { title: 'First', description: 'd', body: 'b' });
++  await who.ann('POST', '/api/articles', { title: 'Second', description: 'd', body: 'b' });
++  return { s, ...who };
++}
++
++test('everyone reads comments; members comment; body required', async (t) => {
++  const { s, bob } = await setup(); t.after(s.close);
++  const anon = client(s.base);
++  assert.strictEqual((await anon('POST', '/api/articles/first-1/comments', { body: 'hi' })).status, 401);
++  assert.strictEqual((await bob('POST', '/api/articles/first-1/comments', { body: '' })).status, 422);
++  assert.strictEqual((await bob('POST', '/api/articles/nope/comments', { body: 'x' })).status, 404);
++  const c = await bob('POST', '/api/articles/first-1/comments', { body: 'nice' });
++  assert.strictEqual(c.status, 201);
++  const list = await anon('GET', '/api/articles/first-1/comments');
++  assert.deepStrictEqual(list.json.comments.map((x) => [x.body, x.author]), [['nice', 'bob']]);
++  assert.strictEqual((await anon('GET', '/api/articles/nope/comments')).status, 404);
++});
++
++test("someone else's comment is 403; a comment of another article is 404 (D05)", async (t) => {
++  const { s, ann, bob } = await setup(); t.after(s.close);
++  const id = (await bob('POST', '/api/articles/first-1/comments', { body: 'mine' })).json.comment.id;
++  assert.strictEqual((await ann('DELETE', `/api/articles/first-1/comments/${id}`)).status, 403);
++  assert.strictEqual((await bob('DELETE', `/api/articles/second-1/comments/${id}`)).status, 404);
++  assert.strictEqual((await bob('DELETE', '/api/articles/first-1/comments/999')).status, 404);
++  assert.strictEqual((await bob('DELETE', `/api/articles/first-1/comments/${id}`)).status, 204);
++  assert.strictEqual((await bob('GET', '/api/articles/first-1/comments')).json.comments.length, 0);
++});
++
++test('deleting an article deletes its comments', async (t) => {
++  const { s, ann, bob } = await setup(); t.after(s.close);
++  await bob('POST', '/api/articles/first-1/comments', { body: 'x' });
++  await ann('DELETE', '/api/articles/first-1');
++  assert.strictEqual(s.db.prepare('SELECT count(*) AS n FROM comment').get().n, 0);
++});
+--- /dev/null
++++ b/test/journey.test.js
+@@ -0,0 +1,28 @@
++'use strict';
++// The core loop end to end (PRD journeys 1-4). features: M01-M11, level: journey
++const test = require('node:test');
++const assert = require('node:assert');
++const { start, client } = require('./helpers');
++
++test('journey: sign in, publish, read and comment, edit, tidy up, strangers read only', async (t) => {
++  const s = await start(); t.after(s.close);
++  s.addMember('ann', 'pw-a');
++  s.addMember('bob', 'pw-b');
++  const ann = client(s.base);
++  const bob = client(s.base);
++  const anon = client(s.base);
++  assert.strictEqual((await ann('POST', '/api/login', { username: 'ann', password: 'pw-a' })).status, 200);
++  const slug = (await ann('POST', '/api/articles', { title: 'Our plan', description: 'q4', body: 'ship it' })).json.article.slug;
++  await bob('POST', '/api/login', { username: 'bob', password: 'pw-b' });
++  assert.strictEqual((await bob('GET', `/api/articles/${slug}`)).json.article.body, 'ship it');
++  await bob('POST', `/api/articles/${slug}/comments`, { body: 'agreed' });
++  const mine = (await ann('POST', `/api/articles/${slug}/comments`, { body: 'thanks' })).json.comment.id;
++  const renamed = (await ann('PUT', `/api/articles/${slug}`, { title: 'Our Q4 plan' })).json.article.slug;
++  assert.strictEqual(renamed, 'our-q4-plan-1');
++  assert.strictEqual((await ann('DELETE', `/api/articles/${renamed}/comments/${mine}`)).status, 204);
++  const comments = (await anon('GET', `/api/articles/${renamed}/comments`)).json.comments;
++  assert.deepStrictEqual(comments.map((c) => c.body), ['agreed']);
++  assert.strictEqual((await anon('PUT', `/api/articles/${renamed}`, { body: 'x' })).status, 401);
++  assert.strictEqual((await ann('POST', '/api/logout')).status, 204);
++  assert.strictEqual((await ann('POST', '/api/articles', { title: 't', description: 'd', body: 'b' })).status, 401);
++});

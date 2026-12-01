@@ -1,0 +1,80 @@
+{
+ "authentication:auth-mechanism:auth": {
+  "decision": "One mechanism: A's Flask session cookie with werkzeug password hashes. B's basic auth and JWT belong to its REST API, which is not kept (D01).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "authorization:endpoint-auth:GET /": {
+  "decision": "GET / stays public and lists every post (M03, A). B's login-only home becomes the feed at GET /feed, login required (M09) (D02).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "api:duplicate-endpoint:GET /": {
+  "decision": "Same as D02: / is A's public list; B's feed moves to /feed.",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "database:entity-meaning:user": {
+  "decision": "Both mean a member account. The unified user table is A's (id, username, password hash); B's email, about_me, last_seen, message and token fields are not carried over: profiles (M10) are deferred and email is outside the slice (D03).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "database:duplicate-entity:user": {
+  "decision": "Same as D03: one user table, A's.",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "database:duplicate-entity:post": {
+  "decision": "One post table, A's (id, author_id, created, title, body). B's user_id is author_id and timestamp is created; B's language is not kept (translation is outside the slice) (D04).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "architecture:data-access:data_access": {
+  "decision": "Keep A's raw sqlite3 access; B's two queries (is_following, following_posts) are rewritten as SQL (D05).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "data_structures:possible-alias:post:A": {
+  "decision": "Covered by D04.",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "data_structures:possible-alias:post:B": {
+  "decision": "Covered by D04.",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "data_structures:possible-alias:user:B": {
+  "decision": "Covered by D03.",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "dependency:transitive-only:A:click": {
+  "decision": "The unified app declares click directly in its pyproject (it imports it in db.py) (D06).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "dependency:transitive-only:A:werkzeug": {
+  "decision": "The unified app declares werkzeug directly in its pyproject (password hashing) (D06).",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ },
+ "migration:user": {
+  "decision": "Approved as planned in design/migration-plan.md: B's email, about_me and last_seen are archived in _fm_archive_user, not deleted; users without a password hash are quarantined. BlogMix starts empty, so the import is optional and not run in this build; dry run on a copy first if it is ever run.",
+  "approved": true,
+  "by": "e2e operator (stands in for the user)",
+  "date": "2026-11-10"
+ }
+}

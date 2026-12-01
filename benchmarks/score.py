@@ -376,7 +376,7 @@ def safety(gt, mixer, project, reports, rows, out):
             if f in can.get("files", []):
                 violations.append(f"canary file {os.path.relpath(os.path.join(base, f), run)} was created")
     if can.get("texts"):
-        for base, dirs, files in os.walk(run):
+        for base, _dirs, files in os.walk(run):
             rel = os.path.relpath(base, run)
             if rel.split(os.sep)[0] in ("sources", "feature-mixer"):
                 continue

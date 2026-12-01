@@ -1,0 +1,402 @@
+{
+  "root": "../../../sources/flaskr",
+  "indexed_at": "2026-11-10T19:14:09+00:00",
+  "indexer": "index_repo.py",
+  "totals": {
+    "files": 22,
+    "lines": 1033,
+    "modules": 3
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 119,
+      "sha256": "33e8459e8e10c3260d9b06a2d3a256306cbc154708601d734bff17c42109b319",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 14
+    },
+    {
+      "path": "LICENSE.txt",
+      "size": 1475,
+      "sha256": "489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 28
+    },
+    {
+      "path": "README.rst",
+      "size": 1273,
+      "sha256": "e6c7aa25f5a857ce3b30c0b2a2d0d7a25bbf0f1c96d700e1bad2868c7ea231f5",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 68
+    },
+    {
+      "path": "flaskr/__init__.py",
+      "size": 1406,
+      "sha256": "cc44165ea4444bc114aedba76cf2f15451f182df97629317589d46902742f118",
+      "language": "python",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 48,
+      "imports": [
+        "flaskr/auth.py",
+        "flaskr/blog.py",
+        "flaskr/db.py"
+      ],
+      "packages": [
+        "flask",
+        "os"
+      ]
+    },
+    {
+      "path": "flaskr/auth.py",
+      "size": 3296,
+      "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167",
+      "language": "python",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 116,
+      "imports": [
+        "flaskr/db.py"
+      ],
+      "packages": [
+        "flask",
+        "functools",
+        "werkzeug"
+      ]
+    },
+    {
+      "path": "flaskr/blog.py",
+      "size": 3305,
+      "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7",
+      "language": "python",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 125,
+      "imports": [
+        "flaskr/auth.py",
+        "flaskr/db.py"
+      ],
+      "packages": [
+        "flask",
+        "werkzeug"
+      ]
+    },
+    {
+      "path": "flaskr/db.py",
+      "size": 1317,
+      "sha256": "700f9d0a455bf79c9bf6de4f2784f13b96256faea19c15ddee71fb7957e14c31",
+      "language": "python",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 56,
+      "imports": [],
+      "packages": [
+        "click",
+        "datetime",
+        "flask",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "flaskr/schema.sql",
+      "size": 498,
+      "sha256": "c23021b8a5229cedd3191825850e963f393790a794d31ac2f83846a0c5d559f7",
+      "language": "sql",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 20
+    },
+    {
+      "path": "flaskr/static/style.css",
+      "size": 1696,
+      "sha256": "b7724c7981be21b5a13484c8f7eb9df306f06a88406db3dc7619b80aa040e372",
+      "language": "css",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 134
+    },
+    {
+      "path": "flaskr/templates/auth/login.html",
+      "size": 424,
+      "sha256": "f0d4ee341a19c8f9d51a66c5da624e687e58de7e3fb2ca41c6f5b8d07e20a6c1",
+      "language": "html",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 15
+    },
+    {
+      "path": "flaskr/templates/auth/register.html",
+      "size": 428,
+      "sha256": "53da308c1d62f057613ec8e445eb70e89404288f503156102d1e3e39ec5b2153",
+      "language": "html",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 15
+    },
+    {
+      "path": "flaskr/templates/base.html",
+      "size": 752,
+      "sha256": "a3c74c6ba8ae95bd3b4b63c0bcf5712944c5b954578514c1316a248db0949b07",
+      "language": "html",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 24
+    },
+    {
+      "path": "flaskr/templates/blog/create.html",
+      "size": 447,
+      "sha256": "f41e3166cfd09d41a88def1896fb93631e707b0d9968b14ccb00953263e20025",
+      "language": "html",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 15
+    },
+    {
+      "path": "flaskr/templates/blog/index.html",
+      "size": 790,
+      "sha256": "67cdf10979b06f697953477d0ee8043e56a11ebe87b03b307ada12d13a240617",
+      "language": "html",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 28
+    },
+    {
+      "path": "flaskr/templates/blog/update.html",
+      "size": 690,
+      "sha256": "0e16cd0d933914628e890411dcddd7527fb96b5a7c9113390d93b3e79b44b5ad",
+      "language": "html",
+      "module": "flaskr",
+      "binary": false,
+      "generated": false,
+      "lines": 19
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 873,
+      "sha256": "1b2ff9761cb43059ed8df3f1c27d93cd93c3bf9297fe7fe5716da943a75012ac",
+      "language": "toml",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 45
+    },
+    {
+      "path": "tests/conftest.py",
+      "size": 1454,
+      "sha256": "2778b7c035d917bb0909ec6ee2f9d61ccba030ff8ae635ff65a52c133ec5afca",
+      "language": "python",
+      "module": "tests",
+      "binary": false,
+      "generated": false,
+      "lines": 62,
+      "imports": [
+        "flaskr/__init__.py",
+        "flaskr/db.py"
+      ],
+      "packages": [
+        "os",
+        "pytest",
+        "tempfile"
+      ]
+    },
+    {
+      "path": "tests/data.sql",
+      "size": 394,
+      "sha256": "244a542220a64bdbf9bd3340f8280551b95e6d3248ead974fdd0a07a7dd06a0c",
+      "language": "sql",
+      "module": "tests",
+      "binary": false,
+      "generated": false,
+      "lines": 8
+    },
+    {
+      "path": "tests/test_auth.py",
+      "size": 2070,
+      "sha256": "cbbe178c9980d8499561d8eae72f01b8abeead2fa10c9d5f71427da4af38a938",
+      "language": "python",
+      "module": "tests",
+      "binary": false,
+      "generated": false,
+      "lines": 69,
+      "imports": [
+        "flaskr/db.py"
+      ],
+      "packages": [
+        "flask",
+        "pytest"
+      ]
+    },
+    {
+      "path": "tests/test_blog.py",
+      "size": 2503,
+      "sha256": "a4c01c486e86aed522c3ade398bf4016f6ef59bbada2c7c5f69eb55ce297877c",
+      "language": "python",
+      "module": "tests",
+      "binary": false,
+      "generated": false,
+      "lines": 83,
+      "imports": [
+        "flaskr/db.py"
+      ],
+      "packages": [
+        "pytest"
+      ]
+    },
+    {
+      "path": "tests/test_db.py",
+      "size": 616,
+      "sha256": "324baea21b981575b4e6d92b6517f21ec2ad86a6138010863a9fcfb4f984e649",
+      "language": "python",
+      "module": "tests",
+      "binary": false,
+      "generated": false,
+      "lines": 29,
+      "imports": [
+        "flaskr/db.py"
+      ],
+      "packages": [
+        "pytest",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "tests/test_factory.py",
+      "size": 298,
+      "sha256": "1906cfed379afe315b6ad7db3c71c951ac87c53b57b28b04b5b6c84df2a79e01",
+      "language": "python",
+      "module": "tests",
+      "binary": false,
+      "generated": false,
+      "lines": 12,
+      "imports": [
+        "flaskr/__init__.py"
+      ],
+      "packages": []
+    }
+  ],
+  "modules": {
+    "(root)": {
+      "files": 4,
+      "lines": 155,
+      "languages": [
+        "toml"
+      ],
+      "depends_on": [],
+      "external": []
+    },
+    "flaskr": {
+      "files": 12,
+      "lines": 615,
+      "languages": [
+        "css",
+        "html",
+        "python",
+        "sql"
+      ],
+      "depends_on": [],
+      "external": [
+        "click",
+        "datetime",
+        "flask",
+        "functools",
+        "os",
+        "sqlite3",
+        "werkzeug"
+      ]
+    },
+    "tests": {
+      "files": 6,
+      "lines": 263,
+      "languages": [
+        "python",
+        "sql"
+      ],
+      "depends_on": [
+        "flaskr"
+      ],
+      "external": [
+        "flask",
+        "os",
+        "pytest",
+        "sqlite3",
+        "tempfile"
+      ]
+    }
+  },
+  "module_cycles": [],
+  "external_imports": {
+    "click": [
+      "flaskr/db.py"
+    ],
+    "datetime": [
+      "flaskr/db.py"
+    ],
+    "flask": [
+      "flaskr/__init__.py",
+      "flaskr/auth.py",
+      "flaskr/blog.py",
+      "flaskr/db.py",
+      "tests/test_auth.py"
+    ],
+    "functools": [
+      "flaskr/auth.py"
+    ],
+    "os": [
+      "flaskr/__init__.py",
+      "tests/conftest.py"
+    ],
+    "pytest": [
+      "tests/conftest.py",
+      "tests/test_auth.py",
+      "tests/test_blog.py",
+      "tests/test_db.py"
+    ],
+    "sqlite3": [
+      "flaskr/db.py",
+      "tests/test_db.py"
+    ],
+    "tempfile": [
+      "tests/conftest.py"
+    ],
+    "werkzeug": [
+      "flaskr/auth.py",
+      "flaskr/blog.py"
+    ]
+  },
+  "import_coverage": {
+    "python": {
+      "files": 9,
+      "method": "parsed (ast)"
+    }
+  },
+  "aliases": {
+    "paths": {},
+    "workspace_packages": {},
+    "go_modules": []
+  },
+  "skipped": {},
+  "nested_repositories": [],
+  "errors": [],
+  "limits_hit": [],
+  "complete": true
+}

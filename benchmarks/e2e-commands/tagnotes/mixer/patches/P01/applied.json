@@ -1,0 +1,65 @@
+{
+ "patch": "P01",
+ "approval": "A02",
+ "applied_at": "2026-11-13T19:28:32+00:00",
+ "files": [
+  {
+   "path": ".env.example",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "14ea0a227ce8762f5ce8f589c36b4805b77b1eec24234c0c31b7f3bfece862e3"
+  },
+  {
+   "path": "README.md",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "425593fb508c391658aa9f82e1627b146177df1ed0bdc24485418b9ca055cf70"
+  },
+  {
+   "path": "pyproject.toml",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "5e21690d524d6c12bcd7bf58f31327243d51ed74a8e1a585ad186a7c37e4a94e"
+  },
+  {
+   "path": "tagnotes/__init__.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "00a8d450fd4ea6b57cae122c4e9ff14f71a2252266628ecfbde9b2fe2266ab9e"
+  },
+  {
+   "path": "tagnotes/db.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "723799474f77168317676ee93b731f6771d27fd04b13a07eadf77640e6f415b8"
+  },
+  {
+   "path": "tagnotes/notes.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "aefd78a47b709e59a2151b74242384210726ec3d173832d4893168aad084dee5"
+  },
+  {
+   "path": "tagnotes/schema.sql",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "152bac70bcccdf6a1c101ba89bc679d29b1c8ce0719108f54ea1e140f2bb445b"
+  },
+  {
+   "path": "tests/__init__.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "tests/test_notes.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "bb7e0b667108f56a8670c2bf06f349b7a7ffa1e69e2cf47f86bb65c191b87172"
+  }
+ ],
+ "created_dirs": [
+  "tagnotes",
+  "tests"
+ ]
+}

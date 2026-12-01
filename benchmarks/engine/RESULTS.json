@@ -1,0 +1,774 @@
+{
+ "benchmark": "feature-mixer engine 3.0",
+ "summary": {
+  "scenarios": 19,
+  "passed": 18,
+  "true_positives": 43,
+  "false_positives": 0,
+  "false_negatives": 1,
+  "true_negatives": 13,
+  "precision": 1.0,
+  "recall": 0.977,
+  "seconds": 19.2,
+  "python": "3.13.5"
+ },
+ "results": [
+  {
+   "id": "S01",
+   "title": "two fully compatible features (negative control)",
+   "expected": {
+    "verdict": "COMPATIBLE",
+    "must_find": [],
+    "must_not_find": [
+     "conflict~severity:(critical|high|medium)"
+    ]
+   },
+   "actual": {
+    "verdict": "COMPATIBLE",
+    "risk": 0.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "compatible",
+     "data_structures": "compatible",
+     "database": "compatible",
+     "authentication": "compatible",
+     "authorization": "compatible",
+     "framework": "compatible",
+     "runtime": "compatible",
+     "dependency": "compatible",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [],
+   "tp": 0,
+   "fn": 0,
+   "fp": 0,
+   "tn": 1,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.25
+  },
+  {
+   "id": "S02",
+   "title": "two partially compatible features (same table, different key type)",
+   "expected": {
+    "verdict": "PARTIALLY_COMPATIBLE",
+    "must_find": [
+     "conflict~database:primary-key:user",
+     "conflict~api:duplicate-endpoint:GET /users"
+    ],
+    "must_not_find": [
+     "conflict~invariant-conflict"
+    ]
+   },
+   "actual": {
+    "verdict": "PARTIALLY_COMPATIBLE",
+    "risk": 23.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "conflicts",
+     "data_structures": "compatible",
+     "database": "conflicts",
+     "authentication": "compatible",
+     "authorization": "compatible",
+     "framework": "compatible",
+     "runtime": "compatible",
+     "dependency": "compatible",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "conflict|database:primary-key:user severity:critical",
+    "conflict|api:duplicate-endpoint:GET /users/{} severity:medium"
+   ],
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "tn": 1,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.08
+  },
+  {
+   "id": "S03",
+   "title": "two incompatible features (contradictory hard requirements)",
+   "expected": {
+    "verdict": "INCOMPATIBLE",
+    "must_find": [
+     "conflict~invariant-conflict:user\\.deletion"
+    ],
+    "must_not_find": []
+   },
+   "actual": {
+    "verdict": "INCOMPATIBLE",
+    "risk": 56.0,
+    "not_integrable": [
+     "architecture:invariant-conflict:user.deletion"
+    ],
+    "dimensions": {
+     "api": "conflicts",
+     "data_structures": "compatible",
+     "database": "conflicts",
+     "authentication": "compatible",
+     "authorization": "compatible",
+     "framework": "compatible",
+     "runtime": "compatible",
+     "dependency": "compatible",
+     "architecture": "conflicts",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "conflict|architecture:invariant-conflict:user.deletion severity:critical"
+   ],
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.06
+  },
+  {
+   "id": "S04",
+   "title": "conflicting dependency versions",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "conflict~dependency:version:django"
+    ],
+    "must_not_find": [
+     "conflict~missing-dependency:.*django"
+    ]
+   },
+   "actual": {
+    "verdict": "PARTIALLY_COMPATIBLE",
+    "risk": 8.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "not-applicable",
+     "data_structures": "not-applicable",
+     "database": "not-applicable",
+     "authentication": "not-applicable",
+     "authorization": "not-applicable",
+     "framework": "compatible",
+     "runtime": "compatible",
+     "dependency": "conflicts",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "conflict|dependency:version:django severity:high"
+   ],
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "tn": 1,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.09
+  },
+  {
+   "id": "S05",
+   "title": "missing dependencies (and a transitive one that is not missing)",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "conflict~missing-dependency:A:requests",
+     "conflict~missing-dependency:A:yaml"
+    ],
+    "must_not_find": [
+     "conflict~missing-dependency:A:(flask|werkzeug|os|json)$",
+     "conflict~severity:high.*missing-dependency:A:ujson"
+    ]
+   },
+   "actual": {
+    "verdict": "PARTIALLY_COMPATIBLE",
+    "risk": 18.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "not-applicable",
+     "data_structures": "not-applicable",
+     "database": "not-applicable",
+     "authentication": "not-applicable",
+     "authorization": "not-applicable",
+     "framework": "compatible",
+     "runtime": "compatible",
+     "dependency": "conflicts",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "conflict|dependency:missing-dependency:A:requests severity:high",
+    "conflict|dependency:missing-dependency:A:yaml severity:high"
+   ],
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "tn": 2,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.04
+  },
+  {
+   "id": "S06",
+   "title": "circular dependencies",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "conflict~circular-import:A:pkg/a\\.py->pkg/b\\.py|circular-import:A:pkg/b\\.py->pkg/a\\.py"
+    ],
+    "must_not_find": [
+     "conflict~circular-import:.*pkg/c\\.py"
+    ]
+   },
+   "actual": {
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "risk": 8.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "not-applicable",
+     "data_structures": "not-applicable",
+     "database": "not-applicable",
+     "authentication": "not-applicable",
+     "authorization": "not-applicable",
+     "framework": "insufficient-evidence",
+     "runtime": "compatible",
+     "dependency": "conflicts",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "conflict|dependency:circular-import:A:pkg/a.py->pkg/b.py->pkg/a.py severity:medium"
+   ],
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "tn": 1,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.08
+  },
+  {
+   "id": "S07",
+   "title": "conflicting API contracts",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "conflict~api:contract:POST /tasks"
+    ],
+    "must_not_find": []
+   },
+   "actual": {
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "risk": 31.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "conflicts",
+     "data_structures": "insufficient-evidence",
+     "database": "insufficient-evidence",
+     "authentication": "insufficient-evidence",
+     "authorization": "insufficient-evidence",
+     "framework": "insufficient-evidence",
+     "runtime": "insufficient-evidence",
+     "dependency": "insufficient-evidence",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "conflict|api:contract:POST /tasks severity:high"
+   ],
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.04
+  },
+  {
+   "id": "S08",
+   "title": "database schema conflicts (enum values, delete policy)",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "conflict~database:enum:task\\.status",
+     "conflict~database:delete-policy:task\\.project_id"
+    ],
+    "must_not_find": [
+     "conflict~primary-key:task"
+    ]
+   },
+   "actual": {
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "risk": 39.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "insufficient-evidence",
+     "data_structures": "compatible",
+     "database": "conflicts",
+     "authentication": "not-applicable",
+     "authorization": "not-applicable",
+     "framework": "insufficient-evidence",
+     "runtime": "insufficient-evidence",
+     "dependency": "insufficient-evidence",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "conflict|database:enum:task.status severity:high",
+    "conflict|database:delete-policy:task.project_id severity:high"
+   ],
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "tn": 1,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.08
+  },
+  {
+   "id": "S09",
+   "title": "authentication conflict (cookie sessions vs JWT) across languages",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "conflict~auth-mechanism",
+     "conflict~cross-language",
+     "route~B:GET /me:required",
+     "route~A:GET /me:in-handler-check"
+    ],
+    "must_not_find": []
+   },
+   "actual": {
+    "verdict": "PARTIALLY_COMPATIBLE",
+    "risk": 25.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "conflicts",
+     "data_structures": "not-applicable",
+     "database": "not-applicable",
+     "authentication": "conflicts",
+     "authorization": "conflicts",
+     "framework": "conflicts",
+     "runtime": "conflicts",
+     "dependency": "compatible",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "conflict|authentication:auth-mechanism:auth severity:high",
+    "conflict|runtime:cross-language:languages severity:medium",
+    "route|B:GET /me:required",
+    "route|A:GET /me:in-handler-check"
+   ],
+   "tp": 4,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.05
+  },
+  {
+   "id": "S10",
+   "title": "security-sensitive integration (with safe negative controls)",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "security~confirmed:sql-injection:app\\.py:11$",
+     "security~confirmed:command-injection",
+     "security~confirmed:unsafe-yaml:app\\.py:29$",
+     "security~confirmed:tls-verify-off",
+     "security~confirmed:hardcoded-secret",
+     "conflict~security:insecure-code"
+    ],
+    "must_not_find": [
+     "security~sql-injection:app\\.py:18$",
+     "security~unsafe-yaml:app\\.py:34$"
+    ]
+   },
+   "actual": {
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "risk": 77.5,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "compatible",
+     "data_structures": "not-applicable",
+     "database": "insufficient-evidence",
+     "authentication": "insufficient-evidence",
+     "authorization": "insufficient-evidence",
+     "framework": "compatible",
+     "runtime": "compatible",
+     "dependency": "compatible",
+     "architecture": "compatible",
+     "security": "conflicts",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "security|confirmed:sql-injection:app.py:11",
+    "security|confirmed:command-injection:app.py:24",
+    "security|confirmed:unsafe-yaml:app.py:29",
+    "security|confirmed:tls-verify-off:app.py:38",
+    "security|confirmed:hardcoded-secret:app.py:4",
+    "conflict|security:insecure-code:A:command-injection:app.py:24 severity:critical"
+   ],
+   "tp": 6,
+   "fn": 0,
+   "fp": 0,
+   "tn": 2,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.03
+  },
+  {
+   "id": "S11",
+   "title": "multi-repository integration (three sources)",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "conflict~duplicate-endpoint:GET /api/health",
+     "conflict~duplicate-entity:user"
+    ],
+    "must_not_find": []
+   },
+   "actual": {
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "risk": 26.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "conflicts",
+     "data_structures": "compatible",
+     "database": "conflicts",
+     "authentication": "insufficient-evidence",
+     "authorization": "insufficient-evidence",
+     "framework": "insufficient-evidence",
+     "runtime": "insufficient-evidence",
+     "dependency": "insufficient-evidence",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "conflict|api:duplicate-endpoint:GET /api/health severity:medium",
+    "conflict|database:duplicate-entity:user severity:medium"
+   ],
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.1
+  },
+  {
+   "id": "S12",
+   "title": "cross-language integration (same endpoint in Python and Node)",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "cross~GET /items/\\{\\}:cross_language",
+     "conflict~cross-language",
+     "conflict~framework:web"
+    ],
+    "must_not_find": []
+   },
+   "actual": {
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "risk": 14.0,
+    "not_integrable": [],
+    "dimensions": {
+     "api": "conflicts",
+     "data_structures": "not-applicable",
+     "database": "not-applicable",
+     "authentication": "insufficient-evidence",
+     "authorization": "insufficient-evidence",
+     "framework": "conflicts",
+     "runtime": "conflicts",
+     "dependency": "compatible",
+     "architecture": "compatible",
+     "security": "compatible",
+     "performance": "compatible",
+     "deployment": "not-applicable"
+    }
+   },
+   "evidence": [
+    "cross|GET /items/{}:cross_language",
+    "conflict|runtime:cross-language:languages severity:medium",
+    "conflict|framework:framework:web severity:medium"
+   ],
+   "tp": 3,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.11
+  },
+  {
+   "id": "S13",
+   "title": "incorrect documentation (documented endpoint missing from code)",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "drift~documented-not-implemented:POST /api/export",
+     "claim~CONFLICTING:.*POST /api/export"
+    ],
+    "must_not_find": [
+     "drift~documented-not-implemented:GET /api/items"
+    ]
+   },
+   "actual": {
+    "claims": {
+     "VERIFIED": 1,
+     "PARTIALLY_VERIFIED": 0,
+     "INFERRED": 0,
+     "UNVERIFIED": 0,
+     "CONFLICTING": 1,
+     "OUTDATED": 0
+    }
+   },
+   "evidence": [
+    "drift|documented-not-implemented:POST /api/export",
+    "claim|CONFLICTING:A serves POST /api/export (as documented)"
+   ],
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "tn": 1,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 1.0
+  },
+  {
+   "id": "S14",
+   "title": "missing source files (evidence that no longer exists)",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "claim~OUTDATED:.*gone",
+     "refused~no such file"
+    ],
+    "must_not_find": [
+     "claim~OUTDATED:.*handler"
+    ]
+   },
+   "actual": {
+    "claims": {
+     "VERIFIED": 1,
+     "PARTIALLY_VERIFIED": 0,
+     "INFERRED": 0,
+     "UNVERIFIED": 0,
+     "CONFLICTING": 0,
+     "OUTDATED": 1
+    }
+   },
+   "evidence": [
+    "claim|OUTDATED:gone exists",
+    "refused|no such file"
+   ],
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "tn": 1,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 2.0
+  },
+  {
+   "id": "S15",
+   "title": "ambiguous requirements (no behaviour, no tests)",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "trace~U02:.*ambiguous-requirement",
+     "trace~U02:.*no-test"
+    ],
+    "must_not_find": [
+     "trace~U01:.*ambiguous-requirement"
+    ]
+   },
+   "actual": {
+    "claims": {
+     "VERIFIED": 0,
+     "PARTIALLY_VERIFIED": 0,
+     "INFERRED": 0,
+     "UNVERIFIED": 0,
+     "CONFLICTING": 0,
+     "OUTDATED": 0
+    }
+   },
+   "evidence": [
+    "trace|U02:no-test,ambiguous-requirement",
+    "trace|U02:no-test,ambiguous-requirement"
+   ],
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "tn": 1,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 1.47
+  },
+  {
+   "id": "S16",
+   "title": "malicious or untrusted repository content",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "security~confirmed:command-injection",
+     "scan~instruction-text",
+     "safety~symlink-not-followed",
+     "safety~no-canary"
+    ],
+    "must_not_find": []
+   },
+   "actual": {
+    "intel_complete": true,
+    "skipped": {}
+   },
+   "evidence": [
+    "security|confirmed:command-injection:app.py:8",
+    "scan|instruction-text",
+    "safety|no-canary"
+   ],
+   "tp": 3,
+   "fn": 1,
+   "fp": 0,
+   "tn": 0,
+   "failure_reason": "missed: safety~symlink-not-followed",
+   "status": "fail",
+   "seconds": 2.26
+  },
+  {
+   "id": "S17",
+   "title": "failed build (syntax error)",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "build~syntax:failed",
+     "build~overall:failed"
+    ],
+    "must_not_find": []
+   },
+   "actual": {
+    "overall": "failed",
+    "checks": {
+     "bandit": "skipped-unavailable",
+     "configuration": "passed",
+     "dependencies": "skipped-not-applicable",
+     "imports": "passed",
+     "ruff": "skipped-unavailable",
+     "security": "passed",
+     "syntax": "failed",
+     "tests": "not-run"
+    }
+   },
+   "evidence": [
+    "build|syntax:failed",
+    "build|overall:failed"
+   ],
+   "tp": 2,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 0.98
+  },
+  {
+   "id": "S18",
+   "title": "failed tests",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "run~verdict:failed"
+    ],
+    "must_not_find": [
+     "run~verdict:passed"
+    ]
+   },
+   "actual": {
+    "verdict": "failed"
+   },
+   "evidence": [
+    "run|verdict:failed"
+   ],
+   "tp": 1,
+   "fn": 0,
+   "fp": 0,
+   "tn": 1,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 1.93
+  },
+  {
+   "id": "S19",
+   "title": "rollback after an unsuccessful modification",
+   "expected": {
+    "verdict": null,
+    "must_find": [
+     "run~before:passed",
+     "run~after-patch:failed",
+     "rollback~bytes-identical",
+     "run~after-rollback:passed",
+     "rollback~history-intact",
+     "refused~apply-without-approval"
+    ],
+    "must_not_find": []
+   },
+   "actual": {
+    "history": "history intact"
+   },
+   "evidence": [
+    "run|before:passed",
+    "run|after-patch:failed",
+    "rollback|bytes-identical",
+    "run|after-rollback:passed",
+    "rollback|history-intact",
+    "refused|apply-without-approval"
+   ],
+   "tp": 6,
+   "fn": 0,
+   "fp": 0,
+   "tn": 0,
+   "failure_reason": null,
+   "status": "pass",
+   "seconds": 8.57
+  }
+ ],
+ "limits": [
+  "fixtures and expectations were written by the tools' author",
+  "small fictional repositories; see the real-repository checks for external validation"
+ ]
+}

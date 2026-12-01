@@ -135,6 +135,22 @@ destructive: it needs the user's approval (in `resolutions.json` or the
 approvals ledger) and a plan from `templates/migration-plan.md` with backup,
 dry run, checks and rollback. Never run a migration from this phase.
 
+**Planning a data move (3.2).** For each table whose rows will move, plan and verify it:
+
+```bash
+python3 scripts/plan_migration.py --source B=mixer/sources/B-x/intel.json:post \
+    --target A=mixer/sources/A-y/intel.json:post --map design/migrations/post-map.json \
+    --out design/migrations/0001_post --verify
+```
+
+The map renames columns (`"rename": {"author_id": "user_id"}`), maps enum values, sets constants
+(`"defaults"`), computes values (`"compute": {"title": "substr(body, 1, 60)"}`) and says what happens to
+soft-deleted rows (`"soft_deleted": "quarantine" | "keep"`). Whatever the tool cannot decide is an open
+decision and `--verify` fails until it is settled. Columns the target lacks are archived, unconvertible rows
+are quarantined (never dropped), integer keys moving to uuid keep `legacy_id`, and foreign keys follow
+re-keyed parents through it (migrate the parents first). `--verify` runs on generated rows, not your data:
+rehearse on a copy of the real database before it is approved for real data.
+
 ### Dependency intelligence
 
 - **Vulnerabilities** come only from a real audit tool's output: `npm audit
@@ -167,6 +183,47 @@ Severity, when you set it yourself in manual conflicts:
 - **medium**: needs a decision but has a safe default
 - **low**: tidy-up; decide during design
 - **info**: worth knowing, no decision needed
+
+### The twelve-dimension matrix (3.0)
+
+After `check_compatibility.py --write`:
+
+```bash
+python3 scripts/compat_matrix.py --mixer mixer/ --write
+python3 scripts/resolve_conflicts.py mixer/ --write
+```
+
+`compat_matrix.py` adds conflicts read from the code (intel.json, dep-graph.json,
+security-audit.json, invariants) to the ones from the source reports. A code
+finding that matches a reasoned conflict is attached to it as corroboration
+(with file:line) and inherits its decision. Each conflict carries its
+dimension (api, data structures, database, authentication, authorization,
+framework, runtime, dependency, architecture, security, performance,
+deployment), where it is, why it matters, the required modifications, how to
+verify the fix, and ranked strategies with the safest one.
+
+Hard requirements that cannot both hold (for example "erase within 30 days"
+and "never delete") go in `compat/invariants.json` as
+`[{"app": "A", "key": "...", "value": ..., "reason": "..."}]` or as rules with
+`"invariant": true` in a source report; contradicting invariants make the
+verdict INCOMPATIBLE.
+
+Read the verdict honestly:
+
+- **INCOMPATIBLE**: some kept features cannot be integrated without choosing,
+  dropping or deferring one. Stop and offer exactly those options.
+- **INSUFFICIENT_EVIDENCE**: a core dimension was not assessed for some
+  source. Gather the evidence; proceed only if the user accepts the gap
+  (record `matrix:insufficient-evidence` with `approved: true` in
+  `resolutions.json`). Never describe this as compatible.
+- **PARTIALLY_COMPATIBLE**: show the open conflicts with
+  `resolution-options.md`; the user decides each.
+- **COMPATIBLE**: every assessed dimension is clean. Say which dimensions
+  were not applicable.
+
+The risk score is a documented heuristic (see the script), not a probability.
+Sources whose features are all rebuilt (closed products, or menu strategy
+other than reuse / adapt) do not constrain framework, runtime or dependency.
 
 ## 3. Decide
 
@@ -208,6 +265,30 @@ Write each decision to `mixer/compat/resolutions.json`, keyed by conflict id:
 
 If no resolution is acceptable, offer to drop or defer one of the conflicting
 features and go back to selection.
+
+## 3b. Confirmed or hypothetical (3.3)
+
+Every conflict in the compatibility report (`fm.py report
+compatibility-analysis` writes `mixer/compatibility-report.md`) is labelled:
+
+- **Confirmed (read from code)**: found by `code_intel.py`, `dep_graph.py`
+  or `security_audit.py`, or a reasoned conflict that a code location
+  corroborates. It names the files and lines.
+- **Hypothetical (from reports or reasoning)**: from the source reports or
+  `manual-conflicts.json`, with no code location. Say so when you show it to
+  the user, and never describe it as found in the code.
+
+For each one the report gives the affected apps and features, the evidence,
+the expected failure, the ranked strategies (risk, data loss,
+reversibility), the recommendation and the user's decision.
+
+A design can reveal a migration the compatibility check could not see
+before (a field whose type changes in the unified schema). When
+`architecture-design` reports a destructive migration, show it to the user
+with its data-loss risk, record their decision as `migration:<entity>` in
+`resolutions.json`, re-run `check_compatibility.py --write` and
+`compat_matrix.py --write`, and approve the compatibility phase again: the
+decision file changed.
 
 ## 4. Gate
 

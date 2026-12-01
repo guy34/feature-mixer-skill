@@ -630,7 +630,7 @@ def semantic_checks(reports, apps, in_scope, entities, ent_alias, fname, ref_nam
                           ref_name) for a in apps}
     seen = set()
     for a in apps:
-        for (x, y), kind in rels[a].items():
+        for (x, y), _kind in rels[a].items():
             key = tuple(sorted((x, y)))
             if key in seen:
                 continue

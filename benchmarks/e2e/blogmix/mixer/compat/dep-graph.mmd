@@ -1,0 +1,16 @@
+graph LR
+  app_A["A"]
+  app_B["B"]
+  app_A -->|*| pkg_python_flask["flask"]
+  app_A -.->|*| runtime_python(["python"])
+  app_B -->|==8.1.7| pkg_python_click["click"]
+  app_B -->|==3.0.0| pkg_python_flask["flask"]
+  app_B -->|==3.0.1| pkg_python_werkzeug["werkzeug"]
+  app_B -.->|*| runtime_python(["python"])
+  app_B -.->|uses| service_Database(["Database"])
+  app_B -.->|uses| service_Elasticsearch(["Elasticsearch"])
+  app_B -.->|uses| service_Redis(["Redis"])
+  app_B -.->|uses| service_SMTP_email(["SMTP email"])
+  app_B -.->|uses| service_host_api_cognitive_microsofttranslator_com(["host:api.cognitive.microsofttranslator.com"])
+  app_B -.->|uses| service_host_www_gravatar_com(["host:www.gravatar.com"])
+  classDef missing fill:#f88

@@ -1,8 +1,10 @@
-"""Shared helpers for the Feature Mixer tests: paths and throwaway workspaces."""
+"""Shared helpers for the Feature Mixer tests: paths, throwaway workspaces and a throwaway approval keystore."""
 
+import atexit
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,6 +17,44 @@ EXAMPLE = os.path.join(ROOT, "examples", "team-hub")
 
 if SCRIPTS not in sys.path:
     sys.path.insert(0, SCRIPTS)
+
+# Approvals are signed with a key from the keystore (keystore.py). Tests never touch the real one in
+# ~/.config/feature-mixer: this process, and every script it starts, uses a private temporary keystore that is
+# deleted when the tests end. Set before any test runs, so subprocesses inherit it.
+KEYSTORE_ENV = "FEATURE_MIXER_KEYSTORE"
+_KEYSTORE_TMP = tempfile.mkdtemp(prefix="fm-test-keystore-")  # mkdtemp folders are 0700
+KEYSTORE = os.path.join(_KEYSTORE_TMP, "keystore")
+os.environ[KEYSTORE_ENV] = KEYSTORE
+atexit.register(shutil.rmtree, _KEYSTORE_TMP, True)
+
+# 3.4.0: run_tests.py, verify_tests.py --rerun and verify_build.py run commands in sandbox.py's sandbox, and where
+# this machine has none (macOS, Windows, Linux without Landlock ABI 3+ or user namespaces) nothing runs unless the
+# approval says isolation none. So that the tests written before the sandbox still test their own subject there,
+# isolation_args() adds --isolation none to those scripts, and to grants for run-tests and run-checks, on such
+# machines only, and only when the test did not ask for an isolation itself. Where the sandbox is available nothing
+# is added, so every one of those tests runs its commands in the sandbox. tests/test_sandbox.py tests the sandbox.
+# Set FEATURE_MIXER_REQUIRE_SANDBOX=1 (CI on Linux does) to make tests/test_sandbox.py fail, not skip, without one.
+import sandbox as _sandbox  # noqa: E402
+
+SANDBOX_INFO = _sandbox.detect()
+SANDBOX = SANDBOX_INFO["available"]
+ISOLATION = "sandbox" if SANDBOX else "none"
+REQUIRE_SANDBOX_ENV = "FEATURE_MIXER_REQUIRE_SANDBOX"
+
+
+def isolation_args(script, args):
+    args = [str(a) for a in args]
+    if SANDBOX or "--isolation" in args:
+        return args
+    i = args.index("--") if "--" in args else len(args)
+    head, tail = args[:i], args[i:]
+    if script in ("run_tests.py", "verify_build.py") or (script == "verify_tests.py" and "--rerun" in head):
+        return head + ["--isolation", "none"] + tail
+    if script == "approvals.py" and head[:1] and head[0] in ("request", "grant", "check"):
+        action = head[head.index("--action") + 1] if "--action" in head else "run-tests"
+        if action in ("run-tests", "run-checks"):
+            return head + ["--isolation", "none"] + tail
+    return args
 
 REPORT_MD = """# Source report
 
@@ -36,7 +76,7 @@ MENU_HEADER = [
 
 
 def run_script(name, *args, cwd=None):
-    return subprocess.run([sys.executable, os.path.join(SCRIPTS, name), *args],
+    return subprocess.run([sys.executable, os.path.join(SCRIPTS, name), *isolation_args(name, args)],
                           capture_output=True, text=True, cwd=cwd)
 
 
@@ -203,3 +243,12 @@ class Workspace:
         self.project["approvals"].append({"id": aid, "action": action, "target": target, "approved": approved,
                                           "by": "user", "date": "2026-11-04"})
         self.save()
+
+
+def try_symlink(target, link):
+    """Make a symbolic link; False where the OS refuses (Windows without the privilege)."""
+    try:
+        os.symlink(target, link)
+        return True
+    except (OSError, NotImplementedError):
+        return False

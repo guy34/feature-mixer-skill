@@ -37,6 +37,9 @@ Options:
                         runs code, so it needs an approval that covers exactly
                         that run (the original one if it is still valid, or a
                         new one); otherwise nothing runs
+  --isolation, --network  for --rerun: the re-run uses the recorded run's
+                        isolation (sandbox.py, the default, or none) and
+                        network unless given; the approval must cover them
 
 Writes mixer/test-verification.json with the verified status of every test
 and feature. What it cannot do: tell a genuine log from a carefully forged
@@ -414,7 +417,7 @@ def _check_execution(mixer_dir, data, ex, verified, rep, fmt=3, key_file=None, e
     return len(rep.errors) == before, info
 
 
-def rerun(mixer_dir, rep, approval=None, key_file=None):
+def rerun(mixer_dir, rep, approval=None, key_file=None, isolation=None, network=None):
     data = load_json(os.path.join(mixer_dir, "integration-report.json"))
     ex = data.get("execution") or {}
     record = load_json(os.path.join(mixer_dir, "test-runs", ex.get("run_id", ""), "run.json"))
@@ -424,11 +427,15 @@ def rerun(mixer_dir, rep, approval=None, key_file=None):
         rep.error("rerun: only unittest-harness runs can be re-run automatically; rerun the command with "
                   "run_tests.py and compare")
         return None
+    recorded = record.get("isolation") or {}  # runs before 3.4.0 have none: re-run in the sandbox, network off
+    isolation = isolation or recorded.get("mode") or "sandbox"
+    if network is None and isolation != "none":
+        network = recorded.get("network") if recorded.get("mode") == "sandbox" else None
     try:
         new = run_tests.execute(mixer_dir, cwd, [], "unittest", unittest_start=ut["start"], top=ut["top"],
                                 approval=approval or record.get("approval"), key_file=key_file,
                                 timeout=record.get("timeout_seconds") or run_tests.DEFAULT_TIMEOUT,
-                                authorised_by="verify_tests.py --rerun")
+                                authorised_by="verify_tests.py --rerun", isolation=isolation, network=network)
     except run_tests.Refused as e:
         rep.error(f"rerun: refused, nothing was run: {e}")
         return None
@@ -447,6 +454,10 @@ def main(argv=None):
     parser.add_argument("mixer_dir")
     parser.add_argument("--rerun", action="store_true", help="execute the recorded run again (needs approval)")
     parser.add_argument("--approval", help="approval id for --rerun (default: the run's own, if still valid)")
+    parser.add_argument("--isolation", choices=("sandbox", "none"),
+                        help="for --rerun: sandbox or none (default: what the recorded run used; sandbox for runs "
+                             "recorded before 3.4.0). Must match the approval")
+    parser.add_argument("--network", choices=("off", "on"), help="for --rerun: off or on (default: as recorded)")
     parser.add_argument("--evidence-key", help="HMAC key file used by run_tests.py (kept outside mixer/)")
     parser.add_argument("--evidence-copy", help="folder holding copies of the runs, to compare against")
     parser.add_argument("--update-baseline", action="store_true")
@@ -466,7 +477,8 @@ def main(argv=None):
         if args.rerun:
             has_run = load_json(os.path.join(args.mixer_dir, "integration-report.json")).get("execution")
             if has_run:
-                result["rerun_id"] = rerun(args.mixer_dir, rep, args.approval, args.evidence_key)
+                result["rerun_id"] = rerun(args.mixer_dir, rep, args.approval, args.evidence_key, args.isolation,
+                                           args.network)
             else:
                 rep.error("rerun: the report has no recorded run to repeat; run the tests with run_tests.py")
     except (ValueError, KeyError, OSError) as e:

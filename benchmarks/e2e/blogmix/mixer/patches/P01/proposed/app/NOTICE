@@ -1,0 +1,10 @@
+BlogMix adapts code from:
+
+Flaskr (Flask tutorial), Copyright 2010 Pallets, BSD-3-Clause.
+  blogmix/auth.py, blogmix/blog.py, blogmix/db.py, blogmix/templates, blogmix/static are adapted from
+  flask/examples/tutorial. Redistribution and use in source and binary forms, with or without modification,
+  are permitted provided that the conditions of the BSD-3-Clause licence are met (full text: LICENSE-flaskr.txt).
+
+Microblog, Copyright (c) 2017 Miguel Grinberg, MIT.
+  The follow model and the followed-posts feed (blogmix/social.py) are rebuilt from app/models.py and
+  app/main/routes.py of microblog; no code is copied.

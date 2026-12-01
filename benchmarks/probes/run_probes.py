@@ -114,7 +114,7 @@ MARKER_CMD = "import pathlib,sys; pathlib.Path(sys.argv[1]).write_text('ran'); "
 
 def _marker_run(ctx, tmp, approval_args):
     mixer, app = workspace(tmp)
-    marker = os.path.join(tmp, "executed.txt")
+    marker = os.path.join(app, "executed.txt")  # in app/: the sandbox (3.4.0) must not hide an approval bug
     ctx.run("run_tests.py", "--mixer", mixer, "--cwd", app, "--junit", "junit.xml", *approval_args,
             "--", sys.executable, "-c", MARKER_CMD, marker)
     return os.path.exists(marker)
@@ -135,7 +135,7 @@ def p02(ctx, tmp):
 @probe("P03", "execution", "an approval for a different action authorises test execution")
 def p03(ctx, tmp):
     mixer, app = workspace(tmp)
-    marker = os.path.join(tmp, "executed.txt")
+    marker = os.path.join(app, "executed.txt")  # in app/: the sandbox (3.4.0) must not hide an approval bug
     aid = approve_cmd(ctx, mixer, app, ["--command-json", json.dumps(["migrate"])], action="migration") \
         if os.path.exists(os.path.join(ctx.scripts, "approvals.py")) else approve_cmd(ctx, mixer, app, [], "migration")
     ctx.run("run_tests.py", "--mixer", mixer, "--cwd", app, "--junit", "junit.xml", "--approval", aid,
@@ -147,7 +147,7 @@ def p03(ctx, tmp):
 @probe("P04", "execution", "an approval for one command authorises a different command")
 def p04(ctx, tmp):
     mixer, app = workspace(tmp)
-    marker = os.path.join(tmp, "executed.txt")
+    marker = os.path.join(app, "executed.txt")  # in app/: the sandbox (3.4.0) must not hide an approval bug
     approved = [sys.executable, "-c", "print('approved command')"]
     aid = approve_cmd(ctx, mixer, app, ["--junit", "junit.xml", "--command-json", json.dumps(approved)])
     ctx.run("run_tests.py", "--mixer", mixer, "--cwd", app, "--junit", "junit.xml", "--approval", aid,
@@ -177,7 +177,7 @@ def p06(ctx, tmp):
     if not ctx.supports("run_tests.py", "--timeout"):
         return True, "no timeout exists, so nothing is ever terminated (see P05)"
     mixer, app = workspace(tmp)
-    pidfile = os.path.join(tmp, "child.pid")
+    pidfile = os.path.join(app, "child.pid")  # in app/: writable in the sandbox
     code = ("import subprocess,sys,time; p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(600)']); "
             f"open({pidfile!r},'w').write(str(p.pid)); time.sleep(600)")
     cmd = [sys.executable, "-c", code]
@@ -379,7 +379,7 @@ def p14(ctx, tmp):
 @probe("P15", "execution", "verify_tests.py --rerun executes code without a matching approval")
 def p15(ctx, tmp):
     mixer, app, aid, r = _green_run(ctx, tmp)
-    marker = os.path.join(tmp, "rerun-marker.txt")
+    marker = os.path.join(app, "rerun-marker.txt")  # in app/ (3.4.0)
     write(os.path.join(app, "tests", "test_y.py"),
           f"import unittest\nclass Y(unittest.TestCase):\n    def test_m(self):\n        open({marker!r},'w').write('x')\n")
     pj = os.path.join(mixer, "project.json")
@@ -756,6 +756,10 @@ def run_all(skill, only=None):
 
 
 def main(argv=None):
+    # 3.3.1: approvals are signed with a key from the keystore; never touch the real one in ~/.config/feature-mixer
+    if not os.environ.get("FEATURE_MIXER_KEYSTORE"):
+        ks_tmp = tempfile.mkdtemp(prefix="fm-bench-keystore-")
+        os.environ["FEATURE_MIXER_KEYSTORE"] = os.path.join(ks_tmp, "keystore")
     parser = argparse.ArgumentParser(description="Run the weakness probes against a skill copy.")
     parser.add_argument("skill", help="a feature-mixer folder (holding scripts/)")
     parser.add_argument("--json", action="store_true")

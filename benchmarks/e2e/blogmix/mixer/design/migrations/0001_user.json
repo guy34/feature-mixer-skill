@@ -1,0 +1,167 @@
+{
+ "tool": "plan_migration.py",
+ "version": "3.2.0",
+ "table": "user",
+ "target_table": "user",
+ "source_fields": [
+  {
+   "name": "id",
+   "line": 99,
+   "type": "integer",
+   "source_type": "so.Mapped[int]",
+   "primary_key": true,
+   "nullable": false
+  },
+  {
+   "name": "username",
+   "line": 100,
+   "type": "text",
+   "source_type": "String",
+   "primary_key": false,
+   "nullable": false,
+   "unique": true
+  },
+  {
+   "name": "email",
+   "line": 102,
+   "type": "text",
+   "source_type": "String",
+   "primary_key": false,
+   "nullable": false,
+   "unique": true
+  },
+  {
+   "name": "password_hash",
+   "line": 104,
+   "type": "text",
+   "source_type": "String",
+   "primary_key": false,
+   "nullable": true
+  },
+  {
+   "name": "about_me",
+   "line": 105,
+   "type": "text",
+   "source_type": "String",
+   "primary_key": false,
+   "nullable": true
+  },
+  {
+   "name": "last_seen",
+   "line": 106,
+   "type": "timestamp",
+   "source_type": "so.Mapped[Optional[datetime]]",
+   "primary_key": false,
+   "nullable": true,
+   "default": "(expression)"
+  },
+  {
+   "name": "last_message_read_time",
+   "line": 108,
+   "type": "timestamp",
+   "source_type": "so.Mapped[Optional[datetime]]",
+   "nullable": true,
+   "primary_key": false
+  },
+  {
+   "name": "token",
+   "line": 109,
+   "type": "text",
+   "source_type": "String",
+   "primary_key": false,
+   "nullable": true,
+   "unique": true
+  },
+  {
+   "name": "token_expiration",
+   "line": 111,
+   "type": "timestamp",
+   "source_type": "so.Mapped[Optional[datetime]]",
+   "nullable": true,
+   "primary_key": false
+  }
+ ],
+ "target_fields": [
+  {
+   "name": "id",
+   "line": 8,
+   "nullable": false,
+   "primary_key": true,
+   "source_type": "INTEGER",
+   "type": "integer"
+  },
+  {
+   "name": "username",
+   "line": 9,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text",
+   "unique": true
+  },
+  {
+   "name": "password",
+   "line": 10,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  }
+ ],
+ "columns": [
+  {
+   "column": "id",
+   "target_type": "integer",
+   "nullable": false,
+   "source": "id",
+   "how": "copied",
+   "expr": "\"id\"",
+   "copied": true
+  },
+  {
+   "column": "username",
+   "target_type": "text",
+   "nullable": false,
+   "source": "username",
+   "how": "copied",
+   "expr": "\"username\"",
+   "copied": true
+  },
+  {
+   "column": "password",
+   "target_type": "text",
+   "nullable": false,
+   "source": "password_hash",
+   "how": "copied",
+   "expr": "\"password_hash\"",
+   "copied": true,
+   "reject": "\"password_hash\" IS NULL"
+  }
+ ],
+ "archived_columns": [
+  "email",
+  "about_me",
+  "last_seen",
+  "last_message_read_time",
+  "token",
+  "token_expiration"
+ ],
+ "rekey": false,
+ "requires": [],
+ "decisions": [],
+ "checks": [],
+ "source_app": "B",
+ "target_app": "A",
+ "verification": {
+  "steps": [
+   "seeded 12 rows (ordinary, NULLs, every enum value, one edge-case row)",
+   "target schema matches the target app's model",
+   "11 migrated + 1 quarantined = 12: none lost",
+   "copied columns arrived unchanged (id, username, password)",
+   "down refuses when rows were added after up",
+   "down restored the original: same schema, same rows"
+  ],
+  "passed": true,
+  "rows": 12
+ }
+}

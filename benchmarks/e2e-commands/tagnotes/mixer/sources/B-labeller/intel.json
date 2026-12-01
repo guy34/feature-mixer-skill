@@ -1,0 +1,488 @@
+{
+ "tool": "code_intel.py",
+ "version": "3.2.0",
+ "extractor": "3.3.0",
+ "app": "B",
+ "root": "/home/claude/demo/tagnotes/sources/labeller",
+ "scanned_at": "2026-11-13T19:28:28+00:00",
+ "totals": {
+  "files": 8,
+  "code_files": 4,
+  "routes": 0,
+  "entities": 1,
+  "symbols": 11,
+  "public_api": 11
+ },
+ "languages": {
+  "markdown": {
+   "files": 1,
+   "lines": 5,
+   "method": "not analysed"
+  },
+  "other": {
+   "files": 1,
+   "lines": 21,
+   "method": "not analysed"
+  },
+  "python": {
+   "files": 4,
+   "lines": 88,
+   "method": "ast"
+  },
+  "sql": {
+   "files": 1,
+   "lines": 6,
+   "method": "ddl-parser"
+  },
+  "toml": {
+   "files": 1,
+   "lines": 10,
+   "method": "not analysed"
+  }
+ },
+ "frameworks": [
+  {
+   "name": "SQLite",
+   "layer": "database",
+   "evidence": [
+    {
+     "path": "labeller/store.py",
+     "line": 2,
+     "via": "import",
+     "name": "sqlite3"
+    }
+   ]
+  }
+ ],
+ "architecture": {
+  "patterns": [
+   {
+    "name": "data access: raw SQL",
+    "confidence": "medium",
+    "basis": "inferred",
+    "evidence": [
+     "labeller/labels.py"
+    ]
+   }
+  ],
+  "fingerprint": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [
+    "SQLite"
+   ],
+   "auth": [],
+   "data_access": "raw-sql",
+   "handler_model": "unknown",
+   "api_style": "none-found",
+   "patterns": [
+    "data access: raw SQL"
+   ]
+  }
+ },
+ "routes": [],
+ "test_routes": [],
+ "entities": [
+  {
+   "name": "label",
+   "table": "label",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "item",
+     "line": 2,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "name",
+     "line": 3,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "added",
+     "line": 4,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    }
+   ],
+   "line": 1,
+   "end_line": 6,
+   "composite_key": [
+    "item",
+    "name"
+   ],
+   "path": "labeller/schema.sql",
+   "history": [
+    "created labeller/schema.sql:1"
+   ],
+   "method_extraction": "ddl-parser"
+  }
+ ],
+ "symbols": [
+  {
+   "kind": "function",
+   "name": "main",
+   "qualname": "main",
+   "signature": "main(ctx)",
+   "decorators": [
+    "click.group",
+    "click.pass_context"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 9,
+   "end_line": 10,
+   "path": "labeller/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "add",
+   "qualname": "add",
+   "signature": "add(db, item, name)",
+   "decorators": [
+    "main.command",
+    "click.argument",
+    "click.argument",
+    "click.pass_obj"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 17,
+   "end_line": 18,
+   "path": "labeller/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "rm",
+   "qualname": "rm",
+   "signature": "rm(db, item, name)",
+   "decorators": [
+    "main.command",
+    "click.argument",
+    "click.argument",
+    "click.pass_obj"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 25,
+   "end_line": 26,
+   "path": "labeller/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "find",
+   "qualname": "find",
+   "signature": "find(db, name)",
+   "decorators": [
+    "main.command",
+    "click.argument",
+    "click.pass_obj"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 32,
+   "end_line": 34,
+   "path": "labeller/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "counts_cmd",
+   "qualname": "counts_cmd",
+   "signature": "counts_cmd(db)",
+   "decorators": [
+    "main.command",
+    "click.pass_obj"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 39,
+   "end_line": 41,
+   "path": "labeller/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "normalise",
+   "qualname": "normalise",
+   "signature": "normalise(name)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 8,
+   "end_line": 12,
+   "path": "labeller/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "add_label",
+   "qualname": "add_label",
+   "signature": "add_label(db, item, name)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 15,
+   "end_line": 18,
+   "path": "labeller/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "remove_label",
+   "qualname": "remove_label",
+   "signature": "remove_label(db, item, name)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 21,
+   "end_line": 24,
+   "path": "labeller/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "items_with",
+   "qualname": "items_with",
+   "signature": "items_with(db, name)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 27,
+   "end_line": 28,
+   "path": "labeller/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "counts",
+   "qualname": "counts",
+   "signature": "counts(db)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 31,
+   "end_line": 32,
+   "path": "labeller/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "connect",
+   "qualname": "connect",
+   "signature": "connect(path=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 7,
+   "end_line": 12,
+   "path": "labeller/store.py",
+   "method_extraction": "ast"
+  }
+ ],
+ "public_api": [
+  {
+   "name": "main",
+   "kind": "function",
+   "path": "labeller/cli.py",
+   "line": 9
+  },
+  {
+   "name": "add",
+   "kind": "function",
+   "path": "labeller/cli.py",
+   "line": 17
+  },
+  {
+   "name": "rm",
+   "kind": "function",
+   "path": "labeller/cli.py",
+   "line": 25
+  },
+  {
+   "name": "find",
+   "kind": "function",
+   "path": "labeller/cli.py",
+   "line": 32
+  },
+  {
+   "name": "counts_cmd",
+   "kind": "function",
+   "path": "labeller/cli.py",
+   "line": 39
+  },
+  {
+   "name": "normalise",
+   "kind": "function",
+   "path": "labeller/labels.py",
+   "line": 8
+  },
+  {
+   "name": "add_label",
+   "kind": "function",
+   "path": "labeller/labels.py",
+   "line": 15
+  },
+  {
+   "name": "remove_label",
+   "kind": "function",
+   "path": "labeller/labels.py",
+   "line": 21
+  },
+  {
+   "name": "items_with",
+   "kind": "function",
+   "path": "labeller/labels.py",
+   "line": 27
+  },
+  {
+   "name": "counts",
+   "kind": "function",
+   "path": "labeller/labels.py",
+   "line": 31
+  },
+  {
+   "name": "connect",
+   "kind": "function",
+   "path": "labeller/store.py",
+   "line": 7
+  }
+ ],
+ "env_vars": [
+  {
+   "name": "LABELLER_DB",
+   "locations": [
+    {
+     "path": "labeller/store.py",
+     "line": 9
+    }
+   ]
+  },
+  {
+   "name": "XDG_DATA_HOME",
+   "locations": [
+    {
+     "path": "labeller/store.py",
+     "line": 8
+    }
+   ]
+  }
+ ],
+ "external_services": [],
+ "auth": {
+  "mechanisms": [],
+  "app_middleware": []
+ },
+ "deployment": {
+  "dockerfiles": [],
+  "compose_services": [],
+  "procfile": [],
+  "platform_files": [],
+  "ci": [],
+  "runtime_pins": [],
+  "env_examples": []
+ },
+ "tasks": [],
+ "cli": [
+  {
+   "path": "labeller/cli.py",
+   "line": 9,
+   "name": "main"
+  }
+ ],
+ "integration_points": {
+  "http_routes": 0,
+  "public_api": 11,
+  "tables": [
+   "label"
+  ],
+  "env_vars": [
+   "LABELLER_DB",
+   "XDG_DATA_HOME"
+  ],
+  "background_tasks": [],
+  "cli_commands": [
+   "main"
+  ],
+  "external_services": []
+ },
+ "duplicates": [],
+ "documentation": {
+  "documents": [],
+  "documented_routes": [],
+  "drift": []
+ },
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": [],
+  "skipped": {},
+  "parse_failures": [],
+  "parse_notes": [],
+  "sql_migration_notes": [],
+  "unsupported_languages": {},
+  "methods": {
+   "ast": "parsed by a real parser",
+   "ddl-parser": "SQL DDL tokens",
+   "lexical": "tokenizer + brace matching + patterns; not semantic",
+   "file-path": "derived from file location"
+  }
+ },
+ "_clones": {
+  "labeller/store.py": [
+   {
+    "symbol": "connect",
+    "line": 7,
+    "end_line": 12,
+    "exact": "f976b6cce716f1a6",
+    "minhash": [
+     123343587,
+     16066274,
+     117830475,
+     34780070,
+     73841184,
+     27569157,
+     15844930,
+     247156460,
+     140789201,
+     42311520,
+     5702843,
+     11611527,
+     8290747,
+     107217312,
+     17617859,
+     46349992
+    ]
+   }
+  ]
+ },
+ "cache": null
+}

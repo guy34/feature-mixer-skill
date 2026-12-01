@@ -75,6 +75,30 @@ class ChangedAfterApprovalTest(unittest.TestCase):
         self.assertIn("selection: changed after the user approved it",
                       errors(vp.check_approved_unchanged(self.ws.mixer, self.ws.project)))
 
+    def test_listing_a_features_tests_is_not_a_selection_change(self):
+        # Found by the 3.2 end-to-end run: implementation fills in each feature's tests (engines/implementation.md)
+        # and fingerprint method 2 read that as a change to the approved selection.
+        import approvals
+        uf = {"id": "U01", "name": "Sign in", "menu_ids": ["M01"], "behaviour": "email and password"}
+        self.ws.write_json("merge-plan.json", {"unified_features": [dict(uf)]})
+        self.approve("selection")
+        self.assertEqual(self.ws.project["phases"]["selection"]["approved_fingerprint_method"], 3)
+        self.ws.write_json("merge-plan.json", {"unified_features": [dict(uf, tests=["tests.t.T.test_x"])]})
+        self.assertEqual(errors(vp.check_approved_unchanged(self.ws.mixer, self.ws.project)), "")
+        self.ws.write_json("merge-plan.json", {"unified_features": [dict(uf, behaviour="magic link",
+                                                                         tests=["tests.t.T.test_x"])]})
+        self.assertIn("selection: changed after the user approved it",
+                      errors(vp.check_approved_unchanged(self.ws.mixer, self.ws.project)))
+        # an approval recorded with method 2 keeps its meaning: tests count there
+        self.ws.write_json("merge-plan.json", {"unified_features": [dict(uf)]})
+        entry = self.ws.project["phases"]["selection"]
+        entry["approved_fingerprint_method"] = 2
+        entry["approved_fingerprint"] = approvals.phase_fingerprint(self.ws.mixer, "selection", 2)
+        self.ws.save()
+        self.ws.write_json("merge-plan.json", {"unified_features": [dict(uf, tests=["tests.t.T.test_x"])]})
+        self.assertIn("selection: changed after the user approved it",
+                      errors(vp.check_approved_unchanged(self.ws.mixer, self.ws.project)))
+
     def test_approvals_recorded_by_2_2_0_still_check_by_bytes(self):
         import approvals
         self.ws.write_json("design/architecture.json", {"slices": [{"id": "V1", "status": "pending"}]})

@@ -1,0 +1,454 @@
+{
+ "name": "TagNotes",
+ "format": 6,
+ "mode": "full",
+ "selection": "manual",
+ "project_id": "FM-b6cfaf5c73",
+ "target": {
+  "path": "app"
+ },
+ "sources": [
+  {
+   "id": "A",
+   "name": "Jotter",
+   "slug": "jotter",
+   "access": "own-code",
+   "code_reuse": "allowed",
+   "input_key": "dir:sources/jotter",
+   "inputs": [
+    {
+     "kind": "local-directory",
+     "location": "sources/jotter"
+    }
+   ],
+   "added_at": "2026-11-13T19:28:26+00:00",
+   "local_path": "sources/jotter",
+   "licence": "MIT",
+   "slice": "notes: add, list, delete"
+  },
+  {
+   "id": "B",
+   "name": "Labeller",
+   "slug": "labeller",
+   "access": "own-code",
+   "code_reuse": "allowed",
+   "input_key": "dir:sources/labeller",
+   "inputs": [
+    {
+     "kind": "local-directory",
+     "location": "sources/labeller"
+    }
+   ],
+   "added_at": "2026-11-13T19:28:26+00:00",
+   "local_path": "sources/labeller",
+   "licence": "MIT",
+   "slice": "labels: add, remove, find, counts"
+  }
+ ],
+ "phases": {
+  "recon": {
+   "status": "done",
+   "date": "2026-11-13"
+  },
+  "extraction": {
+   "status": "done",
+   "date": "2026-11-13"
+  },
+  "selection": {
+   "status": "done",
+   "approved": true,
+   "date": "2026-11-13",
+   "approved_at": "2026-11-13T19:28:29+00:00",
+   "approved_by": "demo operator (stands in for the user)",
+   "approved_fingerprint": "f3140faa5aa8e72727c0937e814957153f3f6a9ff877fa2ec71d215e52f93cb9",
+   "approved_fingerprint_method": 3
+  },
+  "compatibility": {
+   "status": "done",
+   "approved": true,
+   "date": "2026-11-13",
+   "approved_at": "2026-11-13T19:28:30+00:00",
+   "approved_by": "demo operator (stands in for the user)",
+   "approved_fingerprint": "415635483583aa2cc22495e299cfe93ac244361024f1693101f1576b66239a4e",
+   "approved_fingerprint_method": 3
+  },
+  "architecture": {
+   "status": "done",
+   "approved": true,
+   "date": "2026-11-13",
+   "approved_at": "2026-11-13T19:28:30+00:00",
+   "approved_by": "demo operator (stands in for the user)",
+   "approved_fingerprint": "c22830d59d8b7b5ecdcb93600d4ca7f1352c2472e2f7e5a4e4fa6712d9cacd4a",
+   "approved_fingerprint_method": 3
+  },
+  "implementation": {
+   "status": "done",
+   "date": "2026-11-13"
+  },
+  "integration": {
+   "status": "done",
+   "date": "2026-11-13"
+  }
+ },
+ "stages": {
+  "reconnaissance": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:26+00:00",
+   "completed_at": "2026-11-13T19:28:29+00:00",
+   "inputs": {},
+   "outputs": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b"
+  },
+  "feature-extraction": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:29+00:00",
+   "completed_at": "2026-11-13T19:28:29+00:00",
+   "inputs": {
+    "reconnaissance": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b"
+   },
+   "outputs": "4cea2466af3ffd3f4dea592ade7d0cd145e0939fed6bafda18f0c1f56d899f60"
+  },
+  "feature-selection": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:29+00:00",
+   "completed_at": "2026-11-13T19:28:30+00:00",
+   "inputs": {
+    "reconnaissance": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b",
+    "feature-extraction": "4cea2466af3ffd3f4dea592ade7d0cd145e0939fed6bafda18f0c1f56d899f60"
+   },
+   "outputs": "f5e804a3e7bab4285438896510f59fdf6078112a64226609e0924dead9598157"
+  },
+  "compatibility-analysis": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:30+00:00",
+   "completed_at": "2026-11-13T19:28:30+00:00",
+   "inputs": {
+    "reconnaissance": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b",
+    "feature-extraction": "4cea2466af3ffd3f4dea592ade7d0cd145e0939fed6bafda18f0c1f56d899f60",
+    "feature-selection": "f5e804a3e7bab4285438896510f59fdf6078112a64226609e0924dead9598157"
+   },
+   "outputs": "5ea891ebe64e617fb7a9fd1dda2084926d31989b55cfa990da177d31a7fd3579"
+  },
+  "architecture-design": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:30+00:00",
+   "completed_at": "2026-11-13T19:28:31+00:00",
+   "inputs": {
+    "reconnaissance": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b",
+    "feature-extraction": "4cea2466af3ffd3f4dea592ade7d0cd145e0939fed6bafda18f0c1f56d899f60",
+    "feature-selection": "f5e804a3e7bab4285438896510f59fdf6078112a64226609e0924dead9598157",
+    "compatibility-analysis": "8ba75d6497178cf38c14770c837e0c008bc49c4409ee71852b6cc50829fc4b67"
+   },
+   "outputs": "02c36ea724e1f2844cd55d720e00ac95434b5a52a96e113e863201655efea699"
+  },
+  "implementation-plan": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:31+00:00",
+   "failed_at": "2026-11-13T19:28:31+00:00",
+   "completed_at": "2026-11-13T19:28:31+00:00",
+   "inputs": {
+    "reconnaissance": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b",
+    "feature-extraction": "4cea2466af3ffd3f4dea592ade7d0cd145e0939fed6bafda18f0c1f56d899f60",
+    "feature-selection": "f5e804a3e7bab4285438896510f59fdf6078112a64226609e0924dead9598157",
+    "compatibility-analysis": "8ba75d6497178cf38c14770c837e0c008bc49c4409ee71852b6cc50829fc4b67",
+    "architecture-design": "02c36ea724e1f2844cd55d720e00ac95434b5a52a96e113e863201655efea699"
+   },
+   "outputs": "0d0e35b1a8ce02e2ceaba907b1a4fded17b4931b9822f66f54524966e7f3462d"
+  },
+  "implementation": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:31+00:00",
+   "completed_at": "2026-11-13T19:28:34+00:00",
+   "inputs": {
+    "reconnaissance": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b",
+    "feature-extraction": "4cea2466af3ffd3f4dea592ade7d0cd145e0939fed6bafda18f0c1f56d899f60",
+    "feature-selection": "f5e804a3e7bab4285438896510f59fdf6078112a64226609e0924dead9598157",
+    "compatibility-analysis": "8ba75d6497178cf38c14770c837e0c008bc49c4409ee71852b6cc50829fc4b67",
+    "architecture-design": "02c36ea724e1f2844cd55d720e00ac95434b5a52a96e113e863201655efea699",
+    "implementation-plan": "38a34d65046282c8c63bee278b0afdd0794ca6e0ccb1d1c8c65cfbfe719dd156"
+   },
+   "outputs": "428a94f5f9575e8645bf1de04757c27e39bf3363cb8ec4532523043bf99054cd"
+  },
+  "security-audit": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:34+00:00",
+   "completed_at": "2026-11-13T19:28:34+00:00",
+   "inputs": {
+    "reconnaissance": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b",
+    "feature-extraction": "4cea2466af3ffd3f4dea592ade7d0cd145e0939fed6bafda18f0c1f56d899f60",
+    "feature-selection": "f5e804a3e7bab4285438896510f59fdf6078112a64226609e0924dead9598157",
+    "compatibility-analysis": "8ba75d6497178cf38c14770c837e0c008bc49c4409ee71852b6cc50829fc4b67",
+    "architecture-design": "02c36ea724e1f2844cd55d720e00ac95434b5a52a96e113e863201655efea699",
+    "implementation-plan": "38a34d65046282c8c63bee278b0afdd0794ca6e0ccb1d1c8c65cfbfe719dd156",
+    "implementation": "428a94f5f9575e8645bf1de04757c27e39bf3363cb8ec4532523043bf99054cd"
+   },
+   "outputs": "669558f0577e2cd0bbf614a0776c56ffe7143cf5ac2b27bc416f48f68d26b7d2"
+  },
+  "verification": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:34+00:00",
+   "completed_at": "2026-11-13T19:28:35+00:00",
+   "inputs": {
+    "reconnaissance": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b",
+    "feature-extraction": "4cea2466af3ffd3f4dea592ade7d0cd145e0939fed6bafda18f0c1f56d899f60",
+    "feature-selection": "f5e804a3e7bab4285438896510f59fdf6078112a64226609e0924dead9598157",
+    "compatibility-analysis": "8ba75d6497178cf38c14770c837e0c008bc49c4409ee71852b6cc50829fc4b67",
+    "architecture-design": "02c36ea724e1f2844cd55d720e00ac95434b5a52a96e113e863201655efea699",
+    "implementation-plan": "38a34d65046282c8c63bee278b0afdd0794ca6e0ccb1d1c8c65cfbfe719dd156",
+    "implementation": "428a94f5f9575e8645bf1de04757c27e39bf3363cb8ec4532523043bf99054cd",
+    "security-audit": "669558f0577e2cd0bbf614a0776c56ffe7143cf5ac2b27bc416f48f68d26b7d2"
+   },
+   "outputs": "00069586426d2f449ab962c75e5e450a1c97a346d5af628c29a2ea84e932acc5"
+  },
+  "final-report": {
+   "status": "done",
+   "started_at": "2026-11-13T19:28:35+00:00",
+   "completed_at": "2026-11-13T19:28:35+00:00",
+   "inputs": {
+    "reconnaissance": "ffb551e0d08d3ccd9f4cbb78f6211a6ca8a9d246cdcbaf741c044570b74aa28b",
+    "feature-extraction": "4cea2466af3ffd3f4dea592ade7d0cd145e0939fed6bafda18f0c1f56d899f60",
+    "feature-selection": "f5e804a3e7bab4285438896510f59fdf6078112a64226609e0924dead9598157",
+    "compatibility-analysis": "8ba75d6497178cf38c14770c837e0c008bc49c4409ee71852b6cc50829fc4b67",
+    "architecture-design": "02c36ea724e1f2844cd55d720e00ac95434b5a52a96e113e863201655efea699",
+    "implementation-plan": "38a34d65046282c8c63bee278b0afdd0794ca6e0ccb1d1c8c65cfbfe719dd156",
+    "implementation": "428a94f5f9575e8645bf1de04757c27e39bf3363cb8ec4532523043bf99054cd",
+    "security-audit": "669558f0577e2cd0bbf614a0776c56ffe7143cf5ac2b27bc416f48f68d26b7d2",
+    "verification": "00069586426d2f449ab962c75e5e450a1c97a346d5af628c29a2ea84e932acc5"
+   },
+   "outputs": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+  }
+ },
+ "checkpoints": [
+  {
+   "id": "CP1",
+   "phase": "recon",
+   "ref": "snapshot:checkpoints/CP1",
+   "date": "2026-11-13T19:28:29+00:00"
+  },
+  {
+   "id": "CP2",
+   "phase": "extraction",
+   "ref": "snapshot:checkpoints/CP2",
+   "date": "2026-11-13T19:28:29+00:00"
+  },
+  {
+   "id": "CP3",
+   "phase": "selection",
+   "ref": "snapshot:checkpoints/CP3",
+   "date": "2026-11-13T19:28:29+00:00"
+  },
+  {
+   "id": "CP4",
+   "phase": "compatibility",
+   "ref": "snapshot:checkpoints/CP4",
+   "date": "2026-11-13T19:28:30+00:00"
+  },
+  {
+   "id": "CP5",
+   "phase": "architecture",
+   "ref": "snapshot:checkpoints/CP5",
+   "date": "2026-11-13T19:28:31+00:00"
+  },
+  {
+   "id": "CP6",
+   "phase": "implementation",
+   "ref": "snapshot:checkpoints/CP6; target:app",
+   "date": "2026-11-13T19:28:34+00:00"
+  },
+  {
+   "id": "CP7",
+   "phase": "integration",
+   "ref": "snapshot:checkpoints/CP7; target:app",
+   "date": "2026-11-13T19:28:34+00:00"
+  }
+ ],
+ "approvals": [
+  {
+   "id": "A01",
+   "action": "approve-plan",
+   "target": "implementation plan 1dcce8d6919a",
+   "approved": true,
+   "by": "demo operator (stands in for the user)",
+   "date": "2026-11-13",
+   "granted_at": "2026-11-13T19:28:31+00:00",
+   "plan_fingerprint": "1dcce8d6919a2353d4b2e60a3f16a68b0fe70eb17665a683f824177f79e77655",
+   "granted_via": "approvals.py approve-plan --user-confirmed"
+  },
+  {
+   "id": "A02",
+   "action": "apply-patch",
+   "target": "the command patches.py apply P01 2b50b57d10c06c10a1533a6db7a34436c3a8649dc71079fbab0ca3673a31c0e8 in app",
+   "approved": true,
+   "by": "demo operator (stands in for the user)",
+   "date": "2026-11-13",
+   "granted_at": "2026-11-13T19:28:32+00:00",
+   "expires_at": "2026-11-14T03:28:32+00:00",
+   "scope": {
+    "cwd": "app",
+    "runner": "command",
+    "argv": [
+     "patches.py",
+     "apply",
+     "P01",
+     "2b50b57d10c06c10a1533a6db7a34436c3a8649dc71079fbab0ca3673a31c0e8"
+    ],
+    "argv_sha256": "b4d39c1fd96d4c2e3c2e937fd6e1c5be00ac485b769e1b086256403c292f05de",
+    "junit": null
+   },
+   "granted_via": "approvals.py grant --user-confirmed",
+   "max_uses": 1
+  },
+  {
+   "id": "A03",
+   "action": "apply-patch",
+   "target": "the command patches.py apply P02 536ceeb05f39a97bdd737e6d93dd129cd6e52f810a67a12eb8e4af3a40fcb3b2 in app",
+   "approved": true,
+   "by": "demo operator (stands in for the user)",
+   "date": "2026-11-13",
+   "granted_at": "2026-11-13T19:28:32+00:00",
+   "expires_at": "2026-11-14T03:28:32+00:00",
+   "scope": {
+    "cwd": "app",
+    "runner": "command",
+    "argv": [
+     "patches.py",
+     "apply",
+     "P02",
+     "536ceeb05f39a97bdd737e6d93dd129cd6e52f810a67a12eb8e4af3a40fcb3b2"
+    ],
+    "argv_sha256": "cb21708b5dc75a8c1f1a28f90f89ef4f7470ee5e1c8194b5d78c59acdda33f01",
+    "junit": null
+   },
+   "granted_via": "approvals.py grant --user-confirmed",
+   "max_uses": 1
+  },
+  {
+   "id": "A04",
+   "action": "apply-patch",
+   "target": "the command patches.py apply P03 d1d8cc78446c0b3b050ee9490c3971ec645c4c1b77a79985f419b6d217f86952 in app",
+   "approved": true,
+   "by": "demo operator (stands in for the user)",
+   "date": "2026-11-13",
+   "granted_at": "2026-11-13T19:28:33+00:00",
+   "expires_at": "2026-11-14T03:28:33+00:00",
+   "scope": {
+    "cwd": "app",
+    "runner": "command",
+    "argv": [
+     "patches.py",
+     "apply",
+     "P03",
+     "d1d8cc78446c0b3b050ee9490c3971ec645c4c1b77a79985f419b6d217f86952"
+    ],
+    "argv_sha256": "6ad656de00c665c3684054791a56af8e9807f1637617efa1ca8af63dccba5e64",
+    "junit": null
+   },
+   "granted_via": "approvals.py grant --user-confirmed",
+   "max_uses": 1
+  },
+  {
+   "id": "A05",
+   "action": "run-tests",
+   "target": "the Python unittest suite in app/tests (top folder .)",
+   "approved": true,
+   "by": "demo operator (stands in for the user)",
+   "date": "2026-11-13",
+   "granted_at": "2026-11-13T19:28:33+00:00",
+   "expires_at": "2026-11-14T03:28:33+00:00",
+   "scope": {
+    "cwd": "app",
+    "runner": "unittest",
+    "unittest": {
+     "start": "tests",
+     "top": "."
+    }
+   },
+   "granted_via": "approvals.py grant --user-confirmed",
+   "max_uses": 1
+  },
+  {
+   "id": "A06",
+   "action": "run-checks",
+   "target": "the command verify_build.py plan b506cdd99bc1e17e99fa42a9f2b6e30d476aae31a85a2aaf11f13fd4dedbeb74 in app",
+   "approved": true,
+   "by": "demo operator (stands in for the user)",
+   "date": "2026-11-13",
+   "granted_at": "2026-11-13T19:28:33+00:00",
+   "expires_at": "2026-11-14T03:28:33+00:00",
+   "scope": {
+    "cwd": "app",
+    "runner": "command",
+    "argv": [
+     "verify_build.py",
+     "plan",
+     "b506cdd99bc1e17e99fa42a9f2b6e30d476aae31a85a2aaf11f13fd4dedbeb74"
+    ],
+    "argv_sha256": "f81375ae8317329624471003a1408b929a22c9537e6ca69ce4947e0feb4700d9",
+    "junit": null
+   },
+   "granted_via": "approvals.py grant --user-confirmed",
+   "max_uses": 1
+  }
+ ],
+ "feature_selection": {
+  "include": [
+   "A-F001",
+   "A-F002",
+   "A-F003",
+   "B-F003",
+   "B-F001"
+  ],
+  "exclude": [],
+  "defer": [
+   "B-F004"
+  ],
+  "conditional": [
+   {
+    "feature": "B-F002",
+    "if": "B-F001"
+   }
+  ],
+  "revisions": [
+   {
+    "at": "2026-11-13T19:28:29+00:00",
+    "include": [
+     "A-F001",
+     "A-F002",
+     "A-F003",
+     "B-F001",
+     "B-F003"
+    ],
+    "exclude": [],
+    "defer": [
+     "B-F004"
+    ],
+    "conditional": [
+     "B-F002:B-F001"
+    ],
+    "clear": [],
+    "note": "the user's first choice"
+   },
+   {
+    "at": "2026-11-13T19:28:29+00:00",
+    "include": [],
+    "exclude": [
+     "B-F001"
+    ],
+    "defer": [],
+    "conditional": [],
+    "clear": [],
+    "note": "what-if, undone next"
+   },
+   {
+    "at": "2026-11-13T19:28:29+00:00",
+    "include": [
+     "B-F001"
+    ],
+    "exclude": [],
+    "defer": [],
+    "conditional": [],
+    "clear": [],
+    "note": "back to the user's choice"
+   }
+  ]
+ }
+}

@@ -1,0 +1,449 @@
+{
+ "tool": "code_intel.py",
+ "version": "3.2.0",
+ "extractor": "3.3.0",
+ "app": "A",
+ "root": "/home/claude/demo/tagnotes/sources/jotter",
+ "scanned_at": "2026-11-13T19:28:28+00:00",
+ "totals": {
+  "files": 8,
+  "code_files": 4,
+  "routes": 0,
+  "entities": 1,
+  "symbols": 9,
+  "public_api": 9
+ },
+ "languages": {
+  "markdown": {
+   "files": 1,
+   "lines": 4,
+   "method": "not analysed"
+  },
+  "other": {
+   "files": 1,
+   "lines": 21,
+   "method": "not analysed"
+  },
+  "python": {
+   "files": 4,
+   "lines": 80,
+   "method": "ast"
+  },
+  "sql": {
+   "files": 1,
+   "lines": 6,
+   "method": "ddl-parser"
+  },
+  "toml": {
+   "files": 1,
+   "lines": 10,
+   "method": "not analysed"
+  }
+ },
+ "frameworks": [
+  {
+   "name": "SQLite",
+   "layer": "database",
+   "evidence": [
+    {
+     "path": "jotter/db.py",
+     "line": 2,
+     "via": "import",
+     "name": "sqlite3"
+    }
+   ]
+  }
+ ],
+ "architecture": {
+  "patterns": [
+   {
+    "name": "data access: raw SQL",
+    "confidence": "medium",
+    "basis": "inferred",
+    "evidence": [
+     "jotter/notes.py"
+    ]
+   }
+  ],
+  "fingerprint": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [
+    "SQLite"
+   ],
+   "auth": [],
+   "data_access": "raw-sql",
+   "handler_model": "unknown",
+   "api_style": "none-found",
+   "patterns": [
+    "data access: raw SQL"
+   ]
+  }
+ },
+ "routes": [],
+ "test_routes": [],
+ "entities": [
+  {
+   "name": "note",
+   "table": "note",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 2,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer"
+    },
+    {
+     "name": "title",
+     "line": 3,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "body",
+     "line": 4,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text",
+     "default": ""
+    },
+    {
+     "name": "created",
+     "line": 5,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    }
+   ],
+   "line": 1,
+   "end_line": 6,
+   "path": "jotter/schema.sql",
+   "history": [
+    "created jotter/schema.sql:1"
+   ],
+   "method_extraction": "ddl-parser"
+  }
+ ],
+ "symbols": [
+  {
+   "kind": "function",
+   "name": "main",
+   "qualname": "main",
+   "signature": "main(ctx, db_path)",
+   "decorators": [
+    "click.group",
+    "click.option",
+    "click.pass_context"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 10,
+   "end_line": 11,
+   "path": "jotter/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "add",
+   "qualname": "add",
+   "signature": "add(db, title, body)",
+   "decorators": [
+    "main.command",
+    "click.argument",
+    "click.option",
+    "click.pass_obj"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 18,
+   "end_line": 20,
+   "path": "jotter/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "list_cmd",
+   "qualname": "list_cmd",
+   "signature": "list_cmd(db)",
+   "decorators": [
+    "main.command",
+    "click.pass_obj"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 25,
+   "end_line": 28,
+   "path": "jotter/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "delete",
+   "qualname": "delete",
+   "signature": "delete(db, note_id)",
+   "decorators": [
+    "main.command",
+    "click.argument",
+    "click.pass_obj"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 34,
+   "end_line": 39,
+   "path": "jotter/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "default_path",
+   "qualname": "default_path",
+   "signature": "default_path()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 7,
+   "end_line": 9,
+   "path": "jotter/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "connect",
+   "qualname": "connect",
+   "signature": "connect(path=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 12,
+   "end_line": 17,
+   "path": "jotter/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "add_note",
+   "qualname": "add_note",
+   "signature": "add_note(db, title, body=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 4,
+   "end_line": 10,
+   "path": "jotter/notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "list_notes",
+   "qualname": "list_notes",
+   "signature": "list_notes(db)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 13,
+   "end_line": 14,
+   "path": "jotter/notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "delete_note",
+   "qualname": "delete_note",
+   "signature": "delete_note(db, note_id)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 17,
+   "end_line": 21,
+   "path": "jotter/notes.py",
+   "method_extraction": "ast"
+  }
+ ],
+ "public_api": [
+  {
+   "name": "main",
+   "kind": "function",
+   "path": "jotter/cli.py",
+   "line": 10
+  },
+  {
+   "name": "add",
+   "kind": "function",
+   "path": "jotter/cli.py",
+   "line": 18
+  },
+  {
+   "name": "list_cmd",
+   "kind": "function",
+   "path": "jotter/cli.py",
+   "line": 25
+  },
+  {
+   "name": "delete",
+   "kind": "function",
+   "path": "jotter/cli.py",
+   "line": 34
+  },
+  {
+   "name": "default_path",
+   "kind": "function",
+   "path": "jotter/db.py",
+   "line": 7
+  },
+  {
+   "name": "connect",
+   "kind": "function",
+   "path": "jotter/db.py",
+   "line": 12
+  },
+  {
+   "name": "add_note",
+   "kind": "function",
+   "path": "jotter/notes.py",
+   "line": 4
+  },
+  {
+   "name": "list_notes",
+   "kind": "function",
+   "path": "jotter/notes.py",
+   "line": 13
+  },
+  {
+   "name": "delete_note",
+   "kind": "function",
+   "path": "jotter/notes.py",
+   "line": 17
+  }
+ ],
+ "env_vars": [
+  {
+   "name": "JOTTER_DB",
+   "locations": [
+    {
+     "path": "jotter/db.py",
+     "line": 9
+    }
+   ]
+  },
+  {
+   "name": "XDG_DATA_HOME",
+   "locations": [
+    {
+     "path": "jotter/db.py",
+     "line": 8
+    }
+   ]
+  }
+ ],
+ "external_services": [],
+ "auth": {
+  "mechanisms": [],
+  "app_middleware": []
+ },
+ "deployment": {
+  "dockerfiles": [],
+  "compose_services": [],
+  "procfile": [],
+  "platform_files": [],
+  "ci": [],
+  "runtime_pins": [],
+  "env_examples": []
+ },
+ "tasks": [],
+ "cli": [
+  {
+   "path": "jotter/cli.py",
+   "line": 10,
+   "name": "main"
+  }
+ ],
+ "integration_points": {
+  "http_routes": 0,
+  "public_api": 9,
+  "tables": [
+   "note"
+  ],
+  "env_vars": [
+   "JOTTER_DB",
+   "XDG_DATA_HOME"
+  ],
+  "background_tasks": [],
+  "cli_commands": [
+   "main"
+  ],
+  "external_services": []
+ },
+ "duplicates": [],
+ "documentation": {
+  "documents": [],
+  "documented_routes": [],
+  "drift": []
+ },
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": [],
+  "skipped": {},
+  "parse_failures": [],
+  "parse_notes": [],
+  "sql_migration_notes": [],
+  "unsupported_languages": {},
+  "methods": {
+   "ast": "parsed by a real parser",
+   "ddl-parser": "SQL DDL tokens",
+   "lexical": "tokenizer + brace matching + patterns; not semantic",
+   "file-path": "derived from file location"
+  }
+ },
+ "_clones": {
+  "jotter/notes.py": [
+   {
+    "symbol": "add_note",
+    "line": 4,
+    "end_line": 10,
+    "exact": "386ee2b136884246",
+    "minhash": [
+     31432334,
+     124784495,
+     15173426,
+     174748433,
+     168687416,
+     90819848,
+     19626288,
+     176861594,
+     230832385,
+     84586881,
+     125047534,
+     294105919,
+     10673739,
+     38707204,
+     21887397,
+     5294721
+    ]
+   }
+  ]
+ },
+ "cache": null
+}

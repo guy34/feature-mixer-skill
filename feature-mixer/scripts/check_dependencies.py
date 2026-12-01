@@ -267,6 +267,12 @@ def _pyproject(path, root, stack):
             name, spec = _pep508(req)
             if name:
                 _add(stack, name, spec, "optional", rel, "python")
+    for group in (data.get("dependency-groups") or {}).values():  # PEP 735 (uv, pdm): development groups
+        for req in group:
+            if isinstance(req, str):
+                name, spec = _pep508(req)
+                if name:
+                    _add(stack, name, spec, "dev", rel, "python")
     if project.get("requires-python"):
         stack["runtime_constraints"].setdefault("python", []).append({"spec": project["requires-python"],
                                                                       "file": rel})
@@ -601,7 +607,8 @@ def analyse(stacks, modules=None):
 NODE_BUILTINS = {"assert", "buffer", "child_process", "cluster", "crypto", "dgram", "dns", "events", "fs", "http",
                  "http2", "https", "net", "os", "path", "perf_hooks", "process", "querystring", "readline",
                  "stream", "string_decoder", "timers", "tls", "tty", "url", "util", "v8", "vm", "worker_threads",
-                 "zlib", "module", "async_hooks", "inspector", "test"}
+                 "zlib", "module", "async_hooks", "inspector", "test", "console", "constants", "diagnostics_channel",
+                 "domain", "punycode", "repl", "sys", "trace_events", "wasi", "sqlite", "sea"}  # node -p builtinModules
 PY_STDLIB_FALLBACK = {"os", "sys", "re", "json", "time", "datetime", "math", "random", "subprocess", "typing",
                       "collections", "itertools", "functools", "pathlib", "logging", "unittest", "argparse",
                       "hashlib", "hmac", "secrets", "sqlite3", "threading", "uuid", "urllib", "http", "csv",
@@ -761,7 +768,7 @@ def necessity(mixer_dir, stacks, kept_features=None):
             for fid, files in ff.items():
                 for f in files:
                     owners.setdefault(f, set()).add(fid)
-            for k, (pkg, files) in sorted(imported.items()):
+            for _k, (pkg, files) in sorted(imported.items()):
                 if all(owners.get(f) for f in files) and not any(owners[f] & kept_features for f in files):
                     dropped_only.append(pkg)
         out[src["id"]] = {"possibly_unused": unused, "not_determinable": unknown,

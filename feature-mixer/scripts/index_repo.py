@@ -389,7 +389,7 @@ def build(root, max_bytes=50 * 1024 * 1024, max_text=2 * 1024 * 1024, max_files=
                 go_modules.append(m.group(1))
 
     modules, external = {}, {}
-    for rel, e in entries.items():
+    for _rel, e in entries.items():
         m = modules.setdefault(e["module"], {"files": 0, "lines": 0, "languages": set(), "depends_on": set(),
                                              "external": set()})
         m["files"] += 1
@@ -429,8 +429,10 @@ def build(root, max_bytes=50 * 1024 * 1024, max_text=2 * 1024 * 1024, max_files=
                 if target:
                     if target in entries:
                         imports.append(target)
+                elif spec.startswith("node:"):
+                    continue  # always a Node built-in; node:sqlite and node:test exist only with the prefix
                 elif not spec.startswith("."):
-                    name = spec[5:] if spec.startswith("node:") else spec
+                    name = spec
                     pkgs.append("/".join(name.split("/")[:2]) if name.startswith("@") else name.split("/")[0])
         elif lang == "go":
             for spec in go_imports(text):

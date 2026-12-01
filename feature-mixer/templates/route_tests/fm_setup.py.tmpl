@@ -1,0 +1,17 @@
+"""fm_setup.py - how the generated route tests build the app. Edit freely; gen_tests.py never overwrites it.
+
+make_app() must return the app object (Flask app, FastAPI app). Use it to pass test configuration,
+point the app at a throw-away database, or create tables, so that the anonymous requests the tests send
+do not touch real data.
+"""
+
+import importlib
+
+APP_SPEC = {app_spec!r}
+FACTORY = {factory!r}
+
+
+def make_app():
+    module, _, attr = APP_SPEC.partition(":")
+    obj = getattr(importlib.import_module(module), attr or "app")
+    return obj({factory_args}) if FACTORY else obj

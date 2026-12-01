@@ -1,0 +1,165 @@
+{
+ "tool": "plan_migration.py",
+ "version": "3.2.0",
+ "table": "post",
+ "target_table": "post",
+ "source_fields": [
+  {
+   "name": "id",
+   "line": 289,
+   "type": "integer",
+   "source_type": "so.Mapped[int]",
+   "primary_key": true,
+   "nullable": false
+  },
+  {
+   "name": "body",
+   "line": 290,
+   "type": "text",
+   "source_type": "String",
+   "primary_key": false,
+   "nullable": false
+  },
+  {
+   "name": "timestamp",
+   "line": 291,
+   "type": "timestamp",
+   "source_type": "so.Mapped[datetime]",
+   "primary_key": false,
+   "nullable": false,
+   "default": "(expression)"
+  },
+  {
+   "name": "user_id",
+   "line": 293,
+   "type": "integer",
+   "source_type": "so.Mapped[int]",
+   "primary_key": false,
+   "nullable": false
+  },
+  {
+   "name": "language",
+   "line": 295,
+   "type": "text",
+   "source_type": "String",
+   "primary_key": false,
+   "nullable": true
+  }
+ ],
+ "target_fields": [
+  {
+   "name": "id",
+   "line": 14,
+   "nullable": false,
+   "primary_key": true,
+   "source_type": "INTEGER",
+   "type": "integer"
+  },
+  {
+   "name": "author_id",
+   "line": 15,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "INTEGER",
+   "type": "integer",
+   "references": {
+    "entity": "user",
+    "field": "id",
+    "on_delete": null
+   }
+  },
+  {
+   "name": "created",
+   "line": 16,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TIMESTAMP",
+   "type": "timestamp",
+   "default": "CURRENT_TIMESTAMP"
+  },
+  {
+   "name": "title",
+   "line": 17,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  },
+  {
+   "name": "body",
+   "line": 18,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  }
+ ],
+ "columns": [
+  {
+   "column": "id",
+   "target_type": "integer",
+   "nullable": false,
+   "source": "id",
+   "how": "copied",
+   "expr": "\"id\"",
+   "copied": true
+  },
+  {
+   "column": "author_id",
+   "target_type": "integer",
+   "nullable": false,
+   "source": "user_id",
+   "how": "copied",
+   "expr": "\"user_id\"",
+   "copied": true
+  },
+  {
+   "column": "created",
+   "target_type": "timestamp",
+   "nullable": false,
+   "source": "timestamp",
+   "how": "copied",
+   "expr": "\"timestamp\"",
+   "copied": true
+  },
+  {
+   "column": "title",
+   "target_type": "text",
+   "nullable": false,
+   "source": null,
+   "how": "computed: CASE WHEN length(body) > 60 THEN substr(body, 1, 57) || '...' ELSE body END",
+   "expr": "(CASE WHEN length(body) > 60 THEN substr(body, 1, 57) || '...' ELSE body END)",
+   "computed": true
+  },
+  {
+   "column": "body",
+   "target_type": "text",
+   "nullable": false,
+   "source": "body",
+   "how": "copied",
+   "expr": "\"body\"",
+   "copied": true
+  }
+ ],
+ "archived_columns": [
+  "language"
+ ],
+ "rekey": false,
+ "requires": [],
+ "decisions": [],
+ "checks": [],
+ "source_app": "B",
+ "target_app": "A",
+ "verification": {
+  "steps": [
+   "seeded 12 rows (ordinary, NULLs, every enum value, one edge-case row)",
+   "target schema matches the target app's model",
+   "12 migrated + 0 quarantined = 12: none lost",
+   "copied columns arrived unchanged (id, author_id, created, body)",
+   "down refuses when rows were added after up",
+   "down restored the original: same schema, same rows"
+  ],
+  "passed": true,
+  "rows": 12
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "unified_features": [
+  {
+   "id": "U01",
+   "name": "Member sessions",
+   "menu_ids": [
+    "M01",
+    "M02",
+    "M03"
+   ],
+   "source_features": [
+    "A-F01",
+    "A-F02",
+    "A-F03"
+   ],
+   "evidence": [
+    "A-E01",
+    "A-E02",
+    "A-E03",
+    "A-E04"
+   ],
+   "merge_type": "complementary",
+   "rationale": "A's session sign-in, sign-out and guard, taking JSON and answering 401 instead of redirecting (an API).",
+   "behaviour": "POST /api/login {username, password} checks a salted pbkdf2 hash and regenerates the session; POST /api/logout destroys it; member-only routes answer 401 to strangers.",
+   "depends_on": [],
+   "compatibility": "adaptable",
+   "validation": "verified",
+   "tests": [
+    "test.sign in, see who I am, sign out",
+    "test.wrong username or password: 401 and no session",
+    "test.sign-in regenerates the session id",
+    "test.passwords are stored salted and hashed",
+    "test.no session secret: the app refuses to start"
+   ]
+  },
+  {
+   "id": "U02",
+   "name": "Read articles",
+   "menu_ids": [
+    "M04",
+    "M05"
+   ],
+   "source_features": [
+    "B-F01",
+    "B-F02"
+   ],
+   "evidence": [
+    "B-E03",
+    "B-E05"
+   ],
+   "merge_type": "complementary",
+   "rationale": "B's article reading, rebuilt; tag and favorite filters are outside the slice.",
+   "behaviour": "GET /api/articles?author&offset&limit lists newest first; GET /api/articles/:slug, 404 when missing; no login needed.",
+   "depends_on": [],
+   "compatibility": "adaptable",
+   "validation": "verified",
+   "tests": [
+    "test.strangers read but cannot write",
+    "test.list newest first, filter by author, page",
+    "test.missing article is 404"
+   ]
+  },
+  {
+   "id": "U03",
+   "name": "Write, edit and delete own articles",
+   "menu_ids": [
+    "M06",
+    "M07",
+    "M08"
+   ],
+   "source_features": [
+    "B-F03",
+    "B-F04",
+    "B-F05"
+   ],
+   "evidence": [
+    "B-E04",
+    "B-E06",
+    "B-E07"
+   ],
+   "merge_type": "complementary",
+   "rationale": "B's rules, rebuilt, behind A's session guard.",
+   "behaviour": "Members create articles (title, description, body required, 422 otherwise; slug from title and author id, unique); only the author edits (a new title gives a new slug) or deletes (comments go too); 403 for others, 404 when missing.",
+   "depends_on": [
+    "U01"
+   ],
+   "compatibility": "adaptable",
+   "validation": "verified",
+   "tests": [
+    "test.write: required fields, slug from title and author, unique",
+    "test.only the author edits or deletes; a new title gives a new slug",
+    "test.missing article is 404",
+    "test.strangers read but cannot write"
+   ]
+  },
+  {
+   "id": "U04",
+   "name": "Comments",
+   "menu_ids": [
+    "M09",
+    "M10",
+    "M11"
+   ],
+   "source_features": [
+    "B-F06",
+    "B-F07",
+    "B-F08"
+   ],
+   "evidence": [
+    "B-E08",
+    "B-E09",
+    "B-E10"
+   ],
+   "merge_type": "complementary",
+   "rationale": "B's comments, rebuilt, with the deletion check fixed.",
+   "behaviour": "Everyone reads an article's comments; members comment (body required); only the author deletes a comment: someone else's answers 403, a comment of another article 404.",
+   "improvements": "B answered 404 for someone else's comment (its 403 branch could not run) and did not check that the comment belongs to the article in the URL.",
+   "depends_on": [
+    "U01",
+    "U02"
+   ],
+   "compatibility": "adaptable",
+   "validation": "verified",
+   "tests": [
+    "test.everyone reads comments; members comment; body required",
+    "test.someone else's comment is 403; a comment of another article is 404 (D05)",
+    "test.deleting an article deletes its comments"
+   ]
+  }
+ ]
+}

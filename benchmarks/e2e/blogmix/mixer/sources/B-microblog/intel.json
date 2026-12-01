@@ -1,0 +1,5499 @@
+{
+ "tool": "code_intel.py",
+ "version": "3.1.0",
+ "extractor": "3.2.0",
+ "app": "B",
+ "root": "/tmp/claude-0/e2e/blogmix/sources/microblog",
+ "scanned_at": "2026-11-10T19:14:09+00:00",
+ "totals": {
+  "files": 73,
+  "code_files": 34,
+  "routes": 35,
+  "entities": 6,
+  "symbols": 138,
+  "public_api": 92
+ },
+ "languages": {
+  "html": {
+   "files": 18,
+   "lines": 516,
+   "method": "not analysed"
+  },
+  "markdown": {
+   "files": 1,
+   "lines": 5,
+   "method": "not analysed"
+  },
+  "other": {
+   "files": 18,
+   "lines": 608,
+   "method": "not analysed"
+  },
+  "python": {
+   "files": 34,
+   "lines": 1843,
+   "method": "ast"
+  },
+  "shell": {
+   "files": 1,
+   "lines": 11,
+   "method": "not analysed"
+  }
+ },
+ "frameworks": [
+  {
+   "name": "Flask-Login",
+   "layer": "auth",
+   "evidence": [
+    {
+     "path": "requirements.txt",
+     "line": 0,
+     "via": "manifest (requirements)",
+     "name": "flask_login"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 7,
+     "via": "import",
+     "name": "flask_login"
+    },
+    {
+     "path": "app/models.py",
+     "line": 10,
+     "via": "import",
+     "name": "flask_login"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 7,
+     "via": "import",
+     "name": "flask_login.LoginManager"
+    },
+    {
+     "path": "app/models.py",
+     "line": 10,
+     "via": "import",
+     "name": "flask_login.UserMixin"
+    }
+   ]
+  },
+  {
+   "name": "PyJWT",
+   "layer": "auth",
+   "evidence": [
+    {
+     "path": "app/models.py",
+     "line": 12,
+     "via": "import",
+     "name": "jwt"
+    }
+   ]
+  },
+  {
+   "name": "Redis",
+   "layer": "cache",
+   "evidence": [
+    {
+     "path": "requirements.txt",
+     "line": 0,
+     "via": "manifest (requirements)",
+     "name": "redis"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 12,
+     "via": "import",
+     "name": "redis"
+    },
+    {
+     "path": "app/models.py",
+     "line": 13,
+     "via": "import",
+     "name": "redis"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 12,
+     "via": "import",
+     "name": "redis.Redis"
+    }
+   ]
+  },
+  {
+   "name": "SQLAlchemy",
+   "layer": "orm",
+   "evidence": [
+    {
+     "path": "requirements.txt",
+     "line": 0,
+     "via": "manifest (requirements)",
+     "name": "flask_sqlalchemy"
+    },
+    {
+     "path": "requirements.txt",
+     "line": 0,
+     "via": "manifest (requirements)",
+     "name": "sqlalchemy"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 5,
+     "via": "import",
+     "name": "flask_sqlalchemy"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 5,
+     "via": "import",
+     "name": "flask_sqlalchemy.SQLAlchemy"
+    },
+    {
+     "path": "microblog.py",
+     "line": 1,
+     "via": "import",
+     "name": "sqlalchemy"
+    }
+   ]
+  },
+  {
+   "name": "RQ",
+   "layer": "queue",
+   "evidence": [
+    {
+     "path": "requirements.txt",
+     "line": 0,
+     "via": "manifest (requirements)",
+     "name": "rq"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 13,
+     "via": "import",
+     "name": "rq"
+    },
+    {
+     "path": "app/models.py",
+     "line": 14,
+     "via": "import",
+     "name": "rq"
+    },
+    {
+     "path": "app/tasks.py",
+     "line": 6,
+     "via": "import",
+     "name": "rq.get_current_job"
+    }
+   ]
+  },
+  {
+   "name": "Jinja2",
+   "layer": "templating",
+   "evidence": [
+    {
+     "path": "requirements.txt",
+     "line": 0,
+     "via": "manifest (requirements)",
+     "name": "jinja2"
+    }
+   ]
+  },
+  {
+   "name": "Flask",
+   "layer": "web",
+   "evidence": [
+    {
+     "path": "requirements.txt",
+     "line": 0,
+     "via": "manifest (requirements)",
+     "name": "flask"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 4,
+     "via": "import",
+     "name": "flask"
+    },
+    {
+     "path": "app/cli.py",
+     "line": 2,
+     "via": "import",
+     "name": "flask"
+    },
+    {
+     "path": "app/cli.py",
+     "line": 2,
+     "via": "import",
+     "name": "flask.Blueprint"
+    },
+    {
+     "path": "app/api/__init__.py",
+     "line": 1,
+     "via": "import",
+     "name": "flask.Blueprint"
+    }
+   ]
+  }
+ ],
+ "architecture": {
+  "patterns": [
+   {
+    "name": "application factory",
+    "confidence": "high",
+    "basis": "inferred",
+    "evidence": [
+     "app/__init__.py"
+    ]
+   },
+   {
+    "name": "data access: ORM",
+    "confidence": "medium",
+    "basis": "inferred",
+    "evidence": [
+     "app/models.py",
+     "app/models.py",
+     "app/models.py",
+     "app/models.py",
+     "app/models.py",
+     "app/models.py"
+    ]
+   }
+  ],
+  "fingerprint": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [
+    "Flask"
+   ],
+   "frontend_frameworks": [],
+   "orms": [
+    "SQLAlchemy"
+   ],
+   "databases": [],
+   "auth": [
+    "basic",
+    "jwt",
+    "password-hashing",
+    "session-cookie"
+   ],
+   "data_access": "orm",
+   "handler_model": "sync",
+   "api_style": "rest",
+   "patterns": [
+    "application factory",
+    "data access: ORM"
+   ]
+  }
+ },
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/",
+   "path_normalized": "/",
+   "handler": "index",
+   "path_file": "app/main/routes.py",
+   "line": 25,
+   "end_line": 51,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/",
+   "path_normalized": "/",
+   "handler": "index",
+   "path_file": "app/main/routes.py",
+   "line": 25,
+   "end_line": 51,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/tokens",
+   "path_normalized": "/api/tokens",
+   "handler": "revoke_token",
+   "path_file": "app/api/tokens.py",
+   "line": 14,
+   "end_line": 19,
+   "framework": "python",
+   "auth": "required",
+   "auth_markers": [
+    "token_auth.login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/api/tokens",
+   "path_normalized": "/api/tokens",
+   "handler": "get_token",
+   "path_file": "app/api/tokens.py",
+   "line": 6,
+   "end_line": 11,
+   "framework": "python",
+   "auth": "required",
+   "auth_markers": [
+    "basic_auth.login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/users",
+   "path_normalized": "/api/users",
+   "handler": "get_users",
+   "path_file": "app/api/users.py",
+   "line": 16,
+   "end_line": 22,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "token_auth.login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/api/users",
+   "path_normalized": "/api/users",
+   "handler": "create_user",
+   "path_file": "app/api/users.py",
+   "line": 45,
+   "end_line": 61,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/api/users/<int:id>",
+   "path_normalized": "/api/users/{}",
+   "handler": "get_user",
+   "path_file": "app/api/users.py",
+   "line": 10,
+   "end_line": 13,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "token_auth.login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/users/<int:id>",
+   "path_normalized": "/api/users/{}",
+   "handler": "update_user",
+   "path_file": "app/api/users.py",
+   "line": 64,
+   "end_line": 81,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "token_auth.login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/users/<int:id>/followers",
+   "path_normalized": "/api/users/{}/followers",
+   "handler": "get_followers",
+   "path_file": "app/api/users.py",
+   "line": 25,
+   "end_line": 32,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "token_auth.login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/users/<int:id>/following",
+   "path_normalized": "/api/users/{}/following",
+   "handler": "get_following",
+   "path_file": "app/api/users.py",
+   "line": 35,
+   "end_line": 42,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "token_auth.login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/auth/login",
+   "path_normalized": "/auth/login",
+   "handler": "login",
+   "path_file": "app/auth/routes.py",
+   "line": 14,
+   "end_line": 30,
+   "framework": "flask",
+   "auth": "in-handler-check",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/auth/login",
+   "path_normalized": "/auth/login",
+   "handler": "login",
+   "path_file": "app/auth/routes.py",
+   "line": 14,
+   "end_line": 30,
+   "framework": "flask",
+   "auth": "in-handler-check",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/auth/logout",
+   "path_normalized": "/auth/logout",
+   "handler": "logout",
+   "path_file": "app/auth/routes.py",
+   "line": 33,
+   "end_line": 36,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/auth/register",
+   "path_normalized": "/auth/register",
+   "handler": "register",
+   "path_file": "app/auth/routes.py",
+   "line": 39,
+   "end_line": 52,
+   "framework": "flask",
+   "auth": "in-handler-check",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/auth/register",
+   "path_normalized": "/auth/register",
+   "handler": "register",
+   "path_file": "app/auth/routes.py",
+   "line": 39,
+   "end_line": 52,
+   "framework": "flask",
+   "auth": "in-handler-check",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/auth/reset_password/<token>",
+   "path_normalized": "/auth/reset_password/{}",
+   "handler": "reset_password",
+   "path_file": "app/auth/routes.py",
+   "line": 72,
+   "end_line": 85,
+   "framework": "flask",
+   "auth": "in-handler-check",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": [
+    "token"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/auth/reset_password/<token>",
+   "path_normalized": "/auth/reset_password/{}",
+   "handler": "reset_password",
+   "path_file": "app/auth/routes.py",
+   "line": 72,
+   "end_line": 85,
+   "framework": "flask",
+   "auth": "in-handler-check",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": [
+    "token"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/auth/reset_password_request",
+   "path_normalized": "/auth/reset_password_request",
+   "handler": "reset_password_request",
+   "path_file": "app/auth/routes.py",
+   "line": 55,
+   "end_line": 69,
+   "framework": "flask",
+   "auth": "in-handler-check",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/auth/reset_password_request",
+   "path_normalized": "/auth/reset_password_request",
+   "handler": "reset_password_request",
+   "path_file": "app/auth/routes.py",
+   "line": 55,
+   "end_line": 69,
+   "framework": "flask",
+   "auth": "in-handler-check",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/edit_profile",
+   "path_normalized": "/edit_profile",
+   "handler": "edit_profile",
+   "path_file": "app/main/routes.py",
+   "line": 97,
+   "end_line": 111,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/edit_profile",
+   "path_normalized": "/edit_profile",
+   "handler": "edit_profile",
+   "path_file": "app/main/routes.py",
+   "line": 97,
+   "end_line": 111,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/explore",
+   "path_normalized": "/explore",
+   "handler": "explore",
+   "path_file": "app/main/routes.py",
+   "line": 54,
+   "end_line": 68,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/export_posts",
+   "path_normalized": "/export_posts",
+   "handler": "export_posts",
+   "path_file": "app/main/routes.py",
+   "line": 219,
+   "end_line": 227,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/follow/<username>",
+   "path_normalized": "/follow/{}",
+   "handler": "follow",
+   "path_file": "app/main/routes.py",
+   "line": 114,
+   "end_line": 132,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "username"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/index",
+   "path_normalized": "/index",
+   "handler": "index",
+   "path_file": "app/main/routes.py",
+   "line": 26,
+   "end_line": 51,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/index",
+   "path_normalized": "/index",
+   "handler": "index",
+   "path_file": "app/main/routes.py",
+   "line": 26,
+   "end_line": 51,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/messages",
+   "path_normalized": "/messages",
+   "handler": "messages",
+   "path_file": "app/main/routes.py",
+   "line": 199,
+   "end_line": 216,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/notifications",
+   "path_normalized": "/notifications",
+   "handler": "notifications",
+   "path_file": "app/main/routes.py",
+   "line": 230,
+   "end_line": 241,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/search",
+   "path_normalized": "/search",
+   "handler": "search",
+   "path_file": "app/main/routes.py",
+   "line": 165,
+   "end_line": 178,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/send_message/<recipient>",
+   "path_normalized": "/send_message/{}",
+   "handler": "send_message",
+   "path_file": "app/main/routes.py",
+   "line": 181,
+   "end_line": 196,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "recipient"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/send_message/<recipient>",
+   "path_normalized": "/send_message/{}",
+   "handler": "send_message",
+   "path_file": "app/main/routes.py",
+   "line": 181,
+   "end_line": 196,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "recipient"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/translate",
+   "path_normalized": "/translate",
+   "handler": "translate_text",
+   "path_file": "app/main/routes.py",
+   "line": 156,
+   "end_line": 162,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/unfollow/<username>",
+   "path_normalized": "/unfollow/{}",
+   "handler": "unfollow",
+   "path_file": "app/main/routes.py",
+   "line": 135,
+   "end_line": 153,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "username"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/user/<username>",
+   "path_normalized": "/user/{}",
+   "handler": "user",
+   "path_file": "app/main/routes.py",
+   "line": 71,
+   "end_line": 86,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "username"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/user/<username>/popup",
+   "path_normalized": "/user/{}/popup",
+   "handler": "user_popup",
+   "path_file": "app/main/routes.py",
+   "line": 89,
+   "end_line": 94,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "username"
+   ]
+  }
+ ],
+ "test_routes": [],
+ "entities": [
+  {
+   "name": "followers",
+   "table": "followers",
+   "kind": "sqlalchemy-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "follower_id",
+     "line": 91,
+     "type": "integer",
+     "source_type": "Integer",
+     "primary_key": true,
+     "nullable": false,
+     "references": {
+      "entity": "user",
+      "field": "id",
+      "on_delete": null
+     }
+    },
+    {
+     "name": "followed_id",
+     "line": 93,
+     "type": "integer",
+     "source_type": "Integer",
+     "primary_key": true,
+     "nullable": false,
+     "references": {
+      "entity": "user",
+      "field": "id",
+      "on_delete": null
+     }
+    }
+   ],
+   "line": 88,
+   "end_line": 95,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "name": "User",
+   "table": "user",
+   "kind": "sqlalchemy",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 99,
+     "type": "integer",
+     "source_type": "so.Mapped[int]",
+     "primary_key": true,
+     "nullable": false
+    },
+    {
+     "name": "username",
+     "line": 100,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": false,
+     "unique": true
+    },
+    {
+     "name": "email",
+     "line": 102,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": false,
+     "unique": true
+    },
+    {
+     "name": "password_hash",
+     "line": 104,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": true
+    },
+    {
+     "name": "about_me",
+     "line": 105,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": true
+    },
+    {
+     "name": "last_seen",
+     "line": 106,
+     "type": "timestamp",
+     "source_type": "so.Mapped[Optional[datetime]]",
+     "primary_key": false,
+     "nullable": true,
+     "default": "(expression)"
+    },
+    {
+     "name": "last_message_read_time",
+     "line": 108,
+     "type": "timestamp",
+     "source_type": "so.Mapped[Optional[datetime]]",
+     "nullable": true,
+     "primary_key": false
+    },
+    {
+     "name": "token",
+     "line": 109,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": true,
+     "unique": true
+    },
+    {
+     "name": "token_expiration",
+     "line": 111,
+     "type": "timestamp",
+     "source_type": "so.Mapped[Optional[datetime]]",
+     "nullable": true,
+     "primary_key": false
+    }
+   ],
+   "line": 98,
+   "end_line": 279,
+   "table_naming": "flask-sqlalchemy default (class name in snake_case)",
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "name": "Post",
+   "table": "post",
+   "kind": "sqlalchemy",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 289,
+     "type": "integer",
+     "source_type": "so.Mapped[int]",
+     "primary_key": true,
+     "nullable": false
+    },
+    {
+     "name": "body",
+     "line": 290,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": false
+    },
+    {
+     "name": "timestamp",
+     "line": 291,
+     "type": "timestamp",
+     "source_type": "so.Mapped[datetime]",
+     "primary_key": false,
+     "nullable": false,
+     "default": "(expression)"
+    },
+    {
+     "name": "user_id",
+     "line": 293,
+     "type": "integer",
+     "source_type": "so.Mapped[int]",
+     "primary_key": false,
+     "nullable": false
+    },
+    {
+     "name": "language",
+     "line": 295,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": true
+    }
+   ],
+   "line": 287,
+   "end_line": 300,
+   "table_naming": "flask-sqlalchemy default (class name in snake_case)",
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "name": "Message",
+   "table": "message",
+   "kind": "sqlalchemy",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 304,
+     "type": "integer",
+     "source_type": "so.Mapped[int]",
+     "primary_key": true,
+     "nullable": false
+    },
+    {
+     "name": "sender_id",
+     "line": 305,
+     "type": "integer",
+     "source_type": "so.Mapped[int]",
+     "primary_key": false,
+     "nullable": false
+    },
+    {
+     "name": "recipient_id",
+     "line": 307,
+     "type": "integer",
+     "source_type": "so.Mapped[int]",
+     "primary_key": false,
+     "nullable": false
+    },
+    {
+     "name": "body",
+     "line": 309,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": false
+    },
+    {
+     "name": "timestamp",
+     "line": 310,
+     "type": "timestamp",
+     "source_type": "so.Mapped[datetime]",
+     "primary_key": false,
+     "nullable": false,
+     "default": "(expression)"
+    }
+   ],
+   "line": 303,
+   "end_line": 321,
+   "table_naming": "flask-sqlalchemy default (class name in snake_case)",
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "name": "Notification",
+   "table": "notification",
+   "kind": "sqlalchemy",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 325,
+     "type": "integer",
+     "source_type": "so.Mapped[int]",
+     "primary_key": true,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "line": 326,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": false
+    },
+    {
+     "name": "user_id",
+     "line": 327,
+     "type": "integer",
+     "source_type": "so.Mapped[int]",
+     "primary_key": false,
+     "nullable": false
+    },
+    {
+     "name": "timestamp",
+     "line": 329,
+     "type": "number",
+     "source_type": "so.Mapped[float]",
+     "primary_key": false,
+     "nullable": false,
+     "default": "(expression)"
+    },
+    {
+     "name": "payload_json",
+     "line": 330,
+     "type": "text",
+     "source_type": "Text",
+     "primary_key": false,
+     "nullable": false
+    }
+   ],
+   "line": 324,
+   "end_line": 335,
+   "table_naming": "flask-sqlalchemy default (class name in snake_case)",
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "name": "Task",
+   "table": "task",
+   "kind": "sqlalchemy",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 339,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": true,
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "line": 340,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": false
+    },
+    {
+     "name": "description",
+     "line": 341,
+     "type": "text",
+     "source_type": "String",
+     "primary_key": false,
+     "nullable": true
+    },
+    {
+     "name": "user_id",
+     "line": 342,
+     "type": "integer",
+     "source_type": "so.Mapped[int]",
+     "primary_key": false,
+     "nullable": false
+    },
+    {
+     "name": "complete",
+     "line": 343,
+     "type": "boolean",
+     "source_type": "so.Mapped[bool]",
+     "primary_key": false,
+     "nullable": false,
+     "default": false
+    }
+   ],
+   "line": 338,
+   "end_line": 356,
+   "table_naming": "flask-sqlalchemy default (class name in snake_case)",
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  }
+ ],
+ "symbols": [
+  {
+   "kind": "function",
+   "name": "get_locale",
+   "qualname": "get_locale",
+   "signature": "get_locale()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 17,
+   "end_line": 18,
+   "path": "app/__init__.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "create_app",
+   "qualname": "create_app",
+   "signature": "create_app(config_class=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 31,
+   "end_line": 96,
+   "path": "app/__init__.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "verify_password",
+   "qualname": "verify_password",
+   "signature": "verify_password(username, password)",
+   "decorators": [
+    "basic_auth.verify_password"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 12,
+   "end_line": 15,
+   "path": "app/api/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "basic_auth_error",
+   "qualname": "basic_auth_error",
+   "signature": "basic_auth_error(status)",
+   "decorators": [
+    "basic_auth.error_handler"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 20,
+   "path": "app/api/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "verify_token",
+   "qualname": "verify_token",
+   "signature": "verify_token(token)",
+   "decorators": [
+    "token_auth.verify_token"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 24,
+   "end_line": 25,
+   "path": "app/api/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "token_auth_error",
+   "qualname": "token_auth_error",
+   "signature": "token_auth_error(status)",
+   "decorators": [
+    "token_auth.error_handler"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 29,
+   "end_line": 30,
+   "path": "app/api/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "error_response",
+   "qualname": "error_response",
+   "signature": "error_response(status_code, message=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 6,
+   "end_line": 10,
+   "path": "app/api/errors.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "bad_request",
+   "qualname": "bad_request",
+   "signature": "bad_request(message)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 13,
+   "end_line": 14,
+   "path": "app/api/errors.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "handle_exception",
+   "qualname": "handle_exception",
+   "signature": "handle_exception(e)",
+   "decorators": [
+    "bp.errorhandler"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 18,
+   "end_line": 19,
+   "path": "app/api/errors.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "get_token",
+   "qualname": "get_token",
+   "signature": "get_token()",
+   "decorators": [
+    "bp.route",
+    "basic_auth.login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 8,
+   "end_line": 11,
+   "path": "app/api/tokens.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "revoke_token",
+   "qualname": "revoke_token",
+   "signature": "revoke_token()",
+   "decorators": [
+    "bp.route",
+    "token_auth.login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 16,
+   "end_line": 19,
+   "path": "app/api/tokens.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "get_user",
+   "qualname": "get_user",
+   "signature": "get_user(id)",
+   "decorators": [
+    "bp.route",
+    "token_auth.login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 12,
+   "end_line": 13,
+   "path": "app/api/users.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "get_users",
+   "qualname": "get_users",
+   "signature": "get_users()",
+   "decorators": [
+    "bp.route",
+    "token_auth.login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 18,
+   "end_line": 22,
+   "path": "app/api/users.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "get_followers",
+   "qualname": "get_followers",
+   "signature": "get_followers(id)",
+   "decorators": [
+    "bp.route",
+    "token_auth.login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 27,
+   "end_line": 32,
+   "path": "app/api/users.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "get_following",
+   "qualname": "get_following",
+   "signature": "get_following(id)",
+   "decorators": [
+    "bp.route",
+    "token_auth.login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 37,
+   "end_line": 42,
+   "path": "app/api/users.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "create_user",
+   "qualname": "create_user",
+   "signature": "create_user()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 46,
+   "end_line": 61,
+   "path": "app/api/users.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "update_user",
+   "qualname": "update_user",
+   "signature": "update_user(id)",
+   "decorators": [
+    "bp.route",
+    "token_auth.login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 66,
+   "end_line": 81,
+   "path": "app/api/users.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "send_password_reset_email",
+   "qualname": "send_password_reset_email",
+   "signature": "send_password_reset_email(user)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 6,
+   "end_line": 14,
+   "path": "app/auth/email.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "LoginForm",
+   "qualname": "LoginForm",
+   "bases": [
+    "FlaskForm"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 10,
+   "end_line": 14,
+   "path": "app/auth/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "RegistrationForm",
+   "qualname": "RegistrationForm",
+   "bases": [
+    "FlaskForm"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 17,
+   "end_line": 36,
+   "path": "app/auth/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "validate_username",
+   "qualname": "RegistrationForm.validate_username",
+   "signature": "validate_username(self, username)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 26,
+   "end_line": 30,
+   "path": "app/auth/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "validate_email",
+   "qualname": "RegistrationForm.validate_email",
+   "signature": "validate_email(self, email)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 32,
+   "end_line": 36,
+   "path": "app/auth/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "ResetPasswordRequestForm",
+   "qualname": "ResetPasswordRequestForm",
+   "bases": [
+    "FlaskForm"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 39,
+   "end_line": 41,
+   "path": "app/auth/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "ResetPasswordForm",
+   "qualname": "ResetPasswordForm",
+   "bases": [
+    "FlaskForm"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 44,
+   "end_line": 49,
+   "path": "app/auth/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "login",
+   "qualname": "login",
+   "signature": "login()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 15,
+   "end_line": 30,
+   "path": "app/auth/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "logout",
+   "qualname": "logout",
+   "signature": "logout()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 34,
+   "end_line": 36,
+   "path": "app/auth/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "register",
+   "qualname": "register",
+   "signature": "register()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 40,
+   "end_line": 52,
+   "path": "app/auth/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "reset_password_request",
+   "qualname": "reset_password_request",
+   "signature": "reset_password_request()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 56,
+   "end_line": 69,
+   "path": "app/auth/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "reset_password",
+   "qualname": "reset_password",
+   "signature": "reset_password(token)",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 73,
+   "end_line": 85,
+   "path": "app/auth/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "translate",
+   "qualname": "translate",
+   "signature": "translate()",
+   "decorators": [
+    "bp.cli.group"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 9,
+   "end_line": 11,
+   "path": "app/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "init",
+   "qualname": "init",
+   "signature": "init(lang)",
+   "decorators": [
+    "translate.command",
+    "click.argument"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 16,
+   "end_line": 23,
+   "path": "app/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "update",
+   "qualname": "update",
+   "signature": "update()",
+   "decorators": [
+    "translate.command"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 27,
+   "end_line": 33,
+   "path": "app/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "compile",
+   "qualname": "compile",
+   "signature": "compile()",
+   "decorators": [
+    "translate.command"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 37,
+   "end_line": 40,
+   "path": "app/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "send_async_email",
+   "qualname": "send_async_email",
+   "signature": "send_async_email(app, msg)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 7,
+   "end_line": 9,
+   "path": "app/email.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "send_email",
+   "qualname": "send_email",
+   "signature": "send_email(subject, sender, recipients, text_body, html_body, attachments=..., sync=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 12,
+   "end_line": 24,
+   "path": "app/email.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "wants_json_response",
+   "qualname": "wants_json_response",
+   "signature": "wants_json_response()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 7,
+   "end_line": 9,
+   "path": "app/errors/handlers.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "not_found_error",
+   "qualname": "not_found_error",
+   "signature": "not_found_error(error)",
+   "decorators": [
+    "bp.app_errorhandler"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 13,
+   "end_line": 16,
+   "path": "app/errors/handlers.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "internal_error",
+   "qualname": "internal_error",
+   "signature": "internal_error(error)",
+   "decorators": [
+    "bp.app_errorhandler"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 20,
+   "end_line": 24,
+   "path": "app/errors/handlers.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "EditProfileForm",
+   "qualname": "EditProfileForm",
+   "bases": [
+    "FlaskForm"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 11,
+   "end_line": 26,
+   "path": "app/main/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "__init__",
+   "qualname": "EditProfileForm.__init__",
+   "signature": "__init__(self, original_username, *args, **kwargs)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 17,
+   "end_line": 19,
+   "path": "app/main/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "validate_username",
+   "qualname": "EditProfileForm.validate_username",
+   "signature": "validate_username(self, username)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 21,
+   "end_line": 26,
+   "path": "app/main/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "EmptyForm",
+   "qualname": "EmptyForm",
+   "bases": [
+    "FlaskForm"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 29,
+   "end_line": 30,
+   "path": "app/main/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "PostForm",
+   "qualname": "PostForm",
+   "bases": [
+    "FlaskForm"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 33,
+   "end_line": 36,
+   "path": "app/main/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "SearchForm",
+   "qualname": "SearchForm",
+   "bases": [
+    "FlaskForm"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 39,
+   "end_line": 47,
+   "path": "app/main/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "__init__",
+   "qualname": "SearchForm.__init__",
+   "signature": "__init__(self, *args, **kwargs)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 42,
+   "end_line": 47,
+   "path": "app/main/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "MessageForm",
+   "qualname": "MessageForm",
+   "bases": [
+    "FlaskForm"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 50,
+   "end_line": 53,
+   "path": "app/main/forms.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "before_request",
+   "qualname": "before_request",
+   "signature": "before_request()",
+   "decorators": [
+    "bp.before_app_request"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 17,
+   "end_line": 22,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "index",
+   "qualname": "index",
+   "signature": "index()",
+   "decorators": [
+    "bp.route",
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 28,
+   "end_line": 51,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "explore",
+   "qualname": "explore",
+   "signature": "explore()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 56,
+   "end_line": 68,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "user",
+   "qualname": "user",
+   "signature": "user(username)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 73,
+   "end_line": 86,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "user_popup",
+   "qualname": "user_popup",
+   "signature": "user_popup(username)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 91,
+   "end_line": 94,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "edit_profile",
+   "qualname": "edit_profile",
+   "signature": "edit_profile()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 99,
+   "end_line": 111,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "follow",
+   "qualname": "follow",
+   "signature": "follow(username)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 116,
+   "end_line": 132,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "unfollow",
+   "qualname": "unfollow",
+   "signature": "unfollow(username)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 137,
+   "end_line": 153,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "translate_text",
+   "qualname": "translate_text",
+   "signature": "translate_text()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 158,
+   "end_line": 162,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "search",
+   "qualname": "search",
+   "signature": "search()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 167,
+   "end_line": 178,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "send_message",
+   "qualname": "send_message",
+   "signature": "send_message(recipient)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 183,
+   "end_line": 196,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "messages",
+   "qualname": "messages",
+   "signature": "messages()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 201,
+   "end_line": 216,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "export_posts",
+   "qualname": "export_posts",
+   "signature": "export_posts()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 221,
+   "end_line": 227,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "notifications",
+   "qualname": "notifications",
+   "signature": "notifications()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 232,
+   "end_line": 241,
+   "path": "app/main/routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "SearchableMixin",
+   "qualname": "SearchableMixin",
+   "bases": [],
+   "decorators": [],
+   "public": true,
+   "line": 19,
+   "end_line": 56,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "search",
+   "qualname": "SearchableMixin.search",
+   "signature": "search(cls, expression, page, per_page)",
+   "decorators": [
+    "classmethod"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 21,
+   "end_line": 30,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "before_commit",
+   "qualname": "SearchableMixin.before_commit",
+   "signature": "before_commit(cls, session)",
+   "decorators": [
+    "classmethod"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 33,
+   "end_line": 38,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "after_commit",
+   "qualname": "SearchableMixin.after_commit",
+   "signature": "after_commit(cls, session)",
+   "decorators": [
+    "classmethod"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 41,
+   "end_line": 51,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "reindex",
+   "qualname": "SearchableMixin.reindex",
+   "signature": "reindex(cls)",
+   "decorators": [
+    "classmethod"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 54,
+   "end_line": 56,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "PaginatedAPIMixin",
+   "qualname": "PaginatedAPIMixin",
+   "bases": [
+    "object"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 63,
+   "end_line": 85,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "to_collection_dict",
+   "qualname": "PaginatedAPIMixin.to_collection_dict",
+   "signature": "to_collection_dict(query, page, per_page, endpoint, **kwargs)",
+   "decorators": [
+    "staticmethod"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 65,
+   "end_line": 85,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "User",
+   "qualname": "User",
+   "bases": [
+    "PaginatedAPIMixin",
+    "UserMixin",
+    "db.Model"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 98,
+   "end_line": 279,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "__repr__",
+   "qualname": "User.__repr__",
+   "signature": "__repr__(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 131,
+   "end_line": 132,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "set_password",
+   "qualname": "User.set_password",
+   "signature": "set_password(self, password)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 134,
+   "end_line": 135,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "check_password",
+   "qualname": "User.check_password",
+   "signature": "check_password(self, password)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 137,
+   "end_line": 138,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "avatar",
+   "qualname": "User.avatar",
+   "signature": "avatar(self, size)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 140,
+   "end_line": 142,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "follow",
+   "qualname": "User.follow",
+   "signature": "follow(self, user)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 144,
+   "end_line": 146,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "unfollow",
+   "qualname": "User.unfollow",
+   "signature": "unfollow(self, user)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 148,
+   "end_line": 150,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "is_following",
+   "qualname": "User.is_following",
+   "signature": "is_following(self, user)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 152,
+   "end_line": 154,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "followers_count",
+   "qualname": "User.followers_count",
+   "signature": "followers_count(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 156,
+   "end_line": 159,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "following_count",
+   "qualname": "User.following_count",
+   "signature": "following_count(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 161,
+   "end_line": 164,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "following_posts",
+   "qualname": "User.following_posts",
+   "signature": "following_posts(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 166,
+   "end_line": 179,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "get_reset_password_token",
+   "qualname": "User.get_reset_password_token",
+   "signature": "get_reset_password_token(self, expires_in=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 181,
+   "end_line": 184,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "verify_reset_password_token",
+   "qualname": "User.verify_reset_password_token",
+   "signature": "verify_reset_password_token(token)",
+   "decorators": [
+    "staticmethod"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 187,
+   "end_line": 193,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "unread_message_count",
+   "qualname": "User.unread_message_count",
+   "signature": "unread_message_count(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 195,
+   "end_line": 200,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "add_notification",
+   "qualname": "User.add_notification",
+   "signature": "add_notification(self, name, data)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 202,
+   "end_line": 207,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "launch_task",
+   "qualname": "User.launch_task",
+   "signature": "launch_task(self, name, description, *args, **kwargs)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 209,
+   "end_line": 215,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "get_tasks_in_progress",
+   "qualname": "User.get_tasks_in_progress",
+   "signature": "get_tasks_in_progress(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 217,
+   "end_line": 219,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "get_task_in_progress",
+   "qualname": "User.get_task_in_progress",
+   "signature": "get_task_in_progress(self, name)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 221,
+   "end_line": 224,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "posts_count",
+   "qualname": "User.posts_count",
+   "signature": "posts_count(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 226,
+   "end_line": 229,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "to_dict",
+   "qualname": "User.to_dict",
+   "signature": "to_dict(self, include_email=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 231,
+   "end_line": 250,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "from_dict",
+   "qualname": "User.from_dict",
+   "signature": "from_dict(self, data, new_user=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 252,
+   "end_line": 257,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "get_token",
+   "qualname": "User.get_token",
+   "signature": "get_token(self, expires_in=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 259,
+   "end_line": 267,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "revoke_token",
+   "qualname": "User.revoke_token",
+   "signature": "revoke_token(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 269,
+   "end_line": 271,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "check_token",
+   "qualname": "User.check_token",
+   "signature": "check_token(token)",
+   "decorators": [
+    "staticmethod"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 274,
+   "end_line": 279,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "load_user",
+   "qualname": "load_user",
+   "signature": "load_user(id)",
+   "decorators": [
+    "login.user_loader"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 283,
+   "end_line": 284,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "Post",
+   "qualname": "Post",
+   "bases": [
+    "SearchableMixin",
+    "db.Model"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 287,
+   "end_line": 300,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "__repr__",
+   "qualname": "Post.__repr__",
+   "signature": "__repr__(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 299,
+   "end_line": 300,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "Message",
+   "qualname": "Message",
+   "bases": [
+    "db.Model"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 303,
+   "end_line": 321,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "__repr__",
+   "qualname": "Message.__repr__",
+   "signature": "__repr__(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 320,
+   "end_line": 321,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "Notification",
+   "qualname": "Notification",
+   "bases": [
+    "db.Model"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 324,
+   "end_line": 335,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "get_data",
+   "qualname": "Notification.get_data",
+   "signature": "get_data(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 334,
+   "end_line": 335,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "Task",
+   "qualname": "Task",
+   "bases": [
+    "db.Model"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 338,
+   "end_line": 356,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "get_rq_job",
+   "qualname": "Task.get_rq_job",
+   "signature": "get_rq_job(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 347,
+   "end_line": 352,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "get_progress",
+   "qualname": "Task.get_progress",
+   "signature": "get_progress(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 354,
+   "end_line": 356,
+   "path": "app/models.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "add_to_index",
+   "qualname": "add_to_index",
+   "signature": "add_to_index(index, model)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 4,
+   "end_line": 10,
+   "path": "app/search.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "remove_from_index",
+   "qualname": "remove_from_index",
+   "signature": "remove_from_index(index, model)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 13,
+   "end_line": 16,
+   "path": "app/search.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "query_index",
+   "qualname": "query_index",
+   "signature": "query_index(index, query, page, per_page)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 28,
+   "path": "app/search.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "_set_task_progress",
+   "qualname": "_set_task_progress",
+   "signature": "_set_task_progress(progress)",
+   "decorators": [],
+   "async": false,
+   "public": false,
+   "enforces_auth": false,
+   "line": 15,
+   "end_line": 25,
+   "path": "app/tasks.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "export_posts",
+   "qualname": "export_posts",
+   "signature": "export_posts(user_id)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 28,
+   "end_line": 56,
+   "path": "app/tasks.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "translate",
+   "qualname": "translate",
+   "signature": "translate(text, source_language, dest_language)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 6,
+   "end_line": 21,
+   "path": "app/translate.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "Config",
+   "qualname": "Config",
+   "bases": [],
+   "decorators": [],
+   "public": true,
+   "line": 8,
+   "end_line": 25,
+   "path": "config.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "make_shell_context",
+   "qualname": "make_shell_context",
+   "signature": "make_shell_context()",
+   "decorators": [
+    "app.shell_context_processor"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 10,
+   "end_line": 12,
+   "path": "microblog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "run_migrations_offline",
+   "qualname": "run_migrations_offline",
+   "signature": "run_migrations_offline()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 31,
+   "end_line": 47,
+   "path": "migrations/env.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "run_migrations_online",
+   "qualname": "run_migrations_online",
+   "signature": "run_migrations_online()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 50,
+   "end_line": 82,
+   "path": "migrations/env.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "process_revision_directives",
+   "qualname": "run_migrations_online.process_revision_directives",
+   "signature": "process_revision_directives(context, revision, directives)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 61,
+   "end_line": 66,
+   "path": "migrations/env.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "upgrade",
+   "qualname": "upgrade",
+   "signature": "upgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 22,
+   "path": "migrations/versions/2b017edaa91f_add_language_to_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "downgrade",
+   "qualname": "downgrade",
+   "signature": "downgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 27,
+   "end_line": 30,
+   "path": "migrations/versions/2b017edaa91f_add_language_to_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "upgrade",
+   "qualname": "upgrade",
+   "signature": "upgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 23,
+   "path": "migrations/versions/37f06a334dbf_new_fields_in_user_model.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "downgrade",
+   "qualname": "downgrade",
+   "signature": "downgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 28,
+   "end_line": 32,
+   "path": "migrations/versions/37f06a334dbf_new_fields_in_user_model.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "upgrade",
+   "qualname": "upgrade",
+   "signature": "upgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 31,
+   "path": "migrations/versions/780739b227a7_posts_table.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "downgrade",
+   "qualname": "downgrade",
+   "signature": "downgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 36,
+   "end_line": 42,
+   "path": "migrations/versions/780739b227a7_posts_table.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "upgrade",
+   "qualname": "upgrade",
+   "signature": "upgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 23,
+   "path": "migrations/versions/834b1a697901_user_tokens.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "downgrade",
+   "qualname": "downgrade",
+   "signature": "downgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 27,
+   "end_line": 31,
+   "path": "migrations/versions/834b1a697901_user_tokens.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "upgrade",
+   "qualname": "upgrade",
+   "signature": "upgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 27,
+   "path": "migrations/versions/ae346256b650_followers.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "downgrade",
+   "qualname": "downgrade",
+   "signature": "downgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 31,
+   "end_line": 33,
+   "path": "migrations/versions/ae346256b650_followers.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "upgrade",
+   "qualname": "upgrade",
+   "signature": "upgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 30,
+   "path": "migrations/versions/c81bac34faab_tasks.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "downgrade",
+   "qualname": "downgrade",
+   "signature": "downgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 34,
+   "end_line": 37,
+   "path": "migrations/versions/c81bac34faab_tasks.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "upgrade",
+   "qualname": "upgrade",
+   "signature": "upgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 38,
+   "path": "migrations/versions/d049de007ccf_private_messages.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "downgrade",
+   "qualname": "downgrade",
+   "signature": "downgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 42,
+   "end_line": 52,
+   "path": "migrations/versions/d049de007ccf_private_messages.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "upgrade",
+   "qualname": "upgrade",
+   "signature": "upgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 30,
+   "path": "migrations/versions/e517276bb1c2_users_table.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "downgrade",
+   "qualname": "downgrade",
+   "signature": "downgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 35,
+   "end_line": 41,
+   "path": "migrations/versions/e517276bb1c2_users_table.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "upgrade",
+   "qualname": "upgrade",
+   "signature": "upgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 34,
+   "path": "migrations/versions/f7ac3d27bb1d_notifications.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "downgrade",
+   "qualname": "downgrade",
+   "signature": "downgrade()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 38,
+   "end_line": 45,
+   "path": "migrations/versions/f7ac3d27bb1d_notifications.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "TestConfig",
+   "qualname": "TestConfig",
+   "bases": [
+    "Config"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 9,
+   "end_line": 12,
+   "path": "tests.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "UserModelCase",
+   "qualname": "UserModelCase",
+   "bases": [
+    "unittest.TestCase"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 15,
+   "end_line": 102,
+   "path": "tests.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "setUp",
+   "qualname": "UserModelCase.setUp",
+   "signature": "setUp(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 16,
+   "end_line": 20,
+   "path": "tests.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "tearDown",
+   "qualname": "UserModelCase.tearDown",
+   "signature": "tearDown(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 22,
+   "end_line": 25,
+   "path": "tests.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_password_hashing",
+   "qualname": "UserModelCase.test_password_hashing",
+   "signature": "test_password_hashing(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 27,
+   "end_line": 31,
+   "path": "tests.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_avatar",
+   "qualname": "UserModelCase.test_avatar",
+   "signature": "test_avatar(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 33,
+   "end_line": 37,
+   "path": "tests.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_follow",
+   "qualname": "UserModelCase.test_follow",
+   "signature": "test_follow(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 39,
+   "end_line": 64,
+   "path": "tests.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_follow_posts",
+   "qualname": "UserModelCase.test_follow_posts",
+   "signature": "test_follow_posts(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 66,
+   "end_line": 102,
+   "path": "tests.py",
+   "method_extraction": "ast"
+  }
+ ],
+ "public_api": [
+  {
+   "name": "get_locale",
+   "kind": "function",
+   "path": "app/__init__.py",
+   "line": 17
+  },
+  {
+   "name": "create_app",
+   "kind": "function",
+   "path": "app/__init__.py",
+   "line": 31
+  },
+  {
+   "name": "verify_password",
+   "kind": "function",
+   "path": "app/api/auth.py",
+   "line": 12
+  },
+  {
+   "name": "basic_auth_error",
+   "kind": "function",
+   "path": "app/api/auth.py",
+   "line": 19
+  },
+  {
+   "name": "verify_token",
+   "kind": "function",
+   "path": "app/api/auth.py",
+   "line": 24
+  },
+  {
+   "name": "token_auth_error",
+   "kind": "function",
+   "path": "app/api/auth.py",
+   "line": 29
+  },
+  {
+   "name": "error_response",
+   "kind": "function",
+   "path": "app/api/errors.py",
+   "line": 6
+  },
+  {
+   "name": "bad_request",
+   "kind": "function",
+   "path": "app/api/errors.py",
+   "line": 13
+  },
+  {
+   "name": "handle_exception",
+   "kind": "function",
+   "path": "app/api/errors.py",
+   "line": 18
+  },
+  {
+   "name": "get_token",
+   "kind": "function",
+   "path": "app/api/tokens.py",
+   "line": 8
+  },
+  {
+   "name": "revoke_token",
+   "kind": "function",
+   "path": "app/api/tokens.py",
+   "line": 16
+  },
+  {
+   "name": "get_user",
+   "kind": "function",
+   "path": "app/api/users.py",
+   "line": 12
+  },
+  {
+   "name": "get_users",
+   "kind": "function",
+   "path": "app/api/users.py",
+   "line": 18
+  },
+  {
+   "name": "get_followers",
+   "kind": "function",
+   "path": "app/api/users.py",
+   "line": 27
+  },
+  {
+   "name": "get_following",
+   "kind": "function",
+   "path": "app/api/users.py",
+   "line": 37
+  },
+  {
+   "name": "create_user",
+   "kind": "function",
+   "path": "app/api/users.py",
+   "line": 46
+  },
+  {
+   "name": "update_user",
+   "kind": "function",
+   "path": "app/api/users.py",
+   "line": 66
+  },
+  {
+   "name": "send_password_reset_email",
+   "kind": "function",
+   "path": "app/auth/email.py",
+   "line": 6
+  },
+  {
+   "name": "LoginForm",
+   "kind": "class",
+   "path": "app/auth/forms.py",
+   "line": 10
+  },
+  {
+   "name": "RegistrationForm",
+   "kind": "class",
+   "path": "app/auth/forms.py",
+   "line": 17
+  },
+  {
+   "name": "ResetPasswordRequestForm",
+   "kind": "class",
+   "path": "app/auth/forms.py",
+   "line": 39
+  },
+  {
+   "name": "ResetPasswordForm",
+   "kind": "class",
+   "path": "app/auth/forms.py",
+   "line": 44
+  },
+  {
+   "name": "login",
+   "kind": "function",
+   "path": "app/auth/routes.py",
+   "line": 15
+  },
+  {
+   "name": "logout",
+   "kind": "function",
+   "path": "app/auth/routes.py",
+   "line": 34
+  },
+  {
+   "name": "register",
+   "kind": "function",
+   "path": "app/auth/routes.py",
+   "line": 40
+  },
+  {
+   "name": "reset_password_request",
+   "kind": "function",
+   "path": "app/auth/routes.py",
+   "line": 56
+  },
+  {
+   "name": "reset_password",
+   "kind": "function",
+   "path": "app/auth/routes.py",
+   "line": 73
+  },
+  {
+   "name": "translate",
+   "kind": "function",
+   "path": "app/cli.py",
+   "line": 9
+  },
+  {
+   "name": "init",
+   "kind": "function",
+   "path": "app/cli.py",
+   "line": 16
+  },
+  {
+   "name": "update",
+   "kind": "function",
+   "path": "app/cli.py",
+   "line": 27
+  },
+  {
+   "name": "compile",
+   "kind": "function",
+   "path": "app/cli.py",
+   "line": 37
+  },
+  {
+   "name": "send_async_email",
+   "kind": "function",
+   "path": "app/email.py",
+   "line": 7
+  },
+  {
+   "name": "send_email",
+   "kind": "function",
+   "path": "app/email.py",
+   "line": 12
+  },
+  {
+   "name": "wants_json_response",
+   "kind": "function",
+   "path": "app/errors/handlers.py",
+   "line": 7
+  },
+  {
+   "name": "not_found_error",
+   "kind": "function",
+   "path": "app/errors/handlers.py",
+   "line": 13
+  },
+  {
+   "name": "internal_error",
+   "kind": "function",
+   "path": "app/errors/handlers.py",
+   "line": 20
+  },
+  {
+   "name": "EditProfileForm",
+   "kind": "class",
+   "path": "app/main/forms.py",
+   "line": 11
+  },
+  {
+   "name": "EmptyForm",
+   "kind": "class",
+   "path": "app/main/forms.py",
+   "line": 29
+  },
+  {
+   "name": "PostForm",
+   "kind": "class",
+   "path": "app/main/forms.py",
+   "line": 33
+  },
+  {
+   "name": "SearchForm",
+   "kind": "class",
+   "path": "app/main/forms.py",
+   "line": 39
+  },
+  {
+   "name": "MessageForm",
+   "kind": "class",
+   "path": "app/main/forms.py",
+   "line": 50
+  },
+  {
+   "name": "before_request",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 17
+  },
+  {
+   "name": "index",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 28
+  },
+  {
+   "name": "explore",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 56
+  },
+  {
+   "name": "user",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 73
+  },
+  {
+   "name": "user_popup",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 91
+  },
+  {
+   "name": "edit_profile",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 99
+  },
+  {
+   "name": "follow",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 116
+  },
+  {
+   "name": "unfollow",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 137
+  },
+  {
+   "name": "translate_text",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 158
+  },
+  {
+   "name": "search",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 167
+  },
+  {
+   "name": "send_message",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 183
+  },
+  {
+   "name": "messages",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 201
+  },
+  {
+   "name": "export_posts",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 221
+  },
+  {
+   "name": "notifications",
+   "kind": "function",
+   "path": "app/main/routes.py",
+   "line": 232
+  },
+  {
+   "name": "SearchableMixin",
+   "kind": "class",
+   "path": "app/models.py",
+   "line": 19
+  },
+  {
+   "name": "PaginatedAPIMixin",
+   "kind": "class",
+   "path": "app/models.py",
+   "line": 63
+  },
+  {
+   "name": "User",
+   "kind": "class",
+   "path": "app/models.py",
+   "line": 98
+  },
+  {
+   "name": "load_user",
+   "kind": "function",
+   "path": "app/models.py",
+   "line": 283
+  },
+  {
+   "name": "Post",
+   "kind": "class",
+   "path": "app/models.py",
+   "line": 287
+  },
+  {
+   "name": "Message",
+   "kind": "class",
+   "path": "app/models.py",
+   "line": 303
+  },
+  {
+   "name": "Notification",
+   "kind": "class",
+   "path": "app/models.py",
+   "line": 324
+  },
+  {
+   "name": "Task",
+   "kind": "class",
+   "path": "app/models.py",
+   "line": 338
+  },
+  {
+   "name": "add_to_index",
+   "kind": "function",
+   "path": "app/search.py",
+   "line": 4
+  },
+  {
+   "name": "remove_from_index",
+   "kind": "function",
+   "path": "app/search.py",
+   "line": 13
+  },
+  {
+   "name": "query_index",
+   "kind": "function",
+   "path": "app/search.py",
+   "line": 19
+  },
+  {
+   "name": "export_posts",
+   "kind": "function",
+   "path": "app/tasks.py",
+   "line": 28
+  },
+  {
+   "name": "translate",
+   "kind": "function",
+   "path": "app/translate.py",
+   "line": 6
+  },
+  {
+   "name": "Config",
+   "kind": "class",
+   "path": "config.py",
+   "line": 8
+  },
+  {
+   "name": "make_shell_context",
+   "kind": "function",
+   "path": "microblog.py",
+   "line": 10
+  },
+  {
+   "name": "run_migrations_offline",
+   "kind": "function",
+   "path": "migrations/env.py",
+   "line": 31
+  },
+  {
+   "name": "run_migrations_online",
+   "kind": "function",
+   "path": "migrations/env.py",
+   "line": 50
+  },
+  {
+   "name": "upgrade",
+   "kind": "function",
+   "path": "migrations/versions/2b017edaa91f_add_language_to_posts.py",
+   "line": 19
+  },
+  {
+   "name": "downgrade",
+   "kind": "function",
+   "path": "migrations/versions/2b017edaa91f_add_language_to_posts.py",
+   "line": 27
+  },
+  {
+   "name": "upgrade",
+   "kind": "function",
+   "path": "migrations/versions/37f06a334dbf_new_fields_in_user_model.py",
+   "line": 19
+  },
+  {
+   "name": "downgrade",
+   "kind": "function",
+   "path": "migrations/versions/37f06a334dbf_new_fields_in_user_model.py",
+   "line": 28
+  },
+  {
+   "name": "upgrade",
+   "kind": "function",
+   "path": "migrations/versions/780739b227a7_posts_table.py",
+   "line": 19
+  },
+  {
+   "name": "downgrade",
+   "kind": "function",
+   "path": "migrations/versions/780739b227a7_posts_table.py",
+   "line": 36
+  },
+  {
+   "name": "upgrade",
+   "kind": "function",
+   "path": "migrations/versions/834b1a697901_user_tokens.py",
+   "line": 19
+  },
+  {
+   "name": "downgrade",
+   "kind": "function",
+   "path": "migrations/versions/834b1a697901_user_tokens.py",
+   "line": 27
+  },
+  {
+   "name": "upgrade",
+   "kind": "function",
+   "path": "migrations/versions/ae346256b650_followers.py",
+   "line": 19
+  },
+  {
+   "name": "downgrade",
+   "kind": "function",
+   "path": "migrations/versions/ae346256b650_followers.py",
+   "line": 31
+  },
+  {
+   "name": "upgrade",
+   "kind": "function",
+   "path": "migrations/versions/c81bac34faab_tasks.py",
+   "line": 19
+  },
+  {
+   "name": "downgrade",
+   "kind": "function",
+   "path": "migrations/versions/c81bac34faab_tasks.py",
+   "line": 34
+  },
+  {
+   "name": "upgrade",
+   "kind": "function",
+   "path": "migrations/versions/d049de007ccf_private_messages.py",
+   "line": 19
+  },
+  {
+   "name": "downgrade",
+   "kind": "function",
+   "path": "migrations/versions/d049de007ccf_private_messages.py",
+   "line": 42
+  },
+  {
+   "name": "upgrade",
+   "kind": "function",
+   "path": "migrations/versions/e517276bb1c2_users_table.py",
+   "line": 19
+  },
+  {
+   "name": "downgrade",
+   "kind": "function",
+   "path": "migrations/versions/e517276bb1c2_users_table.py",
+   "line": 35
+  },
+  {
+   "name": "upgrade",
+   "kind": "function",
+   "path": "migrations/versions/f7ac3d27bb1d_notifications.py",
+   "line": 19
+  },
+  {
+   "name": "downgrade",
+   "kind": "function",
+   "path": "migrations/versions/f7ac3d27bb1d_notifications.py",
+   "line": 38
+  },
+  {
+   "name": "TestConfig",
+   "kind": "class",
+   "path": "tests.py",
+   "line": 9
+  },
+  {
+   "name": "UserModelCase",
+   "kind": "class",
+   "path": "tests.py",
+   "line": 15
+  }
+ ],
+ "env_vars": [
+  {
+   "name": "DATABASE_URL",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 11
+    }
+   ]
+  },
+  {
+   "name": "ELASTICSEARCH_URL",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 23
+    }
+   ]
+  },
+  {
+   "name": "LOG_TO_STDOUT",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 14
+    }
+   ]
+  },
+  {
+   "name": "MAIL_PASSWORD",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 19
+    }
+   ]
+  },
+  {
+   "name": "MAIL_PORT",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 16
+    }
+   ]
+  },
+  {
+   "name": "MAIL_SERVER",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 15
+    }
+   ]
+  },
+  {
+   "name": "MAIL_USERNAME",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 18
+    }
+   ]
+  },
+  {
+   "name": "MAIL_USE_TLS",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 17
+    }
+   ]
+  },
+  {
+   "name": "MS_TRANSLATOR_KEY",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 22
+    }
+   ]
+  },
+  {
+   "name": "REDIS_URL",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 24
+    }
+   ]
+  },
+  {
+   "name": "SECRET_KEY",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 9
+    }
+   ]
+  },
+  {
+   "name": "SERVER_NAME",
+   "locations": [
+    {
+     "path": "config.py",
+     "line": 10
+    }
+   ]
+  }
+ ],
+ "external_services": [
+  {
+   "service": "Database",
+   "evidence": [
+    {
+     "path": "config.py",
+     "line": 11,
+     "via": "env var DATABASE_URL"
+    }
+   ]
+  },
+  {
+   "service": "Elasticsearch",
+   "evidence": [
+    {
+     "path": "app/__init__.py",
+     "line": 11,
+     "via": "package elasticsearch"
+    },
+    {
+     "path": "requirements.txt",
+     "line": 0,
+     "via": "package elasticsearch"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 11,
+     "via": "package elasticsearch.Elasticsearch"
+    }
+   ]
+  },
+  {
+   "service": "Redis",
+   "evidence": [
+    {
+     "path": "app/__init__.py",
+     "line": 12,
+     "via": "package redis"
+    },
+    {
+     "path": "app/models.py",
+     "line": 13,
+     "via": "package redis"
+    },
+    {
+     "path": "requirements.txt",
+     "line": 0,
+     "via": "package redis"
+    },
+    {
+     "path": "app/__init__.py",
+     "line": 12,
+     "via": "package redis.Redis"
+    },
+    {
+     "path": "config.py",
+     "line": 24,
+     "via": "env var REDIS_URL"
+    }
+   ]
+  },
+  {
+   "service": "SMTP email",
+   "evidence": [
+    {
+     "path": "config.py",
+     "line": 15,
+     "via": "env var MAIL_SERVER"
+    },
+    {
+     "path": "config.py",
+     "line": 16,
+     "via": "env var MAIL_PORT"
+    },
+    {
+     "path": "config.py",
+     "line": 17,
+     "via": "env var MAIL_USE_TLS"
+    },
+    {
+     "path": "config.py",
+     "line": 18,
+     "via": "env var MAIL_USERNAME"
+    },
+    {
+     "path": "config.py",
+     "line": 19,
+     "via": "env var MAIL_PASSWORD"
+    }
+   ]
+  },
+  {
+   "service": "host:api.cognitive.microsofttranslator.com",
+   "evidence": [
+    {
+     "path": "app/translate.py",
+     "line": 15,
+     "via": "URL in code"
+    }
+   ]
+  },
+  {
+   "service": "host:www.gravatar.com",
+   "evidence": [
+    {
+     "path": "app/models.py",
+     "line": 142,
+     "via": "URL in code"
+    }
+   ]
+  }
+ ],
+ "auth": {
+  "mechanisms": [
+   {
+    "kind": "basic",
+    "evidence": [
+     {
+      "path": "app/api/auth.py",
+      "line": 2,
+      "via": "flask_httpauth"
+     },
+     {
+      "path": "app/api/auth.py",
+      "line": 2,
+      "via": "flask_httpauth.HTTPBasicAuth"
+     },
+     {
+      "path": "app/api/auth.py",
+      "line": 2,
+      "via": "flask_httpauth.HTTPTokenAuth"
+     },
+     {
+      "path": "requirements.txt",
+      "line": 0,
+      "via": "flask_httpauth"
+     }
+    ]
+   },
+   {
+    "kind": "jwt",
+    "evidence": [
+     {
+      "path": "app/models.py",
+      "line": 12,
+      "via": "jwt"
+     }
+    ]
+   },
+   {
+    "kind": "password-hashing",
+    "evidence": [
+     {
+      "path": "app/models.py",
+      "line": 11,
+      "via": "werkzeug.security"
+     },
+     {
+      "path": "app/models.py",
+      "line": 11,
+      "via": "werkzeug.security.generate_password_hash"
+     },
+     {
+      "path": "app/models.py",
+      "line": 11,
+      "via": "werkzeug.security.check_password_hash"
+     }
+    ]
+   },
+   {
+    "kind": "session-cookie",
+    "evidence": [
+     {
+      "path": "app/__init__.py",
+      "line": 7,
+      "via": "flask_login"
+     },
+     {
+      "path": "app/__init__.py",
+      "line": 7,
+      "via": "flask_login.LoginManager"
+     },
+     {
+      "path": "app/models.py",
+      "line": 10,
+      "via": "flask_login.UserMixin"
+     },
+     {
+      "path": "app/auth/routes.py",
+      "line": 3,
+      "via": "flask_login.login_user"
+     },
+     {
+      "path": "app/auth/routes.py",
+      "line": 3,
+      "via": "flask_login.logout_user"
+     }
+    ]
+   }
+  ],
+  "app_middleware": []
+ },
+ "deployment": {
+  "dockerfiles": [
+   {
+    "path": "Dockerfile",
+    "from": [
+     "python:slim"
+    ],
+    "expose": [
+     "5000"
+    ],
+    "user": null,
+    "line": {
+     "from": 1
+    }
+   }
+  ],
+  "compose_services": [],
+  "procfile": [
+   {
+    "path": "Procfile",
+    "processes": [
+     "web",
+     "worker"
+    ]
+   }
+  ],
+  "platform_files": [],
+  "ci": [],
+  "runtime_pins": [],
+  "env_examples": []
+ },
+ "tasks": [],
+ "cli": [
+  {
+   "path": "app/cli.py",
+   "line": 9,
+   "name": "translate"
+  }
+ ],
+ "integration_points": {
+  "http_routes": 35,
+  "public_api": 92,
+  "tables": [
+   "followers",
+   "message",
+   "notification",
+   "post",
+   "task",
+   "user"
+  ],
+  "env_vars": [
+   "DATABASE_URL",
+   "ELASTICSEARCH_URL",
+   "LOG_TO_STDOUT",
+   "MAIL_PASSWORD",
+   "MAIL_PORT",
+   "MAIL_SERVER",
+   "MAIL_USERNAME",
+   "MAIL_USE_TLS",
+   "MS_TRANSLATOR_KEY",
+   "REDIS_URL",
+   "SECRET_KEY",
+   "SERVER_NAME"
+  ],
+  "background_tasks": [],
+  "cli_commands": [
+   "translate"
+  ],
+  "external_services": [
+   "Database",
+   "Elasticsearch",
+   "Redis",
+   "SMTP email",
+   "host:api.cognitive.microsofttranslator.com",
+   "host:www.gravatar.com"
+  ]
+ },
+ "duplicates": [
+  {
+   "kind": "near-clone",
+   "similarity": 1.0,
+   "items": [
+    {
+     "path": "app/main/routes.py",
+     "symbol": "follow",
+     "line": 116,
+     "end_line": 132
+    },
+    {
+     "path": "app/main/routes.py",
+     "symbol": "unfollow",
+     "line": 137,
+     "end_line": 153
+    }
+   ]
+  }
+ ],
+ "documentation": {
+  "documents": [],
+  "documented_routes": [],
+  "drift": []
+ },
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": [],
+  "skipped": {},
+  "parse_failures": [],
+  "parse_notes": [],
+  "unsupported_languages": {},
+  "methods": {
+   "ast": "parsed by a real parser",
+   "ddl-parser": "SQL DDL tokens",
+   "lexical": "tokenizer + brace matching + patterns; not semantic",
+   "file-path": "derived from file location"
+  }
+ },
+ "_clones": {
+  "tests.py": [
+   {
+    "symbol": "UserModelCase.test_follow",
+    "line": 39,
+    "end_line": 64,
+    "exact": "861a434af8a3b8fe",
+    "minhash": [
+     3720097,
+     16019701,
+     15427941,
+     19259454,
+     131519507,
+     69792240,
+     16650337,
+     8401617,
+     85618612,
+     6474476,
+     16498893,
+     35836502,
+     49455303,
+     62264693,
+     30020649,
+     85435845
+    ]
+   },
+   {
+    "symbol": "UserModelCase.test_follow_posts",
+    "line": 66,
+    "end_line": 102,
+    "exact": "0dfce26d5db2dc7a",
+    "minhash": [
+     96295466,
+     36808626,
+     1307629,
+     20173189,
+     64464514,
+     69792240,
+     47407454,
+     166356464,
+     85618612,
+     5980631,
+     36480982,
+     18236767,
+     113481558,
+     40946157,
+     30020649,
+     79344461
+    ]
+   }
+  ],
+  "app/__init__.py": [
+   {
+    "symbol": "create_app",
+    "line": 31,
+    "end_line": 96,
+    "exact": "b5cac075417b5b13",
+    "minhash": [
+     9219852,
+     6284868,
+     2298200,
+     63031325,
+     5173181,
+     15469871,
+     1077970,
+     16491526,
+     16198440,
+     17355541,
+     1636393,
+     24675368,
+     1408492,
+     143292618,
+     44438710,
+     6681290
+    ]
+   }
+  ],
+  "app/email.py": [
+   {
+    "symbol": "send_email",
+    "line": 12,
+    "end_line": 24,
+    "exact": "e9bb9d0727e58cc3",
+    "minhash": [
+     14717567,
+     87978127,
+     41444241,
+     217408174,
+     134562036,
+     17831803,
+     112606505,
+     23940849,
+     17093010,
+     89215415,
+     245363384,
+     100098518,
+     144818448,
+     107425564,
+     47866663,
+     17946405
+    ]
+   }
+  ],
+  "app/models.py": [
+   {
+    "symbol": "SearchableMixin.search",
+    "line": 21,
+    "end_line": 30,
+    "exact": "cd09f2b5525d1226",
+    "minhash": [
+     28340325,
+     87978127,
+     50009459,
+     24196803,
+     167134156,
+     103501218,
+     48161277,
+     217218960,
+     21277616,
+     131987784,
+     70809597,
+     62079199,
+     59258923,
+     26536655,
+     3719302,
+     89586217
+    ]
+   },
+   {
+    "symbol": "SearchableMixin.after_commit",
+    "line": 41,
+    "end_line": 51,
+    "exact": "13047db1d62ead06",
+    "minhash": [
+     50598245,
+     111302768,
+     16925538,
+     171920148,
+     137415447,
+     25727508,
+     30084355,
+     196394135,
+     27177800,
+     153471868,
+     245363384,
+     132992808,
+     12944095,
+     60901370,
+     6541073,
+     70590582
+    ]
+   },
+   {
+    "symbol": "PaginatedAPIMixin.to_collection_dict",
+    "line": 65,
+    "end_line": 85,
+    "exact": "06c614a7dd113826",
+    "minhash": [
+     53806895,
+     3542862,
+     52583740,
+     251019422,
+     30352128,
+     23745418,
+     88378594,
+     18161205,
+     61508556,
+     48536126,
+     70809597,
+     106062256,
+     13108814,
+     77375751,
+     11179118,
+     21174669
+    ]
+   },
+   {
+    "symbol": "User.following_posts",
+    "line": 166,
+    "end_line": 179,
+    "exact": "121cd621bd890a82",
+    "minhash": [
+     14717567,
+     285856159,
+     33967583,
+     40358438,
+     15654073,
+     105738566,
+     68979324,
+     166356464,
+     10234114,
+     54601611,
+     185403843,
+     86277872,
+     41852761,
+     58075115,
+     42792653,
+     26429051
+    ]
+   },
+   {
+    "symbol": "User.unread_message_count",
+    "line": 195,
+    "end_line": 200,
+    "exact": "459bee51a62fd5f4",
+    "minhash": [
+     141934351,
+     402709,
+     154818407,
+     84207686,
+     14845269,
+     113665513,
+     3597717,
+     274524450,
+     203397947,
+     21750125,
+     129986331,
+     185505220,
+     14679261,
+     15064703,
+     256742858,
+     13530698
+    ]
+   },
+   {
+    "symbol": "User.add_notification",
+    "line": 202,
+    "end_line": 207,
+    "exact": "5177ee87cba620af",
+    "minhash": [
+     73261963,
+     134515332,
+     160454228,
+     115959884,
+     92023934,
+     78697890,
+     47862490,
+     58451996,
+     132399450,
+     124107997,
+     135631129,
+     475840100,
+     397100331,
+     63427289,
+     47946152,
+     163992679
+    ]
+   },
+   {
+    "symbol": "User.launch_task",
+    "line": 209,
+    "end_line": 215,
+    "exact": "e26922b221d7ef20",
+    "minhash": [
+     55821193,
+     23144749,
+     57371768,
+     20173189,
+     30352128,
+     122678321,
+     47862490,
+     110465597,
+     27177800,
+     64348155,
+     99066925,
+     196362213,
+     113481558,
+     151064035,
+     47946152,
+     109645214
+    ]
+   },
+   {
+    "symbol": "User.to_dict",
+    "line": 231,
+    "end_line": 250,
+    "exact": "e67ff99bad939f1a",
+    "minhash": [
+     23595600,
+     73788649,
+     51897142,
+     68069841,
+     37009566,
+     16375754,
+     2725686,
+     230483,
+     27177800,
+     61164023,
+     40590245,
+     159530082,
+     139394541,
+     22246822,
+     9853002,
+     134409213
+    ]
+   },
+   {
+    "symbol": "User.from_dict",
+    "line": 252,
+    "end_line": 257,
+    "exact": "7f8e73df7b57f47e",
+    "minhash": [
+     17253610,
+     81723939,
+     28244094,
+     93234141,
+     54467204,
+     203857949,
+     114529870,
+     27210469,
+     60239688,
+     84586881,
+     58609110,
+     53527915,
+     123597562,
+     181735545,
+     34582678,
+     72208770
+    ]
+   },
+   {
+    "symbol": "User.get_token",
+    "line": 259,
+    "end_line": 267,
+    "exact": "6e986c1363aff050",
+    "minhash": [
+     141726204,
+     23144749,
+     10859158,
+     73802008,
+     42138004,
+     10464133,
+     149634026,
+     35857873,
+     20549592,
+     172888865,
+     245363384,
+     497577,
+     214439360,
+     10490467,
+     18283937,
+     109304960
+    ]
+   },
+   {
+    "symbol": "User.check_token",
+    "line": 274,
+    "end_line": 279,
+    "exact": "7dedcd50342a10f3",
+    "minhash": [
+     35932145,
+     32858032,
+     63738218,
+     77391870,
+     190065444,
+     17332406,
+     105331285,
+     140094684,
+     238590783,
+     49206506,
+     74207524,
+     10775308,
+     80966980,
+     58186166,
+     181388026,
+     36716638
+    ]
+   }
+  ],
+  "app/search.py": [
+   {
+    "symbol": "query_index",
+    "line": 19,
+    "end_line": 28,
+    "exact": "662e5060f4d51fef",
+    "minhash": [
+     26489871,
+     87978127,
+     216281962,
+     30629693,
+     26214613,
+     130068775,
+     127920311,
+     556049,
+     15691792,
+     215198833,
+     19513152,
+     5644133,
+     13108814,
+     58706612,
+     67921098,
+     31537367
+    ]
+   }
+  ],
+  "app/tasks.py": [
+   {
+    "symbol": "_set_task_progress",
+    "line": 15,
+    "end_line": 25,
+    "exact": "c14c446ddddcb3ae",
+    "minhash": [
+     328429757,
+     19572579,
+     88040467,
+     20173189,
+     7089048,
+     120632154,
+     71428346,
+     14130204,
+     73329833,
+     7458767,
+     116429982,
+     112257461,
+     59345968,
+     122424409,
+     3438609,
+     143299119
+    ]
+   },
+   {
+    "symbol": "export_posts",
+    "line": 28,
+    "end_line": 56,
+    "exact": "07129646a1aa561e",
+    "minhash": [
+     23769151,
+     59632575,
+     27986110,
+     14364631,
+     16928807,
+     23884111,
+     6586430,
+     96783706,
+     430282,
+     60684396,
+     15009437,
+     26969531,
+     23559629,
+     6154662,
+     76284661,
+     2826124
+    ]
+   }
+  ],
+  "app/translate.py": [
+   {
+    "symbol": "translate",
+    "line": 6,
+    "end_line": 21,
+    "exact": "f0d804ff3ffab07b",
+    "minhash": [
+     34572807,
+     57773894,
+     224993837,
+     11728647,
+     1777105,
+     55241191,
+     2725686,
+     10674490,
+     139177647,
+     14877551,
+     50450800,
+     5985087,
+     4145283,
+     86507759,
+     240128153,
+     6641634
+    ]
+   }
+  ],
+  "app/api/users.py": [
+   {
+    "symbol": "get_users",
+    "line": 18,
+    "end_line": 22,
+    "exact": "4cd148fc7fb27470",
+    "minhash": [
+     77797101,
+     103111615,
+     137787188,
+     140971808,
+     5987629,
+     91204623,
+     112606505,
+     49755483,
+     8862125,
+     23467881,
+     68057204,
+     153208419,
+     914846,
+     229040822,
+     252127656,
+     37077390
+    ]
+   },
+   {
+    "symbol": "get_followers",
+    "line": 27,
+    "end_line": 32,
+    "exact": "f965b0cd99781099",
+    "minhash": [
+     77797101,
+     16463375,
+     3053599,
+     315531129,
+     5987629,
+     73984094,
+     112606505,
+     124580433,
+     63269394,
+     23467881,
+     68057204,
+     149102704,
+     914846,
+     129370173,
+     131658230,
+     37077390
+    ]
+   },
+   {
+    "symbol": "get_following",
+    "line": 37,
+    "end_line": 42,
+    "exact": "7af54d547ed75b5a",
+    "minhash": [
+     77797101,
+     16463375,
+     3053599,
+     302508865,
+     5987629,
+     73984094,
+     112606505,
+     124580433,
+     31613360,
+     23467881,
+     68057204,
+     149102704,
+     914846,
+     229040822,
+     131658230,
+     37077390
+    ]
+   },
+   {
+    "symbol": "create_user",
+    "line": 46,
+    "end_line": 61,
+    "exact": "d12c1e1b0c80557c",
+    "minhash": [
+     1657965,
+     40145045,
+     16324348,
+     21241263,
+     69841272,
+     73984094,
+     59947,
+     36125264,
+     42043917,
+     72821556,
+     1636393,
+     102221522,
+     62785166,
+     29985392,
+     36228134,
+     6468752
+    ]
+   },
+   {
+    "symbol": "update_user",
+    "line": 66,
+    "end_line": 81,
+    "exact": "6bbe0ef589af0193",
+    "minhash": [
+     1657965,
+     16019701,
+     3063256,
+     21241263,
+     2203163,
+     17538046,
+     47391283,
+     4578724,
+     15741655,
+     84586881,
+     35451786,
+     48263488,
+     204243,
+     29866326,
+     33610943,
+     55621702
+    ]
+   }
+  ],
+  "app/auth/email.py": [
+   {
+    "symbol": "send_password_reset_email",
+    "line": 6,
+    "end_line": 14,
+    "exact": "119fe8bc05828aa2",
+    "minhash": [
+     159632108,
+     135374011,
+     132544868,
+     75682035,
+     205901633,
+     39639661,
+     160794433,
+     96783706,
+     61044673,
+     346450730,
+     64314594,
+     105797749,
+     8328282,
+     89931472,
+     9910714,
+     75699280
+    ]
+   }
+  ],
+  "app/auth/routes.py": [
+   {
+    "symbol": "login",
+    "line": 15,
+    "end_line": 30,
+    "exact": "5306dd953bb11884",
+    "minhash": [
+     175643,
+     57403770,
+     75040348,
+     24039434,
+     72300013,
+     24884559,
+     9609545,
+     36125264,
+     14892400,
+     148443954,
+     37979756,
+     84312628,
+     33734891,
+     27961354,
+     33169656,
+     20662645
+    ]
+   },
+   {
+    "symbol": "register",
+    "line": 40,
+    "end_line": 52,
+    "exact": "2af2302dd5096a31",
+    "minhash": [
+     127131073,
+     70505288,
+     38913446,
+     126969229,
+     84859592,
+     24884559,
+     26518167,
+     32781742,
+     27177800,
+     61164023,
+     37979756,
+     84312628,
+     33734891,
+     27961354,
+     38847519,
+     6468752
+    ]
+   },
+   {
+    "symbol": "reset_password_request",
+    "line": 56,
+    "end_line": 69,
+    "exact": "0802d97933521f21",
+    "minhash": [
+     70441153,
+     113326182,
+     173259855,
+     126969229,
+     84859592,
+     24884559,
+     26518167,
+     36125264,
+     38535227,
+     61164023,
+     37979756,
+     84312628,
+     33734891,
+     27961354,
+     35461294,
+     41443690
+    ]
+   },
+   {
+    "symbol": "reset_password",
+    "line": 73,
+    "end_line": 85,
+    "exact": "5cf74856adee7fbb",
+    "minhash": [
+     14717567,
+     55116788,
+     3053599,
+     126969229,
+     84859592,
+     76377113,
+     26518167,
+     313397921,
+     27177800,
+     61164023,
+     37979756,
+     84312628,
+     124435115,
+     27961354,
+     38847519,
+     6468752
+    ]
+   }
+  ],
+  "app/main/forms.py": [
+   {
+    "symbol": "EditProfileForm.validate_username",
+    "line": 21,
+    "end_line": 26,
+    "exact": "a8bb7aef08266ee0",
+    "minhash": [
+     73261963,
+     42935445,
+     19760394,
+     21241263,
+     67578508,
+     118325642,
+     33348151,
+     100419547,
+     113108238,
+     30968111,
+     183841347,
+     9655288,
+     262807517,
+     90170774,
+     33331754,
+     2203632
+    ]
+   }
+  ],
+  "app/main/routes.py": [
+   {
+    "symbol": "index",
+    "line": 28,
+    "end_line": 51,
+    "exact": "17c0a6538c5412f4",
+    "minhash": [
+     6389827,
+     3118843,
+     7422068,
+     33575513,
+     5987629,
+     32262579,
+     25621250,
+     45046990,
+     44516338,
+     15830223,
+     7484292,
+     21550065,
+     13108814,
+     81112158,
+     9910714,
+     6468752
+    ]
+   },
+   {
+    "symbol": "explore",
+    "line": 56,
+    "end_line": 68,
+    "exact": "1922ca7221d6f604",
+    "minhash": [
+     6389827,
+     3118843,
+     35746182,
+     40277193,
+     5987629,
+     32262579,
+     112606505,
+     122441499,
+     44516338,
+     84586881,
+     36480982,
+     46698743,
+     33734891,
+     17882467,
+     76284661,
+     17732518
+    ]
+   },
+   {
+    "symbol": "user",
+    "line": 73,
+    "end_line": 86,
+    "exact": "850874e763b7965e",
+    "minhash": [
+     35251367,
+     111302768,
+     73941974,
+     31324886,
+     5987629,
+     4447530,
+     112606505,
+     45532499,
+     113108238,
+     104167090,
+     36480982,
+     5102158,
+     33734891,
+     17882467,
+     11677085,
+     45306766
+    ]
+   },
+   {
+    "symbol": "edit_profile",
+    "line": 99,
+    "end_line": 111,
+    "exact": "809a2bef585c5444",
+    "minhash": [
+     14717567,
+     113326182,
+     57242363,
+     20173189,
+     3721946,
+     24884559,
+     47391283,
+     101503052,
+     15154190,
+     84586881,
+     8210477,
+     96141,
+     33734891,
+     151064035,
+     4949733,
+     74774557
+    ]
+   },
+   {
+    "symbol": "follow",
+    "line": 116,
+    "end_line": 132,
+    "exact": "3eb4ecac2e36b76a",
+    "minhash": [
+     23769151,
+     113326182,
+     27665724,
+     69766524,
+     67578508,
+     17332406,
+     61191807,
+     45532499,
+     14687517,
+     144825396,
+     42521642,
+     84312628,
+     25846912,
+     51149727,
+     110506375,
+     6468752
+    ]
+   },
+   {
+    "symbol": "unfollow",
+    "line": 137,
+    "end_line": 153,
+    "exact": "2fc3cc62192e2ed1",
+    "minhash": [
+     23769151,
+     113326182,
+     27665724,
+     69766524,
+     67578508,
+     17332406,
+     61191807,
+     45532499,
+     14687517,
+     144825396,
+     42521642,
+     84312628,
+     25846912,
+     51149727,
+     110506375,
+     6468752
+    ]
+   },
+   {
+    "symbol": "search",
+    "line": 167,
+    "end_line": 178,
+    "exact": "47bed312a3326238",
+    "minhash": [
+     4429680,
+     26229259,
+     356566,
+     40277193,
+     5987629,
+     37171570,
+     13938964,
+     115198716,
+     13813625,
+     10086241,
+     36480982,
+     22904125,
+     914846,
+     64509626,
+     55521301,
+     7868160
+    ]
+   },
+   {
+    "symbol": "send_message",
+    "line": 183,
+    "end_line": 196,
+    "exact": "a101d5bbc392216e",
+    "minhash": [
+     23769151,
+     63351114,
+     52583740,
+     21241263,
+     14046989,
+     9808776,
+     47862490,
+     39472486,
+     63269394,
+     19159655,
+     37979756,
+     55229744,
+     33734891,
+     90673038,
+     76150639,
+     6468752
+    ]
+   },
+   {
+    "symbol": "messages",
+    "line": 201,
+    "end_line": 216,
+    "exact": "55e4e9d27618e440",
+    "minhash": [
+     6389827,
+     60771201,
+     35746182,
+     40277193,
+     5987629,
+     39639661,
+     82316700,
+     140543060,
+     44516338,
+     212852781,
+     36480982,
+     27442953,
+     6260742,
+     17882467,
+     76284661,
+     70974749
+    ]
+   },
+   {
+    "symbol": "export_posts",
+    "line": 221,
+    "end_line": 227,
+    "exact": "2933dd19989ff6b8",
+    "minhash": [
+     23769151,
+     111302768,
+     100762259,
+     377496327,
+     165815644,
+     174881201,
+     82316700,
+     317666808,
+     27177800,
+     22679515,
+     97035473,
+     130633169,
+     14835409,
+     63171453,
+     10958052,
+     173128167
+    ]
+   },
+   {
+    "symbol": "notifications",
+    "line": 232,
+    "end_line": 241,
+    "exact": "ce8976be62ba6d31",
+    "minhash": [
+     14717567,
+     25802529,
+     94370666,
+     160456350,
+     5987629,
+     384828364,
+     112606505,
+     163230078,
+     79106455,
+     234995740,
+     206540554,
+     219892529,
+     29383631,
+     5141712,
+     24413520,
+     2451004
+    ]
+   }
+  ],
+  "migrations/env.py": [
+   {
+    "symbol": "run_migrations_online",
+    "line": 50,
+    "end_line": 82,
+    "exact": "a91eb97348166e0f",
+    "minhash": [
+     28964874,
+     9563294,
+     58639258,
+     97824305,
+     12735309,
+     23655874,
+     61297570,
+     68146971,
+     61044673,
+     113492480,
+     26572474,
+     13478303,
+     32105815,
+     179378624,
+     33517300,
+     172769521
+    ]
+   }
+  ],
+  "migrations/versions/780739b227a7_posts_table.py": [
+   {
+    "symbol": "upgrade",
+    "line": 19,
+    "end_line": 31,
+    "exact": "024020fb7e390827",
+    "minhash": [
+     100717199,
+     843745,
+     159479761,
+     38437735,
+     102532346,
+     5424957,
+     82316700,
+     16218496,
+     29172591,
+     78393084,
+     127821106,
+     128246345,
+     67717840,
+     79285718,
+     34816524,
+     17403528
+    ]
+   }
+  ],
+  "migrations/versions/834b1a697901_user_tokens.py": [
+   {
+    "symbol": "upgrade",
+    "line": 19,
+    "end_line": 23,
+    "exact": "7badbcf1fa211de6",
+    "minhash": [
+     3214208,
+     19285117,
+     263993140,
+     28915290,
+     151491159,
+     12353533,
+     198210120,
+     16218496,
+     32328614,
+     33127413,
+     75424524,
+     53725762,
+     99973674,
+     80379519,
+     85231686,
+     17403528
+    ]
+   }
+  ],
+  "migrations/versions/ae346256b650_followers.py": [
+   {
+    "symbol": "upgrade",
+    "line": 19,
+    "end_line": 27,
+    "exact": "7e3c500a3cf3497c",
+    "minhash": [
+     100717199,
+     35399799,
+     118227006,
+     253851399,
+     102532346,
+     180709909,
+     82316700,
+     298761534,
+     29172591,
+     78393084,
+     127821106,
+     266885651,
+     139394541,
+     60081468,
+     130881384,
+     31889205
+    ]
+   }
+  ],
+  "migrations/versions/c81bac34faab_tasks.py": [
+   {
+    "symbol": "upgrade",
+    "line": 19,
+    "end_line": 30,
+    "exact": "4cd523e77f906fd9",
+    "minhash": [
+     96036604,
+     35399799,
+     108135891,
+     38437735,
+     35045944,
+     5213728,
+     170428531,
+     115269367,
+     29172591,
+     43721113,
+     127821106,
+     113786340,
+     64262736,
+     149009533,
+     130881384,
+     31889205
+    ]
+   }
+  ],
+  "migrations/versions/d049de007ccf_private_messages.py": [
+   {
+    "symbol": "upgrade",
+    "line": 19,
+    "end_line": 38,
+    "exact": "751a39ec1edd3916",
+    "minhash": [
+     41686542,
+     843745,
+     118227006,
+     38437735,
+     35045944,
+     5424957,
+     82316700,
+     55203036,
+     2590063,
+     31377828,
+     127821106,
+     128246345,
+     64262736,
+     60081468,
+     34816524,
+     31889205
+    ]
+   },
+   {
+    "symbol": "downgrade",
+    "line": 42,
+    "end_line": 52,
+    "exact": "0ad592c7cd7ba79a",
+    "minhash": [
+     30842693,
+     168368922,
+     47865542,
+     108167382,
+     14949447,
+     5424957,
+     94175682,
+     166356464,
+     2590063,
+     43721113,
+     123079582,
+     40229794,
+     90404465,
+     250387160,
+     80426654,
+     85435845
+    ]
+   }
+  ],
+  "migrations/versions/e517276bb1c2_users_table.py": [
+   {
+    "symbol": "upgrade",
+    "line": 19,
+    "end_line": 30,
+    "exact": "950f8e86eb9b7dc7",
+    "minhash": [
+     100717199,
+     843745,
+     159479761,
+     38437735,
+     102532346,
+     5424957,
+     79443005,
+     16218496,
+     58768388,
+     78393084,
+     76521946,
+     128246345,
+     67717840,
+     209916461,
+     34816524,
+     17403528
+    ]
+   }
+  ],
+  "migrations/versions/f7ac3d27bb1d_notifications.py": [
+   {
+    "symbol": "upgrade",
+    "line": 19,
+    "end_line": 34,
+    "exact": "c2b0baa61aabe537",
+    "minhash": [
+     96036604,
+     843745,
+     138843783,
+     38437735,
+     102532346,
+     5424957,
+     82316700,
+     16218496,
+     2590063,
+     45628919,
+     127821106,
+     128246345,
+     32624097,
+     79285718,
+     34816524,
+     17403528
+    ]
+   },
+   {
+    "symbol": "downgrade",
+    "line": 38,
+    "end_line": 45,
+    "exact": "7079adada1f0727c",
+    "minhash": [
+     30842693,
+     168368922,
+     99015994,
+     463184806,
+     14949447,
+     5424957,
+     94175682,
+     166356464,
+     2590063,
+     43721113,
+     279752129,
+     85073989,
+     90404465,
+     250387160,
+     80426654,
+     85435845
+    ]
+   }
+  ]
+ },
+ "cache": null
+}

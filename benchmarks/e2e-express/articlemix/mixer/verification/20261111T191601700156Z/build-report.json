@@ -1,0 +1,65 @@
+{
+ "tool": "verify_build.py",
+ "version": "3.2.0",
+ "id": "20261111T191601700156Z",
+ "cwd": "app",
+ "overall": "passed",
+ "code_sha256": "f9a2101dcbdbe0a13a060a2989f9d60797c344b815c416749f9bcf213478e299",
+ "plan_sha256": "ca19bd0b8e33b828489ba41a3d8a898b0cc70fae132c551a95afbaee660983f9",
+ "checks": {
+  "configuration": {
+   "status": "warnings",
+   "detail": "4 env var(s) read, 0 documented",
+   "problems": [],
+   "warnings": [
+    "the code reads 4 env var(s) and there is no .env.example listing them"
+   ],
+   "category": "configuration"
+  },
+  "dependencies": {
+   "status": "passed",
+   "detail": "2 declared, 2 import(s) satisfied",
+   "problems": [],
+   "warnings": [],
+   "category": "dependencies"
+  },
+  "imports": {
+   "status": "passed",
+   "detail": "19 file(s) indexed",
+   "problems": [],
+   "category": "imports"
+  },
+  "node-check": {
+   "status": "passed",
+   "category": "syntax",
+   "detail": "13 file(s) checked",
+   "problems": [],
+   "command": "node --check <file>",
+   "log": "verification/20261111T191601700156Z/node-check.log"
+  },
+  "security": {
+   "status": "passed",
+   "detail": "0 confirmed high/critical, 0 potential",
+   "problems": [],
+   "warnings": [],
+   "category": "security"
+  },
+  "syntax": {
+   "status": "passed",
+   "detail": "0 python, 2 json, 0 toml file(s) parsed",
+   "problems": [],
+   "category": "syntax"
+  },
+  "tests": {
+   "status": "passed",
+   "detail": "14 passed, 0 failed in verified run 20261111T191515469892Z-83a348",
+   "problems": [],
+   "category": "tests"
+  }
+ },
+ "not_verified": [],
+ "notes": [
+  "passing checks do not prove real-world integration reliability",
+  "in-process checks read files; external tools ran only under approval"
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "id": "P03",
+ "title": "IU003 the tagnotes command and the journey test",
+ "target": "app",
+ "status": "applied",
+ "created_at": "2026-11-13T19:28:32+00:00",
+ "changes": [
+  {
+   "path": "README.md",
+   "action": "modify",
+   "reason": "how to run it and where the data lives",
+   "features": [
+    "U01",
+    "U02"
+   ],
+   "regression_risks": [
+    "changes the unit's files"
+   ]
+  },
+  {
+   "path": "tagnotes/__main__.py",
+   "action": "add",
+   "reason": "python -m tagnotes",
+   "features": [
+    "U01",
+    "U02"
+   ],
+   "regression_risks": [
+    "changes the unit's files"
+   ]
+  },
+  {
+   "path": "tagnotes/cli.py",
+   "action": "add",
+   "reason": "the tagnotes command, argparse (D03)",
+   "features": [
+    "U01",
+    "U02"
+   ],
+   "regression_risks": [
+    "changes the unit's files"
+   ]
+  },
+  {
+   "path": "tests/test_journey.py",
+   "action": "add",
+   "reason": "behaviour tests",
+   "features": [
+    "U01",
+    "U02"
+   ],
+   "regression_risks": [
+    "changes the unit's files"
+   ]
+  }
+ ],
+ "unit": "IU003",
+ "base": {
+  "README.md": "425593fb508c391658aa9f82e1627b146177df1ed0bdc24485418b9ca055cf70",
+  "tagnotes/__main__.py": null,
+  "tagnotes/cli.py": null,
+  "tests/test_journey.py": null
+ },
+ "proposed": {
+  "README.md": "72dfce005589b6cb373dd66310aad4be12a7f4e03f9f2c827d2b5be3e35f37b8",
+  "tagnotes/__main__.py": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+  "tagnotes/cli.py": "de6c42743fc0353328b060f9a430df277f832c8f26cd89171751bd7029d9bd52",
+  "tests/test_journey.py": "f12f961b37ea4e7a5ea221d9ee2bfa549018523bc01f62be5983a16fad81200a"
+ },
+ "impact": [
+  {
+   "path": "README.md",
+   "action": "modify",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tagnotes/__main__.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tagnotes/cli.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tests/test_journey.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  }
+ ],
+ "patch_sha256": "d1d8cc78446c0b3b050ee9490c3971ec645c4c1b77a79985f419b6d217f86952",
+ "built_at": "2026-11-13T19:28:33+00:00",
+ "validation": {
+  "at": "2026-11-13T19:28:33+00:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "patch_sha256": "d1d8cc78446c0b3b050ee9490c3971ec645c4c1b77a79985f419b6d217f86952"
+ },
+ "applied_sha256": "c0f4402cc0e87c62132b75c95a82ae007de56f436987602f7aa6dd4b3034aeff"
+}

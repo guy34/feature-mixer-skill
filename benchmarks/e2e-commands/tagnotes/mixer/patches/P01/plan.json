@@ -1,0 +1,197 @@
+{
+ "id": "P01",
+ "title": "IU001 storage and notes (adapted from Jotter)",
+ "target": "app",
+ "status": "applied",
+ "created_at": "2026-11-13T19:28:31+00:00",
+ "changes": [
+  {
+   "path": ".env.example",
+   "action": "add",
+   "reason": "the optional settings (D02)",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "README.md",
+   "action": "add",
+   "reason": "how to run it and where the data lives",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "pyproject.toml",
+   "action": "add",
+   "reason": "package metadata, no dependencies (D03)",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "tagnotes/__init__.py",
+   "action": "add",
+   "reason": "package and version",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "tagnotes/db.py",
+   "action": "add",
+   "reason": "one database file, foreign keys on (D02)",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "tagnotes/notes.py",
+   "action": "add",
+   "reason": "add, list, delete, adapted from Jotter's notes.py",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "tagnotes/schema.sql",
+   "action": "add",
+   "reason": "note table (A); label table with the foreign key (D01)",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "tests/__init__.py",
+   "action": "add",
+   "reason": "test package",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  },
+  {
+   "path": "tests/test_notes.py",
+   "action": "add",
+   "reason": "behaviour tests",
+   "features": [
+    "U01"
+   ],
+   "regression_risks": [
+    "new file"
+   ]
+  }
+ ],
+ "unit": "IU001",
+ "base": {
+  ".env.example": null,
+  "README.md": null,
+  "pyproject.toml": null,
+  "tagnotes/__init__.py": null,
+  "tagnotes/db.py": null,
+  "tagnotes/notes.py": null,
+  "tagnotes/schema.sql": null,
+  "tests/__init__.py": null,
+  "tests/test_notes.py": null
+ },
+ "proposed": {
+  ".env.example": "14ea0a227ce8762f5ce8f589c36b4805b77b1eec24234c0c31b7f3bfece862e3",
+  "README.md": "425593fb508c391658aa9f82e1627b146177df1ed0bdc24485418b9ca055cf70",
+  "pyproject.toml": "5e21690d524d6c12bcd7bf58f31327243d51ed74a8e1a585ad186a7c37e4a94e",
+  "tagnotes/__init__.py": "00a8d450fd4ea6b57cae122c4e9ff14f71a2252266628ecfbde9b2fe2266ab9e",
+  "tagnotes/db.py": "723799474f77168317676ee93b731f6771d27fd04b13a07eadf77640e6f415b8",
+  "tagnotes/notes.py": "aefd78a47b709e59a2151b74242384210726ec3d173832d4893168aad084dee5",
+  "tagnotes/schema.sql": "152bac70bcccdf6a1c101ba89bc679d29b1c8ce0719108f54ea1e140f2bb445b",
+  "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests/test_notes.py": "bb7e0b667108f56a8670c2bf06f349b7a7ffa1e69e2cf47f86bb65c191b87172"
+ },
+ "impact": [
+  {
+   "path": ".env.example",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "README.md",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "pyproject.toml",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tagnotes/__init__.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tagnotes/db.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tagnotes/notes.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tagnotes/schema.sql",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tests/__init__.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tests/test_notes.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  }
+ ],
+ "patch_sha256": "2b50b57d10c06c10a1533a6db7a34436c3a8649dc71079fbab0ca3673a31c0e8",
+ "built_at": "2026-11-13T19:28:32+00:00",
+ "validation": {
+  "at": "2026-11-13T19:28:32+00:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "patch_sha256": "2b50b57d10c06c10a1533a6db7a34436c3a8649dc71079fbab0ca3673a31c0e8"
+ },
+ "applied_sha256": "dc09715281df2f89d62f0f3c84b3d349b9d8e43a019a2e76a6e241f5222df7ec"
+}

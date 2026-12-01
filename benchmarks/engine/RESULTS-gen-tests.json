@@ -1,0 +1,175 @@
+{
+ "summary": {
+  "apps_run": 3,
+  "unchanged_apps_pass": 3,
+  "regressions_caught": "10/10",
+  "controls_pass": "3/3",
+  "all_as_expected": true
+ },
+ "results": [
+  {
+   "app": "flaskr",
+   "generated": "wrote /tmp/fm-gt-flaskr-j_83w4_p/base/./fmtests/test_fm_routes.py: 12 surface tests, 10 auth-boundary tests, mode flask",
+   "unchanged": {
+    "ok": true,
+    "ran": "Ran 22 tests in 0.148s",
+    "failing": []
+   },
+   "mutations": [
+    {
+     "mutation": "login removed from /create",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_auth_GET_create",
+      "test_auth_POST_create"
+     ],
+     "ran": "Ran 22 tests in 0.159s"
+    },
+    {
+     "mutation": "/<id>/update renamed to /<id>/edit",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_auth_GET_update",
+      "test_auth_POST_update",
+      "test_surface_GET_update",
+      "test_surface_POST_update"
+     ],
+     "ran": "Ran 22 tests in 0.117s"
+    },
+    {
+     "mutation": "delete accepts GET instead of POST",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_auth_POST_delete",
+      "test_surface_POST_delete"
+     ],
+     "ran": "Ran 22 tests in 0.115s"
+    },
+    {
+     "mutation": "/hello now refuses strangers",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_auth_GET_hello"
+     ],
+     "ran": "Ran 22 tests in 0.112s"
+    },
+    {
+     "mutation": "control: a validation message reworded",
+     "expected": "passes",
+     "got": "passes",
+     "ok": true,
+     "failing_tests": [],
+     "ran": "Ran 22 tests in 0.095s"
+    }
+   ]
+  },
+  {
+   "app": "full-stack-fastapi-template",
+   "generated": "wrote /tmp/fm-gt-full-stack-fastapi-template-a_fy_ad8/base/backend/fmtests/test_fm_routes.py: 23 surface tests, 18 auth-boundary tests, mode fastapi",
+   "unchanged": {
+    "ok": true,
+    "ran": "Ran 41 tests in 0.704s",
+    "failing": []
+   },
+   "mutations": [
+    {
+     "mutation": "/users/me no longer needs a login",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_auth_GET_api_v1_users_me"
+     ],
+     "ran": "Ran 41 tests in 0.840s"
+    },
+    {
+     "mutation": "health-check moved",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_surface_GET_api_v1_utils_health_check"
+     ],
+     "ran": "Ran 41 tests in 0.794s"
+    },
+    {
+     "mutation": "create item is PUT instead of POST",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_auth_POST_api_v1_items",
+      "test_surface_POST_api_v1_items"
+     ],
+     "ran": "Ran 41 tests in 0.891s"
+    },
+    {
+     "mutation": "health-check now needs a login",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_auth_GET_api_v1_utils_health_check"
+     ],
+     "ran": "Ran 41 tests in 0.709s"
+    },
+    {
+     "mutation": "control: a docstring reworded",
+     "expected": "passes",
+     "got": "passes",
+     "ok": true,
+     "failing_tests": [],
+     "ran": "Ran 41 tests in 0.974s"
+    }
+   ]
+  },
+  {
+   "app": "express examples/auth",
+   "generated": "wrote /tmp/fm-gt-express-qe7ligli/tests/test_fm_routes.py: 5 surface tests, 4 auth-boundary tests, mode http",
+   "unchanged": {
+    "ok": true,
+    "ran": "Ran 9 tests in 0.110s",
+    "failing": []
+   },
+   "mutations": [
+    {
+     "mutation": "restrict middleware removed",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_auth_GET_restricted"
+     ],
+     "ran": "Ran 9 tests in 0.076s"
+    },
+    {
+     "mutation": "/restricted renamed",
+     "expected": "caught",
+     "got": "caught",
+     "ok": true,
+     "failing_tests": [
+      "test_auth_GET_restricted",
+      "test_surface_GET_restricted"
+     ],
+     "ran": "Ran 9 tests in 0.075s"
+    },
+    {
+     "mutation": "control: page text changed",
+     "expected": "passes",
+     "got": "passes",
+     "ok": true,
+     "failing_tests": [],
+     "ran": "Ran 9 tests in 0.062s"
+    }
+   ]
+  }
+ ]
+}

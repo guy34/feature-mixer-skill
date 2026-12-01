@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "target": "app",
+  "based_on": {
+    "architecture": "design/architecture.json",
+    "merge_plan": "merge-plan.json",
+    "decisions": [
+      "D01"
+    ]
+  },
+  "notes": "<anything the user should know before approving: order, risks, what is left out>",
+  "units": [
+    {
+      "id": "IU001",
+      "title": "<Project skeleton: app factory, configuration, database connection>",
+      "features": [],
+      "slice": "V1",
+      "depends_on": [],
+      "files": {
+        "create": [
+          "<package>/__init__.py",
+          "<package>/config.py",
+          "<package>/db.py",
+          "tests/"
+        ],
+        "modify": [],
+        "remove": []
+      },
+      "behaviour": "<The app starts, reads its settings from the environment and opens the database; no feature yet>",
+      "tests": [
+        "<tests/test_app.py::test_app_starts>"
+      ],
+      "approvals": [
+        "apply-patch",
+        "run-tests"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "IU002",
+      "title": "<First feature of the core loop>",
+      "features": [
+        "U01"
+      ],
+      "slice": "V1",
+      "depends_on": [
+        "IU001"
+      ],
+      "files": {
+        "create": [
+          "<package>/<module>.py",
+          "tests/test_<module>.py"
+        ],
+        "modify": [
+          "<package>/__init__.py"
+        ],
+        "remove": []
+      },
+      "behaviour": "<What a user can do after this unit, in terms a test can check>",
+      "tests": [
+        "<tests/test_<module>.py::test_<behaviour>>"
+      ],
+      "source_reuse": [
+        "<A:path/in/source.py, only where project.json code_reuse allows it>"
+      ],
+      "migration": {
+        "description": "<the table or data this unit creates or moves>",
+        "risk": "low",
+        "rollback": "<how to undo it: patches.py rollback, and the down migration>",
+        "record": "design/migrations/<name>.json"
+      },
+      "approvals": [
+        "apply-patch",
+        "migration",
+        "run-tests"
+      ],
+      "status": "planned"
+    }
+  ]
+}

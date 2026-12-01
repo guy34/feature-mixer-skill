@@ -1,0 +1,22 @@
+[
+ {
+  "kind": "workflow",
+  "category": "database",
+  "subject": "label-item",
+  "apps": [
+   "A",
+   "B"
+  ],
+  "severity": "high",
+  "detail": "B labels free-text items that nothing checks; A deletes notes by id. Merged as they are, labels would point at notes that no longer exist, and a typo would label a note that does not exist",
+  "solutions": [
+   "Labels reference note ids with a foreign key, ON DELETE CASCADE",
+   "Keep free-text items and clean up labels on delete in code"
+  ],
+  "recommended": "Labels reference note ids with a foreign key, ON DELETE CASCADE",
+  "features": [
+   "A-F003",
+   "B-F001"
+  ]
+ }
+]

@@ -1,0 +1,57 @@
+{
+  "format": 2,
+  "run_id": "20261110T192027000912Z-9a70f8",
+  "runner": "run_tests.py",
+  "authorised_by": "run_tests.py",
+  "command": "python -m unittest discover -s tests -t . (Feature Mixer harness)",
+  "argv": [
+    "<harness>",
+    "tests",
+    "."
+  ],
+  "argv_sha256": null,
+  "framework": "unittest",
+  "cwd": "app",
+  "started_at": "2026-11-10T19:20:27+00:00",
+  "finished_at": "2026-11-10T19:20:27+00:00",
+  "exit_code": 1,
+  "outcome": "exited",
+  "duration_seconds": 0.114,
+  "timeout_seconds": 1800,
+  "termination": null,
+  "results_status": "missing",
+  "results_problems": [],
+  "results_warnings": [],
+  "counts": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "unverified": 0,
+    "executed": 0
+  },
+  "verdict": "invalid-results",
+  "verdict_reasons": [
+    "results missing"
+  ],
+  "expect_tests": null,
+  "log": "test-runs/20261110T192027000912Z-9a70f8/output.log",
+  "log_sha256": "5350c1bc9cce2640a84502c8fb11955cb16fc1c5e3701777d18f6574dd0b09fd",
+  "log_bytes_total": 357,
+  "log_bytes_omitted": 0,
+  "results": "test-runs/20261110T192027000912Z-9a70f8/results.xml",
+  "results_sha256": "a78ce6ad62c66b3d2d76a56d783146a6080cb50f2836e92be77b74a58d15869e",
+  "previous_results_moved_to": null,
+  "code_sha256_before": "2b2a9d3356b17bec50b480ba5408fc83c56e4a7fda8ee9fb7a71130a115f70b0",
+  "code_sha256_after": "2b2a9d3356b17bec50b480ba5408fc83c56e4a7fda8ee9fb7a71130a115f70b0",
+  "code_files": 18,
+  "approval": "A02",
+  "unittest": {
+    "start": "tests",
+    "top": "."
+  },
+  "junit": null,
+  "python": "3.13.18",
+  "platform": "linux",
+  "lock_taken_over": null
+}

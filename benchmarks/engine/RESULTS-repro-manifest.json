@@ -1,0 +1,613 @@
+{
+ "tool": "repro.py",
+ "version": "3.2.0",
+ "entries": [
+  {
+   "id": "R001",
+   "script": "code_intel.py",
+   "args": [
+    "scan",
+    "flask",
+    "--out",
+    "out/flask.intel.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "flask",
+     "kind": "folder",
+     "sha256": "f0acace169dbe1731c61e50d830db367875bc89451294c2df254473cd7b91b74",
+     "files": 236
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/flask.intel.json",
+     "sha256": "fb9d5aeb031b287126d965399c9fa026aec81a4f80e2468ddf799edb15eb16a3"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "168bf4b8adf921ee369e7915cc0602874ea5f93a8cdd963caed3ffdfa89bc44f"
+   },
+   "recorded_at": "2026-11-11T16:34:26+00:00"
+  },
+  {
+   "id": "R002",
+   "script": "security_audit.py",
+   "args": [
+    "flask",
+    "--out",
+    "out/flask.sec.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "flask",
+     "kind": "folder",
+     "sha256": "f0acace169dbe1731c61e50d830db367875bc89451294c2df254473cd7b91b74",
+     "files": 236
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/flask.sec.json",
+     "sha256": "790d5d1dd978a9946d3cdb94df8f7f93ea96f8f17d617ca624965ef6b33168e3"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "efc696676fe35c67b84311bffadbe9ae34e3669ccdcf93e6529078bd5b9f898f"
+   },
+   "recorded_at": "2026-11-11T16:34:26+00:00"
+  },
+  {
+   "id": "R003",
+   "script": "dep_graph.py",
+   "args": [
+    "--source",
+    "X=flask",
+    "--out",
+    "out/flask.deps.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "flask",
+     "kind": "folder",
+     "sha256": "f0acace169dbe1731c61e50d830db367875bc89451294c2df254473cd7b91b74",
+     "files": 236
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/flask.deps.json",
+     "sha256": "d34c2aeeeaa9439521eb9a76a3133998f2d95d526c14639dbb570b1c98409ede"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "23ac1cf149d05a7db3527a69febce2024b8136adf86d6c687cb1dfa00691445a"
+   },
+   "recorded_at": "2026-11-11T16:34:27+00:00"
+  },
+  {
+   "id": "R004",
+   "script": "code_intel.py",
+   "args": [
+    "scan",
+    "express",
+    "--out",
+    "out/express.intel.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "express",
+     "kind": "folder",
+     "sha256": "7b7d181173c8810b79c948092bd85afc3913d283639455fcd00242647ed335e1",
+     "files": 216
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/express.intel.json",
+     "sha256": "c76594594efb506a3f3e447ff285b306ce03208aef0a5eee2b90dd173493bade"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "168bf4b8adf921ee369e7915cc0602874ea5f93a8cdd963caed3ffdfa89bc44f"
+   },
+   "recorded_at": "2026-11-11T16:34:27+00:00"
+  },
+  {
+   "id": "R005",
+   "script": "security_audit.py",
+   "args": [
+    "express",
+    "--out",
+    "out/express.sec.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "express",
+     "kind": "folder",
+     "sha256": "7b7d181173c8810b79c948092bd85afc3913d283639455fcd00242647ed335e1",
+     "files": 216
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/express.sec.json",
+     "sha256": "f1a62ce184b72086514f7355bbe8b862171207927bdde11c9005e0400381065e"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "efc696676fe35c67b84311bffadbe9ae34e3669ccdcf93e6529078bd5b9f898f"
+   },
+   "recorded_at": "2026-11-11T16:34:27+00:00"
+  },
+  {
+   "id": "R006",
+   "script": "dep_graph.py",
+   "args": [
+    "--source",
+    "X=express",
+    "--out",
+    "out/express.deps.json"
+   ],
+   "cwd": ".",
+   "exit_code": 1,
+   "inputs": [
+    {
+     "path": "express",
+     "kind": "folder",
+     "sha256": "7b7d181173c8810b79c948092bd85afc3913d283639455fcd00242647ed335e1",
+     "files": 216
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/express.deps.json",
+     "sha256": "990a4a58b112e13578380d078c7a1ff82a1b891b22234d3a34467f1c9aed16a6"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "23ac1cf149d05a7db3527a69febce2024b8136adf86d6c687cb1dfa00691445a"
+   },
+   "recorded_at": "2026-11-11T16:34:27+00:00"
+  },
+  {
+   "id": "R007",
+   "script": "code_intel.py",
+   "args": [
+    "scan",
+    "full-stack-fastapi-template",
+    "--out",
+    "out/full-stack-fastapi-template.intel.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "full-stack-fastapi-template",
+     "kind": "folder",
+     "sha256": "4614233906755a76eeb46ef7bcd96ff3113042459ed803c7dc9945ca6f8d327d",
+     "files": 248
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/full-stack-fastapi-template.intel.json",
+     "sha256": "0cc7e83cd76d3a2121c5ebe3f45faf46bf37dfb8b171c6096a3872327b47912c"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "168bf4b8adf921ee369e7915cc0602874ea5f93a8cdd963caed3ffdfa89bc44f"
+   },
+   "recorded_at": "2026-11-11T16:34:28+00:00"
+  },
+  {
+   "id": "R008",
+   "script": "security_audit.py",
+   "args": [
+    "full-stack-fastapi-template",
+    "--out",
+    "out/full-stack-fastapi-template.sec.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "full-stack-fastapi-template",
+     "kind": "folder",
+     "sha256": "4614233906755a76eeb46ef7bcd96ff3113042459ed803c7dc9945ca6f8d327d",
+     "files": 248
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/full-stack-fastapi-template.sec.json",
+     "sha256": "6c4a5e998f5385101dbbd43772c35d25ac0390806c07d82fc28d5db146c41314"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "efc696676fe35c67b84311bffadbe9ae34e3669ccdcf93e6529078bd5b9f898f"
+   },
+   "recorded_at": "2026-11-11T16:34:28+00:00"
+  },
+  {
+   "id": "R009",
+   "script": "dep_graph.py",
+   "args": [
+    "--source",
+    "X=full-stack-fastapi-template",
+    "--out",
+    "out/full-stack-fastapi-template.deps.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "full-stack-fastapi-template",
+     "kind": "folder",
+     "sha256": "4614233906755a76eeb46ef7bcd96ff3113042459ed803c7dc9945ca6f8d327d",
+     "files": 248
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/full-stack-fastapi-template.deps.json",
+     "sha256": "5221ed2e791e3995afbe54cc3303e7fb25e8a2af6ce2014e65b68d65796dd84f"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "23ac1cf149d05a7db3527a69febce2024b8136adf86d6c687cb1dfa00691445a"
+   },
+   "recorded_at": "2026-11-11T16:34:28+00:00"
+  },
+  {
+   "id": "R010",
+   "script": "code_intel.py",
+   "args": [
+    "scan",
+    "django-realworld-example-app",
+    "--out",
+    "out/django-realworld-example-app.intel.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "django-realworld-example-app",
+     "kind": "folder",
+     "sha256": "e055487b414fa1a369f14f3e38019e7f6301a384d97fb0f7ff087078dded8e10",
+     "files": 48
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/django-realworld-example-app.intel.json",
+     "sha256": "bff3c61778cbf7f479c744baccda04d585155839b4d9cb23553ca06ce741c087"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "168bf4b8adf921ee369e7915cc0602874ea5f93a8cdd963caed3ffdfa89bc44f"
+   },
+   "recorded_at": "2026-11-11T16:34:29+00:00"
+  },
+  {
+   "id": "R011",
+   "script": "security_audit.py",
+   "args": [
+    "django-realworld-example-app",
+    "--out",
+    "out/django-realworld-example-app.sec.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "django-realworld-example-app",
+     "kind": "folder",
+     "sha256": "e055487b414fa1a369f14f3e38019e7f6301a384d97fb0f7ff087078dded8e10",
+     "files": 48
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/django-realworld-example-app.sec.json",
+     "sha256": "a695aa3441febb7f28670195445157c5abd13b2ad41ebc80a5d6da075ddfde2e"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "efc696676fe35c67b84311bffadbe9ae34e3669ccdcf93e6529078bd5b9f898f"
+   },
+   "recorded_at": "2026-11-11T16:34:29+00:00"
+  },
+  {
+   "id": "R012",
+   "script": "dep_graph.py",
+   "args": [
+    "--source",
+    "X=django-realworld-example-app",
+    "--out",
+    "out/django-realworld-example-app.deps.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "django-realworld-example-app",
+     "kind": "folder",
+     "sha256": "e055487b414fa1a369f14f3e38019e7f6301a384d97fb0f7ff087078dded8e10",
+     "files": 48
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/django-realworld-example-app.deps.json",
+     "sha256": "10f2b1211a9b9b2d6a5c88227d58d060c69b34bdbe4fde5dc93b34abd982b493"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "23ac1cf149d05a7db3527a69febce2024b8136adf86d6c687cb1dfa00691445a"
+   },
+   "recorded_at": "2026-11-11T16:34:29+00:00"
+  },
+  {
+   "id": "R013",
+   "script": "code_intel.py",
+   "args": [
+    "scan",
+    "golang-gin-realworld-example-app",
+    "--out",
+    "out/golang-gin-realworld-example-app.intel.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "golang-gin-realworld-example-app",
+     "kind": "folder",
+     "sha256": "9eeb0282dbf58eb2c300e13be6054dbb2047f5398711b2fe0ad8eba036fbbf49",
+     "files": 41
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/golang-gin-realworld-example-app.intel.json",
+     "sha256": "e9a5354523dce2e6a54b3d0996750271432e1de8acc1c5632974ba0f0ea86d82"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "168bf4b8adf921ee369e7915cc0602874ea5f93a8cdd963caed3ffdfa89bc44f"
+   },
+   "recorded_at": "2026-11-11T16:34:29+00:00"
+  },
+  {
+   "id": "R014",
+   "script": "security_audit.py",
+   "args": [
+    "golang-gin-realworld-example-app",
+    "--out",
+    "out/golang-gin-realworld-example-app.sec.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "golang-gin-realworld-example-app",
+     "kind": "folder",
+     "sha256": "9eeb0282dbf58eb2c300e13be6054dbb2047f5398711b2fe0ad8eba036fbbf49",
+     "files": 41
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/golang-gin-realworld-example-app.sec.json",
+     "sha256": "64f3cbd5a61854313700a3b9219d3fbde1a5cca1f7b8b8973c67e98080934e23"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "efc696676fe35c67b84311bffadbe9ae34e3669ccdcf93e6529078bd5b9f898f"
+   },
+   "recorded_at": "2026-11-11T16:34:30+00:00"
+  },
+  {
+   "id": "R015",
+   "script": "dep_graph.py",
+   "args": [
+    "--source",
+    "X=golang-gin-realworld-example-app",
+    "--out",
+    "out/golang-gin-realworld-example-app.deps.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "golang-gin-realworld-example-app",
+     "kind": "folder",
+     "sha256": "9eeb0282dbf58eb2c300e13be6054dbb2047f5398711b2fe0ad8eba036fbbf49",
+     "files": 41
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/golang-gin-realworld-example-app.deps.json",
+     "sha256": "305acf7c542427e7b31a0dadd69c226f4ac9934262d5d630eb2e06dbd6619e5c"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "23ac1cf149d05a7db3527a69febce2024b8136adf86d6c687cb1dfa00691445a"
+   },
+   "recorded_at": "2026-11-11T16:34:30+00:00"
+  },
+  {
+   "id": "R016",
+   "script": "code_intel.py",
+   "args": [
+    "scan",
+    "nestjs-realworld-example-app",
+    "--out",
+    "out/nestjs-realworld-example-app.intel.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "nestjs-realworld-example-app",
+     "kind": "folder",
+     "sha256": "a39a71147c8a5ccc9dfca1eedd72f39ed8662a609c820f40372b5ba0e17d0509",
+     "files": 49
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/nestjs-realworld-example-app.intel.json",
+     "sha256": "608f4242eef44574f772afeea8bbe476889f0892118d8e7a46065cffd7e5f953"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "168bf4b8adf921ee369e7915cc0602874ea5f93a8cdd963caed3ffdfa89bc44f"
+   },
+   "recorded_at": "2026-11-11T16:34:30+00:00"
+  },
+  {
+   "id": "R017",
+   "script": "security_audit.py",
+   "args": [
+    "nestjs-realworld-example-app",
+    "--out",
+    "out/nestjs-realworld-example-app.sec.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "nestjs-realworld-example-app",
+     "kind": "folder",
+     "sha256": "a39a71147c8a5ccc9dfca1eedd72f39ed8662a609c820f40372b5ba0e17d0509",
+     "files": 49
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/nestjs-realworld-example-app.sec.json",
+     "sha256": "b16eb7e13047e5da832d2bef8d550abc9927863e3dda822d5e41d52605cca50e"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "efc696676fe35c67b84311bffadbe9ae34e3669ccdcf93e6529078bd5b9f898f"
+   },
+   "recorded_at": "2026-11-11T16:34:30+00:00"
+  },
+  {
+   "id": "R018",
+   "script": "dep_graph.py",
+   "args": [
+    "--source",
+    "X=nestjs-realworld-example-app",
+    "--out",
+    "out/nestjs-realworld-example-app.deps.json"
+   ],
+   "cwd": ".",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "nestjs-realworld-example-app",
+     "kind": "folder",
+     "sha256": "a39a71147c8a5ccc9dfca1eedd72f39ed8662a609c820f40372b5ba0e17d0509",
+     "files": 49
+    }
+   ],
+   "outputs": [
+    {
+     "path": "out/nestjs-realworld-example-app.deps.json",
+     "sha256": "5a84971f80cfc2495adf2a7fb5ad005f786b17d71105354e408c7b2529f49d38"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "normalisation": 2,
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "23ac1cf149d05a7db3527a69febce2024b8136adf86d6c687cb1dfa00691445a"
+   },
+   "recorded_at": "2026-11-11T16:34:30+00:00"
+  }
+ ],
+ "last_id": 18
+}

@@ -1,0 +1,745 @@
+{
+ "tool": "repro.py",
+ "version": "3.2.0",
+ "entries": [
+  {
+   "id": "R001",
+   "script": "scan_source.py",
+   "args": [
+    "sources/flaskr",
+    "--out",
+    "mixer/sources/A-flaskr/security-scan.json"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sources/flaskr",
+     "kind": "folder",
+     "sha256": "0fa5980a3571a84d2b1242aba4c2b7c0d9ce973a0045a4bd03531bf3e4038ce3",
+     "files": 22
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/sources/A-flaskr/security-scan.json",
+     "sha256": "3426f4c68b40a2d7af423c68205ab5740e8353593d5d58e16f3ac46d2b3ee508"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": null,
+    "extractor": "3.2.0",
+    "script_sha256": "fb14a0ffb7a66c37bdbc57ca374a371975e7a59a18688ce4a0864e997e6d2a49"
+   },
+   "recorded_at": "2026-11-10T19:14:09+00:00"
+  },
+  {
+   "id": "R002",
+   "script": "index_repo.py",
+   "args": [
+    "sources/flaskr",
+    "--out",
+    "mixer/sources/A-flaskr/index.json"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sources/flaskr",
+     "kind": "folder",
+     "sha256": "0fa5980a3571a84d2b1242aba4c2b7c0d9ce973a0045a4bd03531bf3e4038ce3",
+     "files": 22
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/sources/A-flaskr/index.json",
+     "sha256": "5085040f6876fa74323fc6759705a838f78a274cb63d3a727e4e60586e63d154"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": null,
+    "extractor": "3.2.0",
+    "script_sha256": "8d6ef6977a4da2cab7481ee6acf96dff51b365f4dbb4f5bdbcf4561524cd60c9"
+   },
+   "recorded_at": "2026-11-10T19:14:09+00:00"
+  },
+  {
+   "id": "R003",
+   "script": "code_intel.py",
+   "args": [
+    "scan",
+    "sources/flaskr",
+    "--out",
+    "mixer/sources/A-flaskr/intel.json",
+    "--md",
+    "mixer/sources/A-flaskr/intel.md",
+    "--app",
+    "A"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sources/flaskr",
+     "kind": "folder",
+     "sha256": "0fa5980a3571a84d2b1242aba4c2b7c0d9ce973a0045a4bd03531bf3e4038ce3",
+     "files": 22
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/sources/A-flaskr/intel.json",
+     "sha256": "b90e0266e7c01fcf097c3446c5afd8fc109c435adc854ece63d0bae35a209bbf"
+    },
+    {
+     "path": "mixer/sources/A-flaskr/intel.md",
+     "sha256": "0d39f7ac2d0705e153fee3fd00c400ee5bd15873ab2d761cb7e8a421a81bf899"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.1.0",
+    "extractor": "3.2.0",
+    "script_sha256": "e1b76537ccac3396b9783fcaabf8df0b5b22be955e3c48ceaa9d8cf9495cf953"
+   },
+   "recorded_at": "2026-11-10T19:14:09+00:00"
+  },
+  {
+   "id": "R004",
+   "script": "security_audit.py",
+   "args": [
+    "sources/flaskr",
+    "--intel",
+    "mixer/sources/A-flaskr/intel.json",
+    "--out",
+    "mixer/sources/A-flaskr/security-audit.json",
+    "--md",
+    "mixer/sources/A-flaskr/security-audit.md"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/sources/A-flaskr/intel.json",
+     "kind": "file",
+     "sha256": "f14a2c3f4b3422a3adf3b4071e9be9bc8c5113dbf2013bff039d69cb947d262f",
+     "files": 1
+    },
+    {
+     "path": "sources/flaskr",
+     "kind": "folder",
+     "sha256": "0fa5980a3571a84d2b1242aba4c2b7c0d9ce973a0045a4bd03531bf3e4038ce3",
+     "files": 22
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/sources/A-flaskr/security-audit.json",
+     "sha256": "3a64fe908bf6e5877779e7874364db840ded65984042af302ec89ff8050ef0b8"
+    },
+    {
+     "path": "mixer/sources/A-flaskr/security-audit.md",
+     "sha256": "c0131c5da1867156117e1d4f048144baa0526123a48f6b049d93c7c22df83b41"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.1.0",
+    "extractor": "3.2.0",
+    "script_sha256": "07a02935971dfb080c3d9ec1324061c351b30c81aa017a5cff24475bd0a7e9a1"
+   },
+   "recorded_at": "2026-11-10T19:14:09+00:00"
+  },
+  {
+   "id": "R005",
+   "script": "scan_source.py",
+   "args": [
+    "sources/microblog",
+    "--out",
+    "mixer/sources/B-microblog/security-scan.json"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sources/microblog",
+     "kind": "folder",
+     "sha256": "997f3202696054a160a896c96783d74a8a033ffbb7f2b75502129e74f559615e",
+     "files": 73
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/sources/B-microblog/security-scan.json",
+     "sha256": "5f28923653bb64101ea8cc87896eb7a6d27b99f8a6c698b5916587e43453697a"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": null,
+    "extractor": "3.2.0",
+    "script_sha256": "fb14a0ffb7a66c37bdbc57ca374a371975e7a59a18688ce4a0864e997e6d2a49"
+   },
+   "recorded_at": "2026-11-10T19:14:09+00:00"
+  },
+  {
+   "id": "R006",
+   "script": "index_repo.py",
+   "args": [
+    "sources/microblog",
+    "--out",
+    "mixer/sources/B-microblog/index.json"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sources/microblog",
+     "kind": "folder",
+     "sha256": "997f3202696054a160a896c96783d74a8a033ffbb7f2b75502129e74f559615e",
+     "files": 73
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/sources/B-microblog/index.json",
+     "sha256": "116738d6ff2e42d67a385045ce58ec7eeef444998f8328398618da0f8987e972"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": null,
+    "extractor": "3.2.0",
+    "script_sha256": "8d6ef6977a4da2cab7481ee6acf96dff51b365f4dbb4f5bdbcf4561524cd60c9"
+   },
+   "recorded_at": "2026-11-10T19:14:09+00:00"
+  },
+  {
+   "id": "R007",
+   "script": "code_intel.py",
+   "args": [
+    "scan",
+    "sources/microblog",
+    "--out",
+    "mixer/sources/B-microblog/intel.json",
+    "--md",
+    "mixer/sources/B-microblog/intel.md",
+    "--app",
+    "B"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "sources/microblog",
+     "kind": "folder",
+     "sha256": "997f3202696054a160a896c96783d74a8a033ffbb7f2b75502129e74f559615e",
+     "files": 73
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/sources/B-microblog/intel.json",
+     "sha256": "396fc133561a611eaf716e67c744e628ba099dd94b5b36d76f1b2c7f333c19d2"
+    },
+    {
+     "path": "mixer/sources/B-microblog/intel.md",
+     "sha256": "00c02365eabcef4819970ce3f2424177258d4c38846bfe5da341fcf307f9d17c"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.1.0",
+    "extractor": "3.2.0",
+    "script_sha256": "e1b76537ccac3396b9783fcaabf8df0b5b22be955e3c48ceaa9d8cf9495cf953"
+   },
+   "recorded_at": "2026-11-10T19:14:09+00:00"
+  },
+  {
+   "id": "R008",
+   "script": "security_audit.py",
+   "args": [
+    "sources/microblog",
+    "--intel",
+    "mixer/sources/B-microblog/intel.json",
+    "--out",
+    "mixer/sources/B-microblog/security-audit.json",
+    "--md",
+    "mixer/sources/B-microblog/security-audit.md"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/sources/B-microblog/intel.json",
+     "kind": "file",
+     "sha256": "76834b4ca1e16bfb0bf8752c775532166145b03632a9ba76424754275327e09b",
+     "files": 1
+    },
+    {
+     "path": "sources/microblog",
+     "kind": "folder",
+     "sha256": "997f3202696054a160a896c96783d74a8a033ffbb7f2b75502129e74f559615e",
+     "files": 73
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/sources/B-microblog/security-audit.json",
+     "sha256": "79a4ac854f657c438bc738401d85b0aebbf5f7888566b26e1ce663a0539b73df"
+    },
+    {
+     "path": "mixer/sources/B-microblog/security-audit.md",
+     "sha256": "06cfc4bced06627bfc7fab21ad4bebd8333bd88109440398c6b315487411ec29"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.1.0",
+    "extractor": "3.2.0",
+    "script_sha256": "07a02935971dfb080c3d9ec1324061c351b30c81aa017a5cff24475bd0a7e9a1"
+   },
+   "recorded_at": "2026-11-10T19:14:10+00:00"
+  },
+  {
+   "id": "R009",
+   "script": "code_intel.py",
+   "args": [
+    "compare",
+    "A=mixer/sources/A-flaskr/intel.json",
+    "B=mixer/sources/B-microblog/intel.json",
+    "--out",
+    "mixer/compat/cross-intel.json",
+    "--md",
+    "mixer/compat/cross-intel.md"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/sources/A-flaskr/intel.json",
+     "kind": "file",
+     "sha256": "f14a2c3f4b3422a3adf3b4071e9be9bc8c5113dbf2013bff039d69cb947d262f",
+     "files": 1
+    },
+    {
+     "path": "mixer/sources/B-microblog/intel.json",
+     "kind": "file",
+     "sha256": "76834b4ca1e16bfb0bf8752c775532166145b03632a9ba76424754275327e09b",
+     "files": 1
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/compat/cross-intel.json",
+     "sha256": "3dde16ce69977a14701d538659ac988b871e062660a019b9f3454dceb8bab65d"
+    },
+    {
+     "path": "mixer/compat/cross-intel.md",
+     "sha256": "c9fb4e876d1e095a8a23e9a1b568510cdd3843430e9c62f69f3758b69e4886d3"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.1.0",
+    "extractor": "3.2.0",
+    "script_sha256": "e1b76537ccac3396b9783fcaabf8df0b5b22be955e3c48ceaa9d8cf9495cf953"
+   },
+   "recorded_at": "2026-11-10T19:14:10+00:00"
+  },
+  {
+   "id": "R010",
+   "script": "dep_graph.py",
+   "args": [
+    "--mixer",
+    "mixer/",
+    "--out",
+    "mixer/compat/dep-graph.json",
+    "--md",
+    "mixer/compat/dep-graph.md",
+    "--mermaid",
+    "mixer/compat/dep-graph.mmd"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/",
+     "kind": "workspace",
+     "sha256": "c92fcb76ce8c56fd5bcd524799a3ba2e4e0612b889e9b8323cdad665e65eb86c",
+     "files": 237
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/compat/dep-graph.json",
+     "sha256": "0dbcb94955bad12746eb520803ecbde9449b0e25ebe1223a5baf34810bcd4711"
+    },
+    {
+     "path": "mixer/compat/dep-graph.md",
+     "sha256": "483d3d49e2282e54f4b6e01292a44eb76d7882b1f65e7a405191274dd427d239"
+    },
+    {
+     "path": "mixer/compat/dep-graph.mmd",
+     "sha256": "848b6e25936fb9f91729344fe8245189f30ea7afa546061143ad0e5eace707a1"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.1.0",
+    "extractor": "3.2.0",
+    "script_sha256": "4166cc5b70d902a94deabddf4494b3c5b0f403b70ce89c3ae7d295c3524238b5"
+   },
+   "recorded_at": "2026-11-10T19:27:03+00:00"
+  },
+  {
+   "id": "R011",
+   "script": "check_compatibility.py",
+   "args": [
+    "mixer/",
+    "--write"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/",
+     "kind": "workspace",
+     "sha256": "8e9b9617889a8f959fdbd709258758d12c51aefedf7a8deb428c6e437461b217",
+     "files": 238
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/compat/compatibility-report.json",
+     "sha256": "9165301506c0a61917dc6df49c902ccbcda0e452121333a91906e7e01199e4d0"
+    },
+    {
+     "path": "mixer/compat/compatibility-report.md",
+     "sha256": "15f1a94f8b771885ba9e4031d2528f984af7f6b5dd7ff07ee6c34341e7665a1a"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": null,
+    "extractor": "3.2.0",
+    "script_sha256": "4578a483f2a12a961f1cbbd37c452f695db6fe329ee27713d19999315789e5ac"
+   },
+   "recorded_at": "2026-11-10T19:27:23+00:00"
+  },
+  {
+   "id": "R012",
+   "script": "compat_matrix.py",
+   "args": [
+    "--mixer",
+    "mixer/",
+    "--write"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/",
+     "kind": "workspace",
+     "sha256": "c9614dc9352ee7366417b820821f6af7f2d49257e79c0a2b4bd15e62f4c4be35",
+     "files": 238
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/compat/compatibility-matrix.json",
+     "sha256": "b9602f6689a636e66aa6a8abe548237a51131feed485495761283bb9e5bcee78"
+    },
+    {
+     "path": "mixer/compat/compatibility-matrix.md",
+     "sha256": "f31aefac5a0c6487baf4b96bc526e62658920af4c41bbabca8b5e2628842039d"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.1.0",
+    "extractor": "3.2.0",
+    "script_sha256": "d58948470f5326ad475cd248364fe65b8ec56161389d4063a56d7f39b3c83dd3"
+   },
+   "recorded_at": "2026-11-10T19:27:23+00:00"
+  },
+  {
+   "id": "R013",
+   "script": "resolve_conflicts.py",
+   "args": [
+    "mixer/",
+    "--write"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/",
+     "kind": "workspace",
+     "sha256": "7cc4e52e3310b46dfc19ae34490536352cbc6fee1a83a4d4ae85218c2d8302bb",
+     "files": 238
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/compat/resolution-options.json",
+     "sha256": "6f2e8770c9b94101db2bd724f6ed9b3dd432ef3ba24ced49540bd59b501937d4"
+    },
+    {
+     "path": "mixer/compat/resolution-options.md",
+     "sha256": "98822e587dc9250ed87b933b6f51628de3fe0b68765da7d731c32842d9b0de48"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": null,
+    "extractor": "3.2.0",
+    "script_sha256": "b4658434b58041eeccb78c7f82b9de16121e3579bc1ced355509b3bca9506c9a"
+   },
+   "recorded_at": "2026-11-10T19:27:23+00:00"
+  },
+  {
+   "id": "R014",
+   "script": "plan_migration.py",
+   "args": [
+    "--source",
+    "B=mixer/sources/B-microblog/intel.json:user",
+    "--target",
+    "A=mixer/sources/A-flaskr/intel.json:user",
+    "--map",
+    "mixer/design/migrations/user-map.json",
+    "--out",
+    "mixer/design/migrations/0001_user",
+    "--verify"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/design/migrations/user-map.json",
+     "kind": "file",
+     "sha256": "d1f9ba91e0a21f392e372931a48ff662f1e90b63ef303f04fba7de51ac7083ba",
+     "files": 1
+    },
+    {
+     "path": "mixer/sources/A-flaskr/intel.json",
+     "kind": "file",
+     "sha256": "f14a2c3f4b3422a3adf3b4071e9be9bc8c5113dbf2013bff039d69cb947d262f",
+     "files": 1
+    },
+    {
+     "path": "mixer/sources/B-microblog/intel.json",
+     "kind": "file",
+     "sha256": "76834b4ca1e16bfb0bf8752c775532166145b03632a9ba76424754275327e09b",
+     "files": 1
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/design/migrations/0001_user.up.sql",
+     "sha256": "22d4991d04b36e600f06086c26c5f1bae6fc23decad704ee2b96ed3b3b74850b"
+    },
+    {
+     "path": "mixer/design/migrations/0001_user.down.sql",
+     "sha256": "84e7267ca7ac426ecfa9ef5d82e1cf5d43e4b182ca119bdbfcac997853657713"
+    },
+    {
+     "path": "mixer/design/migrations/0001_user.json",
+     "sha256": "3a9aad8f4b87d5610d514765173915b67f3e27945cb33307c7a208be8b1906bb"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "e046bbbf96270880b46d3f19346d968170a830c7efe4e7bbe9de74edf489e0ef"
+   },
+   "recorded_at": "2026-11-10T19:27:23+00:00"
+  },
+  {
+   "id": "R015",
+   "script": "plan_migration.py",
+   "args": [
+    "--source",
+    "B=mixer/sources/B-microblog/intel.json:post",
+    "--target",
+    "A=mixer/sources/A-flaskr/intel.json:post",
+    "--map",
+    "mixer/design/migrations/post-map.json",
+    "--out",
+    "mixer/design/migrations/0002_post",
+    "--verify"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/design/migrations/post-map.json",
+     "kind": "file",
+     "sha256": "4866481426cedbda05d58b4acb6e6f8d79daaae535c203caaba7ba854096c445",
+     "files": 1
+    },
+    {
+     "path": "mixer/sources/A-flaskr/intel.json",
+     "kind": "file",
+     "sha256": "f14a2c3f4b3422a3adf3b4071e9be9bc8c5113dbf2013bff039d69cb947d262f",
+     "files": 1
+    },
+    {
+     "path": "mixer/sources/B-microblog/intel.json",
+     "kind": "file",
+     "sha256": "76834b4ca1e16bfb0bf8752c775532166145b03632a9ba76424754275327e09b",
+     "files": 1
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/design/migrations/0002_post.up.sql",
+     "sha256": "bc97ce86b866496b6f94700e4fa0953f3a32789a0f6108efd77c5a7ef7418cc5"
+    },
+    {
+     "path": "mixer/design/migrations/0002_post.down.sql",
+     "sha256": "e16cbd0ecb7059e1df593f9057ecfff06c3952d088f2635fefbc8709747bcbf6"
+    },
+    {
+     "path": "mixer/design/migrations/0002_post.json",
+     "sha256": "711141b887309229ce833138000a88def5662a4d0eef94d280073d0e49c7a71a"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "e046bbbf96270880b46d3f19346d968170a830c7efe4e7bbe9de74edf489e0ef"
+   },
+   "recorded_at": "2026-11-10T19:15:37+00:00"
+  },
+  {
+   "id": "R016",
+   "script": "code_intel.py",
+   "args": [
+    "scan",
+    "app",
+    "--out",
+    "mixer/build/app-intel.json",
+    "--md",
+    "mixer/build/app-intel.md",
+    "--app",
+    "BlogMix"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "app",
+     "kind": "folder",
+     "sha256": "6e4f2a579ec857a1b665f973d9aefd14884de30f88bc60c317ad02524eac14dc",
+     "files": 27
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/build/app-intel.json",
+     "sha256": "988972126252a3a634c137abf86c5457b1b8cf0ab58546de3e6129c61cad4590"
+    },
+    {
+     "path": "mixer/build/app-intel.md",
+     "sha256": "e9f62aad923cfe76f0ff63d14e22fe58e1d25f709a8d9d04be9ed774812e9381"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.1.0",
+    "extractor": "3.2.0",
+    "script_sha256": "e1b76537ccac3396b9783fcaabf8df0b5b22be955e3c48ceaa9d8cf9495cf953"
+   },
+   "recorded_at": "2026-11-10T19:27:03+00:00"
+  },
+  {
+   "id": "R017",
+   "script": "gen_tests.py",
+   "args": [
+    "--intel",
+    "mixer/build/app-intel.json",
+    "--out",
+    "drafts/P04/tests/test_fm_routes.py",
+    "--app",
+    "blogmix:create_app",
+    "--factory"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "mixer/build/app-intel.json",
+     "kind": "file",
+     "sha256": "c2885fb487bc52e840eab0e5232e0d60ee0496bf124ac0214fe33c2db4913f95",
+     "files": 1
+    }
+   ],
+   "outputs": [
+    {
+     "path": "drafts/P04/tests/test_fm_routes.py",
+     "sha256": "82d9a2498d399a4b2a6d6f4be406e4b4008e0a91d273d3c86bb10cf8b8086097"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.2.0",
+    "extractor": "3.2.0",
+    "script_sha256": "d435d898f90a9fb75b23ea026d0ba0b728db71635cf529058cf5bd28ff6e3df4"
+   },
+   "recorded_at": "2026-11-10T19:27:23+00:00"
+  },
+  {
+   "id": "R018",
+   "script": "security_audit.py",
+   "args": [
+    "app",
+    "--intel",
+    "mixer/build/app-intel.json",
+    "--out",
+    "mixer/build/app-security-audit.json",
+    "--md",
+    "mixer/build/app-security-audit.md"
+   ],
+   "cwd": "..",
+   "exit_code": 0,
+   "inputs": [
+    {
+     "path": "app",
+     "kind": "folder",
+     "sha256": "6e4f2a579ec857a1b665f973d9aefd14884de30f88bc60c317ad02524eac14dc",
+     "files": 27
+    },
+    {
+     "path": "mixer/build/app-intel.json",
+     "kind": "file",
+     "sha256": "c2885fb487bc52e840eab0e5232e0d60ee0496bf124ac0214fe33c2db4913f95",
+     "files": 1
+    }
+   ],
+   "outputs": [
+    {
+     "path": "mixer/build/app-security-audit.json",
+     "sha256": "0c91d3ed5697a2d21e2152bc3090f0ed1857f1aee286176739d0b58e300ce0ad"
+    },
+    {
+     "path": "mixer/build/app-security-audit.md",
+     "sha256": "49f84d58b3397d6d58f4cd213b6067eab806f90b48c867e4c9edeccf55a3597b"
+    }
+   ],
+   "versions": {
+    "python": "3.13.18",
+    "tool": "3.1.0",
+    "extractor": "3.2.0",
+    "script_sha256": "07a02935971dfb080c3d9ec1324061c351b30c81aa017a5cff24475bd0a7e9a1"
+   },
+   "recorded_at": "2026-11-10T19:27:23+00:00"
+  }
+ ],
+ "last_id": 18
+}

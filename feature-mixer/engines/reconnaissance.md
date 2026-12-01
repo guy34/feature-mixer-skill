@@ -30,6 +30,23 @@ docs the user can attach), and record the gap in `unknowns`.
 
 ## 1. Set up the source
 
+With the commands (3.3), add each source through `fm.py`; it gives the next
+app id and slug, creates `mixer/project.json` (format 6) on the first one,
+and refuses a source that is already there (the same folder written another
+way, or an https and an ssh link to one GitHub repository):
+
+```bash
+python3 scripts/fm.py --mixer mixer/ source add <GitHub URL | website URL | folder | document> --name "<name>" --access own-code
+python3 scripts/fm.py --mixer mixer/ source set A --licence MIT --code-reuse allowed --slice "<the part to study>"
+python3 scripts/fm.py --mixer mixer/ source fetch A --approval A0n     # GitHub only, after the user's yes
+```
+
+`source fetch` clones with hooks off, no submodules and depth 1, and only
+under a `network` approval for that exact command (it prints the `grant` to
+ask for when it has none). A website is recorded as live behaviour only and a
+document as documentation only: claims from them are never `observed` code.
+The steps below say what to record by hand when you work without the commands.
+
 1. Give it the next app id (`A`, `B`, `C`...) and a short slug
    (`A-taskboard`). Add it to `mixer/project.json` with `access`
    (`own-code`, `open-source`, `closed`), `licence`, `code_reuse`
@@ -93,6 +110,48 @@ a module dependency map and the external packages each module imports. Then:
    (`stale_features`). Re-read those, update their entries, then re-index;
    the validator refuses stale features.
 
+## 2b. Read the code with the tools (3.0)
+
+For every source with code (after the scan in step 1):
+
+```bash
+python3 scripts/code_intel.py scan <folder> --out mixer/sources/<ID>-<slug>/intel.json \
+    --md mixer/sources/<ID>-<slug>/intel.md --cache mixer/cache/intel-<ID>.json --app <ID>
+python3 scripts/security_audit.py <folder> --intel mixer/sources/<ID>-<slug>/intel.json \
+    --out mixer/sources/<ID>-<slug>/security-audit.json --md mixer/sources/<ID>-<slug>/security-audit.md
+```
+
+`intel.json` lists routes (with mount prefixes and the auth found on each),
+models and tables, symbols and public API, frameworks, auth mechanisms, env
+vars, external services, deployment files, architecture patterns, duplicated
+code and docs-vs-code drift, each with file and line. Use it to find what to
+read and to cite evidence; it does not replace reading. How each language was
+read is in `languages[].method`: Python is parsed (`ast`), SQL by a DDL
+parser, JS/TS, Go and Java/Kotlin lexically (tokens and patterns), so treat
+those facts as strong hints and confirm the important ones by reading. A
+route whose prefix is computed at run time is marked `unresolved_prefix`;
+say so instead of guessing. Re-run with the same `--cache` after changes:
+only changed files are parsed again.
+
+Across sources, once every source is scanned:
+
+```bash
+python3 scripts/code_intel.py compare A=.../A-x/intel.json B=.../B-y/intel.json --out mixer/compat/cross-intel.json --md mixer/compat/cross-intel.md
+python3 scripts/dep_graph.py --mixer mixer/ --out mixer/compat/dep-graph.json --md mixer/compat/dep-graph.md --mermaid mixer/compat/dep-graph.mmd
+```
+
+To make the analysis reproducible (3.2), run each of these through `repro.py`, which records the inputs,
+versions and normalised outputs; `repro.py check` later re-runs them and says whether each report still
+comes out the same, or that its inputs or the tool changed:
+
+```bash
+python3 scripts/repro.py run --manifest mixer/repro.json -- code_intel.py scan <folder> --out ...
+python3 scripts/repro.py check --manifest mixer/repro.json
+```
+
+Record what `security_audit.py` reports as confirmed in the source report's
+security notes; potential findings are context, not facts.
+
 ## 3. Read the source
 
 Read at normal speed; no crawlers, no bulk downloads.
@@ -117,6 +176,12 @@ the backend really stores, ranks, bills or secures things) in `unknowns`.
 `observed` backend that nothing in the running product showed.
 
 ## 4. Extract
+
+Feature ids in a format 6 workspace come from the registry, never typed by
+hand: `python3 scripts/fm.py --mixer mixer/ ids new A "<feature name>"`
+gives `A-F001`, `A-F002`... An id is never given to another feature, even
+after the feature is removed (`ids sync` retires it); `feature-extraction`
+cannot complete while a report uses an id the registry did not assign.
 
 Fill each part of `source.json` that applies. Never fill a gap with a guess
 presented as fact: mark it `inferred` with lower confidence, or add it to

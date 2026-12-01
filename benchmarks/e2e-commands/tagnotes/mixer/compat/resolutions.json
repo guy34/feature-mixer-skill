@@ -1,0 +1,20 @@
+{
+ "database:workflow:label-item": {
+  "decision": "Labels reference note ids (label.note_id -> note.id, ON DELETE CASCADE); labelling a missing note is an error (D01)",
+  "approved": true,
+  "by": "demo operator (stands in for the user)",
+  "date": "2026-11-14"
+ },
+ "deployment:env-collision:XDG_DATA_HOME": {
+  "decision": "Same meaning in both (the XDG base directory); one file, tagnotes.db, in XDG_DATA_HOME, overridable with TAGNOTES_DB (D02)",
+  "approved": true,
+  "by": "demo operator (stands in for the user)",
+  "date": "2026-11-14"
+ },
+ "migration:label": {
+  "decision": "plan approved: nothing is imported (TagNotes starts with an empty database), so no label data is lost; Labeller's own file stays as it is. Running any import later needs its own migration approval",
+  "approved": true,
+  "by": "demo operator (stands in for the user)",
+  "date": "2026-11-14"
+ }
+}

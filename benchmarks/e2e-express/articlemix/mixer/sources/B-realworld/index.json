@@ -1,0 +1,1033 @@
+{
+  "root": "../../../sources/realworld",
+  "indexed_at": "2026-11-11T19:18:56+00:00",
+  "indexer": "index_repo.py",
+  "totals": {
+    "files": 66,
+    "lines": 12965,
+    "modules": 7
+  },
+  "files": [
+    {
+      "path": ".eslintignore",
+      "size": 13,
+      "sha256": "16d30e4462189fb14dd611bdb708c510630c576a1f35b9383e89a4352da36c97",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 1
+    },
+    {
+      "path": ".eslintrc.json",
+      "size": 458,
+      "sha256": "5f539f1d6c1238531f0f3ba870178340fa11e33b941dccd21211657f550cf717",
+      "language": "json",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 24
+    },
+    {
+      "path": ".gitignore",
+      "size": 530,
+      "sha256": "1ae5a93234dadd53cd4d1cf58798dc68e9f48889b05bdad6a6a9745037900002",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 42
+    },
+    {
+      "path": ".prettierignore",
+      "size": 83,
+      "sha256": "57a197465d967dbe7759d71eef93eec6440f82d924c7260d98d786609b4b282a",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 4
+    },
+    {
+      "path": ".prettierrc",
+      "size": 26,
+      "sha256": "37055c98043228133ffcc5cad7bba5ef6c8f24698a551cae547b90f51d22e519",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 3
+    },
+    {
+      "path": "Dockerfile",
+      "size": 619,
+      "sha256": "f091c32983ed1d3f7b9e22acc2181606a2042674ff1a8905a297d07fa6d4f164",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 24
+    },
+    {
+      "path": "README.md",
+      "size": 1885,
+      "sha256": "10d9d9cca7fe0ce4e73163bdd4774b9fb696a687d8a1effc9a749e324197f7ae",
+      "language": "markdown",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 74
+    },
+    {
+      "path": "e2e/.eslintrc.json",
+      "size": 295,
+      "sha256": "440b10ff4025f5624b6031c3ea6b3c7b2bead3390366fb95d8946fa08538b5de",
+      "language": "json",
+      "module": "e2e",
+      "binary": false,
+      "generated": false,
+      "lines": 16
+    },
+    {
+      "path": "e2e/jest.config.ts",
+      "size": 513,
+      "sha256": "ca82e1f93d824daa54433b2d538e9d5db26cf6f166cddb9def189b65d8a9d1d0",
+      "language": "typescript",
+      "module": "e2e",
+      "binary": false,
+      "generated": false,
+      "lines": 19,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "e2e/project.json",
+      "size": 491,
+      "sha256": "620287bc354189313e9f6000fd7941aef416d07db7c20bc175c97c9bb5ddbf5d",
+      "language": "json",
+      "module": "e2e",
+      "binary": false,
+      "generated": false,
+      "lines": 20
+    },
+    {
+      "path": "e2e/src/server/server.spec.ts",
+      "size": 239,
+      "sha256": "97e4758c6fef8f63e24a6b5d3b9152474778a6f1dd321198ae1a124136b99e44",
+      "language": "typescript",
+      "module": "e2e",
+      "binary": false,
+      "generated": false,
+      "lines": 10,
+      "imports": [],
+      "packages": [
+        "axios"
+      ]
+    },
+    {
+      "path": "e2e/src/support/global-setup.ts",
+      "size": 348,
+      "sha256": "5cbad1fb1cdf710b5e010e067e924d0c66be354253f006f55fe001dfc8a6b3a1",
+      "language": "typescript",
+      "module": "e2e",
+      "binary": false,
+      "generated": false,
+      "lines": 10,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "e2e/src/support/global-teardown.ts",
+      "size": 249,
+      "sha256": "f0e01d9ad1d8d46a15ba35b6792a020db42c0b08f80c169ce5e6b9dbe9550b93",
+      "language": "typescript",
+      "module": "e2e",
+      "binary": false,
+      "generated": false,
+      "lines": 7,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "e2e/src/support/test-setup.ts",
+      "size": 273,
+      "sha256": "3d000bc38220cbdd316f2c9f9f15d353fa52b9176a9494601f715b3e765efe0d",
+      "language": "typescript",
+      "module": "e2e",
+      "binary": false,
+      "generated": false,
+      "lines": 10,
+      "imports": [],
+      "packages": [
+        "axios"
+      ]
+    },
+    {
+      "path": "e2e/tsconfig.json",
+      "size": 196,
+      "sha256": "d3686d3d997ffd23171f5db879b677a442e8b2d14b98678587e9458c1f1a746b",
+      "language": "json",
+      "module": "e2e",
+      "binary": false,
+      "generated": false,
+      "lines": 13
+    },
+    {
+      "path": "e2e/tsconfig.spec.json",
+      "size": 205,
+      "sha256": "56c347983ca8171ff2a5da71b7ff38a17b3ef4c4bd1a9d3b0ce8fb07bc1de402",
+      "language": "json",
+      "module": "e2e",
+      "binary": false,
+      "generated": false,
+      "lines": 10
+    },
+    {
+      "path": "jest.config.ts",
+      "size": 425,
+      "sha256": "a7d9e17fbbae6f0bdabdb09b0513be2221beb3c6fbb13f3515d33c0cd1e5db28",
+      "language": "typescript",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 15,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "jest.preset.js",
+      "size": 88,
+      "sha256": "2a1bad0e8ed09f34acbf5391bb4f96467dba5c533a927bacb7075c3ed04d73c2",
+      "language": "javascript",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 3,
+      "imports": [],
+      "packages": [
+        "@nx/jest"
+      ]
+    },
+    {
+      "path": "nx.json",
+      "size": 1182,
+      "sha256": "89fa4809453b4552b95121d6a4518e23bc4f7914c9afc8920c339dfc90d5986f",
+      "language": "json",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 46
+    },
+    {
+      "path": "package-lock.json",
+      "size": 367332,
+      "sha256": "1fbe3ed3b932a4bc6daba7eed3a5648622f801e8cf33b65eefa654a42c1054da",
+      "language": "json",
+      "module": "(root)",
+      "binary": false,
+      "generated": true,
+      "lines": 9898
+    },
+    {
+      "path": "package.json",
+      "size": 1547,
+      "sha256": "637ace6c4d4fe31c18b00953da294e8952da236a94e70955632f7aa90a508e40",
+      "language": "json",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 58
+    },
+    {
+      "path": "project-logo.png",
+      "size": 53176,
+      "sha256": "0e86ea5caa21e44753dbcb3155c31f817f7413d4e87d836cdab487761700c91e",
+      "language": "other",
+      "module": "(root)",
+      "binary": true,
+      "generated": false
+    },
+    {
+      "path": "project.json",
+      "size": 1844,
+      "sha256": "1beee2350cb546699f94c26b5181b1f18947145c85c01feb8877396810c315ca",
+      "language": "json",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 75
+    },
+    {
+      "path": "src/app/models/http-exception.model.ts",
+      "size": 233,
+      "sha256": "a698e28ed834bcd6783fccbb0c283c3e214bc628f8ba48ce8c6a58830839f2b4",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 12,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/article/article.controller.ts",
+      "size": 5750,
+      "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 243,
+      "imports": [
+        "src/app/routes/article/article.service.ts",
+        "src/app/routes/auth/auth.ts"
+      ],
+      "packages": [
+        "express"
+      ]
+    },
+    {
+      "path": "src/app/routes/article/article.mapper.ts",
+      "size": 520,
+      "sha256": "1c7545e5ae4d08d6589b9dbb6c212c3f7277cb7571f978a52740276811ce1f73",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 16,
+      "imports": [
+        "src/app/routes/article/author.mapper.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/article/article.model.ts",
+      "size": 188,
+      "sha256": "37f7eb33757899955defc0d4c066b8efb4166effd364dd1238c35468262a7030",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 10,
+      "imports": [
+        "src/app/routes/article/comment.model.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/article/article.service.ts",
+      "size": 12728,
+      "sha256": "0d0952c277fe13a6ac59edec35c33e1702895a8608194fa910e821886bf23a8e",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 652,
+      "imports": [
+        "src/app/models/http-exception.model.ts",
+        "src/app/routes/article/article.mapper.ts",
+        "src/app/routes/profile/profile.utils.ts",
+        "src/app/routes/tag/tag.model.ts",
+        "src/prisma/prisma-client.ts"
+      ],
+      "packages": [
+        "slugify"
+      ]
+    },
+    {
+      "path": "src/app/routes/article/author.mapper.ts",
+      "size": 321,
+      "sha256": "d7ff1cbdebe5a579a3a69634f9e6defd6b5c42243ce2634ae072bfa7852610c3",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 12,
+      "imports": [
+        "src/app/routes/auth/user.model.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/article/comment.model.ts",
+      "size": 162,
+      "sha256": "319de9274fddbef1be10d4cc615a9f5bd490074f2d3b107c9a3c724ac50fca40",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 9,
+      "imports": [
+        "src/app/routes/article/article.model.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/auth/auth.controller.ts",
+      "size": 1572,
+      "sha256": "6703723e11a3df204a2b1287fc38d0675167862ab4ecbcf8e55e785f26242e30",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 70,
+      "imports": [
+        "src/app/routes/auth/auth.service.ts",
+        "src/app/routes/auth/auth.ts"
+      ],
+      "packages": [
+        "express"
+      ]
+    },
+    {
+      "path": "src/app/routes/auth/auth.service.ts",
+      "size": 4065,
+      "sha256": "fc0a76a70beddf10454758d73639e9346ac1331d37e16fbed0204cff67592b38",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 183,
+      "imports": [
+        "src/app/models/http-exception.model.ts",
+        "src/app/routes/auth/register-input.model.ts",
+        "src/app/routes/auth/registered-user.model.ts",
+        "src/app/routes/auth/token.utils.ts",
+        "src/app/routes/auth/user.model.ts",
+        "src/prisma/prisma-client.ts"
+      ],
+      "packages": [
+        "bcryptjs"
+      ]
+    },
+    {
+      "path": "src/app/routes/auth/auth.ts",
+      "size": 773,
+      "sha256": "1d9d65f1d98f8136f1467539cdf926f27a67051b6699622c78b7b1bfad4d8342",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 28,
+      "imports": [],
+      "packages": [
+        "express",
+        "express-jwt"
+      ]
+    },
+    {
+      "path": "src/app/routes/auth/register-input.model.ts",
+      "size": 144,
+      "sha256": "d9a7de7bec5551cf46625088677c4f51f9f878fc982d682960362bcf8ebe8549",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 8,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/auth/registered-user.model.ts",
+      "size": 150,
+      "sha256": "5148cbe905acac31eb71cbe5f0607f302f23de909c5c5759eb0bb6d17654b77e",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 8,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/auth/token.utils.ts",
+      "size": 215,
+      "sha256": "62742734885fc6449a555ea6cb2b24971f9f983891c1cc9b9c06c4df7c4a30a8",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 8,
+      "imports": [],
+      "packages": [
+        "jsonwebtoken"
+      ]
+    },
+    {
+      "path": "src/app/routes/auth/user-request.d.ts",
+      "size": 128,
+      "sha256": "c101416675d56e2a1589d0bc722d5ae1f2d8737f412cc5cad64210bfa7c24a45",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 9,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/auth/user.model.ts",
+      "size": 375,
+      "sha256": "ce0752022e7941d0901e1efdbf62126336bbead70c968c6318a390aaa3629b95",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 17,
+      "imports": [
+        "src/app/routes/article/article.model.ts",
+        "src/app/routes/article/comment.model.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/profile/profile.controller.ts",
+      "size": 1514,
+      "sha256": "ea7edf7c8c3f528e435c6d4d3af91d39c6d9621c4e7b8d2c599cb9b08a015794",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 67,
+      "imports": [
+        "src/app/routes/auth/auth.ts",
+        "src/app/routes/profile/profile.service.ts"
+      ],
+      "packages": [
+        "express"
+      ]
+    },
+    {
+      "path": "src/app/routes/profile/profile.model.ts",
+      "size": 103,
+      "sha256": "30287b64f2033fddaa8635c4ab6d70cf8385d396ec9fdf964261064c607ce385",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 6,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/profile/profile.service.ts",
+      "size": 1216,
+      "sha256": "6fe7a285347cb17b24d087a5b53092917830845bfe44bed185740354c718fa53",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 60,
+      "imports": [
+        "src/app/models/http-exception.model.ts",
+        "src/app/routes/profile/profile.utils.ts",
+        "src/prisma/prisma-client.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/profile/profile.utils.ts",
+      "size": 376,
+      "sha256": "24dde647f5f369dbff097c31fab8b7e846af53419bbd024a0e4e38e8bbdb0f44",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 13,
+      "imports": [
+        "src/app/routes/auth/user.model.ts",
+        "src/app/routes/profile/profile.model.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/routes.ts",
+      "size": 428,
+      "sha256": "480843c442e522af62479eb716705af546cbd65675e356ca8a35134f39bc4ec8",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 13,
+      "imports": [
+        "src/app/routes/article/article.controller.ts",
+        "src/app/routes/auth/auth.controller.ts",
+        "src/app/routes/profile/profile.controller.ts",
+        "src/app/routes/tag/tag.controller.ts"
+      ],
+      "packages": [
+        "express"
+      ]
+    },
+    {
+      "path": "src/app/routes/tag/tag.controller.ts",
+      "size": 527,
+      "sha256": "4216049b6ef91c95e1e89de74205f146196c9764c2edbad3be9c8a956dd541b5",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 22,
+      "imports": [
+        "src/app/routes/auth/auth.ts",
+        "src/app/routes/tag/tag.service.ts"
+      ],
+      "packages": [
+        "express"
+      ]
+    },
+    {
+      "path": "src/app/routes/tag/tag.model.ts",
+      "size": 41,
+      "sha256": "c7114131025fa083f599e033a6268a2bef593396dc98ec891292a2331bc343f2",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 3,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "src/app/routes/tag/tag.service.ts",
+      "size": 667,
+      "sha256": "cdb34ea1176127b37a87b61c0367bcd0d8a31550a5641d2e4bbab54ff04b68f9",
+      "language": "typescript",
+      "module": "src/app",
+      "binary": false,
+      "generated": false,
+      "lines": 40,
+      "imports": [
+        "src/app/routes/tag/tag.model.ts",
+        "src/prisma/prisma-client.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/assets/images/demo-avatar.png",
+      "size": 1711,
+      "sha256": "10bb4db51d1e80ff0874fbe7a196d8171675c141cd731877384ebac19d71b0d9",
+      "language": "other",
+      "module": "src/assets",
+      "binary": true,
+      "generated": false
+    },
+    {
+      "path": "src/assets/images/smiley-cyrus.jpeg",
+      "size": 1343,
+      "sha256": "f41f9d9800664153bb1ba63e9fb5051b33ec0394b1294bd9d01b1271ba32e95f",
+      "language": "other",
+      "module": "src/assets",
+      "binary": true,
+      "generated": false
+    },
+    {
+      "path": "src/main.ts",
+      "size": 1265,
+      "sha256": "61bd12b5b278695a96d2207a684b3e2067ebf4b0ff11910654628329ea64f825",
+      "language": "typescript",
+      "module": "src",
+      "binary": false,
+      "generated": false,
+      "lines": 57,
+      "imports": [
+        "src/app/models/http-exception.model.ts",
+        "src/app/routes/routes.ts"
+      ],
+      "packages": [
+        "body-parser",
+        "cors",
+        "express"
+      ]
+    },
+    {
+      "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+      "size": 3245,
+      "sha256": "54cd7144fd26608578a68f709fbf023d2c977a9888e9583d4a90258c38e11134",
+      "language": "sql",
+      "module": "src/prisma",
+      "binary": false,
+      "generated": false,
+      "lines": 114
+    },
+    {
+      "path": "src/prisma/migrations/20211001143221_implicit_tags/migration.sql",
+      "size": 1101,
+      "sha256": "f5775812d1e21914281b129d97de340ec6b44a6cca867a637790cb14a5544601",
+      "language": "sql",
+      "module": "src/prisma",
+      "binary": false,
+      "generated": false,
+      "lines": 36
+    },
+    {
+      "path": "src/prisma/migrations/20211105153605_api_url/migration.sql",
+      "size": 120,
+      "sha256": "a35352a01682e1c748d8612d7aa5333104774818f167a8c245f2b54ce2c65318",
+      "language": "sql",
+      "module": "src/prisma",
+      "binary": false,
+      "generated": false,
+      "lines": 2
+    },
+    {
+      "path": "src/prisma/migrations/20211221184529_deprecated_preview/migration.sql",
+      "size": 309,
+      "sha256": "41511e9a5c6989fc0be97e8173ee993000d7ae428c37c9c441f525e1f1b86a69",
+      "language": "sql",
+      "module": "src/prisma",
+      "binary": false,
+      "generated": false,
+      "lines": 11
+    },
+    {
+      "path": "src/prisma/migrations/migration_lock.toml",
+      "size": 126,
+      "sha256": "693566b52c49db47a2b0901d12400aa3d710d13a49f4a2a154b80c0505ed737c",
+      "language": "toml",
+      "module": "src/prisma",
+      "binary": false,
+      "generated": true,
+      "lines": 3
+    },
+    {
+      "path": "src/prisma/prisma-client.ts",
+      "size": 493,
+      "sha256": "67c2767890191f1e6438a9eb0722f6f5243c5f0b7d704acf671d90de2491b7c0",
+      "language": "typescript",
+      "module": "src/prisma",
+      "binary": false,
+      "generated": false,
+      "lines": 23,
+      "imports": [],
+      "packages": [
+        "@prisma/client"
+      ]
+    },
+    {
+      "path": "src/prisma/schema.prisma",
+      "size": 1631,
+      "sha256": "b8692b20fa1bb5944b774552d71cfac53d8ca1a091a818d2190926b2a24002c7",
+      "language": "other",
+      "module": "src/prisma",
+      "binary": false,
+      "generated": false,
+      "lines": 56
+    },
+    {
+      "path": "src/prisma/seed.ts",
+      "size": 1789,
+      "sha256": "44c6b5fa38fa4f5f6930f6bb11a5678e3dd93441b8eef1719cffe9b9c8886a77",
+      "language": "typescript",
+      "module": "src/prisma",
+      "binary": false,
+      "generated": false,
+      "lines": 66,
+      "imports": [
+        "src/app/routes/article/article.service.ts",
+        "src/app/routes/auth/auth.service.ts",
+        "src/app/routes/auth/registered-user.model.ts"
+      ],
+      "packages": [
+        "@ngneat/falso",
+        "@prisma/client"
+      ]
+    },
+    {
+      "path": "src/tests/prisma-mock.ts",
+      "size": 423,
+      "sha256": "5b9531bf60305b9c9e9109fe2f14c3c852f902ec5eb5221babc09eee039d069a",
+      "language": "typescript",
+      "module": "src/tests",
+      "binary": false,
+      "generated": false,
+      "lines": 17,
+      "imports": [
+        "src/prisma/prisma-client.ts"
+      ],
+      "packages": [
+        "@prisma/client",
+        "jest-mock-extended"
+      ]
+    },
+    {
+      "path": "src/tests/services/article.service.test.ts",
+      "size": 3685,
+      "sha256": "b939bac1b927c2334cdf8f376970f92f9ad2ded621511e35ba41e09b31a8299e",
+      "language": "typescript",
+      "module": "src/tests",
+      "binary": false,
+      "generated": false,
+      "lines": 144,
+      "imports": [
+        "src/app/routes/article/article.service.ts",
+        "src/tests/prisma-mock.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/tests/services/auth.service.test.ts",
+      "size": 6390,
+      "sha256": "1218789793ff34aecba0a32673cc96edfb3f85eccec2b064cc17a31f9c42cc79",
+      "language": "typescript",
+      "module": "src/tests",
+      "binary": false,
+      "generated": false,
+      "lines": 254,
+      "imports": [
+        "src/app/routes/auth/auth.service.ts",
+        "src/tests/prisma-mock.ts"
+      ],
+      "packages": [
+        "bcryptjs"
+      ]
+    },
+    {
+      "path": "src/tests/services/profile.service.test.ts",
+      "size": 3651,
+      "sha256": "2114055321cb7d34330898ce8855bf182bd50780b7fa9d0c80c5210374808053",
+      "language": "typescript",
+      "module": "src/tests",
+      "binary": false,
+      "generated": false,
+      "lines": 145,
+      "imports": [
+        "src/app/routes/profile/profile.service.ts",
+        "src/tests/prisma-mock.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "src/tests/services/tag.service.test.ts",
+      "size": 205,
+      "sha256": "3fd34b95b3489d71e90b20df622c7d7a265357ed759bac74f9eafa4c55780082",
+      "language": "typescript",
+      "module": "src/tests",
+      "binary": false,
+      "generated": false,
+      "lines": 6,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "src/tests/utils/profile.utils.test.ts",
+      "size": 1684,
+      "sha256": "4e63e6f0daec369ae0006e757344b115d23bf25cc459b3f42ee02749ae58239e",
+      "language": "typescript",
+      "module": "src/tests",
+      "binary": false,
+      "generated": false,
+      "lines": 79,
+      "imports": [
+        "src/app/routes/profile/profile.utils.ts"
+      ],
+      "packages": []
+    },
+    {
+      "path": "tsconfig.app.json",
+      "size": 293,
+      "sha256": "7406f627d5136a91989bcaa690e9682ed68583fbee653191009950b0f9df2b15",
+      "language": "json",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 17
+    },
+    {
+      "path": "tsconfig.json",
+      "size": 627,
+      "sha256": "fdc991b91bf9717be07aa92dad9ab51f9243a51ccad7da28d9d41f518fdc8013",
+      "language": "json",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 30
+    },
+    {
+      "path": "tsconfig.spec.json",
+      "size": 261,
+      "sha256": "acb0333b8fad3d0e9babf8ac4dfb092ffef35a79bd7a3c55290477b23db1d994",
+      "language": "json",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 14
+    }
+  ],
+  "modules": {
+    "(root)": {
+      "files": 17,
+      "lines": 10328,
+      "languages": [
+        "javascript",
+        "json",
+        "markdown",
+        "typescript"
+      ],
+      "depends_on": [],
+      "external": [
+        "@nx/jest"
+      ]
+    },
+    "e2e": {
+      "files": 9,
+      "lines": 115,
+      "languages": [
+        "json",
+        "typescript"
+      ],
+      "depends_on": [],
+      "external": [
+        "axios"
+      ]
+    },
+    "src": {
+      "files": 1,
+      "lines": 57,
+      "languages": [
+        "typescript"
+      ],
+      "depends_on": [
+        "src/app"
+      ],
+      "external": [
+        "body-parser",
+        "cors",
+        "express"
+      ]
+    },
+    "src/app": {
+      "files": 23,
+      "lines": 1509,
+      "languages": [
+        "typescript"
+      ],
+      "depends_on": [
+        "src/prisma"
+      ],
+      "external": [
+        "bcryptjs",
+        "express",
+        "express-jwt",
+        "jsonwebtoken",
+        "slugify"
+      ]
+    },
+    "src/assets": {
+      "files": 2,
+      "lines": 0,
+      "languages": [],
+      "depends_on": [],
+      "external": []
+    },
+    "src/prisma": {
+      "files": 8,
+      "lines": 311,
+      "languages": [
+        "sql",
+        "toml",
+        "typescript"
+      ],
+      "depends_on": [
+        "src/app"
+      ],
+      "external": [
+        "@ngneat/falso",
+        "@prisma/client"
+      ]
+    },
+    "src/tests": {
+      "files": 6,
+      "lines": 645,
+      "languages": [
+        "typescript"
+      ],
+      "depends_on": [
+        "src/app",
+        "src/prisma"
+      ],
+      "external": [
+        "@prisma/client",
+        "bcryptjs",
+        "jest-mock-extended"
+      ]
+    }
+  },
+  "module_cycles": [
+    [
+      "src/app",
+      "src/prisma",
+      "src/app"
+    ]
+  ],
+  "external_imports": {
+    "@ngneat/falso": [
+      "src/prisma/seed.ts"
+    ],
+    "@nx/jest": [
+      "jest.preset.js"
+    ],
+    "@prisma/client": [
+      "src/prisma/prisma-client.ts",
+      "src/prisma/seed.ts",
+      "src/tests/prisma-mock.ts"
+    ],
+    "axios": [
+      "e2e/src/server/server.spec.ts",
+      "e2e/src/support/test-setup.ts"
+    ],
+    "bcryptjs": [
+      "src/app/routes/auth/auth.service.ts",
+      "src/tests/services/auth.service.test.ts"
+    ],
+    "body-parser": [
+      "src/main.ts"
+    ],
+    "cors": [
+      "src/main.ts"
+    ],
+    "express": [
+      "src/app/routes/article/article.controller.ts",
+      "src/app/routes/auth/auth.controller.ts",
+      "src/app/routes/auth/auth.ts",
+      "src/app/routes/profile/profile.controller.ts",
+      "src/app/routes/routes.ts",
+      "src/app/routes/tag/tag.controller.ts",
+      "src/main.ts"
+    ],
+    "express-jwt": [
+      "src/app/routes/auth/auth.ts"
+    ],
+    "jest-mock-extended": [
+      "src/tests/prisma-mock.ts"
+    ],
+    "jsonwebtoken": [
+      "src/app/routes/auth/token.utils.ts"
+    ],
+    "slugify": [
+      "src/app/routes/article/article.service.ts"
+    ]
+  },
+  "import_coverage": {
+    "javascript": {
+      "files": 1,
+      "method": "patterns"
+    },
+    "typescript": {
+      "files": 38,
+      "method": "patterns"
+    }
+  },
+  "aliases": {
+    "paths": {},
+    "workspace_packages": {},
+    "go_modules": []
+  },
+  "skipped": {
+    ".vscode": "vendored, generated, metadata or link"
+  },
+  "nested_repositories": [],
+  "errors": [],
+  "limits_hit": [],
+  "complete": true
+}

@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.8", "3.13"]
+        exclude:
+          - os: macos-latest   # no Python 3.8 build for Apple-silicon runners
+            python: "3.8"
+        include:
+          - os: macos-latest
+            python: "3.9"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Sandbox (Linux)
+        if: runner.os == 'Linux'
+        # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; sandbox.py needs them
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          python feature-mixer/scripts/sandbox.py --check
+      - name: Unit tests
+        env:
+          FEATURE_MIXER_REQUIRE_SANDBOX: ${{ runner.os == 'Linux' && '1' || '0' }}
+        run: python -m unittest discover -s tests -v
+      - name: Release checks (without lint and benchmark)
+        run: python tools/release_check.py --clean
+
+  lint-and-benchmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Tools
+        run: python -m pip install ruff vermin mypy
+      - name: Sandbox
+        run: |
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          python feature-mixer/scripts/sandbox.py --check
+      - name: Lint, 3.8 compatibility, engine benchmark
+        run: python tools/release_check.py --clean --lint --bench
+      - name: Types
+        run: mypy feature-mixer/scripts --ignore-missing-imports

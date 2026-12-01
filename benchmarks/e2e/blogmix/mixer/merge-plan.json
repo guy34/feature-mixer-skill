@@ -1,0 +1,157 @@
+{
+ "unified_features": [
+  {
+   "id": "U01",
+   "name": "Accounts",
+   "menu_ids": [
+    "M01",
+    "M02"
+   ],
+   "source_features": [
+    "A-F01",
+    "A-F02"
+   ],
+   "evidence": [
+    "A-E01",
+    "A-E03",
+    "A-E04",
+    "A-E05",
+    "A-E11"
+   ],
+   "merge_type": "complementary",
+   "rationale": "Only A's accounts are in the studied slices; B's accounts were read only to compare (D01, D03).",
+   "behaviour": "Register with a unique username and a password (stored as a werkzeug hash); log in to a session cookie; log out; pages that need a login redirect to /auth/login.",
+   "depends_on": [],
+   "compatibility": "resolved",
+   "validation": "verified",
+   "tests": [
+    "tests.test_accounts_posts.AccountsTest.test_register_then_login_and_logout",
+    "tests.test_accounts_posts.AccountsTest.test_register_rules",
+    "tests.test_accounts_posts.AccountsTest.test_wrong_credentials",
+    "tests.test_accounts_posts.AccountsTest.test_protected_pages_redirect_to_login",
+    "tests.test_accounts_posts.AccountsTest.test_no_secret_key_refuses_to_start"
+   ]
+  },
+  {
+   "id": "U02",
+   "name": "Read all posts",
+   "menu_ids": [
+    "M03"
+   ],
+   "source_features": [
+    "A-F03"
+   ],
+   "evidence": [
+    "A-E06"
+   ],
+   "merge_type": "similar",
+   "rationale": "A's public list chosen over B's login-only explore page (M11 dropped, D02).",
+   "behaviour": "GET / lists every post newest first with author and date, without a login.",
+   "depends_on": [],
+   "compatibility": "resolved",
+   "validation": "verified",
+   "tests": [
+    "tests.test_accounts_posts.PostsTest.test_everyone_reads_all_posts_newest_first"
+   ]
+  },
+  {
+   "id": "U03",
+   "name": "Write, edit and delete own posts",
+   "menu_ids": [
+    "M04",
+    "M05",
+    "M06"
+   ],
+   "source_features": [
+    "A-F04",
+    "A-F05",
+    "A-F06"
+   ],
+   "evidence": [
+    "A-E07",
+    "A-E08",
+    "A-E09",
+    "A-E10"
+   ],
+   "merge_type": "complementary",
+   "rationale": "A's post editing, unchanged in behaviour.",
+   "behaviour": "Signed-in users create posts (title required); only the author may edit or delete a post (403 otherwise, 404 when missing).",
+   "depends_on": [
+    "U01"
+   ],
+   "compatibility": "compatible",
+   "validation": "verified",
+   "tests": [
+    "tests.test_accounts_posts.PostsTest.test_write_requires_a_title",
+    "tests.test_accounts_posts.PostsTest.test_author_edits_and_deletes",
+    "tests.test_accounts_posts.PostsTest.test_only_the_author_may_change_a_post",
+    "tests.test_accounts_posts.PostsTest.test_missing_post_is_404"
+   ]
+  },
+  {
+   "id": "U04",
+   "name": "Follow and unfollow",
+   "menu_ids": [
+    "M07",
+    "M08"
+   ],
+   "source_features": [
+    "B-F01",
+    "B-F02"
+   ],
+   "evidence": [
+    "B-E01",
+    "B-E03",
+    "B-E05",
+    "B-E06"
+   ],
+   "merge_type": "complementary",
+   "rationale": "B's follow model rebuilt on A's sqlite3 data access (D05).",
+   "behaviour": "POST /follow/<username> and /unfollow/<username>, login required; following yourself is refused; following twice or unfollowing someone you do not follow changes nothing; an unknown username answers 404.",
+   "improvements": "Unknown user answers 404 instead of B's flash-and-redirect, so the boundary is testable.",
+   "depends_on": [
+    "U01"
+   ],
+   "compatibility": "adaptable",
+   "validation": "verified",
+   "tests": [
+    "tests.test_social.FollowTest.test_follow_and_unfollow_need_a_login",
+    "tests.test_social.FollowTest.test_follow_is_recorded_once",
+    "tests.test_social.FollowTest.test_cannot_follow_yourself_or_nobody",
+    "tests.test_social.FollowTest.test_unfollow",
+    "tests.test_social.FollowTest.test_database_refuses_self_follow_and_cascades_deletes",
+    "tests.test_social.FollowTest.test_index_offers_follow_and_unfollow",
+    "tests.test_social.MigrationTest.test_v1_database_gains_follows_and_loses_nothing"
+   ]
+  },
+  {
+   "id": "U05",
+   "name": "Feed of followed posts",
+   "menu_ids": [
+    "M09"
+   ],
+   "source_features": [
+    "B-F03"
+   ],
+   "evidence": [
+    "B-E04",
+    "B-E07"
+   ],
+   "merge_type": "unique",
+   "rationale": "B's following_posts() rebuilt as SQL; served at /feed because / stays A's public list (D02).",
+   "behaviour": "GET /feed, login required: posts by people the user follows and the user's own, newest first.",
+   "depends_on": [
+    "U01",
+    "U03",
+    "U04"
+   ],
+   "compatibility": "resolved",
+   "validation": "verified",
+   "tests": [
+    "tests.test_social.FeedTest.test_feed_shows_followed_and_own_posts_newest_first",
+    "tests.test_social.FeedTest.test_unfollowed_posts_leave_the_feed",
+    "tests.test_social.FeedTest.test_public_list_still_shows_everything"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+
+
+def _add(r):
+    setattr(RouteSurface, "test_surface_" + r["id"], lambda self, r=r: self.check_surface(r))
+    if r["auth"] == "required" or (r["auth"] == "public" and r["method"] == "GET"):
+        setattr(RouteSurface, "test_auth_" + r["id"], lambda self, r=r: self.check_auth(r))
+
+
+for _r in ROUTES:
+    _add(_r)
+
+if __name__ == "__main__":
+    unittest.main()

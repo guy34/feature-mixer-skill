@@ -28,6 +28,43 @@ says how to build.
   If the target is your own git repository and the user wants commits, you
   may also commit and tag `mixer-cp<n>-<slice>` there, with their approval.
 
+## 1b. The implementation plan (3.3)
+
+Before any code, write `mixer/implementation-plan.json` from
+`templates/implementation-plan.json` (schema:
+`schemas/implementation-plan.schema.json`). It turns the approved
+architecture into units of work, `IU001`, `IU002`..., in build order. Each
+unit lists:
+
+- the unified features it builds (`U01`...) and its slice (`V1`...);
+- the units it depends on;
+- the files it will create, modify or remove, relative to the target folder
+  (a path ending in `/` covers everything under it);
+- the behaviour a test can check, and the tests that will show it;
+- any source files it reuses or adapts (only where `code_reuse` allows);
+- a migration, with its risk and rollback, if it moves data;
+- the approvals it will ask for when it is carried out (`apply-patch`,
+  `run-tests`, `install-dependencies`, `migration`, `destructive`...).
+
+`fm.py complete implementation-plan` checks it (every unified feature in a
+unit, dependencies known and acyclic, files and tests listed, `destructive`
+for removals, `migration` with risk and rollback for data moves, no template
+placeholders left) and writes `mixer/implementation-plan.md`. Show that file
+to the user: nothing has run yet. After their yes:
+
+```bash
+python3 scripts/approvals.py approve-plan --mixer mixer/ --granted-by "<name>" --user-confirmed
+```
+
+The approval is bound to the plan's fingerprint. Progress fields (`status`,
+`done`, `patches`) can be updated freely; any other change puts the plan back
+to waiting for approval, and every patch stops until the user approves it
+again. In a format 6 workspace `validate_project.py --phase implementation`
+fails without an approved plan, and `patches.py` refuses a patch that has no
+unit (`--unit IU001`) or touches a file its unit does not list. A workspace
+migrated from 3.2 after its implementation had started is exempt: its plan
+step is "not applicable (built before 3.3)".
+
 ## 2. Generate the project
 
 From `architecture.json` and `architecture.md`:
@@ -90,6 +127,52 @@ with `approvals.py approve-phase`. Until then `validate_project.py` reports
 the phase as changed after approval. Log the change in `mixer-log.md`.
 Never fold a new requirement into code quietly.
 
+## 3b. Change plans, patches and rollback (3.0)
+
+Make every change to the app through a change plan, slice by slice:
+
+```bash
+python3 scripts/patches.py new      --mixer mixer/ --target app --id P01 --title "V1: sign-in" --unit IU001
+python3 scripts/patches.py stage    --mixer mixer/ --id P01 --path auth.py --from <draft> \
+    --reason "<why>" --features U01 --risk "<what could regress>"
+python3 scripts/patches.py build    --mixer mixer/ --id P01      # diff, base fingerprints, regression surface
+python3 scripts/patches.py validate --mixer mixer/ --id P01      # independent checks; fix every error
+python3 scripts/patches.py scope    --mixer mixer/ --id P01      # show the user; grant only after their yes
+python3 scripts/patches.py apply    --mixer mixer/ --id P01 --approval A0n
+```
+
+In a format 6 workspace each patch carries out one unit of the approved
+implementation plan (`--unit`), and `validate` refuses a file the unit does
+not list under the right action (create, modify, remove) or a feature the
+unit does not build. If a unit turns out to need another file, change the
+plan and ask the user to approve it again; never stretch a unit.
+
+`--path` is relative to the target folder (`auth.py`, not `app/auth.py`); `scope` lists every file with
+its full path from the project folder, so the user sees exactly where each one is written.
+Show the user `patch.diff`, the reasons and the regression surface (files and
+tests that import a changed file) before asking. A file not in the plan is
+never written; a file that changed since `build` is refused (drift). If the
+slice's tests fail, roll back with its own approval (`scope --rollback`, then
+`rollback`): the script refuses when files changed after apply and checks that
+every restored file matches its original fingerprint. `patches.py history
+--verify` checks the hash-chained change history. The first scaffold can be
+one patch with many added files.
+
+After each slice, and before integration:
+
+```bash
+python3 scripts/verify_build.py --mixer mixer/ --cwd app --plan          # what would run, and the approval
+python3 scripts/verify_build.py --mixer mixer/ --cwd app --approval A0n --write
+```
+
+In-process checks need no approval: syntax, import resolution, dependency
+declarations, configuration, security audit, and whether the verified test
+run still matches the code. External tools (node --check, tsc, ruff, mypy, go
+vet / build, bandit) run only under a `run-checks` approval for the exact
+plan, and only when installed; a missing tool is reported as
+`skipped-unavailable`, never as passed. Overall is `passed` only when every
+applicable check ran and passed.
+
 ## 4. Data and secrets
 
 - **Migrations** run forwards from empty and, where possible, backwards.
@@ -122,6 +205,24 @@ Never fold a new requirement into code quietly.
   update the sample, the evidence and the code.
 - **Secrets and accounts** follow `engines/security.md` section 6: the user
   creates accounts and keys; test modes until they say otherwise.
+
+## 4b. Generated regression tests (3.2)
+
+After a slice, scan the app and generate route tests, then add them through a change plan like any file:
+
+```bash
+python3 scripts/code_intel.py scan app --out mixer/build/app-intel.json
+python3 scripts/gen_tests.py --intel mixer/build/app-intel.json --out drafts/tests/test_fm_routes.py \
+    --app blogmix:create_app --factory
+```
+
+Each route gets a surface test (it still exists for its method: asked of Flask's `url_map` or Starlette's
+router, so a missing record is not mistaken for a missing route) and, where code_intel found a login
+boundary, an auth test (anonymous requests are refused or sent to a login page; public GETs do not ask for
+one). `--mode http` works for any stack against a running server (`BASE_URL`); there a 404 on a path with
+parameters is skipped, not passed. Edit the generated `fm_setup.py` to build the app for tests (a test
+secret, a throw-away database). These are characterization tests: they do not show a feature works, so
+every feature still needs its own behaviour tests, and a journey test of the core loop.
 
 ## 5. When something fails
 

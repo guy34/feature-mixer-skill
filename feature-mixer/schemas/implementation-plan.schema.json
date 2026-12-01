@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/guy34/feature-mixer-skill/blob/main/feature-mixer/schemas/implementation-plan.schema.json",
+  "title": "Feature Mixer implementation plan",
+  "description": "mixer/implementation-plan.json (3.3): the units of work that build the approved architecture, written by /feature-mixer implementation-plan and approved by the user as a whole (approvals.py approve-plan, bound to the plan's fingerprint). Every change plan made during implementation names one unit (patches.py new --unit IU001) and may only create, modify or remove the files that unit lists. The fingerprint leaves out the progress fields status, done and patches, so recording progress does not need a new approval; any other change does. fm.py plan_problems() adds the checks a schema cannot express: unit ids unique, dependencies known and acyclic, every unified feature of merge-plan.json covered, destructive and migration units flagged for approval.",
+  "type": "object",
+  "required": [
+    "format",
+    "target",
+    "units"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "type": "integer",
+      "enum": [
+        1
+      ],
+      "description": "Version of this file's shape."
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The folder the app is built in, relative to the folder that holds mixer/ (project.json target.path)."
+    },
+    "based_on": {
+      "type": "object",
+      "description": "What the plan was written from, for the reader. Staleness is tracked by fm.py from the workspace files, not from these values.",
+      "properties": {
+        "architecture": {
+          "type": "string",
+          "description": "Usually design/architecture.json."
+        },
+        "merge_plan": {
+          "type": "string",
+          "description": "Usually merge-plan.json."
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^D\\d{2,}$"
+          },
+          "description": "Architecture decision ids the plan follows."
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "in-progress",
+        "done"
+      ],
+      "description": "Progress field: not part of the approved fingerprint."
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/unit"
+      }
+    }
+  },
+  "$defs": {
+    "unit": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "features",
+        "depends_on",
+        "files",
+        "behaviour",
+        "tests",
+        "approvals"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^IU\\d{3}$",
+          "description": "IU001, IU002 ... Never reused within a plan."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^U\\d{2,}$"
+          },
+          "description": "Unified feature ids from merge-plan.json that this unit builds. Infrastructure units (project skeleton, configuration) may list none."
+        },
+        "slice": {
+          "type": "string",
+          "pattern": "^V\\d+$",
+          "description": "The architecture roadmap slice this unit belongs to."
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^IU\\d{3}$"
+          },
+          "description": "Units that must be applied first."
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Paths relative to the target folder. A path ending in / covers every file under it. At least one list must be non-empty.",
+          "properties": {
+            "create": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "modify": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "remove": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "behaviour": {
+          "type": "string",
+          "minLength": 1,
+          "description": "What the app does after this unit, in terms a test can check."
+        },
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "The tests that will show the unit works (file::name or a plain description). Listed here; proven only by a run recorded by run_tests.py and confirmed by verify_tests.py."
+        },
+        "source_reuse": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Source files adapted or reused, as APP:path, only where the source's rights allow it (project.json code_reuse)."
+        },
+        "migration": {
+          "type": "object",
+          "required": [
+            "risk",
+            "rollback"
+          ],
+          "properties": {
+            "description": {
+              "type": "string"
+            },
+            "risk": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "rollback": {
+              "type": "string",
+              "minLength": 1
+            },
+            "record": {
+              "type": "string",
+              "description": "design/migrations/<name>.json written by plan_migration.py, if any."
+            }
+          }
+        },
+        "approvals": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "apply-patch",
+              "run-tests",
+              "run-checks",
+              "install-dependencies",
+              "migration",
+              "destructive",
+              "network"
+            ]
+          },
+          "description": "The action approvals this unit will ask for when it is carried out (each still needs the user's yes at that time). A unit that removes files lists destructive; one with a migration lists migration."
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "in-progress",
+            "done",
+            "blocked"
+          ],
+          "description": "Progress field: not part of the approved fingerprint."
+        },
+        "done": {
+          "type": "boolean",
+          "description": "Progress field: not part of the approved fingerprint."
+        },
+        "patches": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Progress field: the change plans (P01 ...) that carried the unit out."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "root": "../../../sources/jotter",
+  "indexed_at": "2026-11-13T19:28:28+00:00",
+  "indexer": "index_repo.py",
+  "totals": {
+    "files": 8,
+    "lines": 121,
+    "modules": 2
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "size": 1083,
+      "sha256": "edfaab2891106bd33ce8038e8b1247e9fd49ca307a844a79fde7ffed9909f328",
+      "language": "other",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 21
+    },
+    {
+      "path": "README.md",
+      "size": 218,
+      "sha256": "d5603e1a06555eb18e02fe33c338e1ff52079d1c190fe1674cb0252140a4ee69",
+      "language": "markdown",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 4
+    },
+    {
+      "path": "jotter/__init__.py",
+      "size": 73,
+      "sha256": "66ca983036f26b477f9349ab2bc942cadeb6e9c3ffe9a74e03db15f1ef3ba18d",
+      "language": "python",
+      "module": "jotter",
+      "binary": false,
+      "generated": false,
+      "lines": 3,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "jotter/cli.py",
+      "size": 907,
+      "sha256": "091518055e1a24ca898f8db5dc698300e15bb9a0ca2f7057528806156efaf4f2",
+      "language": "python",
+      "module": "jotter",
+      "binary": false,
+      "generated": false,
+      "lines": 39,
+      "imports": [
+        "jotter/db.py",
+        "jotter/notes.py"
+      ],
+      "packages": [
+        "click"
+      ]
+    },
+    {
+      "path": "jotter/db.py",
+      "size": 471,
+      "sha256": "0a61b5e61399c11d2cdd87d06b633f4043207654e5cd30694b3e4b1afc6ab909",
+      "language": "python",
+      "module": "jotter",
+      "binary": false,
+      "generated": false,
+      "lines": 17,
+      "imports": [],
+      "packages": [
+        "os",
+        "sqlite3"
+      ]
+    },
+    {
+      "path": "jotter/notes.py",
+      "size": 634,
+      "sha256": "60bc147ab8d0adc1b66e4d99695809bbc05e0a3e41080414ba30afe935e71976",
+      "language": "python",
+      "module": "jotter",
+      "binary": false,
+      "generated": false,
+      "lines": 21,
+      "imports": [],
+      "packages": []
+    },
+    {
+      "path": "jotter/schema.sql",
+      "size": 188,
+      "sha256": "152bac70bcccdf6a1c101ba89bc679d29b1c8ce0719108f54ea1e140f2bb445b",
+      "language": "sql",
+      "module": "jotter",
+      "binary": false,
+      "generated": false,
+      "lines": 6
+    },
+    {
+      "path": "pyproject.toml",
+      "size": 224,
+      "sha256": "cfa641182a4e40721f24002f3dc9d3f323352e7f0773f01d488ab956062a497f",
+      "language": "toml",
+      "module": "(root)",
+      "binary": false,
+      "generated": false,
+      "lines": 10
+    }
+  ],
+  "modules": {
+    "(root)": {
+      "files": 3,
+      "lines": 35,
+      "languages": [
+        "markdown",
+        "toml"
+      ],
+      "depends_on": [],
+      "external": []
+    },
+    "jotter": {
+      "files": 5,
+      "lines": 86,
+      "languages": [
+        "python",
+        "sql"
+      ],
+      "depends_on": [],
+      "external": [
+        "click",
+        "os",
+        "sqlite3"
+      ]
+    }
+  },
+  "module_cycles": [],
+  "external_imports": {
+    "click": [
+      "jotter/cli.py"
+    ],
+    "os": [
+      "jotter/db.py"
+    ],
+    "sqlite3": [
+      "jotter/db.py"
+    ]
+  },
+  "import_coverage": {
+    "python": {
+      "files": 4,
+      "method": "parsed (ast)"
+    }
+  },
+  "aliases": {
+    "paths": {},
+    "workspace_packages": {},
+    "go_modules": []
+  },
+  "skipped": {},
+  "nested_repositories": [],
+  "errors": [],
+  "limits_hit": [],
+  "complete": true
+}

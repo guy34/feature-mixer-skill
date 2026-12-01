@@ -24,6 +24,10 @@ What it checks:
   integration  every kept feature proven by a passing test, no failures
   deployment   explicit user approval (never automatic)
 
+3.3 addition (format 6): implementation needs mixer/implementation-plan.json, valid and approved as it is now
+(approvals.py approve-plan), and every change plan inside one of its units. A workspace migrated from 3.2 after
+its implementation started is exempt (its plan step is "not applicable (built before 3.3)").
+
 v2.1 additions (errors in format 3 workspaces, warnings in format 2):
   capabilities mixer/capabilities.json recorded before recon, Claude's own
                tools decided, and no evidence that needed a missing tool
@@ -60,6 +64,18 @@ def phase_status(project, phase):
     return (project.get("phases", {}).get(phase) or {}).get("status", "pending")
 
 
+STAGE_OF_PHASE = {"recon": "reconnaissance", "extraction": "feature-extraction", "selection": "feature-selection",
+                  "compatibility": "compatibility-analysis", "architecture": "architecture-design",
+                  "implementation": "implementation", "integration": "verification"}
+
+
+def reopened(project, phase):
+    """The phase was done and is open again for a redo (fm.py begin --redo records "redo" on its step)."""
+    rec = (project.get("stages") or {}).get(STAGE_OF_PHASE.get(phase, "")) or {}
+    return phase_status(project, phase) == "in-progress" and rec.get("redo") is True and \
+        rec.get("status") in ("in-progress", "failed")
+
+
 def check_project(project):
     rep = Report()
     for err in schema_errors(project, load_schema("project.schema.json")):
@@ -77,9 +93,16 @@ def check_project(project):
     for i, p in enumerate(PHASES):
         if statuses[i] in ("in-progress", "done"):
             for q in PHASES[:i]:
-                if phase_status(project, q) != "done":
-                    rep.error(f"{p} is {statuses[i]} but {q} is {phase_status(project, q)}: phases run in order")
-                    break
+                if phase_status(project, q) == "done":
+                    continue
+                # 3.5: an earlier step reopened with `fm.py begin <step> --redo` (or a capability that reopens it)
+                # after this one finished is not out of order: this one keeps its results and fm.py marks it stale
+                # until the reopened step is done again. Starting a later step while an earlier one is open, or
+                # before it was ever done, is still refused.
+                if statuses[i] == "done" and reopened(project, q):
+                    continue
+                rep.error(f"{p} is {statuses[i]} but {q} is {phase_status(project, q)}: phases run in order")
+                break
         if statuses[i] == "done" and p in APPROVAL_PHASES and project["phases"][p].get("approved") is not True:
             rep.error(f"{p} is done but not approved by the user")
 
@@ -347,6 +370,140 @@ def check_journeys(mixer_dir, project):
     return rep
 
 
+# --- 3.0 gates (format 5) -------------------------------------------------------------------------
+
+def _srcdir(mixer_dir, s):
+    return os.path.join(mixer_dir, "sources", f"{s['id']}-{s.get('slug', '')}")
+
+
+def check_v3(mixer_dir, project, phase):
+    """Format 5: the 3.0 tools' outputs are required at their phases (errors), so a run cannot skip them."""
+    rep = Report()
+    if workspace_format(project) < 5:
+        return rep
+    if phase == "recon":
+        for s in project.get("sources", []):
+            if not s.get("local_path"):
+                continue
+            d = _srcdir(mixer_dir, s)
+            for name, tool in (("intel.json", "code_intel.py scan"), ("security-audit.json", "security_audit.py")):
+                if not os.path.exists(os.path.join(d, name)):
+                    rep.error(f"recon: source {s['id']} has code but no {name} (run {tool})")
+            p = os.path.join(d, "intel.json")
+            if os.path.exists(p) and not load_json(p).get("coverage", {}).get("complete", False):
+                rep.warn(f"recon: source {s['id']}: code_intel coverage is incomplete (see coverage in intel.json)")
+    elif phase == "compatibility":
+        p = os.path.join(mixer_dir, "compat", "compatibility-matrix.json")
+        if not os.path.exists(p):
+            rep.error("compatibility: no compat/compatibility-matrix.json (run compat_matrix.py --mixer mixer/ --write)")
+        else:
+            m = load_json(p)
+            res = {}
+            rp = os.path.join(mixer_dir, "compat", "resolutions.json")
+            if os.path.exists(rp):
+                res = load_json(rp)
+            if m.get("blocking"):
+                rep.error("compatibility: critical conflict(s) still open in the matrix: " + ", ".join(
+                    m["blocking"][:5]) + " (decide them in compat/resolutions.json, then re-run compat_matrix.py)")
+            if m.get("verdict") == "INCOMPATIBLE":
+                rep.error("compatibility: verdict INCOMPATIBLE (" + ", ".join(
+                    m["verdict_reasons"]["not_integrable"][:3]) + "): choose, drop or defer with the user, then "
+                    "re-run compat_matrix.py")
+            elif m.get("verdict") == "INSUFFICIENT_EVIDENCE":
+                ack = res.get("matrix:insufficient-evidence") or {}
+                if ack.get("approved") is not True:
+                    rep.error("compatibility: verdict INSUFFICIENT_EVIDENCE for " + ", ".join(
+                        m["verdict_reasons"]["core_dimensions_without_evidence"]) + ": gather the evidence, or "
+                        "record the user's acceptance as resolutions.json -> matrix:insufficient-evidence")
+                else:
+                    rep.warn("compatibility: proceeding with insufficient evidence, accepted by the user")
+    elif phase == "implementation":
+        pdir = os.path.join(mixer_dir, "patches")
+        plans = []
+        if os.path.isdir(pdir):
+            for n in sorted(os.listdir(pdir)):
+                if os.path.exists(os.path.join(pdir, n, "plan.json")):
+                    plans.append(load_json(os.path.join(pdir, n, "plan.json")))
+        if not plans:
+            rep.error("implementation: no change plans (build the app through patches.py so every change is "
+                      "planned, approved, applied and reversible)")
+        for pl in plans:
+            if pl.get("status") in ("draft", "built", "rollback-incomplete"):
+                rep.error(f"implementation: patch {pl['id']} is {pl['status']}")
+        vdir = os.path.join(mixer_dir, "verification")
+        reports = sorted(os.listdir(vdir)) if os.path.isdir(vdir) else []
+        last = None
+        for n in reversed(reports):
+            f = os.path.join(vdir, n, "build-report.json")
+            if os.path.exists(f):
+                last = load_json(f)
+                break
+        if last is None:
+            rep.error("implementation: no build verification (run verify_build.py --write)")
+        elif last.get("overall") != "passed":
+            rep.error(f"implementation: the latest build verification is {last.get('overall')} "
+                      f"({', '.join(k for k, c in last['checks'].items() if c['status'] not in ('passed', 'warnings'))})")
+    elif phase == "integration":
+        import traceability
+        t = traceability.build(mixer_dir)
+        nt = os.path.join(mixer_dir, "not-testable.json")
+        excused = {r[0] if isinstance(r, list) else r.get("what") for r in (load_json(nt) if os.path.exists(nt)
+                                                                          else [])}
+        for f in t["features"]:
+            if f["status"] != "verified" and f["id"] not in excused and f["name"] not in excused:
+                rep.error(f"integration: {f['id']} {f['name']} is {f['status']} ({', '.join(f['gaps']) or 'no gaps'})")
+        cs = os.path.join(mixer_dir, "evidence", "claims-status.json")
+        if os.path.exists(cs):
+            bad = [c["id"] for c in load_json(cs).get("claims", []) if c["status"] in ("CONFLICTING", "OUTDATED")]
+            if bad:
+                rep.warn(f"integration: {len(bad)} evidence claim(s) CONFLICTING or OUTDATED: {', '.join(bad[:5])}")
+        else:
+            rep.warn("integration: no evidence/claims-status.json (run evidence_registry.py import and verify --write)")
+    return rep
+
+
+# --- 3.3 gate (format 6) -------------------------------------------------------------------------
+
+def check_v33(mixer_dir, project, phase):
+    """Format 6: nothing is implemented without the implementation plan the user approved. Every applied
+    change plan belongs to a unit of that plan and stays inside the files the unit lists. Workspaces migrated
+    from 3.2 after their implementation had started are exempt (fm.py migrate marks their plan step not
+    applicable)."""
+    import approvals
+    rep = Report()
+    if phase != "implementation" or workspace_format(project) < 6 or not approvals.plan_required(project):
+        return rep
+    plan_path = os.path.join(mixer_dir, approvals.PLAN_FILE)
+    if not os.path.exists(plan_path):
+        rep.error("implementation: there is no mixer/implementation-plan.json; a 3.3 workspace builds only from "
+                  "the plan the user approved (run /feature-mixer implementation-plan first)")
+        return rep
+    import fm
+    import patches
+    for problem in fm.plan_problems(mixer_dir):
+        rep.error(f"implementation: the implementation plan is not valid: {problem}")
+    plan_ok, plan_why = approvals.plan_approval_status(project, approvals.plan_fingerprint(mixer_dir), mixer_dir)
+    if not plan_ok:
+        rep.error("implementation: the implementation plan is not approved, or changed after its approval; show "
+                  "it to the user and, after their yes, run approvals.py approve-plan"
+                  + (f" ({plan_why})" if plan_why else ""))
+        return rep
+    pdir = os.path.join(mixer_dir, "patches")
+    for n in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
+        pp = os.path.join(pdir, n, "plan.json")
+        if not os.path.exists(pp):
+            continue
+        pl = load_json(pp)
+        if pl.get("status") not in ("applied", "built", "draft"):
+            continue
+        for why in patches.unit_problems(mixer_dir, pl):
+            rep.error(f"implementation: patch {pl.get('id', n)}: {why}")
+    if phase_status(project, "implementation") == "done":
+        for why in fm.unit_progress(mixer_dir)["errors"]:
+            rep.error(f"implementation: {why}")
+    return rep
+
+
 def run(mixer_dir, phase=None):
     rep = Report()
     path = os.path.join(mixer_dir, "project.json")
@@ -388,6 +545,8 @@ def run(mixer_dir, phase=None):
             elif strict and not any(a["action"] == "deployment" and a["approved"]
                                     for a in project.get("approvals", [])):
                 rep.error("deployment: no approval of action 'deployment' in the approvals ledger")
+        rep.merge(check_v3(mixer_dir, project, p))
+        rep.merge(check_v33(mixer_dir, project, p))
         if p in APPROVAL_PHASES and p != "deployment" and phase_status(project, p) != "pending":
             if (project["phases"].get(p) or {}).get("approved") is not True:
                 rep.warn(f"{p}: waiting for the user's approval")

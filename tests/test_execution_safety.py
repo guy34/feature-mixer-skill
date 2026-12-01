@@ -11,7 +11,7 @@ import time
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from _helpers import SCRIPTS, Workspace, row, run_script  # noqa: E402
+from _helpers import SCRIPTS, Workspace, isolation_args, row, run_script  # noqa: E402
 
 import verify_tests  # noqa: E402
 
@@ -60,7 +60,8 @@ class Base(unittest.TestCase):
         os.makedirs(os.path.join(self.app, "tests"))
         open(os.path.join(self.app, "tests", "__init__.py"), "w").close()
         self.write(GOOD)
-        self.marker = os.path.join(self.ws.root, "ran.txt")
+        # inside the app folder: since 3.4.0 commands run in the sandbox and cannot write anywhere else
+        self.marker = os.path.join(self.app, "ran.txt")
 
     def _cleanup(self):
         for base, dirs, files in os.walk(self.ws.root):
@@ -282,7 +283,7 @@ class TimeoutTest(Base):
 
     @unittest.skipUnless(POSIX, "process groups are POSIX")
     def test_grandchildren_are_terminated(self):
-        pidfile = os.path.join(self.ws.root, "child.pid")
+        pidfile = os.path.join(self.app, "child.pid")
         code = ("import subprocess,sys,time; p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(600)']);"
                 f" open({pidfile!r},'w').write(str(p.pid)); time.sleep(600)")
         cmd = [sys.executable, "-c", code]
@@ -294,7 +295,7 @@ class TimeoutTest(Base):
 
     @unittest.skipUnless(POSIX, "process groups are POSIX")
     def test_processes_left_after_a_normal_exit_are_terminated(self):
-        pidfile = os.path.join(self.ws.root, "daemon.pid")
+        pidfile = os.path.join(self.app, "daemon.pid")
         code = ("import subprocess,sys; p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(600)']);"
                 f" open({pidfile!r},'w').write(str(p.pid)); "
                 "open('junit.xml','w').write('<testsuite><testcase name=\"t\"/></testsuite>')")
@@ -310,9 +311,10 @@ class TimeoutTest(Base):
     def test_interruption_terminates_the_command_and_keeps_the_record(self):
         cmd = [sys.executable, "-c", "import time; print('working', flush=True); time.sleep(600)"]
         aid = self.ws.grant(self.app, command=cmd)
-        proc = subprocess.Popen([sys.executable, os.path.join(SCRIPTS, "run_tests.py"), "--mixer", self.ws.mixer,
-                                 "--cwd", self.app, "--junit", "junit.xml", "--approval", aid, "--kill-grace", "1",
-                                 "--", *cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        args = isolation_args("run_tests.py", ["--mixer", self.ws.mixer, "--cwd", self.app, "--junit", "junit.xml",
+                                               "--approval", aid, "--kill-grace", "1", "--", *cmd])
+        proc = subprocess.Popen([sys.executable, os.path.join(SCRIPTS, "run_tests.py"), *args],
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         time.sleep(2)
         proc.send_signal(signal.SIGTERM)
         out, _ = proc.communicate(timeout=30)

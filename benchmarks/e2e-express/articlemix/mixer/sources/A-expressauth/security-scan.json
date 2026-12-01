@@ -1,0 +1,18 @@
+{
+  "root": "../../../sources/expressauth",
+  "scanned_at": "2026-11-11T19:18:56+00:00",
+  "scanner": "scan_source.py",
+  "files_scanned": 5,
+  "files_partially_scanned": 0,
+  "complete": true,
+  "limits": {
+    "max_file_bytes": 5242880,
+    "max_files": 200000,
+    "max_depth": 64
+  },
+  "skipped": {},
+  "errors": [],
+  "summary": {},
+  "high": 0,
+  "findings": []
+}

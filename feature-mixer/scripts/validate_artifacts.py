@@ -131,9 +131,9 @@ def check_source(folder, expected_id=None, strict=False, capabilities=None, acce
     unique(data.get("workflows", []), "id", WORKFLOW_REF, "workflow")
     features = unique(data["features"], "id", FEATURE_REF, "feature")
 
-    for e in data["evidence"]:
-        if e["source"] not in refs:
-            rep.error(f"{label}: evidence {e['id']} cites {e['source']}, which is not in sources_used")
+    for ev in data["evidence"]:
+        if ev["source"] not in refs:
+            rep.error(f"{label}: evidence {ev['id']} cites {ev['source']}, which is not in sources_used")
 
     def resolve(owner, ev_list):
         for ref in ev_list or []:

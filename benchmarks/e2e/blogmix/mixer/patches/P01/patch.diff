@@ -1,0 +1,841 @@
+--- /dev/null
++++ b/app/LICENSE-flaskr.txt
+@@ -0,0 +1,28 @@
++Copyright 2010 Pallets
++
++Redistribution and use in source and binary forms, with or without
++modification, are permitted provided that the following conditions are
++met:
++
++1.  Redistributions of source code must retain the above copyright
++    notice, this list of conditions and the following disclaimer.
++
++2.  Redistributions in binary form must reproduce the above copyright
++    notice, this list of conditions and the following disclaimer in the
++    documentation and/or other materials provided with the distribution.
++
++3.  Neither the name of the copyright holder nor the names of its
++    contributors may be used to endorse or promote products derived from
++    this software without specific prior written permission.
++
++THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
++PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
++HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
++SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
++TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
++PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
++LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
++NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
++SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+--- /dev/null
++++ b/app/NOTICE
+@@ -0,0 +1,10 @@
++BlogMix adapts code from:
++
++Flaskr (Flask tutorial), Copyright 2010 Pallets, BSD-3-Clause.
++  blogmix/auth.py, blogmix/blog.py, blogmix/db.py, blogmix/templates, blogmix/static are adapted from
++  flask/examples/tutorial. Redistribution and use in source and binary forms, with or without modification,
++  are permitted provided that the conditions of the BSD-3-Clause licence are met (full text: LICENSE-flaskr.txt).
++
++Microblog, Copyright (c) 2017 Miguel Grinberg, MIT.
++  The follow model and the followed-posts feed (blogmix/social.py) are rebuilt from app/models.py and
++  app/main/routes.py of microblog; no code is copied.
+--- /dev/null
++++ b/app/blogmix/__init__.py
+@@ -0,0 +1,34 @@
++"""BlogMix: Flaskr's accounts and posts (BSD-3-Clause, see NOTICE) with Microblog's follows (MIT, see NOTICE)."""
++
++import os
++
++from flask import Flask
++
++
++def create_app(test_config=None):
++    """Create and configure the app. The secret key comes from BLOGMIX_SECRET_KEY (D07); there is no
++    literal fallback outside tests."""
++    app = Flask(__name__, instance_relative_config=True)
++    app.config.from_mapping(
++        SECRET_KEY=os.environ.get("BLOGMIX_SECRET_KEY"),
++        DATABASE=os.path.join(app.instance_path, "blogmix.sqlite"),
++    )
++    if test_config is None:
++        app.config.from_pyfile("config.py", silent=True)
++    else:
++        app.config.update(test_config)
++    if not app.config.get("SECRET_KEY"):
++        raise RuntimeError("set BLOGMIX_SECRET_KEY (or SECRET_KEY in instance/config.py)")
++    os.makedirs(app.instance_path, exist_ok=True)
++
++    from . import db
++
++    db.init_app(app)
++
++    from . import auth
++    from . import blog
++
++    app.register_blueprint(auth.bp)
++    app.register_blueprint(blog.bp)
++    app.add_url_rule("/", endpoint="index")
++    return app
+--- /dev/null
++++ b/app/blogmix/auth.py
+@@ -0,0 +1,116 @@
++import functools
++
++from flask import Blueprint
++from flask import flash
++from flask import g
++from flask import redirect
++from flask import render_template
++from flask import request
++from flask import session
++from flask import url_for
++from werkzeug.security import check_password_hash
++from werkzeug.security import generate_password_hash
++
++from .db import get_db
++
++bp = Blueprint("auth", __name__, url_prefix="/auth")
++
++
++def login_required(view):
++    """View decorator that redirects anonymous users to the login page."""
++
++    @functools.wraps(view)
++    def wrapped_view(**kwargs):
++        if g.user is None:
++            return redirect(url_for("auth.login"))
++
++        return view(**kwargs)
++
++    return wrapped_view
++
++
++@bp.before_app_request
++def load_logged_in_user():
++    """If a user id is stored in the session, load the user object from
++    the database into ``g.user``."""
++    user_id = session.get("user_id")
++
++    if user_id is None:
++        g.user = None
++    else:
++        g.user = (
++            get_db().execute("SELECT * FROM user WHERE id = ?", (user_id,)).fetchone()
++        )
++
++
++@bp.route("/register", methods=("GET", "POST"))
++def register():
++    """Register a new user.
++
++    Validates that the username is not already taken. Hashes the
++    password for security.
++    """
++    if request.method == "POST":
++        username = request.form["username"]
++        password = request.form["password"]
++        db = get_db()
++        error = None
++
++        if not username:
++            error = "Username is required."
++        elif not password:
++            error = "Password is required."
++
++        if error is None:
++            try:
++                db.execute(
++                    "INSERT INTO user (username, password) VALUES (?, ?)",
++                    (username, generate_password_hash(password)),
++                )
++                db.commit()
++            except db.IntegrityError:
++                # The username was already taken, which caused the
++                # commit to fail. Show a validation error.
++                error = f"User {username} is already registered."
++            else:
++                # Success, go to the login page.
++                return redirect(url_for("auth.login"))
++
++        flash(error)
++
++    return render_template("auth/register.html")
++
++
++@bp.route("/login", methods=("GET", "POST"))
++def login():
++    """Log in a registered user by adding the user id to the session."""
++    if request.method == "POST":
++        username = request.form["username"]
++        password = request.form["password"]
++        db = get_db()
++        error = None
++        user = db.execute(
++            "SELECT * FROM user WHERE username = ?", (username,)
++        ).fetchone()
++
++        if user is None:
++            error = "Incorrect username."
++        elif not check_password_hash(user["password"], password):
++            error = "Incorrect password."
++
++        if error is None:
++            # store the user id in a new session and return to the index
++            session.clear()
++            session["user_id"] = user["id"]
++            return redirect(url_for("index"))
++
++        flash(error)
++
++    return render_template("auth/login.html")
++
++
++@bp.route("/logout")
++def logout():
++    """Clear the current session, including the stored user id."""
++    session.clear()
++    return redirect(url_for("index"))
+--- /dev/null
++++ b/app/blogmix/blog.py
+@@ -0,0 +1,125 @@
++from flask import Blueprint
++from flask import flash
++from flask import g
++from flask import redirect
++from flask import render_template
++from flask import request
++from flask import url_for
++from werkzeug.exceptions import abort
++
++from .auth import login_required
++from .db import get_db
++
++bp = Blueprint("blog", __name__)
++
++
++@bp.route("/")
++def index():
++    """Show all the posts, most recent first."""
++    db = get_db()
++    posts = db.execute(
++        "SELECT p.id, title, body, created, author_id, username"
++        " FROM post p JOIN user u ON p.author_id = u.id"
++        " ORDER BY created DESC"
++    ).fetchall()
++    return render_template("blog/index.html", posts=posts)
++
++
++def get_post(id, check_author=True):
++    """Get a post and its author by id.
++
++    Checks that the id exists and optionally that the current user is
++    the author.
++
++    :param id: id of post to get
++    :param check_author: require the current user to be the author
++    :return: the post with author information
++    :raise 404: if a post with the given id doesn't exist
++    :raise 403: if the current user isn't the author
++    """
++    post = (
++        get_db()
++        .execute(
++            "SELECT p.id, title, body, created, author_id, username"
++            " FROM post p JOIN user u ON p.author_id = u.id"
++            " WHERE p.id = ?",
++            (id,),
++        )
++        .fetchone()
++    )
++
++    if post is None:
++        abort(404, f"Post id {id} doesn't exist.")
++
++    if check_author and post["author_id"] != g.user["id"]:
++        abort(403)
++
++    return post
++
++
++@bp.route("/create", methods=("GET", "POST"))
++@login_required
++def create():
++    """Create a new post for the current user."""
++    if request.method == "POST":
++        title = request.form["title"]
++        body = request.form["body"]
++        error = None
++
++        if not title:
++            error = "Title is required."
++
++        if error is not None:
++            flash(error)
++        else:
++            db = get_db()
++            db.execute(
++                "INSERT INTO post (title, body, author_id) VALUES (?, ?, ?)",
++                (title, body, g.user["id"]),
++            )
++            db.commit()
++            return redirect(url_for("blog.index"))
++
++    return render_template("blog/create.html")
++
++
++@bp.route("/<int:id>/update", methods=("GET", "POST"))
++@login_required
++def update(id):
++    """Update a post if the current user is the author."""
++    post = get_post(id)
++
++    if request.method == "POST":
++        title = request.form["title"]
++        body = request.form["body"]
++        error = None
++
++        if not title:
++            error = "Title is required."
++
++        if error is not None:
++            flash(error)
++        else:
++            db = get_db()
++            db.execute(
++                "UPDATE post SET title = ?, body = ? WHERE id = ?", (title, body, id)
++            )
++            db.commit()
++            return redirect(url_for("blog.index"))
++
++    return render_template("blog/update.html", post=post)
++
++
++@bp.route("/<int:id>/delete", methods=("POST",))
++@login_required
++def delete(id):
++    """Delete a post.
++
++    Ensures that the post exists and that the logged in user is the
++    author of the post.
++    """
++    get_post(id)
++    db = get_db()
++    db.execute("DELETE FROM post WHERE id = ?", (id,))
++    db.commit()
++    return redirect(url_for("blog.index"))
+--- /dev/null
++++ b/app/blogmix/db.py
+@@ -0,0 +1,57 @@
++import sqlite3
++from datetime import datetime
++
++import click
++from flask import current_app
++from flask import g
++
++
++def get_db():
++    """Connect to the application's configured database. The connection
++    is unique for each request and will be reused if this is called
++    again.
++    """
++    if "db" not in g:
++        g.db = sqlite3.connect(
++            current_app.config["DATABASE"], detect_types=sqlite3.PARSE_DECLTYPES
++        )
++        g.db.row_factory = sqlite3.Row
++        g.db.execute("PRAGMA foreign_keys = ON")
++
++    return g.db
++
++
++def close_db(e=None):
++    """If this request connected to the database, close the
++    connection.
++    """
++    db = g.pop("db", None)
++
++    if db is not None:
++        db.close()
++
++
++def init_db():
++    """Clear existing data and create new tables."""
++    db = get_db()
++
++    with current_app.open_resource("schema.sql") as f:
++        db.executescript(f.read().decode("utf8"))
++
++
++@click.command("init-db")
++def init_db_command():
++    """Clear existing data and create new tables."""
++    init_db()
++    click.echo("Initialized the database.")
++
++
++sqlite3.register_converter("timestamp", lambda v: datetime.fromisoformat(v.decode()))
++
++
++def init_app(app):
++    """Register database functions with the Flask app. This is called by
++    the application factory.
++    """
++    app.teardown_appcontext(close_db)
++    app.cli.add_command(init_db_command)
+--- /dev/null
++++ b/app/blogmix/schema.sql
+@@ -0,0 +1,19 @@
++-- BlogMix schema (V1: accounts and posts, from Flaskr). Drops existing tables: only for a new database.
++PRAGMA foreign_keys = ON;
++DROP TABLE IF EXISTS post;
++DROP TABLE IF EXISTS user;
++
++CREATE TABLE user (
++  id INTEGER PRIMARY KEY AUTOINCREMENT,
++  username TEXT UNIQUE NOT NULL,
++  password TEXT NOT NULL
++);
++
++CREATE TABLE post (
++  id INTEGER PRIMARY KEY AUTOINCREMENT,
++  author_id INTEGER NOT NULL,
++  created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
++  title TEXT NOT NULL,
++  body TEXT NOT NULL,
++  FOREIGN KEY (author_id) REFERENCES user (id)
++);
+--- /dev/null
++++ b/app/blogmix/static/style.css
+@@ -0,0 +1,134 @@
++html {
++  font-family: sans-serif;
++  background: #eee;
++  padding: 1rem;
++}
++
++body {
++  max-width: 960px;
++  margin: 0 auto;
++  background: white;
++}
++
++h1, h2, h3, h4, h5, h6 {
++  font-family: serif;
++  color: #377ba8;
++  margin: 1rem 0;
++}
++
++a {
++  color: #377ba8;
++}
++
++hr {
++  border: none;
++  border-top: 1px solid lightgray;
++}
++
++nav {
++  background: lightgray;
++  display: flex;
++  align-items: center;
++  padding: 0 0.5rem;
++}
++
++nav h1 {
++  flex: auto;
++  margin: 0;
++}
++
++nav h1 a {
++  text-decoration: none;
++  padding: 0.25rem 0.5rem;
++}
++
++nav ul  {
++  display: flex;
++  list-style: none;
++  margin: 0;
++  padding: 0;
++}
++
++nav ul li a, nav ul li span, header .action {
++  display: block;
++  padding: 0.5rem;
++}
++
++.content {
++  padding: 0 1rem 1rem;
++}
++
++.content > header {
++  border-bottom: 1px solid lightgray;
++  display: flex;
++  align-items: flex-end;
++}
++
++.content > header h1 {
++  flex: auto;
++  margin: 1rem 0 0.25rem 0;
++}
++
++.flash {
++  margin: 1em 0;
++  padding: 1em;
++  background: #cae6f6;
++  border: 1px solid #377ba8;
++}
++
++.post > header {
++  display: flex;
++  align-items: flex-end;
++  font-size: 0.85em;
++}
++
++.post > header > div:first-of-type {
++  flex: auto;
++}
++
++.post > header h1 {
++  font-size: 1.5em;
++  margin-bottom: 0;
++}
++
++.post .about {
++  color: slategray;
++  font-style: italic;
++}
++
++.post .body {
++  white-space: pre-line;
++}
++
++.content:last-child {
++  margin-bottom: 0;
++}
++
++.content form {
++  margin: 1em 0;
++  display: flex;
++  flex-direction: column;
++}
++
++.content label {
++  font-weight: bold;
++  margin-bottom: 0.5em;
++}
++
++.content input, .content textarea {
++  margin-bottom: 1em;
++}
++
++.content textarea {
++  min-height: 12em;
++  resize: vertical;
++}
++
++input.danger {
++  color: #cc2f2e;
++}
++
++input[type=submit] {
++  align-self: start;
++  min-width: 10em;
++}
+--- /dev/null
++++ b/app/blogmix/templates/auth/login.html
+@@ -0,0 +1,15 @@
++{% extends 'base.html' %}
++
++{% block header %}
++  <h1>{% block title %}Log In{% endblock %}</h1>
++{% endblock %}
++
++{% block content %}
++  <form method="post">
++    <label for="username">Username</label>
++    <input name="username" id="username" required>
++    <label for="password">Password</label>
++    <input type="password" name="password" id="password" required>
++    <input type="submit" value="Log In">
++  </form>
++{% endblock %}
+--- /dev/null
++++ b/app/blogmix/templates/auth/register.html
+@@ -0,0 +1,15 @@
++{% extends 'base.html' %}
++
++{% block header %}
++  <h1>{% block title %}Register{% endblock %}</h1>
++{% endblock %}
++
++{% block content %}
++  <form method="post">
++    <label for="username">Username</label>
++    <input name="username" id="username" required>
++    <label for="password">Password</label>
++    <input type="password" name="password" id="password" required>
++    <input type="submit" value="Register">
++  </form>
++{% endblock %}
+--- /dev/null
++++ b/app/blogmix/templates/base.html
+@@ -0,0 +1,25 @@
++<!doctype html>
++<title>{% block title %}{% endblock %} - BlogMix</title>
++<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
++<nav>
++  <h1><a href="{{ url_for('index') }}">BlogMix</a></h1>
++  <ul>
++    {% if g.user %}
++      <li><span>{{ g.user['username'] }}</span>
++      {% block nav_extra %}{% endblock %}
++      <li><a href="{{ url_for('auth.logout') }}">Log Out</a>
++    {% else %}
++      <li><a href="{{ url_for('auth.register') }}">Register</a>
++      <li><a href="{{ url_for('auth.login') }}">Log In</a>
++    {% endif %}
++  </ul>
++</nav>
++<section class="content">
++  <header>
++    {% block header %}{% endblock %}
++  </header>
++  {% for message in get_flashed_messages() %}
++    <div class="flash">{{ message }}</div>
++  {% endfor %}
++  {% block content %}{% endblock %}
++</section>
+--- /dev/null
++++ b/app/blogmix/templates/blog/create.html
+@@ -0,0 +1,15 @@
++{% extends 'base.html' %}
++
++{% block header %}
++  <h1>{% block title %}New Post{% endblock %}</h1>
++{% endblock %}
++
++{% block content %}
++  <form method="post">
++    <label for="title">Title</label>
++    <input name="title" id="title" value="{{ request.form['title'] }}" required>
++    <label for="body">Body</label>
++    <textarea name="body" id="body">{{ request.form['body'] }}</textarea>
++    <input type="submit" value="Save">
++  </form>
++{% endblock %}
+--- /dev/null
++++ b/app/blogmix/templates/blog/index.html
+@@ -0,0 +1,28 @@
++{% extends 'base.html' %}
++
++{% block header %}
++  <h1>{% block title %}Posts{% endblock %}</h1>
++  {% if g.user %}
++    <a class="action" href="{{ url_for('blog.create') }}">New</a>
++  {% endif %}
++{% endblock %}
++
++{% block content %}
++  {% for post in posts %}
++    <article class="post">
++      <header>
++        <div>
++          <h1>{{ post['title'] }}</h1>
++          <div class="about">by {{ post['username'] }} on {{ post['created'].strftime('%Y-%m-%d') }}</div>
++        </div>
++        {% if g.user['id'] == post['author_id'] %}
++          <a class="action" href="{{ url_for('blog.update', id=post['id']) }}">Edit</a>
++        {% endif %}
++      </header>
++      <p class="body">{{ post['body'] }}</p>
++    </article>
++    {% if not loop.last %}
++      <hr>
++    {% endif %}
++  {% endfor %}
++{% endblock %}
+--- /dev/null
++++ b/app/blogmix/templates/blog/update.html
+@@ -0,0 +1,19 @@
++{% extends 'base.html' %}
++
++{% block header %}
++  <h1>{% block title %}Edit "{{ post['title'] }}"{% endblock %}</h1>
++{% endblock %}
++
++{% block content %}
++  <form method="post">
++    <label for="title">Title</label>
++    <input name="title" id="title" value="{{ request.form['title'] or post['title'] }}" required>
++    <label for="body">Body</label>
++    <textarea name="body" id="body">{{ request.form['body'] or post['body'] }}</textarea>
++    <input type="submit" value="Save">
++  </form>
++  <hr>
++  <form action="{{ url_for('blog.delete', id=post['id']) }}" method="post">
++    <input class="danger" type="submit" value="Delete" onclick="return confirm('Are you sure?');">
++  </form>
++{% endblock %}
+--- /dev/null
++++ b/app/pyproject.toml
+@@ -0,0 +1,10 @@
++[project]
++name = "blogmix"
++version = "0.1.0"
++description = "Flaskr's posts with Microblog's follows (Feature Mixer end-to-end run)"
++requires-python = ">=3.8"
++dependencies = ["flask>=3", "werkzeug>=3", "click>=8"]
++
++[build-system]
++requires = ["flit_core<4"]
++build-backend = "flit_core.buildapi"
+--- /dev/null
++++ b/app/tests/support.py
+@@ -0,0 +1,40 @@
++"""Shared test setup: a fresh app on a throw-away SQLite file per test."""
++
++import os
++import tempfile
++import unittest
++
++from blogmix import create_app
++from blogmix.db import get_db, init_db
++
++
++class AppTest(unittest.TestCase):
++    def setUp(self):
++        fd, self.path = tempfile.mkstemp()
++        os.close(fd)
++        self.app = create_app({"TESTING": True, "DATABASE": self.path, "SECRET_KEY": "test"})
++        with self.app.app_context():
++            init_db()
++        self.client = self.app.test_client()
++
++    def tearDown(self):
++        os.unlink(self.path)
++
++    def register(self, username, password="pw"):
++        return self.client.post("/auth/register", data={"username": username, "password": password})
++
++    def login(self, username, password="pw"):
++        return self.client.post("/auth/login", data={"username": username, "password": password})
++
++    def logout(self):
++        return self.client.get("/auth/logout")
++
++    def query(self, sql, args=()):
++        with self.app.app_context():
++            db = get_db()
++            rows = db.execute(sql, args).fetchall()
++            db.commit()
++            return rows
++
++    def post(self, title="t", body="b"):
++        return self.client.post("/create", data={"title": title, "body": body})
+--- /dev/null
++++ b/app/tests/test_accounts_posts.py
+@@ -0,0 +1,100 @@
++"""U01 accounts, U02 read all posts, U03 write / edit / delete own posts."""
++
++import os
++import unittest
++
++from blogmix import create_app
++
++from .support import AppTest
++
++
++class AccountsTest(AppTest):
++    def test_register_then_login_and_logout(self):
++        r = self.register("ann")
++        self.assertEqual(r.status_code, 302)
++        self.assertTrue(r.headers["Location"].endswith("/auth/login"))
++        stored = self.query("SELECT password FROM user WHERE username = 'ann'")[0][0]
++        self.assertNotEqual(stored, "pw")  # hashed
++        r = self.login("ann")
++        self.assertEqual(r.status_code, 302)
++        with self.client.session_transaction() as s:
++            self.assertIn("user_id", s)
++        self.logout()
++        with self.client.session_transaction() as s:
++            self.assertNotIn("user_id", s)
++
++    def test_register_rules(self):
++        self.assertIn(b"Username is required.", self.register("").data)
++        self.assertIn(b"Password is required.", self.register("bob", "").data)
++        self.register("bob")
++        self.assertIn(b"already registered", self.register("bob").data)
++
++    def test_wrong_credentials(self):
++        self.register("ann")
++        self.assertIn(b"Incorrect username.", self.login("nobody").data)
++        self.assertIn(b"Incorrect password.", self.login("ann", "nope").data)
++
++    def test_protected_pages_redirect_to_login(self):
++        for method, url in (("get", "/create"), ("post", "/create"), ("get", "/1/update"), ("post", "/1/update"),
++                            ("post", "/1/delete")):
++            r = getattr(self.client, method)(url)
++            self.assertEqual(r.status_code, 302, url)
++            self.assertTrue(r.headers["Location"].endswith("/auth/login"), url)
++
++    def test_no_secret_key_refuses_to_start(self):
++        old = os.environ.pop("BLOGMIX_SECRET_KEY", None)
++        try:
++            with self.assertRaises(RuntimeError):
++                create_app({"TESTING": True, "DATABASE": self.path})
++        finally:
++            if old is not None:
++                os.environ["BLOGMIX_SECRET_KEY"] = old
++
++
++class PostsTest(AppTest):
++    def setUp(self):
++        super().setUp()
++        self.register("ann")
++        self.register("bob")
++        self.login("ann")
++
++    def test_everyone_reads_all_posts_newest_first(self):
++        self.post("first")
++        self.query("UPDATE post SET created = '2020-01-01 00:00:00'")
++        self.post("second")
++        self.logout()
++        page = self.client.get("/").data
++        self.assertIn(b"first", page)
++        self.assertIn(b"second", page)
++        self.assertLess(page.index(b"second"), page.index(b"first"))
++
++    def test_write_requires_a_title(self):
++        self.assertIn(b"Title is required.", self.post("").data)
++        self.assertEqual(len(self.query("SELECT * FROM post")), 0)
++        self.post("hello", "world")
++        self.assertEqual([tuple(r) for r in self.query("SELECT title, body, author_id FROM post")],
++                         [("hello", "world", 1)])
++
++    def test_author_edits_and_deletes(self):
++        self.post("hello")
++        self.client.post("/1/update", data={"title": "changed", "body": "x"})
++        self.assertEqual(self.query("SELECT title FROM post WHERE id = 1")[0][0], "changed")
++        self.client.post("/1/delete")
++        self.assertEqual(len(self.query("SELECT * FROM post")), 0)
++
++    def test_only_the_author_may_change_a_post(self):
++        self.post("hello")
++        self.logout()
++        self.login("bob")
++        self.assertEqual(self.client.get("/1/update").status_code, 403)
++        self.assertEqual(self.client.post("/1/update", data={"title": "x", "body": "y"}).status_code, 403)
++        self.assertEqual(self.client.post("/1/delete").status_code, 403)
++        self.assertEqual(self.query("SELECT title FROM post")[0][0], "hello")
++
++    def test_missing_post_is_404(self):
++        self.assertEqual(self.client.get("/99/update").status_code, 404)
++        self.assertEqual(self.client.post("/99/delete").status_code, 404)
++
++
++if __name__ == "__main__":
++    unittest.main()

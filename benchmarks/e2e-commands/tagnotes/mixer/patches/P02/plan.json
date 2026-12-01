@@ -1,0 +1,83 @@
+{
+ "id": "P02",
+ "title": "IU002 labels on notes (rebuilt from Labeller)",
+ "target": "app",
+ "status": "applied",
+ "created_at": "2026-11-13T19:28:32+00:00",
+ "changes": [
+  {
+   "path": "tagnotes/labels.py",
+   "action": "add",
+   "reason": "labels on note ids, rebuilt from Labeller's labels.py (D01)",
+   "features": [
+    "U02"
+   ],
+   "regression_risks": [
+    "changes the unit's files"
+   ]
+  },
+  {
+   "path": "tagnotes/schema.sql",
+   "action": "modify",
+   "reason": "note table (A); label table with the foreign key (D01)",
+   "features": [
+    "U02"
+   ],
+   "regression_risks": [
+    "changes the unit's files"
+   ]
+  },
+  {
+   "path": "tests/test_labels.py",
+   "action": "add",
+   "reason": "behaviour tests",
+   "features": [
+    "U02"
+   ],
+   "regression_risks": [
+    "changes the unit's files"
+   ]
+  }
+ ],
+ "unit": "IU002",
+ "base": {
+  "tagnotes/labels.py": null,
+  "tagnotes/schema.sql": "152bac70bcccdf6a1c101ba89bc679d29b1c8ce0719108f54ea1e140f2bb445b",
+  "tests/test_labels.py": null
+ },
+ "proposed": {
+  "tagnotes/labels.py": "8470462788d7c5392c6d90f3e36e2303641bc1e5aacbf6bf7caf0330af4cde1e",
+  "tagnotes/schema.sql": "133ebfd362c3cfc18c1bf439650878ab5440f03438e16dca793ca0ac41321422",
+  "tests/test_labels.py": "79eeb2bef125a5323729c592b4484b53fbd6553283b82637e9cb37bb001b1f7a"
+ },
+ "impact": [
+  {
+   "path": "tagnotes/labels.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tagnotes/schema.sql",
+   "action": "modify",
+   "imported_by": [],
+   "tests": []
+  },
+  {
+   "path": "tests/test_labels.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  }
+ ],
+ "patch_sha256": "536ceeb05f39a97bdd737e6d93dd129cd6e52f810a67a12eb8e4af3a40fcb3b2",
+ "built_at": "2026-11-13T19:28:32+00:00",
+ "validation": {
+  "at": "2026-11-13T19:28:32+00:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "patch_sha256": "536ceeb05f39a97bdd737e6d93dd129cd6e52f810a67a12eb8e4af3a40fcb3b2"
+ },
+ "applied_sha256": "555855d18be15d0312ec3fa828a6826aabbc3b825ac5178a99e4b481f4fb8466"
+}

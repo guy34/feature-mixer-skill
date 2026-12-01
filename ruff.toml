@@ -1,0 +1,18 @@
+# Static analysis used by tools/release_check.py --lint (3.0). Style rules are not enforced; these catch bugs.
+# B905 (zip strict=) is off: the scripts support Python 3.8, where zip() has no strict parameter.
+# B023 is off: the flagged closures in check_dependencies.py are called inside the same loop iteration.
+target-version = "py38"
+line-length = 120
+
+# Recorded benchmark runs, fixture sources and example sources are evidence or deliberately flawed inputs:
+# they are never edited to satisfy a linter.
+extend-exclude = ["benchmarks/runs", "benchmarks/runs-2.2", "benchmarks/integration", "benchmarks/scenarios",
+                  "examples/*/sources", "tests/fixtures",
+                  # the example's built app: its recorded test runs are bound to its code fingerprint
+                  "examples/*/app", "benchmarks/e2e/blogmix",
+                  # the 3.3 demo's sources were analysed as they are, and its app is bound to its recorded run
+                  "benchmarks/e2e-commands/tagnotes"]
+
+[lint]
+select = ["F", "E9", "B"]
+ignore = ["B905", "B023"]

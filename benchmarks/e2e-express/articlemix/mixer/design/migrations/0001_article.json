@@ -1,0 +1,248 @@
+{
+ "tool": "plan_migration.py",
+ "version": "3.2.0",
+ "table": "Article",
+ "target_table": "article",
+ "source_fields": [
+  {
+   "name": "id",
+   "line": 3,
+   "nullable": false,
+   "primary_key": true,
+   "source_type": "SERIAL",
+   "type": "integer"
+  },
+  {
+   "name": "slug",
+   "line": 4,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  },
+  {
+   "name": "title",
+   "line": 5,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  },
+  {
+   "name": "description",
+   "line": 6,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  },
+  {
+   "name": "body",
+   "line": 7,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  },
+  {
+   "name": "createdAt",
+   "line": 8,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TIMESTAMP",
+   "type": "timestamp",
+   "default": "CURRENT_TIMESTAMP"
+  },
+  {
+   "name": "updatedAt",
+   "line": 9,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TIMESTAMP",
+   "type": "timestamp",
+   "default": "CURRENT_TIMESTAMP"
+  },
+  {
+   "name": "authorId",
+   "line": 10,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "INTEGER",
+   "type": "integer",
+   "references": {
+    "entity": "User",
+    "field": "id",
+    "on_delete": "cascade"
+   }
+  }
+ ],
+ "target_fields": [
+  {
+   "name": "id",
+   "line": 9,
+   "nullable": false,
+   "primary_key": true,
+   "source_type": "INTEGER",
+   "type": "integer"
+  },
+  {
+   "name": "slug",
+   "line": 10,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text",
+   "unique": true
+  },
+  {
+   "name": "title",
+   "line": 11,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  },
+  {
+   "name": "description",
+   "line": 12,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  },
+  {
+   "name": "body",
+   "line": 13,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TEXT",
+   "type": "text"
+  },
+  {
+   "name": "created_at",
+   "line": 14,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TIMESTAMP",
+   "type": "timestamp",
+   "default": "CURRENT_TIMESTAMP"
+  },
+  {
+   "name": "updated_at",
+   "line": 15,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "TIMESTAMP",
+   "type": "timestamp",
+   "default": "CURRENT_TIMESTAMP"
+  },
+  {
+   "name": "author_id",
+   "line": 16,
+   "nullable": false,
+   "primary_key": false,
+   "source_type": "INTEGER",
+   "type": "integer",
+   "references": {
+    "entity": "member",
+    "field": "id",
+    "on_delete": "cascade"
+   }
+  }
+ ],
+ "columns": [
+  {
+   "column": "id",
+   "target_type": "integer",
+   "nullable": false,
+   "source": "id",
+   "how": "copied",
+   "expr": "\"id\"",
+   "copied": true
+  },
+  {
+   "column": "slug",
+   "target_type": "text",
+   "nullable": false,
+   "source": "slug",
+   "how": "copied",
+   "expr": "\"slug\"",
+   "copied": true
+  },
+  {
+   "column": "title",
+   "target_type": "text",
+   "nullable": false,
+   "source": "title",
+   "how": "copied",
+   "expr": "\"title\"",
+   "copied": true
+  },
+  {
+   "column": "description",
+   "target_type": "text",
+   "nullable": false,
+   "source": "description",
+   "how": "copied",
+   "expr": "\"description\"",
+   "copied": true
+  },
+  {
+   "column": "body",
+   "target_type": "text",
+   "nullable": false,
+   "source": "body",
+   "how": "copied",
+   "expr": "\"body\"",
+   "copied": true
+  },
+  {
+   "column": "created_at",
+   "target_type": "timestamp",
+   "nullable": false,
+   "source": "createdAt",
+   "how": "copied",
+   "expr": "\"createdAt\"",
+   "copied": true
+  },
+  {
+   "column": "updated_at",
+   "target_type": "timestamp",
+   "nullable": false,
+   "source": "updatedAt",
+   "how": "copied",
+   "expr": "\"updatedAt\"",
+   "copied": true
+  },
+  {
+   "column": "author_id",
+   "target_type": "integer",
+   "nullable": false,
+   "source": "authorId",
+   "how": "copied",
+   "expr": "\"authorId\"",
+   "copied": true
+  }
+ ],
+ "archived_columns": [],
+ "rekey": false,
+ "requires": [],
+ "decisions": [],
+ "checks": [
+  "author_id: the source points at User, the target at member; move User rows into member with the same ids first, or every row points at the wrong member"
+ ],
+ "source_app": "B",
+ "target_app": "T",
+ "verification": {
+  "steps": [
+   "seeded 12 rows (ordinary, NULLs, every enum value, one edge-case row)",
+   "target schema matches the target app's model",
+   "12 migrated + 0 quarantined = 12: none lost",
+   "copied columns arrived unchanged (id, slug, title, description, body, created_at, updated_at, author_id)",
+   "down refuses when rows were added after up",
+   "down restored the original: same schema, same rows"
+  ],
+  "passed": true,
+  "rows": 12
+ }
+}

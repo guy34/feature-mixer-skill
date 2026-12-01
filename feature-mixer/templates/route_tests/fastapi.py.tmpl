@@ -1,0 +1,44 @@
+
+class RouteSurface(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from fastapi.testclient import TestClient
+        cls.app = make_app()
+        cls.client = TestClient(cls.app, raise_server_exceptions=False)
+
+    def resolve(self, r):
+        """The URL the app serves for this route, trying the other trailing-slash form as redirect_slashes
+        does; (url, Match) with the best match found."""
+        from starlette.routing import Match
+        variants = [r["url"]]
+        if getattr(self.app.router, "redirect_slashes", True) and r["url"] != "/":
+            variants.append(r["url"][:-1] if r["url"].endswith("/") else r["url"] + "/")
+        best = (r["url"], Match.NONE)
+        for url in variants:
+            scope = {"type": "http", "path": url, "method": r["method"], "root_path": "", "headers": [],
+                     "query_string": b""}
+            for route in self.app.router.routes:
+                m, _ = route.matches(scope)
+                if m == Match.FULL:
+                    return url, m
+                if m.value > best[1].value:
+                    best = (url, m)
+        return best
+
+    def check_surface(self, r):
+        from starlette.routing import Match
+        _, m = self.resolve(r)
+        if m == Match.PARTIAL:
+            self.fail(f"{r['method']} {r['path']} no longer accepts {r['method']} (was {r['source']})")
+        if m != Match.FULL:
+            self.fail(f"{r['method']} {r['path']} no longer exists (was {r['source']})")
+
+    def check_auth(self, r):
+        url, _ = self.resolve(r)
+        resp = self.client.request(r["method"], url, follow_redirects=False)
+        status, loc = resp.status_code, resp.headers.get("location", "")
+        if r["auth"] == "required":
+            self.assertTrue(boundary_ok(status, loc), f"anonymous {r['method']} {r['path']} answered {status}; "
+                            f"login was required ({r['source']})")
+        else:
+            self.assertNotIn(status, (401, 403), f"anonymous GET {r['path']} now asks for a login ({r['source']})")

@@ -119,6 +119,26 @@ type.
 
 ## Phase 3: selection
 
+With the commands (3.3), the user's choices are recorded as rules by feature
+id, and the menu picks are written from them:
+
+```bash
+python3 scripts/fm.py --mixer mixer/ select --include A-F001,A-F002 --exclude B-F004 --defer B-F003 \
+    --if "B-F002:A-F002" --note "the user's words, short"
+```
+
+- `--include`, `--exclude`, `--defer` decide a feature; `--if X:Y` keeps X
+  only while Y is included; `--clear` takes a rule back. Every call is kept
+  as a revision in `project.json` → `feature_selection`.
+- A kept feature that needs an excluded, deferred or undecided one gets a
+  warning naming both. Show it to the user; never add the dependency
+  yourself. A menu row that combines an included and an excluded feature is
+  an error until the user changes the selection or the row is split.
+- Without rules (a 3.2 workspace, or picks made with `--set` below) the
+  report reads the menu picks.
+- `selected-features.md` lists every decision, the conditional rules, the
+  warnings and the revisions.
+
 1. **Show the menu.**
 
    ```bash

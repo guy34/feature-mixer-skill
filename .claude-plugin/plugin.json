@@ -1,7 +1,7 @@
 {
   "name": "feature-mixer-skill",
-  "description": "Reverse-engineer one or more apps, compare and merge their features, check compatibility, then design, build and test one unified application. Evidence for every claim, scanned and untrusted sources, scoped approvals before anything runs, verified and tamper-evident test runs. Standalone, free, MIT.",
-  "version": "2.2.0",
+  "description": "Reverse-engineer one or more apps, compare and merge their features, check compatibility, then design, build and test one unified application. Reads the code itself (routes, models, auth, dependencies, security), a twelve-dimension compatibility matrix, claims whose status is computed from evidence, approval-gated reversible change plans, build verification and feature-to-test traceability. Start it once with /feature-mixer and the task, then ask for anything in plain words (compare, show conflicts, implement one feature, change a decision, build everything); the ten step commands still work. Standalone, free, MIT.",
+  "version": "3.7.2",
   "author": {
     "name": "Udit Kandpal",
     "url": "https://github.com/guy34"
@@ -20,7 +20,11 @@
     "security",
     "test-verification",
     "approvals",
-    "adversarial-testing"
+    "adversarial-testing",
+    "code-intelligence",
+    "dependency-graph",
+    "traceability",
+    "patch-management"
   ],
   "skills": "./"
 }

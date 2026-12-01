@@ -1,0 +1,1 @@
+{"rename": {"created": "timestamp", "author_id": "user_id"}, "compute": {"title": "CASE WHEN length(body) > 60 THEN substr(body, 1, 57) || '...' ELSE body END"}}

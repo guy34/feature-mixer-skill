@@ -1,0 +1,10 @@
+[project]
+name = "blogmix"
+version = "0.1.0"
+description = "Flaskr's posts with Microblog's follows (Feature Mixer end-to-end run)"
+requires-python = ">=3.8"
+dependencies = ["flask>=3", "werkzeug>=3", "click>=8"]
+
+[build-system]
+requires = ["flit_core<4"]
+build-backend = "flit_core.buildapi"

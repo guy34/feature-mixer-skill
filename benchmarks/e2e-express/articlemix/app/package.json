@@ -1,0 +1,18 @@
+{
+  "name": "articlemix",
+  "version": "0.1.0",
+  "description": "Express's session sign-in with RealWorld's articles and comments (Feature Mixer end-to-end run)",
+  "license": "MIT",
+  "private": true,
+  "engines": {"node": ">=22"},
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "add-member": "node scripts/add-member.js",
+    "test": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=test-results.xml test/*.test.js"
+  },
+  "dependencies": {
+    "express": "4.21.2",
+    "express-session": "1.18.1"
+  }
+}

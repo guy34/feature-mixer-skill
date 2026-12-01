@@ -1,0 +1,112 @@
+{
+ "tool": "code_intel.py compare",
+ "version": "3.2.0",
+ "apps": [
+  "A",
+  "B"
+ ],
+ "languages": {
+  "A": [
+   "python"
+  ],
+  "B": [
+   "python"
+  ]
+ },
+ "architecture": {
+  "A": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [
+    "SQLite"
+   ],
+   "auth": [],
+   "data_access": "raw-sql",
+   "handler_model": "unknown",
+   "api_style": "none-found",
+   "patterns": [
+    "data access: raw SQL"
+   ]
+  },
+  "B": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [
+    "SQLite"
+   ],
+   "auth": [],
+   "data_access": "raw-sql",
+   "handler_model": "unknown",
+   "api_style": "none-found",
+   "patterns": [
+    "data access: raw SQL"
+   ]
+  }
+ },
+ "frameworks": {
+  "database": {
+   "SQLite": [
+    {
+     "app": "A",
+     "evidence": [
+      {
+       "path": "jotter/db.py",
+       "line": 2,
+       "via": "import",
+       "name": "sqlite3"
+      }
+     ]
+    },
+    {
+     "app": "B",
+     "evidence": [
+      {
+       "path": "labeller/store.py",
+       "line": 2,
+       "via": "import",
+       "name": "sqlite3"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "shared_endpoints": [],
+ "shared_entities": [],
+ "env_collisions": [
+  {
+   "name": "XDG_DATA_HOME",
+   "locations": [
+    {
+     "app": "A",
+     "path": "jotter/db.py",
+     "line": 8
+    },
+    {
+     "app": "B",
+     "path": "labeller/store.py",
+     "line": 8
+    }
+   ]
+  }
+ ],
+ "port_collisions": [],
+ "duplicates": [],
+ "auth": {
+  "A": [],
+  "B": []
+ },
+ "architecture_differences": [],
+ "coverage": {
+  "A": true,
+  "B": true
+ }
+}

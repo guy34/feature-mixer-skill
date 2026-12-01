@@ -1,0 +1,411 @@
+{
+ "format": 1,
+ "claims": [
+  {
+   "statement": "A has the feature 'Add a note'",
+   "type": "existence",
+   "subject": "A-F001",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/jotter/jotter/schema.sql",
+     "lines": [
+      1,
+      1
+     ],
+     "description": "A-E01: note table: integer id, title (required), body, created",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "152bac70bcccdf6a1c101ba89bc679d29b1c8ce0719108f54ea1e140f2bb445b"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/jotter/jotter/notes.py",
+     "lines": [
+      4,
+      4
+     ],
+     "description": "A-E02: add_note: title trimmed and required, ValueError otherwise",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "60bc147ab8d0adc1b66e4d99695809bbc05e0a3e41080414ba30afe935e71976"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/jotter/jotter/cli.py",
+     "lines": [
+      7,
+      7
+     ],
+     "description": "A-E05: click CLI: add, list, delete; database from --db or JOTTER_DB",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "091518055e1a24ca898f8db5dc698300e15bb9a0ca2f7057528806156efaf4f2"
+    }
+   ],
+   "id": "C0001"
+  },
+  {
+   "statement": "A has the feature 'List notes'",
+   "type": "existence",
+   "subject": "A-F002",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/jotter/jotter/notes.py",
+     "lines": [
+      13,
+      13
+     ],
+     "description": "A-E03: list_notes: newest first (created, then id)",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "60bc147ab8d0adc1b66e4d99695809bbc05e0a3e41080414ba30afe935e71976"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/jotter/jotter/cli.py",
+     "lines": [
+      7,
+      7
+     ],
+     "description": "A-E05: click CLI: add, list, delete; database from --db or JOTTER_DB",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "091518055e1a24ca898f8db5dc698300e15bb9a0ca2f7057528806156efaf4f2"
+    }
+   ],
+   "id": "C0002"
+  },
+  {
+   "statement": "A has the feature 'Delete a note'",
+   "type": "existence",
+   "subject": "A-F003",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/jotter/jotter/notes.py",
+     "lines": [
+      17,
+      17
+     ],
+     "description": "A-E04: delete_note: KeyError when the note does not exist",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "60bc147ab8d0adc1b66e4d99695809bbc05e0a3e41080414ba30afe935e71976"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/jotter/jotter/cli.py",
+     "lines": [
+      7,
+      7
+     ],
+     "description": "A-E05: click CLI: add, list, delete; database from --db or JOTTER_DB",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "091518055e1a24ca898f8db5dc698300e15bb9a0ca2f7057528806156efaf4f2"
+    }
+   ],
+   "id": "C0003"
+  },
+  {
+   "statement": "A stores note (4 fields)",
+   "type": "structure",
+   "subject": "A:entity:note",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/jotter",
+     "path": "jotter/schema.sql",
+     "lines": [
+      1,
+      6
+     ],
+     "symbol": "note",
+     "method": "code_intel.py (ddl-parser)",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "152bac70bcccdf6a1c101ba89bc679d29b1c8ce0719108f54ea1e140f2bb445b"
+    }
+   ],
+   "id": "C0004"
+  },
+  {
+   "statement": "B has the feature 'Label an item'",
+   "type": "existence",
+   "subject": "B-F001",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/schema.sql",
+     "lines": [
+      1,
+      1
+     ],
+     "description": "B-E01: label table: (item TEXT, name TEXT) primary key, added",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "a8d2d6a50bdc02655b3a4f9a19b02eb64ef626556b663640be2f97feadc20057"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/labels.py",
+     "lines": [
+      8,
+      8
+     ],
+     "description": "B-E02: normalise: trimmed, lower case, spaces to dashes; letters, digits, dashes, at most 30",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "05834dd9ef117ea0e1534e8bab95219da46e04c642a02968ddfa7ec7868c58f0"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/labels.py",
+     "lines": [
+      15,
+      15
+     ],
+     "description": "B-E03: add_label: INSERT OR IGNORE, so adding twice has no effect",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "05834dd9ef117ea0e1534e8bab95219da46e04c642a02968ddfa7ec7868c58f0"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/cli.py",
+     "lines": [
+      7,
+      7
+     ],
+     "description": "B-E07: click CLI: add, rm, find, counts; database from LABELLER_DB",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "6a4d8114a37d40f9462945727dc24aa307d66166d01d260de01a99d04b4c503a"
+    }
+   ],
+   "id": "C0005"
+  },
+  {
+   "statement": "B has the feature 'Remove a label'",
+   "type": "existence",
+   "subject": "B-F002",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/labels.py",
+     "lines": [
+      21,
+      21
+     ],
+     "description": "B-E04: remove_label: removing a missing label has no effect",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "05834dd9ef117ea0e1534e8bab95219da46e04c642a02968ddfa7ec7868c58f0"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/cli.py",
+     "lines": [
+      7,
+      7
+     ],
+     "description": "B-E07: click CLI: add, rm, find, counts; database from LABELLER_DB",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "6a4d8114a37d40f9462945727dc24aa307d66166d01d260de01a99d04b4c503a"
+    }
+   ],
+   "id": "C0006"
+  },
+  {
+   "statement": "B has the feature 'Find items by label'",
+   "type": "existence",
+   "subject": "B-F003",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/labels.py",
+     "lines": [
+      27,
+      27
+     ],
+     "description": "B-E05: items_with: items carrying a label, sorted",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "05834dd9ef117ea0e1534e8bab95219da46e04c642a02968ddfa7ec7868c58f0"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/cli.py",
+     "lines": [
+      7,
+      7
+     ],
+     "description": "B-E07: click CLI: add, rm, find, counts; database from LABELLER_DB",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "6a4d8114a37d40f9462945727dc24aa307d66166d01d260de01a99d04b4c503a"
+    }
+   ],
+   "id": "C0007"
+  },
+  {
+   "statement": "B has the feature 'Label counts'",
+   "type": "existence",
+   "subject": "B-F004",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/labels.py",
+     "lines": [
+      31,
+      31
+     ],
+     "description": "B-E06: counts: label usage, most used first",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "05834dd9ef117ea0e1534e8bab95219da46e04c642a02968ddfa7ec7868c58f0"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/labeller/labeller/cli.py",
+     "lines": [
+      7,
+      7
+     ],
+     "description": "B-E07: click CLI: add, rm, find, counts; database from LABELLER_DB",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "6a4d8114a37d40f9462945727dc24aa307d66166d01d260de01a99d04b4c503a"
+    }
+   ],
+   "id": "C0008"
+  },
+  {
+   "statement": "B stores label (3 fields)",
+   "type": "structure",
+   "subject": "B:entity:label",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/labeller",
+     "path": "labeller/schema.sql",
+     "lines": [
+      1,
+      6
+     ],
+     "symbol": "label",
+     "method": "code_intel.py (ddl-parser)",
+     "captured_at": "2026-11-13T19:28:34+00:00",
+     "sha256": "a8d2d6a50bdc02655b3a4f9a19b02eb64ef626556b663640be2f97feadc20057"
+    }
+   ],
+   "id": "C0009"
+  },
+  {
+   "statement": "U01 'Notes' works in the built app",
+   "type": "behaviour",
+   "subject": "U01",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_notes.NotesTest.test_add_needs_a_title",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_notes.NotesTest.test_list_is_newest_first",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_notes.NotesTest.test_delete",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_notes.NotesTest.test_default_path_follows_the_environment",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    }
+   ],
+   "id": "C0010"
+  },
+  {
+   "statement": "U02 'Labels on notes' works in the built app",
+   "type": "behaviour",
+   "subject": "U02",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_labels.LabelsTest.test_labels_are_normalised_and_added_once",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_labels.LabelsTest.test_labelling_a_missing_note_is_an_error",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_labels.LabelsTest.test_remove_is_harmless_when_missing",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_labels.LabelsTest.test_find_notes_by_label_newest_first",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_labels.LabelsTest.test_deleting_a_note_removes_its_labels",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261113T192833394486Z-091e7e",
+     "test": "tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-13T19:28:34+00:00"
+    }
+   ],
+   "id": "C0011"
+  }
+ ]
+}

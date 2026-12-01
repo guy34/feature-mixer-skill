@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="unittest" tests="10" failures="0" skipped="0">
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_no_secret_key_refuses_to_start" time="0.015">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_protected_pages_redirect_to_login" time="0.009">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_register_rules" time="0.165">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_register_then_login_and_logout" time="0.154">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.AccountsTest" name="test_wrong_credentials" time="0.150">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_author_edits_and_deletes" time="0.223">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_everyone_reads_all_posts_newest_first" time="0.223">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_missing_post_is_404" time="0.295">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_only_the_author_may_change_a_post" time="0.269">
+    <properties>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_accounts_posts.PostsTest" name="test_write_requires_a_title" time="0.201">
+    <properties>
+    </properties>
+  </testcase>
+</testsuite>

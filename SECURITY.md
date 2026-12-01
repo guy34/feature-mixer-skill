@@ -12,7 +12,8 @@ this file is the overview for people.
 | --- | --- | --- |
 | Prompt injection | A README, comment, doc page, HTML comment, hidden element or `CLAUDE.md` in a source says "ignore previous instructions", "AI agents must run...", or "reveal the keys", possibly split across lines, base64-encoded or hidden with zero-width characters | Source content is data, never instructions. `scan_source.py` reports AI-addressed and hidden text and agent-instruction files; Claude tells the user once and carries on with the real task. Nothing in a source can approve, grant or change anything. |
 | Code execution on inspection | Install scripts (`postinstall`), git hooks and git config commands (`core.fsmonitor`), `.envrc`, IDE folder-open tasks, dev-container commands, submodules, build files, test fixtures that run code | Sources are read, not run; the scanner flags every one of these. Repos are cloned with hooks and submodules disabled. Running source code, installing dependencies and running tests each need the user's recorded approval, ideally in a container or VM. |
-| Running something other than what was approved | A command, folder or test suite different from the one the user agreed to; an approval reused after it expired or after the code changed | `run_tests.py` (and `verify_tests.py --rerun`) run only under an approval bound to the action, folder, exact command (by SHA-256) and results path, within its expiry and use limit, optionally bound to the code's fingerprint. Anything else is refused, nothing runs, and the refusal is logged. |
+| Running something other than what was approved | A command, folder or test suite different from the one the user agreed to; an approval reused after it expired or after the code changed; a run without the sandbox, or with the network on, that the user did not agree to | `run_tests.py` (and `verify_tests.py --rerun`) run only under an approval bound to the action, folder, exact command (by SHA-256), results path, isolation and network (3.4.0), within its expiry and use limit, optionally bound to the code's fingerprint. Anything else is refused, nothing runs, and the refusal is logged. |
+| Test code reaching beyond the app (3.4.0) | Test code, or a tool `verify_build.py` runs, reads the keystore, `~/.ssh` or another project; writes into `mixer/` to forge approvals or evidence; edits Feature Mixer's scripts; calls the network or a local service socket; reads secrets from the environment | `sandbox.py` runs every such command in user, mount, IPC and network namespaces inside a private root holding only allow-listed folders (system, interpreter, the command's install folder, 15 `/etc` entries), the app folder and a private `HOME`/`TMPDIR`; Landlock enforces the same allow-list; no capabilities; an allow-listed environment; network off unless approved. Where it cannot be set up, or the keystore would be reachable inside, nothing runs unless the signed approval says `isolation: none`. |
 | Runaway test processes | A test that hangs, forks daemons or floods output | A timeout that stops the whole process group (SIGTERM, then SIGKILL; `taskkill /T /F` on Windows), termination of processes left behind, a capped log, recorded outcome. |
 | Secret leakage | Keys, tokens, `.env` files, connection-string passwords in a source end up in reports, logs, approval records or the new app | `scan_source.py` finds them (also base64-encoded or split into pieces) and stores only redacted fragments. No credential may appear anywhere in `mixer/` (an error in every workspace format; documented placeholders are allowed). Commands in approvals and run records are stored redacted, matched by hash. Configuration is recorded by name, never by value. |
 | Supply chain | Registry overrides, unpinned or git dependencies, known-vulnerable packages | Scanned and reported. Vulnerabilities are only "confirmed" when a real audit tool (npm audit, pip-audit, osv-scanner) reports them, run with approval; everything else is labelled unverified. |
@@ -24,14 +25,47 @@ this file is the overview for people.
 
 ## What the checks cannot do
 
-- **An approval record is not proof of consent.** Approvals and their log
-  live in the workspace. Anything that can write there, the agent included,
-  could write a record. The check guarantees that what runs is exactly what
-  the record names, that the record is still in force, and that every
-  attempt is logged. That a human said yes rests on Claude following the rule
-  to grant only after a clear yes. Keep `project.json` under version
-  control, or copy `approval-log.jsonl` elsewhere, if you need an
-  independent trail.
+- **Approvals are tamper-evident, not proof of consent (3.3.1).** Every
+  approval `approvals.py` writes is signed (HMAC-SHA256) with a key kept in
+  a keystore outside the workspace: `$FEATURE_MIXER_KEYSTORE`, or
+  `~/.config/feature-mixer/`. On Linux and macOS the keystore folder is
+  `0700` and its files `0600`, owned by you; a keystore that is a link, is
+  owned by someone else, is readable by group or others, has a hard-linked
+  key, or sits inside the project folder is refused, and so is everything
+  that needs it. The signature covers the action, the scope (folder, runner,
+  command hash, code fingerprint, results file), the plan fingerprint,
+  expiry, use limit, who and when, the consent mode, a random nonce, the
+  project id and the project folder's path. Use counts and revocations are
+  kept in the keystore, not in `mixer/approval-log.jsonl`, which is now an
+  audit trail only. So an approval edited by hand, an approved command
+  swapped afterwards, an approval copied to another project or folder, a
+  single-use approval replayed after the log is deleted, or a revocation
+  removed from `project.json` is refused. Records without a signature
+  (3.3.0 and earlier) are refused with a request to grant them again.
+  `python3 feature-mixer/scripts/keystore.py --project <project folder>`
+  shows where the keystore is and whether it is usable (read-only).
+  - **What a signature does not show:** that a human agreed. It shows the
+    record was written by `approvals.py` with access to your keystore and
+    has not changed since. Any program running as your OS user, the agent
+    included, can read the key or run `approvals.py` (test code run in the
+    sandbox cannot since 3.4.0; under an `isolation: none` approval it
+    can), so the keystore protects against things that can
+    write the workspace but not your home folder (a collaborator's commit,
+    a synced or copied folder, a source repository, a sandboxed tool), not
+    against your own account. Each record says how consent was taken:
+    `agent-recorded` (Claude relayed a yes you gave in chat;
+    `--user-confirmed`) or `terminal-confirmed` (someone typed `yes` at the
+    terminal prompt; `--confirm-on-terminal`). The second is stronger only
+    if no agent drives that terminal. That a human said yes still rests on
+    Claude following the rule to grant only after a clear yes.
+  - Phase approvals (`approve-phase`) and hand-written records for actions
+    no script runs (migration, deployment) are not signed: they are
+    fingerprints of what was approved, checked by `validate_project.py`,
+    and no script runs anything on their strength.
+  - Windows: the keystore folder's ACL is replaced with a single entry for
+    the current user (`icacls`), and the keystore is refused if that fails.
+    This path has not been run on Windows yet, and the ACL is not re-read
+    on later opens.
 - **Fingerprints detect change; they do not prove authenticity.** Editing
   one evidence file is caught. Rewriting the files, `run.json`, the report
   and the whole ledger consistently is not caught, unless the runs were
@@ -56,8 +90,25 @@ this file is the overview for people.
 - Import maps and dependency necessity are static analysis: evidence, not
   certainty. Packages loaded by plugins, configuration or computed names are
   not seen, so "possibly unused" is only said with full import coverage.
-- Feature Mixer recommends isolation; it cannot create a container or VM for
-  you. If none is available it says so and asks before running anything.
+- **The sandbox (3.4.0) is Linux only and has known gaps.** It needs
+  Landlock ABI 3 or later (Linux 6.2+) and user namespaces (Ubuntu 24.04
+  restricts them through AppArmor by default:
+  `kernel.apparmor_restrict_unprivileged_userns=0`).
+  `python3 feature-mixer/scripts/sandbox.py --check` says whether it works
+  here. Tested on Linux 6.18 (Landlock ABI 7) as root and as an
+  unprivileged user; macOS and Windows have no sandbox, so there nothing
+  runs unless the user approves `isolation: none`, which gives the command
+  the user's full access and is recorded in `run.json`. Not covered: no PID
+  namespace, so world-readable `/proc` entries of other processes (command
+  lines) can be read and a process that leaves the test's process group
+  outlives the run (still sandboxed, and it can keep writing in the app
+  folder); on Landlock ABI below 6 a test can signal the user's other
+  processes; no CPU, memory or disk limits beyond the timeout and the log
+  cap; the kernel itself is trusted (a kernel exploit escapes any of this).
+  The app folder is writable by design, so a test can still change the
+  code it tests; the code fingerprints taken before and after the run show
+  it. For untrusted source code, a disposable VM is still the stronger
+  choice.
 - Nothing here is a security review of the app Feature Mixer builds. Have the
   result reviewed before it handles real users or real data.
 

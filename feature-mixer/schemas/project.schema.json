@@ -21,9 +21,11 @@
       "enum": [
         2,
         3,
-        4
+        4,
+        5,
+        6
       ],
-      "description": "2: a v2.0 workspace (v2.1 checks are warnings). 3: a v2.1 workspace (v2.1 checks are errors; v2.2 evidence checks are warnings for older run records). 4: a v2.2 workspace (every v2.2 check is an error)."
+      "description": "2: a v2.0 workspace (v2.1 checks are warnings). 3: a v2.1 workspace (v2.1 checks are errors; v2.2 evidence checks are warnings for older run records). 4: a v2.2 workspace (every v2.2 check is an error). 5: a v3.0 workspace (code intelligence, security audit, compatibility matrix, change plans, build verification and traceability are phase gates). 6: a v3.3 workspace (the /feature-mixer commands: stage records, stable feature ids, the approved implementation plan)."
     },
     "mode": {
       "enum": [
@@ -105,6 +107,260 @@
         "auto-pick"
       ],
       "description": "Who picks the features: the user (manual, default) or Claude (auto-pick). Combines with either mode."
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^FM-[0-9a-f]{6,}$",
+      "description": "Stable id of this project (3.3, fm.py)."
+    },
+    "stages": {
+      "type": "object",
+      "description": "Per-command records written by fm.py (3.3): status, when it started and finished, the fingerprints of the earlier steps it was built on (for stale detection), and the reason of a failure. \"not-applicable\" is used for the implementation-plan step of a workspace migrated from 3.2 after its implementation had started (built before 3.3).",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "pending",
+              "in-progress",
+              "done",
+              "failed",
+              "not-applicable"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "object"
+          },
+          "outputs": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "feature_selection": {
+      "type": "object",
+      "description": "The user's include / exclude / defer / conditional decisions by feature id, with every revision (fm.py select).",
+      "properties": {
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defer": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conditional": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "feature",
+              "if"
+            ]
+          }
+        },
+        "revisions": {
+          "type": "array"
+        }
+      }
+    },
+    "migrated_from": {
+      "type": "integer",
+      "description": "The format this workspace had before fm.py migrate (3.3)."
+    },
+    "brief": {
+      "type": "string",
+      "description": "3.5: the user's own description of the job (fm.py init --brief), so a later conversation can continue without repeating it."
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "3.5: per-capability records written by capabilities.py through fm.begin / fm.complete (status, step, units, when it started and finished, the fingerprints it was built on). Informational: the gate is always the step record in \"stages\".",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "enum": [
+              "in-progress",
+              "partial",
+              "done",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "step": {
+            "type": "string"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "units_built": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "inputs": {
+            "type": "object"
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "changes": {
+      "type": "array",
+      "description": "3.5: change requests recorded with fm.py change --record after the user's yes. An open one makes its step and every finished step after it stale; completing the step again closes it (applied); fm.py change --cancel withdraws it.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "request",
+          "stage",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^CH\\d{2,}$"
+          },
+          "request": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "open",
+              "applied",
+              "cancelled"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "change",
+              "constraint"
+            ]
+          },
+          "recorded_at": {
+            "type": "string"
+          },
+          "closed_at": {
+            "type": "string"
+          },
+          "impact": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "approval_requests": {
+      "type": "array",
+      "description": "3.5.2: what was shown to the user for approval, recorded and signed by approvals.py request / request-plan / request-phase. A yes can be bound only to one of these that is pending (fm.py ask --presented R..); grant / approve-plan / approve-phase --request grant exactly it. 3.5.3: whether a request is pending, recorded, rejected or superseded is kept in the keystore (its lifecycle record, keyed by the request's nonce), never in project.json; status, closed_at and closed_reason were 3.5.2 notes, are no longer written and are ignored.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "action",
+          "fingerprint",
+          "requested_at",
+          "valid_until"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^R\\d{2,}$"
+          },
+          "kind": {
+            "enum": [
+              "phase",
+              "plan",
+              "action"
+            ]
+          },
+          "action": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "object"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "operation": {
+            "type": "string"
+          },
+          "expires_in": {
+            "type": "string"
+          },
+          "max_uses": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "requested_at": {
+            "type": "string"
+          },
+          "valid_until": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "recorded",
+              "rejected",
+              "superseded"
+            ]
+          },
+          "closed_at": {
+            "type": "string"
+          },
+          "closed_reason": {
+            "type": "string"
+          },
+          "nonce": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "project_path_sha256": {
+            "type": "string"
+          },
+          "signature": {
+            "type": "object"
+          }
+        }
+      }
     }
   },
   "$defs": {
@@ -185,6 +441,22 @@
               }
             }
           }
+        },
+        "input_key": {
+          "type": "string",
+          "description": "Normalised input (fm.py), so the same repository, site or folder is not added twice."
+        },
+        "added_at": {
+          "type": "string"
+        },
+        "fetch": {
+          "type": "string"
+        },
+        "inspectable": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
         }
       }
     },
@@ -225,8 +497,17 @@
         },
         "approved_fingerprint_method": {
           "type": "integer",
-          "enum": [1, 2],
+          "enum": [
+            1,
+            2,
+            3
+          ],
           "description": "1 (2.2.0, the default when absent): the files' bytes. 2: progress fields (merge-plan compatibility and validation, architecture slice status) left out."
+        },
+        "request": {
+          "type": "string",
+          "pattern": "^R\\d{2,}$",
+          "description": "3.5.2: the approval request this phase approval answers."
         }
       }
     },
@@ -290,7 +571,10 @@
             "destructive",
             "migration",
             "deployment",
-            "other"
+            "other",
+            "apply-patch",
+            "run-checks",
+            "approve-plan"
           ]
         },
         "target": {
@@ -386,8 +670,85 @@
               "type": "string",
               "pattern": "^[0-9a-f]{64}$",
               "description": "Optional: the approval stops working once the folder's files change."
+            },
+            "isolation": {
+              "enum": [
+                "sandbox",
+                "none"
+              ],
+              "description": "3.4.0 (run-tests, run-checks): sandbox (sandbox.py; nothing runs without it) or none (the user's full access). Signed with the record; absent means sandbox."
+            },
+            "network": {
+              "enum": [
+                "off",
+                "on"
+              ],
+              "description": "3.4.0 (run-tests, run-checks): off (network namespace, loopback only) or on. Always on with isolation none; absent means off."
             }
           }
+        },
+        "plan_fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "approve-plan: the fingerprint of implementation-plan.json the user approved."
+        },
+        "consent": {
+          "enum": [
+            "terminal-confirmed",
+            "agent-recorded"
+          ],
+          "description": "3.3.1: how the yes was taken: typed at approvals.py's terminal prompt, or relayed by the agent. Neither proves a person."
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$",
+          "description": "3.3.1: random, unique to this approval; its use count and revocation are kept in the keystore under it."
+        },
+        "project_id": {
+          "type": "string",
+          "pattern": "^FM-[0-9a-f]{6,}$",
+          "description": "3.3.1: the project this approval was granted for (must match project.json)."
+        },
+        "project_path_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "3.3.1: SHA-256 of the resolved project folder path it was granted in."
+        },
+        "signature": {
+          "type": "object",
+          "required": [
+            "alg",
+            "version",
+            "key_id",
+            "mac"
+          ],
+          "description": "3.3.1: HMAC-SHA256 over the record (all fields but signature, revoked_at and revoked_reason) with the keystore key. Shows the record is unchanged since approvals.py wrote it; not that a human agreed.",
+          "properties": {
+            "alg": {
+              "enum": [
+                "HMAC-SHA256"
+              ]
+            },
+            "version": {
+              "type": "integer"
+            },
+            "key_id": {
+              "type": "string"
+            },
+            "mac": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "request": {
+          "type": "string",
+          "pattern": "^R\\d{2,}$",
+          "description": "3.5.2: the approval request (approval_requests) this approval answers; signed with the record."
+        },
+        "request_fingerprint": {
+          "type": "string",
+          "description": "3.5.2: the fingerprint of the operation as the request showed it; signed."
         }
       }
     }

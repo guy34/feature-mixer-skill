@@ -171,9 +171,20 @@ def _pid_alive(pid):
     except (TypeError, ValueError):
         return False
     if os.name == "nt":
-        import subprocess
-        out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True, text=True).stdout
-        return str(pid) in out
+        import ctypes
+        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+        SYNCHRONIZE = 0x00100000
+        STILL_ACTIVE = 259
+        handle = ctypes.windll.kernel32.OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, False, pid)
+        if not handle:
+            return False
+        try:
+            exit_code = ctypes.c_ulong()
+            if ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(exit_code)):
+                return exit_code.value == STILL_ACTIVE
+            return True
+        finally:
+            ctypes.windll.kernel32.CloseHandle(handle)
     try:
         os.kill(pid, 0)
     except ProcessLookupError:
@@ -214,7 +225,7 @@ class RunLock:
                         pass
                     continue
                 raise ValueError(f"another test run (pid {held.get('pid')} on {held.get('host')}) is writing to "
-                                 f"{self.dir}; wait for it to finish")
+                                 f"{self.dir}; wait for it to finish") from None
             with os.fdopen(fd, "w", encoding="utf-8") as f:
                 json.dump(info, f)
             return self

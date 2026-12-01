@@ -1,0 +1,395 @@
+{
+ "app": {
+  "id": "B",
+  "name": "RealWorld Node/Express"
+ },
+ "coverage": "partial",
+ "size": "M",
+ "sources_used": [
+  {
+   "ref": "B-R01",
+   "kind": "local-directory",
+   "location": "sources/realworld",
+   "accessed": "2026-11-12",
+   "notes": "gothinkster/node-express-realworld-example-app at 30b68e1; MIT declared in package.json, no licence file; slice: articles and comments"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "B-E01",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/prisma/migrations/20210924225358_initial/migration.sql:2",
+   "summary": "Article table: id, slug (unique), title, description, body, createdAt, updatedAt, authorId -> User (cascade, migration.sql:90)"
+  },
+  {
+   "id": "B-E02",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/prisma/migrations/20210924225358_initial/migration.sql:24",
+   "summary": "Comment table: id, createdAt, updatedAt, body, articleId -> Article, authorId -> User (both cascade)"
+  },
+  {
+   "id": "B-E03",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/app/routes/article/article.controller.ts:30",
+   "summary": "GET /api/articles, auth optional: paginated (offset, limit), filters tag, author, favorited"
+  },
+  {
+   "id": "B-E04",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/app/routes/article/article.service.ts:162",
+   "summary": "createArticle: title, description, body required (422); slug = slugify(title)-userId, must be unique"
+  },
+  {
+   "id": "B-E05",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/app/routes/article/article.service.ts:241",
+   "summary": "getArticle by slug: 404 when missing"
+  },
+  {
+   "id": "B-E06",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/app/routes/article/article.service.ts:289",
+   "summary": "updateArticle: 404 missing, 403 not the author; a new title gives a new slug, which must be unique"
+  },
+  {
+   "id": "B-E07",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/app/routes/article/article.service.ts:385",
+   "summary": "deleteArticle: 404 missing, 403 not the author"
+  },
+  {
+   "id": "B-E08",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/app/routes/article/article.service.ts:416",
+   "summary": "getCommentsByArticle by slug"
+  },
+  {
+   "id": "B-E09",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/app/routes/article/article.service.ts:473",
+   "summary": "addComment: body required (422); article found by slug"
+  },
+  {
+   "id": "B-E10",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/app/routes/article/article.service.ts:527",
+   "summary": "deleteComment(id, userId): looks the comment up by id AND author, so someone else's comment is 404 (the 403 branch cannot run); the article slug in the URL is not checked"
+  },
+  {
+   "id": "B-E11",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/realworld/src/app/routes/article/article.controller.ts:170",
+   "summary": "POST/DELETE comments and POST/PUT/DELETE articles require auth (JWT)"
+  },
+  {
+   "id": "B-E12",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "mixer/sources/B-realworld/security-audit.json",
+   "summary": "security_audit.py confirmed: JWT secret falls back to a literal (auth.ts:16, :21, token.utils.ts:4); potential: open CORS, container as root"
+  }
+ ],
+ "stack": {
+  "backend": [
+   "Node.js",
+   "TypeScript",
+   "Express",
+   "Prisma",
+   "JWT"
+  ],
+  "database": [
+   "PostgreSQL (Prisma)"
+  ],
+  "basis": "observed"
+ },
+ "architecture": {
+  "backend": "Express routers per resource (controller, service, mapper), Prisma client, JWT auth middleware",
+  "evidence": [
+   "B-E03",
+   "B-E11"
+  ],
+  "basis": "observed"
+ },
+ "features": [
+  {
+   "id": "B-F01",
+   "name": "List articles",
+   "description": "Everyone lists articles, newest first, with filters.",
+   "evidence": [
+    "B-E03"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET /api/articles?tag&author&favorited&offset&limit.",
+   "business_logic": "Auth optional (adds favorited/following flags).",
+   "data": [
+    "article join user"
+   ]
+  },
+  {
+   "id": "B-F02",
+   "name": "Read an article",
+   "description": "Open one article by its slug.",
+   "evidence": [
+    "B-E05"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET /api/articles/:slug; 404 when missing.",
+   "business_logic": "Slug is the public id.",
+   "data": [
+    "article"
+   ]
+  },
+  {
+   "id": "B-F03",
+   "name": "Write an article",
+   "description": "Signed-in users publish an article.",
+   "evidence": [
+    "B-E04",
+    "B-E11"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "POST /api/articles {title, description, body, tagList}.",
+   "business_logic": "Title, description and body required; slug from the title and the user id, unique.",
+   "data": [
+    "article(slug, title, description, body, authorId)"
+   ]
+  },
+  {
+   "id": "B-F04",
+   "name": "Edit own article",
+   "description": "The author changes an article.",
+   "evidence": [
+    "B-E06"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "PUT /api/articles/:slug.",
+   "business_logic": "404 missing, 403 not the author; a new title gives a new slug.",
+   "data": [
+    "article"
+   ],
+   "depends_on": [
+    "B-F03"
+   ]
+  },
+  {
+   "id": "B-F05",
+   "name": "Delete own article",
+   "description": "The author deletes an article.",
+   "evidence": [
+    "B-E07"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "DELETE /api/articles/:slug.",
+   "business_logic": "404 missing, 403 not the author; comments go with it (cascade).",
+   "data": [
+    "article, comment"
+   ],
+   "depends_on": [
+    "B-F03"
+   ]
+  },
+  {
+   "id": "B-F06",
+   "name": "Read comments",
+   "description": "Everyone reads an article's comments.",
+   "evidence": [
+    "B-E08"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "GET /api/articles/:slug/comments.",
+   "business_logic": "Newest first.",
+   "data": [
+    "comment join user"
+   ],
+   "depends_on": [
+    "B-F02"
+   ]
+  },
+  {
+   "id": "B-F07",
+   "name": "Comment on an article",
+   "description": "Signed-in users comment.",
+   "evidence": [
+    "B-E09",
+    "B-E11"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "POST /api/articles/:slug/comments {body}.",
+   "business_logic": "Body required.",
+   "data": [
+    "comment(body, articleId, authorId)"
+   ],
+   "depends_on": [
+    "B-F02"
+   ]
+  },
+  {
+   "id": "B-F08",
+   "name": "Delete own comment",
+   "description": "The author deletes a comment.",
+   "evidence": [
+    "B-E10"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "DELETE /api/articles/:slug/comments/:id.",
+   "business_logic": "Someone else's comment answers 404; the slug is not checked against the comment.",
+   "data": [
+    "comment"
+   ],
+   "depends_on": [
+    "B-F07"
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "name": "Article",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false
+    },
+    {
+     "name": "slug",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "title",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "description",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "body",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "timestamp",
+     "nullable": false
+    },
+    {
+     "name": "updatedAt",
+     "type": "timestamp",
+     "nullable": false
+    },
+    {
+     "name": "authorId",
+     "type": "integer",
+     "nullable": false
+    }
+   ],
+   "evidence": [
+    "B-E01"
+   ],
+   "basis": "observed",
+   "primary_key": {
+    "name": "id",
+    "type": "integer"
+   }
+  },
+  {
+   "name": "Comment",
+   "fields": [
+    {
+     "name": "id",
+     "type": "integer",
+     "nullable": false
+    },
+    {
+     "name": "createdAt",
+     "type": "timestamp",
+     "nullable": false
+    },
+    {
+     "name": "updatedAt",
+     "type": "timestamp",
+     "nullable": false
+    },
+    {
+     "name": "body",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "articleId",
+     "type": "integer",
+     "nullable": false
+    },
+    {
+     "name": "authorId",
+     "type": "integer",
+     "nullable": false
+    }
+   ],
+   "evidence": [
+    "B-E02"
+   ],
+   "basis": "observed",
+   "primary_key": {
+    "name": "id",
+    "type": "integer"
+   }
+  }
+ ],
+ "auth": {
+  "mechanism": "JWT bearer token (express-jwt), required or optional per route",
+  "evidence": [
+   "B-E11"
+  ],
+  "basis": "observed"
+ },
+ "unknowns": [
+  "Outside the slice, seen in intel.json, not studied: favorites, follows, profiles, tags, user accounts"
+ ],
+ "coverage_detail": {
+  "index": "index.json",
+  "modules_analysed": [
+   "(root)",
+   "src",
+   "src/app",
+   "src/prisma"
+  ],
+  "files_read": 5,
+  "modules_skipped": [
+   {
+    "module": "e2e",
+    "reason": "Postman collection: not code"
+   },
+   {
+    "module": "src/assets",
+    "reason": "static files"
+   },
+   {
+    "module": "src/tests",
+    "reason": "the source's own tests (Jest + Prisma mock): not run"
+   }
+  ]
+ }
+}

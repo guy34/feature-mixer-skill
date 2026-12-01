@@ -1,0 +1,2589 @@
+{
+ "tool": "code_intel.py",
+ "version": "3.1.0",
+ "extractor": "3.2.0",
+ "app": "BlogMix",
+ "root": "/tmp/claude-0/e2e/blogmix/app",
+ "scanned_at": "2026-11-10T19:27:03+00:00",
+ "totals": {
+  "files": 27,
+  "code_files": 12,
+  "routes": 15,
+  "entities": 4,
+  "symbols": 71,
+  "public_api": 20
+ },
+ "languages": {
+  "css": {
+   "files": 1,
+   "lines": 134,
+   "method": "not analysed"
+  },
+  "html": {
+   "files": 7,
+   "lines": 143,
+   "method": "not analysed"
+  },
+  "markdown": {
+   "files": 1,
+   "lines": 34,
+   "method": "not analysed"
+  },
+  "other": {
+   "files": 2,
+   "lines": 38,
+   "method": "not analysed"
+  },
+  "python": {
+   "files": 12,
+   "lines": 971,
+   "method": "ast"
+  },
+  "sql": {
+   "files": 3,
+   "lines": 38,
+   "method": "ddl-parser"
+  },
+  "toml": {
+   "files": 1,
+   "lines": 10,
+   "method": "not analysed"
+  }
+ },
+ "frameworks": [
+  {
+   "name": "SQLite",
+   "layer": "database",
+   "evidence": [
+    {
+     "path": "blogmix/db.py",
+     "line": 1,
+     "via": "import",
+     "name": "sqlite3"
+    },
+    {
+     "path": "tests/test_social.py",
+     "line": 4,
+     "via": "import",
+     "name": "sqlite3"
+    }
+   ]
+  },
+  {
+   "name": "Flask",
+   "layer": "web",
+   "evidence": [
+    {
+     "path": "blogmix/__init__.py",
+     "line": 5,
+     "via": "import",
+     "name": "flask"
+    },
+    {
+     "path": "blogmix/auth.py",
+     "line": 3,
+     "via": "import",
+     "name": "flask"
+    },
+    {
+     "path": "blogmix/auth.py",
+     "line": 3,
+     "via": "import",
+     "name": "flask.Blueprint"
+    },
+    {
+     "path": "blogmix/blog.py",
+     "line": 1,
+     "via": "import",
+     "name": "flask.Blueprint"
+    },
+    {
+     "path": "blogmix/__init__.py",
+     "line": 5,
+     "via": "import",
+     "name": "flask.Flask"
+    }
+   ]
+  }
+ ],
+ "architecture": {
+  "patterns": [
+   {
+    "name": "application factory",
+    "confidence": "high",
+    "basis": "inferred",
+    "evidence": [
+     "blogmix/__init__.py"
+    ]
+   },
+   {
+    "name": "data access: raw SQL",
+    "confidence": "medium",
+    "basis": "inferred",
+    "evidence": [
+     "blogmix/auth.py",
+     "blogmix/blog.py",
+     "blogmix/social.py",
+     "tests/test_social.py"
+    ]
+   }
+  ],
+  "fingerprint": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [
+    "Flask"
+   ],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [
+    "SQLite"
+   ],
+   "auth": [
+    "password-hashing",
+    "session-cookie"
+   ],
+   "data_access": "raw-sql",
+   "handler_model": "sync",
+   "api_style": "rest",
+   "patterns": [
+    "application factory",
+    "data access: raw SQL"
+   ]
+  }
+ },
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/",
+   "path_normalized": "/",
+   "handler": "",
+   "path_file": "blogmix/__init__.py",
+   "line": 35,
+   "end_line": 35,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/",
+   "path_normalized": "/",
+   "handler": "index",
+   "path_file": "blogmix/blog.py",
+   "line": 16,
+   "end_line": 25,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/auth/login",
+   "path_normalized": "/auth/login",
+   "handler": "login",
+   "path_file": "blogmix/auth.py",
+   "line": 84,
+   "end_line": 109,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/auth/login",
+   "path_normalized": "/auth/login",
+   "handler": "login",
+   "path_file": "blogmix/auth.py",
+   "line": 84,
+   "end_line": 109,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/auth/logout",
+   "path_normalized": "/auth/logout",
+   "handler": "logout",
+   "path_file": "blogmix/auth.py",
+   "line": 112,
+   "end_line": 116,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/auth/register",
+   "path_normalized": "/auth/register",
+   "handler": "register",
+   "path_file": "blogmix/auth.py",
+   "line": 46,
+   "end_line": 81,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/auth/register",
+   "path_normalized": "/auth/register",
+   "handler": "register",
+   "path_file": "blogmix/auth.py",
+   "line": 46,
+   "end_line": 81,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/create",
+   "path_normalized": "/create",
+   "handler": "create",
+   "path_file": "blogmix/blog.py",
+   "line": 60,
+   "end_line": 83,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/create",
+   "path_normalized": "/create",
+   "handler": "create",
+   "path_file": "blogmix/blog.py",
+   "line": 60,
+   "end_line": 83,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/feed",
+   "path_normalized": "/feed",
+   "handler": "feed",
+   "path_file": "blogmix/social.py",
+   "line": 67,
+   "end_line": 78,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/follow/<username>",
+   "path_normalized": "/follow/{}",
+   "handler": "follow",
+   "path_file": "blogmix/social.py",
+   "line": 41,
+   "end_line": 51,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "username"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/unfollow/<username>",
+   "path_normalized": "/unfollow/{}",
+   "handler": "unfollow",
+   "path_file": "blogmix/social.py",
+   "line": 54,
+   "end_line": 64,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "username"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/<int:id>/delete",
+   "path_normalized": "/{}/delete",
+   "handler": "delete",
+   "path_file": "blogmix/blog.py",
+   "line": 113,
+   "end_line": 125,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/<int:id>/update",
+   "path_normalized": "/{}/update",
+   "handler": "update",
+   "path_file": "blogmix/blog.py",
+   "line": 86,
+   "end_line": 110,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/<int:id>/update",
+   "path_normalized": "/{}/update",
+   "handler": "update",
+   "path_file": "blogmix/blog.py",
+   "line": 86,
+   "end_line": 110,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  }
+ ],
+ "test_routes": [],
+ "entities": [
+  {
+   "name": "follows",
+   "table": "follows",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "follower_id",
+     "line": 3,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "user",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    },
+    {
+     "name": "followed_id",
+     "line": 4,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "user",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "line": 2,
+   "end_line": 7,
+   "composite_key": [
+    "follower_id",
+    "followed_id"
+   ],
+   "path": "blogmix/migrations/0001_follows.up.sql",
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "user",
+   "table": "user",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 8,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer"
+    },
+    {
+     "name": "username",
+     "line": 9,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text",
+     "unique": true
+    },
+    {
+     "name": "password",
+     "line": 10,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    }
+   ],
+   "line": 7,
+   "end_line": 11,
+   "path": "blogmix/schema.sql",
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "post",
+   "table": "post",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 14,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer"
+    },
+    {
+     "name": "author_id",
+     "line": 15,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "user",
+      "field": "id",
+      "on_delete": null
+     }
+    },
+    {
+     "name": "created",
+     "line": 16,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    },
+    {
+     "name": "title",
+     "line": 17,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "body",
+     "line": 18,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    }
+   ],
+   "line": 13,
+   "end_line": 20,
+   "path": "blogmix/schema.sql",
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "follows",
+   "table": "follows",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "follower_id",
+     "line": 25,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "user",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    },
+    {
+     "name": "followed_id",
+     "line": 26,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "user",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "line": 24,
+   "end_line": 29,
+   "composite_key": [
+    "follower_id",
+    "followed_id"
+   ],
+   "path": "blogmix/schema.sql",
+   "method_extraction": "ddl-parser"
+  }
+ ],
+ "symbols": [
+  {
+   "kind": "function",
+   "name": "create_app",
+   "qualname": "create_app",
+   "signature": "create_app(test_config=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 8,
+   "end_line": 36,
+   "path": "blogmix/__init__.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "login_required",
+   "qualname": "login_required",
+   "signature": "login_required(view)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 19,
+   "end_line": 29,
+   "path": "blogmix/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "wrapped_view",
+   "qualname": "login_required.wrapped_view",
+   "signature": "wrapped_view(**kwargs)",
+   "decorators": [
+    "functools.wraps"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 23,
+   "end_line": 27,
+   "path": "blogmix/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "load_logged_in_user",
+   "qualname": "load_logged_in_user",
+   "signature": "load_logged_in_user()",
+   "decorators": [
+    "bp.before_app_request"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 33,
+   "end_line": 43,
+   "path": "blogmix/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "register",
+   "qualname": "register",
+   "signature": "register()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 47,
+   "end_line": 81,
+   "path": "blogmix/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "login",
+   "qualname": "login",
+   "signature": "login()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 85,
+   "end_line": 109,
+   "path": "blogmix/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "logout",
+   "qualname": "logout",
+   "signature": "logout()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 113,
+   "end_line": 116,
+   "path": "blogmix/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "index",
+   "qualname": "index",
+   "signature": "index()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 17,
+   "end_line": 25,
+   "path": "blogmix/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "get_post",
+   "qualname": "get_post",
+   "signature": "get_post(id, check_author=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 28,
+   "end_line": 57,
+   "path": "blogmix/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "create",
+   "qualname": "create",
+   "signature": "create()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 62,
+   "end_line": 83,
+   "path": "blogmix/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "update",
+   "qualname": "update",
+   "signature": "update(id)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 88,
+   "end_line": 110,
+   "path": "blogmix/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "delete",
+   "qualname": "delete",
+   "signature": "delete(id)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 115,
+   "end_line": 125,
+   "path": "blogmix/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "get_db",
+   "qualname": "get_db",
+   "signature": "get_db()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 9,
+   "end_line": 21,
+   "path": "blogmix/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "close_db",
+   "qualname": "close_db",
+   "signature": "close_db(e=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 24,
+   "end_line": 31,
+   "path": "blogmix/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "init_db",
+   "qualname": "init_db",
+   "signature": "init_db()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 34,
+   "end_line": 39,
+   "path": "blogmix/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "init_db_command",
+   "qualname": "init_db_command",
+   "signature": "init_db_command()",
+   "decorators": [
+    "click.command"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 43,
+   "end_line": 46,
+   "path": "blogmix/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "init_app",
+   "qualname": "init_app",
+   "signature": "init_app(app)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 52,
+   "end_line": 57,
+   "path": "blogmix/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "_user_or_404",
+   "qualname": "_user_or_404",
+   "signature": "_user_or_404(username)",
+   "decorators": [],
+   "async": false,
+   "public": false,
+   "enforces_auth": false,
+   "line": 22,
+   "end_line": 26,
+   "path": "blogmix/social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "following_ids",
+   "qualname": "following_ids",
+   "signature": "following_ids(user_id)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 29,
+   "end_line": 32,
+   "path": "blogmix/social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "_follow_state",
+   "qualname": "_follow_state",
+   "signature": "_follow_state()",
+   "decorators": [
+    "bp.app_context_processor"
+   ],
+   "async": false,
+   "public": false,
+   "enforces_auth": false,
+   "line": 36,
+   "end_line": 38,
+   "path": "blogmix/social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "follow",
+   "qualname": "follow",
+   "signature": "follow(username)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 43,
+   "end_line": 51,
+   "path": "blogmix/social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "unfollow",
+   "qualname": "unfollow",
+   "signature": "unfollow(username)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 56,
+   "end_line": 64,
+   "path": "blogmix/social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "feed",
+   "qualname": "feed",
+   "signature": "feed()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 69,
+   "end_line": 78,
+   "path": "blogmix/social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "make_app",
+   "qualname": "make_app",
+   "signature": "make_app()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 10,
+   "end_line": 16,
+   "path": "tests/fm_setup.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "AppTest",
+   "qualname": "AppTest",
+   "bases": [
+    "unittest.TestCase"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 11,
+   "end_line": 40,
+   "path": "tests/support.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "setUp",
+   "qualname": "AppTest.setUp",
+   "signature": "setUp(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 12,
+   "end_line": 18,
+   "path": "tests/support.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "tearDown",
+   "qualname": "AppTest.tearDown",
+   "signature": "tearDown(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 20,
+   "end_line": 21,
+   "path": "tests/support.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "register",
+   "qualname": "AppTest.register",
+   "signature": "register(self, username, password=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 23,
+   "end_line": 24,
+   "path": "tests/support.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "login",
+   "qualname": "AppTest.login",
+   "signature": "login(self, username, password=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 26,
+   "end_line": 27,
+   "path": "tests/support.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "logout",
+   "qualname": "AppTest.logout",
+   "signature": "logout(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 29,
+   "end_line": 30,
+   "path": "tests/support.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "query",
+   "qualname": "AppTest.query",
+   "signature": "query(self, sql, args=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 32,
+   "end_line": 37,
+   "path": "tests/support.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "post",
+   "qualname": "AppTest.post",
+   "signature": "post(self, title=..., body=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 39,
+   "end_line": 40,
+   "path": "tests/support.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "AccountsTest",
+   "qualname": "AccountsTest",
+   "bases": [
+    "AppTest"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 11,
+   "end_line": 51,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_register_then_login_and_logout",
+   "qualname": "AccountsTest.test_register_then_login_and_logout",
+   "signature": "test_register_then_login_and_logout(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 12,
+   "end_line": 24,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_register_rules",
+   "qualname": "AccountsTest.test_register_rules",
+   "signature": "test_register_rules(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 26,
+   "end_line": 30,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_wrong_credentials",
+   "qualname": "AccountsTest.test_wrong_credentials",
+   "signature": "test_wrong_credentials(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 32,
+   "end_line": 35,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_protected_pages_redirect_to_login",
+   "qualname": "AccountsTest.test_protected_pages_redirect_to_login",
+   "signature": "test_protected_pages_redirect_to_login(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 37,
+   "end_line": 42,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_no_secret_key_refuses_to_start",
+   "qualname": "AccountsTest.test_no_secret_key_refuses_to_start",
+   "signature": "test_no_secret_key_refuses_to_start(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 44,
+   "end_line": 51,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "PostsTest",
+   "qualname": "PostsTest",
+   "bases": [
+    "AppTest"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 54,
+   "end_line": 96,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "setUp",
+   "qualname": "PostsTest.setUp",
+   "signature": "setUp(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 55,
+   "end_line": 59,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_everyone_reads_all_posts_newest_first",
+   "qualname": "PostsTest.test_everyone_reads_all_posts_newest_first",
+   "signature": "test_everyone_reads_all_posts_newest_first(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 61,
+   "end_line": 69,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_write_requires_a_title",
+   "qualname": "PostsTest.test_write_requires_a_title",
+   "signature": "test_write_requires_a_title(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 71,
+   "end_line": 76,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_author_edits_and_deletes",
+   "qualname": "PostsTest.test_author_edits_and_deletes",
+   "signature": "test_author_edits_and_deletes(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 78,
+   "end_line": 83,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_only_the_author_may_change_a_post",
+   "qualname": "PostsTest.test_only_the_author_may_change_a_post",
+   "signature": "test_only_the_author_may_change_a_post(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 85,
+   "end_line": 92,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_missing_post_is_404",
+   "qualname": "PostsTest.test_missing_post_is_404",
+   "signature": "test_missing_post_is_404(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 94,
+   "end_line": 96,
+   "path": "tests/test_accounts_posts.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "_setup_module",
+   "qualname": "_setup_module",
+   "signature": "_setup_module()",
+   "decorators": [],
+   "async": false,
+   "public": false,
+   "enforces_auth": false,
+   "line": 151,
+   "end_line": 158,
+   "path": "tests/test_fm_routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "make_app",
+   "qualname": "make_app",
+   "signature": "make_app()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 161,
+   "end_line": 169,
+   "path": "tests/test_fm_routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "boundary_ok",
+   "qualname": "boundary_ok",
+   "signature": "boundary_ok(status, location)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 172,
+   "end_line": 176,
+   "path": "tests/test_fm_routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "RouteSurface",
+   "qualname": "RouteSurface",
+   "bases": [
+    "unittest.TestCase"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 179,
+   "end_line": 207,
+   "path": "tests/test_fm_routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "setUpClass",
+   "qualname": "RouteSurface.setUpClass",
+   "signature": "setUpClass(cls)",
+   "decorators": [
+    "classmethod"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 181,
+   "end_line": 186,
+   "path": "tests/test_fm_routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "check_surface",
+   "qualname": "RouteSurface.check_surface",
+   "signature": "check_surface(self, r)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 188,
+   "end_line": 198,
+   "path": "tests/test_fm_routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "check_auth",
+   "qualname": "RouteSurface.check_auth",
+   "signature": "check_auth(self, r)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 200,
+   "end_line": 207,
+   "path": "tests/test_fm_routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "_add",
+   "qualname": "_add",
+   "signature": "_add(r)",
+   "decorators": [],
+   "async": false,
+   "public": false,
+   "enforces_auth": false,
+   "line": 210,
+   "end_line": 213,
+   "path": "tests/test_fm_routes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "JourneyTest",
+   "qualname": "JourneyTest",
+   "bases": [
+    "AppTest"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 6,
+   "end_line": 44,
+   "path": "tests/test_journey.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_read_register_post_follow_feed_unfollow",
+   "qualname": "JourneyTest.test_read_register_post_follow_feed_unfollow",
+   "signature": "test_read_register_post_follow_feed_unfollow(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 7,
+   "end_line": 44,
+   "path": "tests/test_journey.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "FollowTest",
+   "qualname": "FollowTest",
+   "bases": [
+    "AppTest"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 20,
+   "end_line": 70,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "setUp",
+   "qualname": "FollowTest.setUp",
+   "signature": "setUp(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 21,
+   "end_line": 25,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "follows",
+   "qualname": "FollowTest.follows",
+   "signature": "follows(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 27,
+   "end_line": 28,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_follow_and_unfollow_need_a_login",
+   "qualname": "FollowTest.test_follow_and_unfollow_need_a_login",
+   "signature": "test_follow_and_unfollow_need_a_login(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 30,
+   "end_line": 35,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_follow_is_recorded_once",
+   "qualname": "FollowTest.test_follow_is_recorded_once",
+   "signature": "test_follow_is_recorded_once(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 37,
+   "end_line": 40,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_cannot_follow_yourself_or_nobody",
+   "qualname": "FollowTest.test_cannot_follow_yourself_or_nobody",
+   "signature": "test_cannot_follow_yourself_or_nobody(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 42,
+   "end_line": 46,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_unfollow",
+   "qualname": "FollowTest.test_unfollow",
+   "signature": "test_unfollow(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 48,
+   "end_line": 53,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_database_refuses_self_follow_and_cascades_deletes",
+   "qualname": "FollowTest.test_database_refuses_self_follow_and_cascades_deletes",
+   "signature": "test_database_refuses_self_follow_and_cascades_deletes(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 55,
+   "end_line": 60,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_index_offers_follow_and_unfollow",
+   "qualname": "FollowTest.test_index_offers_follow_and_unfollow",
+   "signature": "test_index_offers_follow_and_unfollow(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 62,
+   "end_line": 70,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "FeedTest",
+   "qualname": "FeedTest",
+   "bases": [
+    "AppTest"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 73,
+   "end_line": 104,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "setUp",
+   "qualname": "FeedTest.setUp",
+   "signature": "setUp(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 74,
+   "end_line": 82,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_feed_shows_followed_and_own_posts_newest_first",
+   "qualname": "FeedTest.test_feed_shows_followed_and_own_posts_newest_first",
+   "signature": "test_feed_shows_followed_and_own_posts_newest_first(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 84,
+   "end_line": 92,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_unfollowed_posts_leave_the_feed",
+   "qualname": "FeedTest.test_unfollowed_posts_leave_the_feed",
+   "signature": "test_unfollowed_posts_leave_the_feed(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 94,
+   "end_line": 98,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_public_list_still_shows_everything",
+   "qualname": "FeedTest.test_public_list_still_shows_everything",
+   "signature": "test_public_list_still_shows_everything(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 100,
+   "end_line": 104,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "MigrationTest",
+   "qualname": "MigrationTest",
+   "bases": [
+    "unittest.TestCase"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 107,
+   "end_line": 135,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_v1_database_gains_follows_and_loses_nothing",
+   "qualname": "MigrationTest.test_v1_database_gains_follows_and_loses_nothing",
+   "signature": "test_v1_database_gains_follows_and_loses_nothing(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 108,
+   "end_line": 135,
+   "path": "tests/test_social.py",
+   "method_extraction": "ast"
+  }
+ ],
+ "public_api": [
+  {
+   "name": "create_app",
+   "kind": "function",
+   "path": "blogmix/__init__.py",
+   "line": 8
+  },
+  {
+   "name": "login_required",
+   "kind": "function",
+   "path": "blogmix/auth.py",
+   "line": 19
+  },
+  {
+   "name": "load_logged_in_user",
+   "kind": "function",
+   "path": "blogmix/auth.py",
+   "line": 33
+  },
+  {
+   "name": "register",
+   "kind": "function",
+   "path": "blogmix/auth.py",
+   "line": 47
+  },
+  {
+   "name": "login",
+   "kind": "function",
+   "path": "blogmix/auth.py",
+   "line": 85
+  },
+  {
+   "name": "logout",
+   "kind": "function",
+   "path": "blogmix/auth.py",
+   "line": 113
+  },
+  {
+   "name": "index",
+   "kind": "function",
+   "path": "blogmix/blog.py",
+   "line": 17
+  },
+  {
+   "name": "get_post",
+   "kind": "function",
+   "path": "blogmix/blog.py",
+   "line": 28
+  },
+  {
+   "name": "create",
+   "kind": "function",
+   "path": "blogmix/blog.py",
+   "line": 62
+  },
+  {
+   "name": "update",
+   "kind": "function",
+   "path": "blogmix/blog.py",
+   "line": 88
+  },
+  {
+   "name": "delete",
+   "kind": "function",
+   "path": "blogmix/blog.py",
+   "line": 115
+  },
+  {
+   "name": "get_db",
+   "kind": "function",
+   "path": "blogmix/db.py",
+   "line": 9
+  },
+  {
+   "name": "close_db",
+   "kind": "function",
+   "path": "blogmix/db.py",
+   "line": 24
+  },
+  {
+   "name": "init_db",
+   "kind": "function",
+   "path": "blogmix/db.py",
+   "line": 34
+  },
+  {
+   "name": "init_db_command",
+   "kind": "function",
+   "path": "blogmix/db.py",
+   "line": 43
+  },
+  {
+   "name": "init_app",
+   "kind": "function",
+   "path": "blogmix/db.py",
+   "line": 52
+  },
+  {
+   "name": "following_ids",
+   "kind": "function",
+   "path": "blogmix/social.py",
+   "line": 29
+  },
+  {
+   "name": "follow",
+   "kind": "function",
+   "path": "blogmix/social.py",
+   "line": 43
+  },
+  {
+   "name": "unfollow",
+   "kind": "function",
+   "path": "blogmix/social.py",
+   "line": 56
+  },
+  {
+   "name": "feed",
+   "kind": "function",
+   "path": "blogmix/social.py",
+   "line": 69
+  }
+ ],
+ "env_vars": [
+  {
+   "name": "BLOGMIX_SECRET_KEY",
+   "locations": [
+    {
+     "path": "blogmix/__init__.py",
+     "line": 13
+    },
+    {
+     "path": "tests/test_accounts_posts.py",
+     "line": 51
+    }
+   ]
+  }
+ ],
+ "external_services": [],
+ "auth": {
+  "mechanisms": [
+   {
+    "kind": "password-hashing",
+    "evidence": [
+     {
+      "path": "blogmix/auth.py",
+      "line": 11,
+      "via": "werkzeug.security"
+     },
+     {
+      "path": "blogmix/auth.py",
+      "line": 11,
+      "via": "werkzeug.security.check_password_hash"
+     },
+     {
+      "path": "blogmix/auth.py",
+      "line": 12,
+      "via": "werkzeug.security.generate_password_hash"
+     }
+    ]
+   },
+   {
+    "kind": "session-cookie",
+    "evidence": [
+     {
+      "path": "blogmix/auth.py",
+      "line": 9,
+      "via": "flask.session"
+     },
+     {
+      "path": "blogmix/auth.py",
+      "line": 36,
+      "via": "session use"
+     }
+    ]
+   }
+  ],
+  "app_middleware": []
+ },
+ "deployment": {
+  "dockerfiles": [],
+  "compose_services": [],
+  "procfile": [],
+  "platform_files": [],
+  "ci": [],
+  "runtime_pins": [],
+  "env_examples": []
+ },
+ "tasks": [],
+ "cli": [
+  {
+   "path": "blogmix/db.py",
+   "line": 43,
+   "name": "init_db_command"
+  }
+ ],
+ "integration_points": {
+  "http_routes": 15,
+  "public_api": 20,
+  "tables": [
+   "follows",
+   "post",
+   "user"
+  ],
+  "env_vars": [
+   "BLOGMIX_SECRET_KEY"
+  ],
+  "background_tasks": [],
+  "cli_commands": [
+   "init_db_command"
+  ],
+  "external_services": []
+ },
+ "duplicates": [
+  {
+   "kind": "exact-clone",
+   "similarity": 1.0,
+   "items": [
+    {
+     "path": "blogmix/social.py",
+     "symbol": "follow",
+     "line": 43,
+     "end_line": 51
+    },
+    {
+     "path": "blogmix/social.py",
+     "symbol": "unfollow",
+     "line": 56,
+     "end_line": 64
+    }
+   ]
+  },
+  {
+   "kind": "duplicate-route",
+   "method": "GET",
+   "path": "/",
+   "items": [
+    {
+     "path": "blogmix/__init__.py",
+     "line": 35,
+     "handler": ""
+    },
+    {
+     "path": "blogmix/blog.py",
+     "line": 16,
+     "handler": "index"
+    }
+   ]
+  },
+  {
+   "kind": "entity-defined-twice",
+   "entity": "follows",
+   "items": [
+    {
+     "path": "blogmix/migrations/0001_follows.up.sql",
+     "line": 2,
+     "kind": "sql-table"
+    },
+    {
+     "path": "blogmix/schema.sql",
+     "line": 24,
+     "kind": "sql-table"
+    }
+   ]
+  }
+ ],
+ "documentation": {
+  "documents": [],
+  "documented_routes": [],
+  "drift": []
+ },
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": [],
+  "skipped": {
+   "blogmix/__pycache__": "vendored, generated, metadata or link",
+   "tests/__pycache__": "vendored, generated, metadata or link"
+  },
+  "parse_failures": [],
+  "parse_notes": [],
+  "unsupported_languages": {},
+  "methods": {
+   "ast": "parsed by a real parser",
+   "ddl-parser": "SQL DDL tokens",
+   "lexical": "tokenizer + brace matching + patterns; not semantic",
+   "file-path": "derived from file location"
+  }
+ },
+ "_clones": {
+  "blogmix/__init__.py": [
+   {
+    "symbol": "create_app",
+    "line": 8,
+    "end_line": 36,
+    "exact": "51e5df49b0434dcb",
+    "minhash": [
+     39662334,
+     42625405,
+     7541033,
+     69432606,
+     37829958,
+     14706698,
+     133717,
+     3335429,
+     59986254,
+     84586881,
+     41955321,
+     71687234,
+     93334691,
+     45121390,
+     58623799,
+     6468752
+    ]
+   }
+  ],
+  "blogmix/auth.py": [
+   {
+    "symbol": "register",
+    "line": 47,
+    "end_line": 81,
+    "exact": "6e3e841391659485",
+    "minhash": [
+     14717567,
+     8412279,
+     75394858,
+     63069450,
+     159423794,
+     21664162,
+     10357745,
+     98802540,
+     25606812,
+     7929289,
+     6836857,
+     712789,
+     10673739,
+     14531881,
+     23950903,
+     109645214
+    ]
+   },
+   {
+    "symbol": "login",
+    "line": 85,
+    "end_line": 109,
+    "exact": "a90b78b4ac5b2e5b",
+    "minhash": [
+     52880312,
+     121342592,
+     75394858,
+     63069450,
+     163436202,
+     17584096,
+     10357745,
+     128758967,
+     6292978,
+     11076782,
+     10403165,
+     712789,
+     78096927,
+     116549751,
+     43626975,
+     33911280
+    ]
+   }
+  ],
+  "blogmix/blog.py": [
+   {
+    "symbol": "get_post",
+    "line": 28,
+    "end_line": 57,
+    "exact": "0242f836fb41df4e",
+    "minhash": [
+     245814411,
+     233314557,
+     208309169,
+     15074539,
+     159423794,
+     121845525,
+     2725686,
+     153742799,
+     59297052,
+     5644874,
+     42438908,
+     96517418,
+     32006377,
+     125717272,
+     58110067,
+     36716638
+    ]
+   },
+   {
+    "symbol": "create",
+    "line": 62,
+    "end_line": 83,
+    "exact": "3376886b06927d8d",
+    "minhash": [
+     17253610,
+     21429937,
+     100762259,
+     115350346,
+     206562384,
+     21664162,
+     10357745,
+     166356464,
+     27177800,
+     42135657,
+     60942871,
+     40747035,
+     10673739,
+     24502630,
+     151246874,
+     74774557
+    ]
+   },
+   {
+    "symbol": "update",
+    "line": 88,
+    "end_line": 110,
+    "exact": "72069636e038d2f5",
+    "minhash": [
+     81859829,
+     21429937,
+     100762259,
+     117239251,
+     2950289,
+     42847778,
+     10357745,
+     166356464,
+     27177800,
+     42135657,
+     37979756,
+     32216780,
+     10673739,
+     24502630,
+     175744403,
+     74774557
+    ]
+   }
+  ],
+  "blogmix/social.py": [
+   {
+    "symbol": "follow",
+    "line": 43,
+    "end_line": 51,
+    "exact": "a351f5f683aae23a",
+    "minhash": [
+     105888700,
+     106702574,
+     181471316,
+     194232775,
+     72300013,
+     17332406,
+     19626288,
+     6350195,
+     63269394,
+     42535394,
+     1636393,
+     183948436,
+     10673739,
+     14531881,
+     110506375,
+     6468752
+    ]
+   },
+   {
+    "symbol": "unfollow",
+    "line": 56,
+    "end_line": 64,
+    "exact": "a351f5f683aae23a",
+    "minhash": [
+     105888700,
+     106702574,
+     181471316,
+     194232775,
+     72300013,
+     17332406,
+     19626288,
+     6350195,
+     63269394,
+     42535394,
+     1636393,
+     183948436,
+     10673739,
+     14531881,
+     110506375,
+     6468752
+    ]
+   }
+  ],
+  "tests/support.py": [
+   {
+    "symbol": "AppTest.setUp",
+    "line": 12,
+    "end_line": 18,
+    "exact": "0260616e6621985d",
+    "minhash": [
+     110276176,
+     43034069,
+     32516752,
+     156471070,
+     5302854,
+     33446685,
+     80197013,
+     29840609,
+     58432052,
+     145305923,
+     34803440,
+     18282538,
+     43685281,
+     10005974,
+     106030143,
+     13626148
+    ]
+   }
+  ],
+  "tests/test_accounts_posts.py": [
+   {
+    "symbol": "AccountsTest.test_register_then_login_and_logout",
+    "line": 12,
+    "end_line": 24,
+    "exact": "faf6d020f791f0b4",
+    "minhash": [
+     6380661,
+     2980000,
+     33016142,
+     205051955,
+     79665104,
+     62426660,
+     17102795,
+     37221528,
+     27177800,
+     12424760,
+     60372173,
+     71560391,
+     63574638,
+     14896596,
+     48061305,
+     39374947
+    ]
+   },
+   {
+    "symbol": "AccountsTest.test_protected_pages_redirect_to_login",
+    "line": 37,
+    "end_line": 42,
+    "exact": "5a14fdd3371c02ac",
+    "minhash": [
+     107130724,
+     41659430,
+     231709752,
+     133081298,
+     69370781,
+     121845525,
+     95800594,
+     87401361,
+     82580920,
+     123287759,
+     74197271,
+     97427728,
+     30300588,
+     78569010,
+     89325674,
+     19631360
+    ]
+   },
+   {
+    "symbol": "PostsTest.test_everyone_reads_all_posts_newest_first",
+    "line": 61,
+    "end_line": 69,
+    "exact": "024223ce8e77e46c",
+    "minhash": [
+     52670206,
+     134292165,
+     133735775,
+     4287214,
+     105346295,
+     49034398,
+     82316700,
+     22303135,
+     61044673,
+     148443954,
+     121676273,
+     113786340,
+     175797908,
+     24502630,
+     46723792,
+     290563987
+    ]
+   },
+   {
+    "symbol": "PostsTest.test_write_requires_a_title",
+    "line": 71,
+    "end_line": 76,
+    "exact": "80b5854e493ab155",
+    "minhash": [
+     14717567,
+     111302768,
+     135792638,
+     4287214,
+     68714742,
+     335903447,
+     71014282,
+     123528071,
+     27177800,
+     345087545,
+     95310224,
+     48296643,
+     202920245,
+     27961354,
+     8192219,
+     109645214
+    ]
+   },
+   {
+    "symbol": "PostsTest.test_author_edits_and_deletes",
+    "line": 78,
+    "end_line": 83,
+    "exact": "98e5dc586a0a19c7",
+    "minhash": [
+     106838343,
+     75612370,
+     77309844,
+     4287214,
+     68714742,
+     29290344,
+     47391283,
+     46789016,
+     65907447,
+     121241092,
+     76491349,
+     42356220,
+     113843215,
+     187662246,
+     14320721,
+     37329914
+    ]
+   },
+   {
+    "symbol": "PostsTest.test_only_the_author_may_change_a_post",
+    "line": 85,
+    "end_line": 92,
+    "exact": "967760695e18ecf4",
+    "minhash": [
+     90421826,
+     79249593,
+     145161894,
+     4287214,
+     95834716,
+     73992209,
+     17102795,
+     152982971,
+     61044673,
+     6325473,
+     76491349,
+     113786340,
+     13108814,
+     137638815,
+     37683889,
+     39374947
+    ]
+   }
+  ],
+  "tests/test_fm_routes.py": [
+   {
+    "symbol": "_setup_module",
+    "line": 151,
+    "end_line": 158,
+    "exact": "40f5eb077740fd87",
+    "minhash": [
+     279757754,
+     23144749,
+     16222237,
+     3030178,
+     42138004,
+     74453208,
+     108109670,
+     59384452,
+     49427811,
+     39244574,
+     71430328,
+     90857621,
+     40024388,
+     41331860,
+     26988648,
+     183634213
+    ]
+   },
+   {
+    "symbol": "make_app",
+    "line": 161,
+    "end_line": 169,
+    "exact": "e973b17ce0cd0011",
+    "minhash": [
+     162246726,
+     35934766,
+     11474679,
+     31324886,
+     92713001,
+     121845525,
+     218599931,
+     334119581,
+     27177800,
+     23575351,
+     25651494,
+     105344905,
+     31474134,
+     9310613,
+     11677085,
+     75227276
+    ]
+   },
+   {
+    "symbol": "RouteSurface.setUpClass",
+    "line": 181,
+    "end_line": 186,
+    "exact": "9d039805b695ecfd",
+    "minhash": [
+     90022738,
+     189696403,
+     252331903,
+     67912838,
+     217663311,
+     14957232,
+     124302495,
+     31507392,
+     250399000,
+     3531857,
+     98582711,
+     67916526,
+     311148324,
+     17808610,
+     137702253,
+     200641667
+    ]
+   },
+   {
+    "symbol": "RouteSurface.check_surface",
+    "line": 188,
+    "end_line": 198,
+    "exact": "ae2b4080cd0ac2bc",
+    "minhash": [
+     190741256,
+     88365528,
+     15187973,
+     116757350,
+     20749985,
+     251013875,
+     20473677,
+     116271733,
+     167830781,
+     42535394,
+     27384048,
+     82409245,
+     111726219,
+     59241808,
+     6757397,
+     124034293
+    ]
+   },
+   {
+    "symbol": "RouteSurface.check_auth",
+    "line": 200,
+    "end_line": 207,
+    "exact": "83332d0391094de8",
+    "minhash": [
+     140763091,
+     26767902,
+     46066959,
+     25321720,
+     30352128,
+     31124693,
+     94281622,
+     27969198,
+     64979561,
+     41313407,
+     6836857,
+     41601429,
+     10220935,
+     67137730,
+     459504827,
+     166559118
+    ]
+   },
+   {
+    "symbol": "_add",
+    "line": 210,
+    "end_line": 213,
+    "exact": "6a14cf311c9c4b5a",
+    "minhash": [
+     98011035,
+     54379935,
+     121389935,
+     33640503,
+     59402700,
+     192531956,
+     48937324,
+     15705602,
+     38052095,
+     59449936,
+     40041893,
+     84312628,
+     71812602,
+     5408574,
+     45194630,
+     60386569
+    ]
+   }
+  ],
+  "tests/test_journey.py": [
+   {
+    "symbol": "JourneyTest.test_read_register_post_follow_feed_unfollow",
+    "line": 7,
+    "end_line": 44,
+    "exact": "3dea0683e0159664",
+    "minhash": [
+     52670206,
+     41659430,
+     6216300,
+     3950846,
+     67758546,
+     206347,
+     14801258,
+     13666775,
+     27177800,
+     20054833,
+     61154238,
+     113786340,
+     135010006,
+     24502630,
+     31608077,
+     22224099
+    ]
+   }
+  ],
+  "tests/test_social.py": [
+   {
+    "symbol": "FollowTest.test_follow_and_unfollow_need_a_login",
+    "line": 30,
+    "end_line": 35,
+    "exact": "42a6be326c8d866e",
+    "minhash": [
+     87197038,
+     97308999,
+     84895802,
+     160464059,
+     69610972,
+     121845525,
+     257732466,
+     36659778,
+     63817201,
+     620047,
+     71645010,
+     20028001,
+     13108814,
+     24961206,
+     101915843,
+     32950934
+    ]
+   },
+   {
+    "symbol": "FollowTest.test_cannot_follow_yourself_or_nobody",
+    "line": 42,
+    "end_line": 46,
+    "exact": "6efd5b9bf3b4a841",
+    "minhash": [
+     85312866,
+     134292165,
+     342067499,
+     4287214,
+     95834716,
+     29290344,
+     194628541,
+     272493872,
+     42845662,
+     187062877,
+     206540554,
+     113786340,
+     116236240,
+     27961354,
+     32933537,
+     24555913
+    ]
+   },
+   {
+    "symbol": "FollowTest.test_index_offers_follow_and_unfollow",
+    "line": 62,
+    "end_line": 70,
+    "exact": "67798023fc929e31",
+    "minhash": [
+     153867716,
+     111302768,
+     131054316,
+     4287214,
+     300177235,
+     121845525,
+     38581056,
+     87309337,
+     66261835,
+     13034992,
+     146229270,
+     113786340,
+     2579010,
+     343869079,
+     37683889,
+     80319723
+    ]
+   },
+   {
+    "symbol": "FeedTest.setUp",
+    "line": 74,
+    "end_line": 82,
+    "exact": "902a27a395a50b30",
+    "minhash": [
+     20971563,
+     186067986,
+     269124306,
+     4287214,
+     208438210,
+     37699286,
+     40477466,
+     508026942,
+     53036435,
+     81908837,
+     197252678,
+     75582665,
+     99410362,
+     112305746,
+     29017966,
+     29032260
+    ]
+   },
+   {
+    "symbol": "FeedTest.test_feed_shows_followed_and_own_posts_newest_first",
+    "line": 84,
+    "end_line": 92,
+    "exact": "1e53268d91d09be0",
+    "minhash": [
+     52670206,
+     168368922,
+     94606445,
+     148668028,
+     105346295,
+     101739813,
+     82316700,
+     28910848,
+     61044673,
+     28917292,
+     121676273,
+     298919647,
+     135742811,
+     24502630,
+     4369596,
+     349949051
+    ]
+   },
+   {
+    "symbol": "MigrationTest.test_v1_database_gains_follows_and_loses_nothing",
+    "line": 108,
+    "end_line": 135,
+    "exact": "6e7816266a0ca4ac",
+    "minhash": [
+     6380661,
+     10999378,
+     28989102,
+     11036357,
+     18873208,
+     59584269,
+     17090800,
+     6183726,
+     26971562,
+     18478563,
+     9256724,
+     51320275,
+     7487663,
+     10005974,
+     16195459,
+     29960104
+    ]
+   }
+  ]
+ },
+ "cache": null
+}

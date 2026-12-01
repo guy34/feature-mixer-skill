@@ -1,0 +1,1141 @@
+{
+ "format": 1,
+ "claims": [
+  {
+   "statement": "A has the feature 'Sign in'",
+   "type": "existence",
+   "subject": "A-F01",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/expressauth/index.js",
+     "lines": [
+      60,
+      60
+     ],
+     "description": "A-E01: authenticate(): looks the user up, hashes the posted password with the stored salt (pbkdf2-password) and compares",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/expressauth/index.js",
+     "lines": [
+      104,
+      104
+     ],
+     "description": "A-E03: POST /login: on success regenerates the session (against fixation) and stores the user; on failure redirects to /login with an error",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b"
+    }
+   ],
+   "id": "C0001"
+  },
+  {
+   "statement": "A has the feature 'Sign out'",
+   "type": "existence",
+   "subject": "A-F02",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/expressauth/index.js",
+     "lines": [
+      92,
+      92
+     ],
+     "description": "A-E04: GET /logout destroys the session and redirects to /",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b"
+    }
+   ],
+   "id": "C0002"
+  },
+  {
+   "statement": "A has the feature 'Members-only pages'",
+   "type": "existence",
+   "subject": "A-F03",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/expressauth/index.js",
+     "lines": [
+      75,
+      75
+     ],
+     "description": "A-E02: restrict(): signed-in sessions pass; others get 'Access denied!' and a redirect to /login",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/expressauth/index.js",
+     "lines": [
+      88,
+      88
+     ],
+     "description": "A-E05: GET /restricted behind restrict()",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/expressauth/index.js",
+     "lines": [
+      29,
+      29
+     ],
+     "description": "A-E06: flash messages: session.error / session.success shown once, then cleared",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b"
+    }
+   ],
+   "id": "C0003"
+  },
+  {
+   "statement": "A serves GET / (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/expressauth",
+     "path": "index.js",
+     "lines": [
+      84,
+      86
+     ],
+     "literal": "'/'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+     "captured_at": "2026-11-11T19:17:55+00:00"
+    }
+   ],
+   "id": "C0004"
+  },
+  {
+   "statement": "A serves GET /login (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /login",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/expressauth",
+     "path": "index.js",
+     "lines": [
+      100,
+      102
+     ],
+     "literal": "'/login'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0005"
+  },
+  {
+   "statement": "A serves POST /login (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:POST /login",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/expressauth",
+     "path": "index.js",
+     "lines": [
+      104,
+      128
+     ],
+     "literal": "'/login'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0006"
+  },
+  {
+   "statement": "A serves GET /logout (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /logout",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/expressauth",
+     "path": "index.js",
+     "lines": [
+      92,
+      98
+     ],
+     "literal": "'/logout'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0007"
+  },
+  {
+   "statement": "A serves GET /restricted (auth: required)",
+   "type": "existence",
+   "subject": "A:GET /restricted",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/expressauth",
+     "path": "index.js",
+     "lines": [
+      88,
+      90
+     ],
+     "literal": "'/restricted'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "4acca9f794d50f57c41967b471031f7410cc61a2b979c86ad0f264567f06e69b",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0008"
+  },
+  {
+   "statement": "B has the feature 'List articles'",
+   "type": "existence",
+   "subject": "B-F01",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.controller.ts",
+     "lines": [
+      30,
+      30
+     ],
+     "description": "B-E03: GET /api/articles, auth optional: paginated (offset, limit), filters tag, author, favorited",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae"
+    }
+   ],
+   "id": "C0009"
+  },
+  {
+   "statement": "B has the feature 'Read an article'",
+   "type": "existence",
+   "subject": "B-F02",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.service.ts",
+     "lines": [
+      241,
+      241
+     ],
+     "description": "B-E05: getArticle by slug: 404 when missing",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "0d0952c277fe13a6ac59edec35c33e1702895a8608194fa910e821886bf23a8e"
+    }
+   ],
+   "id": "C0010"
+  },
+  {
+   "statement": "B has the feature 'Write an article'",
+   "type": "existence",
+   "subject": "B-F03",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.service.ts",
+     "lines": [
+      162,
+      162
+     ],
+     "description": "B-E04: createArticle: title, description, body required (422); slug = slugify(title)-userId, must be unique",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "0d0952c277fe13a6ac59edec35c33e1702895a8608194fa910e821886bf23a8e"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.controller.ts",
+     "lines": [
+      170,
+      170
+     ],
+     "description": "B-E11: POST/DELETE comments and POST/PUT/DELETE articles require auth (JWT)",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae"
+    }
+   ],
+   "id": "C0011"
+  },
+  {
+   "statement": "B has the feature 'Edit own article'",
+   "type": "existence",
+   "subject": "B-F04",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.service.ts",
+     "lines": [
+      289,
+      289
+     ],
+     "description": "B-E06: updateArticle: 404 missing, 403 not the author; a new title gives a new slug, which must be unique",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "0d0952c277fe13a6ac59edec35c33e1702895a8608194fa910e821886bf23a8e"
+    }
+   ],
+   "id": "C0012"
+  },
+  {
+   "statement": "B has the feature 'Delete own article'",
+   "type": "existence",
+   "subject": "B-F05",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.service.ts",
+     "lines": [
+      385,
+      385
+     ],
+     "description": "B-E07: deleteArticle: 404 missing, 403 not the author",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "0d0952c277fe13a6ac59edec35c33e1702895a8608194fa910e821886bf23a8e"
+    }
+   ],
+   "id": "C0013"
+  },
+  {
+   "statement": "B has the feature 'Read comments'",
+   "type": "existence",
+   "subject": "B-F06",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.service.ts",
+     "lines": [
+      416,
+      416
+     ],
+     "description": "B-E08: getCommentsByArticle by slug",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "0d0952c277fe13a6ac59edec35c33e1702895a8608194fa910e821886bf23a8e"
+    }
+   ],
+   "id": "C0014"
+  },
+  {
+   "statement": "B has the feature 'Comment on an article'",
+   "type": "existence",
+   "subject": "B-F07",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.service.ts",
+     "lines": [
+      473,
+      473
+     ],
+     "description": "B-E09: addComment: body required (422); article found by slug",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "0d0952c277fe13a6ac59edec35c33e1702895a8608194fa910e821886bf23a8e"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.controller.ts",
+     "lines": [
+      170,
+      170
+     ],
+     "description": "B-E11: POST/DELETE comments and POST/PUT/DELETE articles require auth (JWT)",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae"
+    }
+   ],
+   "id": "C0015"
+  },
+  {
+   "statement": "B has the feature 'Delete own comment'",
+   "type": "existence",
+   "subject": "B-F08",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/realworld/src/app/routes/article/article.service.ts",
+     "lines": [
+      527,
+      527
+     ],
+     "description": "B-E10: deleteComment(id, userId): looks the comment up by id AND author, so someone else's comment is 404 (the 403 branch cannot run); the article slug in the URL is not checked",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "0d0952c277fe13a6ac59edec35c33e1702895a8608194fa910e821886bf23a8e"
+    }
+   ],
+   "id": "C0016"
+  },
+  {
+   "statement": "B serves GET / (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:GET /",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/main.ts",
+     "lines": [
+      21,
+      23
+     ],
+     "literal": "'/'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "61bd12b5b278695a96d2207a684b3e2067ebf4b0ff11910654628329ea64f825",
+     "captured_at": "2026-11-11T19:17:55+00:00"
+    }
+   ],
+   "id": "C0017"
+  },
+  {
+   "statement": "B serves GET /api/articles (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/articles",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      30,
+      37
+     ],
+     "literal": "'/articles'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0018"
+  },
+  {
+   "statement": "B serves POST /api/articles (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/articles",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      71,
+      78
+     ],
+     "literal": "'/articles'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0019"
+  },
+  {
+   "statement": "B serves GET /api/articles/feed (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/articles/feed",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      45,
+      60
+     ],
+     "literal": "'/articles/feed'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0020"
+  },
+  {
+   "statement": "B serves DELETE /api/articles/:slug (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/articles/:slug",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      129,
+      140
+     ],
+     "literal": "'/articles/:slug'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0021"
+  },
+  {
+   "statement": "B serves GET /api/articles/:slug (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/articles/:slug",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      87,
+      98
+     ],
+     "literal": "'/articles/:slug'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0022"
+  },
+  {
+   "statement": "B serves PUT /api/articles/:slug (auth: required)",
+   "type": "existence",
+   "subject": "B:PUT /api/articles/:slug",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      110,
+      121
+     ],
+     "literal": "'/articles/:slug'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0023"
+  },
+  {
+   "statement": "B serves GET /api/articles/:slug/comments (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/articles/:slug/comments",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      149,
+      160
+     ],
+     "literal": "'/articles/:slug/comments'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0024"
+  },
+  {
+   "statement": "B serves POST /api/articles/:slug/comments (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/articles/:slug/comments",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      170,
+      181
+     ],
+     "literal": "'/articles/:slug/comments'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0025"
+  },
+  {
+   "statement": "B serves DELETE /api/articles/:slug/comments/:id (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/articles/:slug/comments/:id",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      190,
+      201
+     ],
+     "literal": "'/articles/:slug/comments/:id'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0026"
+  },
+  {
+   "statement": "B serves DELETE /api/articles/:slug/favorite (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/articles/:slug/favorite",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      230,
+      241
+     ],
+     "literal": "'/articles/:slug/favorite'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0027"
+  },
+  {
+   "statement": "B serves POST /api/articles/:slug/favorite (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/articles/:slug/favorite",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/article/article.controller.ts",
+     "lines": [
+      210,
+      221
+     ],
+     "literal": "'/articles/:slug/favorite'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "332973e18130e552b0b359e92eaaf94e8df207a96ce61eee59f64a62d42286ae",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0028"
+  },
+  {
+   "statement": "B serves GET /api/profiles/:username (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/profiles/:username",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/profile/profile.controller.ts",
+     "lines": [
+      14,
+      25
+     ],
+     "literal": "'/profiles/:username'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "ea7edf7c8c3f528e435c6d4d3af91d39c6d9621c4e7b8d2c599cb9b08a015794",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0029"
+  },
+  {
+   "statement": "B serves DELETE /api/profiles/:username/follow (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/profiles/:username/follow",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/profile/profile.controller.ts",
+     "lines": [
+      54,
+      65
+     ],
+     "literal": "'/profiles/:username/follow'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "ea7edf7c8c3f528e435c6d4d3af91d39c6d9621c4e7b8d2c599cb9b08a015794",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0030"
+  },
+  {
+   "statement": "B serves POST /api/profiles/:username/follow (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/profiles/:username/follow",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/profile/profile.controller.ts",
+     "lines": [
+      34,
+      45
+     ],
+     "literal": "'/profiles/:username/follow'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "ea7edf7c8c3f528e435c6d4d3af91d39c6d9621c4e7b8d2c599cb9b08a015794",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0031"
+  },
+  {
+   "statement": "B serves GET /api/tags (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/tags",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/tag/tag.controller.ts",
+     "lines": [
+      13,
+      20
+     ],
+     "literal": "'/tags'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "4216049b6ef91c95e1e89de74205f146196c9764c2edbad3be9c8a956dd541b5",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0032"
+  },
+  {
+   "statement": "B serves GET /api/user (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/user",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/auth/auth.controller.ts",
+     "lines": [
+      45,
+      52
+     ],
+     "literal": "'/user'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "6703723e11a3df204a2b1287fc38d0675167862ab4ecbcf8e55e785f26242e30",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0033"
+  },
+  {
+   "statement": "B serves PUT /api/user (auth: required)",
+   "type": "existence",
+   "subject": "B:PUT /api/user",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/auth/auth.controller.ts",
+     "lines": [
+      61,
+      68
+     ],
+     "literal": "'/user'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "6703723e11a3df204a2b1287fc38d0675167862ab4ecbcf8e55e785f26242e30",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0034"
+  },
+  {
+   "statement": "B serves POST /api/users (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:POST /api/users",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/auth/auth.controller.ts",
+     "lines": [
+      14,
+      21
+     ],
+     "literal": "'/users'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "6703723e11a3df204a2b1287fc38d0675167862ab4ecbcf8e55e785f26242e30",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0035"
+  },
+  {
+   "statement": "B serves POST /api/users/login (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:POST /api/users/login",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/app/routes/auth/auth.controller.ts",
+     "lines": [
+      30,
+      37
+     ],
+     "literal": "'/users/login'",
+     "method": "code_intel.py (lexical)",
+     "sha256": "6703723e11a3df204a2b1287fc38d0675167862ab4ecbcf8e55e785f26242e30",
+     "captured_at": "2026-11-11T19:17:45+00:00"
+    }
+   ],
+   "id": "C0036"
+  },
+  {
+   "statement": "B stores Article (8 fields)",
+   "type": "structure",
+   "subject": "B:entity:Article",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/prisma/schema.prisma",
+     "lines": [
+      11,
+      24
+     ],
+     "symbol": "Article",
+     "method": "code_intel.py (prisma-blocks)",
+     "sha256": "b8692b20fa1bb5944b774552d71cfac53d8ca1a091a818d2190926b2a24002c7",
+     "captured_at": "2026-11-11T19:17:55+00:00"
+    }
+   ],
+   "id": "C0037"
+  },
+  {
+   "statement": "B stores Comment (6 fields)",
+   "type": "structure",
+   "subject": "B:entity:Comment",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/prisma/schema.prisma",
+     "lines": [
+      26,
+      35
+     ],
+     "symbol": "Comment",
+     "method": "code_intel.py (prisma-blocks)",
+     "sha256": "b8692b20fa1bb5944b774552d71cfac53d8ca1a091a818d2190926b2a24002c7",
+     "captured_at": "2026-11-11T19:17:55+00:00"
+    }
+   ],
+   "id": "C0038"
+  },
+  {
+   "statement": "B stores Tag (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:Tag",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/prisma/schema.prisma",
+     "lines": [
+      37,
+      41
+     ],
+     "symbol": "Tag",
+     "method": "code_intel.py (prisma-blocks)",
+     "sha256": "b8692b20fa1bb5944b774552d71cfac53d8ca1a091a818d2190926b2a24002c7",
+     "captured_at": "2026-11-11T19:17:55+00:00"
+    }
+   ],
+   "id": "C0039"
+  },
+  {
+   "statement": "B stores User (7 fields)",
+   "type": "structure",
+   "subject": "B:entity:User",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/prisma/schema.prisma",
+     "lines": [
+      43,
+      56
+     ],
+     "symbol": "User",
+     "method": "code_intel.py (prisma-blocks)",
+     "sha256": "b8692b20fa1bb5944b774552d71cfac53d8ca1a091a818d2190926b2a24002c7",
+     "captured_at": "2026-11-11T19:17:55+00:00"
+    }
+   ],
+   "id": "C0040"
+  },
+  {
+   "statement": "B stores _UserFavorites (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:_UserFavorites",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+     "lines": [
+      57,
+      60
+     ],
+     "symbol": "_UserFavorites",
+     "method": "code_intel.py (ddl-parser)",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "54cd7144fd26608578a68f709fbf023d2c977a9888e9583d4a90258c38e11134"
+    }
+   ],
+   "id": "C0041"
+  },
+  {
+   "statement": "B stores _UserFollows (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:_UserFollows",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/prisma/migrations/20210924225358_initial/migration.sql",
+     "lines": [
+      63,
+      66
+     ],
+     "symbol": "_UserFollows",
+     "method": "code_intel.py (ddl-parser)",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "54cd7144fd26608578a68f709fbf023d2c977a9888e9583d4a90258c38e11134"
+    }
+   ],
+   "id": "C0042"
+  },
+  {
+   "statement": "B stores _ArticleToTag (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:_ArticleToTag",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/realworld",
+     "path": "src/prisma/migrations/20211001143221_implicit_tags/migration.sql",
+     "lines": [
+      18,
+      21
+     ],
+     "symbol": "_ArticleToTag",
+     "method": "code_intel.py (ddl-parser)",
+     "captured_at": "2026-11-11T19:16:30+00:00",
+     "sha256": "f5775812d1e21914281b129d97de340ec6b44a6cca867a637790cb14a5544601"
+    }
+   ],
+   "id": "C0043"
+  },
+  {
+   "statement": "U01 'Member sessions' works in the built app",
+   "type": "behaviour",
+   "subject": "U01",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.sign in, see who I am, sign out",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.wrong username or password: 401 and no session",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.sign-in regenerates the session id",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.passwords are stored salted and hashed",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.no session secret: the app refuses to start",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    }
+   ],
+   "id": "C0044"
+  },
+  {
+   "statement": "U02 'Read articles' works in the built app",
+   "type": "behaviour",
+   "subject": "U02",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.strangers read but cannot write",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.list newest first, filter by author, page",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.missing article is 404",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    }
+   ],
+   "id": "C0045"
+  },
+  {
+   "statement": "U03 'Write, edit and delete own articles' works in the built app",
+   "type": "behaviour",
+   "subject": "U03",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.write: required fields, slug from title and author, unique",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.only the author edits or deletes; a new title gives a new slug",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.missing article is 404",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.strangers read but cannot write",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    }
+   ],
+   "id": "C0046"
+  },
+  {
+   "statement": "U04 'Comments' works in the built app",
+   "type": "behaviour",
+   "subject": "U04",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.everyone reads comments; members comment; body required",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.someone else's comment is 403; a comment of another article is 404 (D05)",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261111T191616396376Z-57d915",
+     "test": "test.deleting an article deletes its comments",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-11T19:16:30+00:00"
+    }
+   ],
+   "id": "C0047"
+  }
+ ]
+}

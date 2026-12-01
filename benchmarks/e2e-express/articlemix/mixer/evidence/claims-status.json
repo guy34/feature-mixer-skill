@@ -1,0 +1,1276 @@
+{
+ "tool": "evidence_registry.py",
+ "checked_at": "2026-11-11T19:17:55+00:00",
+ "summary": {
+  "VERIFIED": 36,
+  "PARTIALLY_VERIFIED": 11,
+  "INFERRED": 0,
+  "UNVERIFIED": 0,
+  "CONFLICTING": 0,
+  "OUTDATED": 0
+ },
+ "claims": [
+  {
+   "id": "C0001",
+   "statement": "A has the feature 'Sign in'",
+   "type": "existence",
+   "subject": "A-F01",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/expressauth/index.js:60",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/expressauth/index.js:104",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0002",
+   "statement": "A has the feature 'Sign out'",
+   "type": "existence",
+   "subject": "A-F02",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/expressauth/index.js:92",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0003",
+   "statement": "A has the feature 'Members-only pages'",
+   "type": "existence",
+   "subject": "A-F03",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 3,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/expressauth/index.js:75",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/expressauth/index.js:88",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/expressauth/index.js:29",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0004",
+   "statement": "A serves GET / (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/expressauth/index.js:84-86",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0005",
+   "statement": "A serves GET /login (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /login",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/expressauth/index.js:100-102",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0006",
+   "statement": "A serves POST /login (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:POST /login",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/expressauth/index.js:104-128",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0007",
+   "statement": "A serves GET /logout (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /logout",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/expressauth/index.js:92-98",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0008",
+   "statement": "A serves GET /restricted (auth: required)",
+   "type": "existence",
+   "subject": "A:GET /restricted",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/expressauth/index.js:88-90",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0009",
+   "statement": "B has the feature 'List articles'",
+   "type": "existence",
+   "subject": "B-F01",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.controller.ts:30",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0010",
+   "statement": "B has the feature 'Read an article'",
+   "type": "existence",
+   "subject": "B-F02",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.service.ts:241",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0011",
+   "statement": "B has the feature 'Write an article'",
+   "type": "existence",
+   "subject": "B-F03",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.service.ts:162",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.controller.ts:170",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0012",
+   "statement": "B has the feature 'Edit own article'",
+   "type": "existence",
+   "subject": "B-F04",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.service.ts:289",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0013",
+   "statement": "B has the feature 'Delete own article'",
+   "type": "existence",
+   "subject": "B-F05",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.service.ts:385",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0014",
+   "statement": "B has the feature 'Read comments'",
+   "type": "existence",
+   "subject": "B-F06",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.service.ts:416",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0015",
+   "statement": "B has the feature 'Comment on an article'",
+   "type": "existence",
+   "subject": "B-F07",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.service.ts:473",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.controller.ts:170",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0016",
+   "statement": "B has the feature 'Delete own comment'",
+   "type": "existence",
+   "subject": "B-F08",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/realworld/src/app/routes/article/article.service.ts:527",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0017",
+   "statement": "B serves GET / (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:GET /",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/main.ts:21-23",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0018",
+   "statement": "B serves GET /api/articles (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/articles",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:30-37",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0019",
+   "statement": "B serves POST /api/articles (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/articles",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:71-78",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0020",
+   "statement": "B serves GET /api/articles/feed (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/articles/feed",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:45-60",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0021",
+   "statement": "B serves DELETE /api/articles/:slug (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/articles/:slug",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:129-140",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0022",
+   "statement": "B serves GET /api/articles/:slug (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/articles/:slug",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:87-98",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0023",
+   "statement": "B serves PUT /api/articles/:slug (auth: required)",
+   "type": "existence",
+   "subject": "B:PUT /api/articles/:slug",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:110-121",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0024",
+   "statement": "B serves GET /api/articles/:slug/comments (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/articles/:slug/comments",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:149-160",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0025",
+   "statement": "B serves POST /api/articles/:slug/comments (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/articles/:slug/comments",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:170-181",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0026",
+   "statement": "B serves DELETE /api/articles/:slug/comments/:id (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/articles/:slug/comments/:id",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:190-201",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0027",
+   "statement": "B serves DELETE /api/articles/:slug/favorite (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/articles/:slug/favorite",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:230-241",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0028",
+   "statement": "B serves POST /api/articles/:slug/favorite (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/articles/:slug/favorite",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/article/article.controller.ts:210-221",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0029",
+   "statement": "B serves GET /api/profiles/:username (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/profiles/:username",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/profile/profile.controller.ts:14-25",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0030",
+   "statement": "B serves DELETE /api/profiles/:username/follow (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/profiles/:username/follow",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/profile/profile.controller.ts:54-65",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0031",
+   "statement": "B serves POST /api/profiles/:username/follow (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/profiles/:username/follow",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/profile/profile.controller.ts:34-45",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0032",
+   "statement": "B serves GET /api/tags (auth: optional)",
+   "type": "existence",
+   "subject": "B:GET /api/tags",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/tag/tag.controller.ts:13-20",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0033",
+   "statement": "B serves GET /api/user (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/user",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/auth/auth.controller.ts:45-52",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0034",
+   "statement": "B serves PUT /api/user (auth: required)",
+   "type": "existence",
+   "subject": "B:PUT /api/user",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/auth/auth.controller.ts:61-68",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0035",
+   "statement": "B serves POST /api/users (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:POST /api/users",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/auth/auth.controller.ts:14-21",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0036",
+   "statement": "B serves POST /api/users/login (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:POST /api/users/login",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/app/routes/auth/auth.controller.ts:30-37",
+     "state": "valid",
+     "reason": "location holds and the route path is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0037",
+   "statement": "B stores Article (8 fields)",
+   "type": "structure",
+   "subject": "B:entity:Article",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/prisma/schema.prisma:11-24 Article",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0038",
+   "statement": "B stores Comment (6 fields)",
+   "type": "structure",
+   "subject": "B:entity:Comment",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/prisma/schema.prisma:26-35 Comment",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0039",
+   "statement": "B stores Tag (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:Tag",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/prisma/schema.prisma:37-41 Tag",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0040",
+   "statement": "B stores User (7 fields)",
+   "type": "structure",
+   "subject": "B:entity:User",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/prisma/schema.prisma:43-56 User",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0041",
+   "statement": "B stores _UserFavorites (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:_UserFavorites",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/prisma/migrations/20210924225358_initial/migration.sql:57-60 _UserFavorites",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0042",
+   "statement": "B stores _UserFollows (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:_UserFollows",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/prisma/migrations/20210924225358_initial/migration.sql:63-66 _UserFollows",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0043",
+   "statement": "B stores _ArticleToTag (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:_ArticleToTag",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/realworld/src/prisma/migrations/20211001143221_implicit_tags/migration.sql:18-21 _ArticleToTag",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0044",
+   "statement": "U01 'Member sessions' works in the built app",
+   "type": "behaviour",
+   "subject": "U01",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 5,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.sign in, see who I am, sign out",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.wrong username or password: 401 and no session",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.sign-in regenerates the session id",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.passwords are stored salted and hashed",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.no session secret: the app refuses to start",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  },
+  {
+   "id": "C0045",
+   "statement": "U02 'Read articles' works in the built app",
+   "type": "behaviour",
+   "subject": "U02",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 3,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.strangers read but cannot write",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.list newest first, filter by author, page",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.missing article is 404",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  },
+  {
+   "id": "C0046",
+   "statement": "U03 'Write, edit and delete own articles' works in the built app",
+   "type": "behaviour",
+   "subject": "U03",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 4,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.write: required fields, slug from title and author, unique",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.only the author edits or deletes; a new title gives a new slug",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.missing article is 404",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.strangers read but cannot write",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  },
+  {
+   "id": "C0047",
+   "statement": "U04 'Comments' works in the built app",
+   "type": "behaviour",
+   "subject": "U04",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 3,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.everyone reads comments; members comment; body required",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.someone else's comment is 403; a comment of another article is 404 (D05)",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261111T191616396376Z-57d915 test test.deleting an article deletes its comments",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  }
+ ]
+}

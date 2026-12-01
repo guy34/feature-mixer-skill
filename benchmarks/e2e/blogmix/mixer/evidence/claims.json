@@ -1,0 +1,1762 @@
+{
+ "format": 1,
+ "claims": [
+  {
+   "statement": "A has the feature 'Register an account'",
+   "type": "existence",
+   "subject": "A-F01",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/schema.sql",
+     "lines": [
+      7,
+      7
+     ],
+     "description": "A-E01: user table: integer id, unique username, password hash",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c23021b8a5229cedd3191825850e963f393790a794d31ac2f83846a0c5d559f7"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/auth.py",
+     "lines": [
+      46,
+      46
+     ],
+     "description": "A-E03: register: username and password required, password hashed with werkzeug generate_password_hash, duplicate username refused",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+    }
+   ],
+   "id": "C0001"
+  },
+  {
+   "statement": "A has the feature 'Log in and log out'",
+   "type": "existence",
+   "subject": "A-F02",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/auth.py",
+     "lines": [
+      84,
+      84
+     ],
+     "description": "A-E04: login: check_password_hash; on success session['user_id'] is set",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/auth.py",
+     "lines": [
+      19,
+      19
+     ],
+     "description": "A-E05: login_required redirects anonymous users to auth.login",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/auth.py",
+     "lines": [
+      112,
+      112
+     ],
+     "description": "A-E11: logout clears the session",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+    }
+   ],
+   "id": "C0002"
+  },
+  {
+   "statement": "A has the feature 'Read all posts'",
+   "type": "existence",
+   "subject": "A-F03",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/blog.py",
+     "lines": [
+      16,
+      16
+     ],
+     "description": "A-E06: index lists every post, newest first, with the author's username; no login needed",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    }
+   ],
+   "id": "C0003"
+  },
+  {
+   "statement": "A has the feature 'Write a post'",
+   "type": "existence",
+   "subject": "A-F04",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/blog.py",
+     "lines": [
+      60,
+      60
+     ],
+     "description": "A-E07: create post: login required, title required",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    }
+   ],
+   "id": "C0004"
+  },
+  {
+   "statement": "A has the feature 'Edit own post'",
+   "type": "existence",
+   "subject": "A-F05",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/blog.py",
+     "lines": [
+      28,
+      28
+     ],
+     "description": "A-E08: get_post: 404 when the post does not exist, 403 when the current user is not the author",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/blog.py",
+     "lines": [
+      86,
+      86
+     ],
+     "description": "A-E09: update post: login required, author only, title required",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    }
+   ],
+   "id": "C0005"
+  },
+  {
+   "statement": "A has the feature 'Delete own post'",
+   "type": "existence",
+   "subject": "A-F06",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/blog.py",
+     "lines": [
+      28,
+      28
+     ],
+     "description": "A-E08: get_post: 404 when the post does not exist, 403 when the current user is not the author",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/flaskr/flaskr/blog.py",
+     "lines": [
+      113,
+      113
+     ],
+     "description": "A-E10: delete post: POST only, login required, author only",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    }
+   ],
+   "id": "C0006"
+  },
+  {
+   "statement": "A serves GET / (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/__init__.py",
+     "lines": [
+      46,
+      46
+     ],
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "cc44165ea4444bc114aedba76cf2f15451f182df97629317589d46902742f118"
+    }
+   ],
+   "id": "C0007"
+  },
+  {
+   "statement": "A serves GET /auth/login (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /auth/login",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/auth.py",
+     "lines": [
+      84,
+      109
+     ],
+     "symbol": "login",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+    }
+   ],
+   "id": "C0008"
+  },
+  {
+   "statement": "A serves POST /auth/login (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:POST /auth/login",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/auth.py",
+     "lines": [
+      84,
+      109
+     ],
+     "symbol": "login",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+    }
+   ],
+   "id": "C0009"
+  },
+  {
+   "statement": "A serves GET /auth/logout (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /auth/logout",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/auth.py",
+     "lines": [
+      112,
+      116
+     ],
+     "symbol": "logout",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+    }
+   ],
+   "id": "C0010"
+  },
+  {
+   "statement": "A serves GET /auth/register (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /auth/register",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/auth.py",
+     "lines": [
+      46,
+      81
+     ],
+     "symbol": "register",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+    }
+   ],
+   "id": "C0011"
+  },
+  {
+   "statement": "A serves POST /auth/register (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:POST /auth/register",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/auth.py",
+     "lines": [
+      46,
+      81
+     ],
+     "symbol": "register",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a5ed5eaa05c6f6ee3e5bdb07b9e657a6e9320a115a68fd74b1cb4ac646680167"
+    }
+   ],
+   "id": "C0012"
+  },
+  {
+   "statement": "A serves GET /create (auth: required)",
+   "type": "existence",
+   "subject": "A:GET /create",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/blog.py",
+     "lines": [
+      60,
+      83
+     ],
+     "symbol": "create",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    }
+   ],
+   "id": "C0013"
+  },
+  {
+   "statement": "A serves POST /create (auth: required)",
+   "type": "existence",
+   "subject": "A:POST /create",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/blog.py",
+     "lines": [
+      60,
+      83
+     ],
+     "symbol": "create",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    }
+   ],
+   "id": "C0014"
+  },
+  {
+   "statement": "A serves GET /hello (auth: none-detected)",
+   "type": "existence",
+   "subject": "A:GET /hello",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/__init__.py",
+     "lines": [
+      26,
+      28
+     ],
+     "symbol": "hello",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "cc44165ea4444bc114aedba76cf2f15451f182df97629317589d46902742f118"
+    }
+   ],
+   "id": "C0015"
+  },
+  {
+   "statement": "A serves POST /<int:id>/delete (auth: required)",
+   "type": "existence",
+   "subject": "A:POST /<int:id>/delete",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/blog.py",
+     "lines": [
+      113,
+      125
+     ],
+     "symbol": "delete",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    }
+   ],
+   "id": "C0016"
+  },
+  {
+   "statement": "A serves GET /<int:id>/update (auth: required)",
+   "type": "existence",
+   "subject": "A:GET /<int:id>/update",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/blog.py",
+     "lines": [
+      86,
+      110
+     ],
+     "symbol": "update",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    }
+   ],
+   "id": "C0017"
+  },
+  {
+   "statement": "A serves POST /<int:id>/update (auth: required)",
+   "type": "existence",
+   "subject": "A:POST /<int:id>/update",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/blog.py",
+     "lines": [
+      86,
+      110
+     ],
+     "symbol": "update",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c49c5f6e3db32d74bfac13633fd328ec904cb7159d76ca78f6956432076c1fd7"
+    }
+   ],
+   "id": "C0018"
+  },
+  {
+   "statement": "A stores user (3 fields)",
+   "type": "structure",
+   "subject": "A:entity:user",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/schema.sql",
+     "lines": [
+      7,
+      11
+     ],
+     "symbol": "user",
+     "method": "code_intel.py (ddl-parser)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c23021b8a5229cedd3191825850e963f393790a794d31ac2f83846a0c5d559f7"
+    }
+   ],
+   "id": "C0019"
+  },
+  {
+   "statement": "A stores post (5 fields)",
+   "type": "structure",
+   "subject": "A:entity:post",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/flaskr",
+     "path": "flaskr/schema.sql",
+     "lines": [
+      13,
+      20
+     ],
+     "symbol": "post",
+     "method": "code_intel.py (ddl-parser)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "c23021b8a5229cedd3191825850e963f393790a794d31ac2f83846a0c5d559f7"
+    }
+   ],
+   "id": "C0020"
+  },
+  {
+   "statement": "B has the feature 'Follow a user'",
+   "type": "existence",
+   "subject": "B-F01",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/models.py",
+     "lines": [
+      88,
+      88
+     ],
+     "description": "B-E01: followers association table: (follower_id, followed_id), both -> user.id, composite primary key",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/models.py",
+     "lines": [
+      142,
+      142
+     ],
+     "description": "B-E03: follow() adds only when not already following; unfollow() removes only when following",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/main/routes.py",
+     "lines": [
+      114,
+      114
+     ],
+     "description": "B-E05: POST /follow/<username>: login required; unknown user -> flash + redirect to index; following yourself refused",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0021"
+  },
+  {
+   "statement": "B has the feature 'Unfollow a user'",
+   "type": "existence",
+   "subject": "B-F02",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/models.py",
+     "lines": [
+      88,
+      88
+     ],
+     "description": "B-E01: followers association table: (follower_id, followed_id), both -> user.id, composite primary key",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/models.py",
+     "lines": [
+      142,
+      142
+     ],
+     "description": "B-E03: follow() adds only when not already following; unfollow() removes only when following",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/main/routes.py",
+     "lines": [
+      135,
+      135
+     ],
+     "description": "B-E06: POST /unfollow/<username>: same checks as follow",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0022"
+  },
+  {
+   "statement": "B has the feature 'Feed of followed posts'",
+   "type": "existence",
+   "subject": "B-F03",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/models.py",
+     "lines": [
+      163,
+      163
+     ],
+     "description": "B-E04: following_posts(): posts by followed users and by the user themself, newest first",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/main/routes.py",
+     "lines": [
+      25,
+      25
+     ],
+     "description": "B-E07: GET/POST / and /index: login required; shows following_posts(); POST writes a post",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0023"
+  },
+  {
+   "statement": "B has the feature 'Follower and following counts'",
+   "type": "existence",
+   "subject": "B-F04",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/main/routes.py",
+     "lines": [
+      71,
+      71
+     ],
+     "description": "B-E08: GET /user/<username>: profile with the user's posts and follow / unfollow form",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    },
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/models.py",
+     "lines": [
+      155,
+      155
+     ],
+     "description": "B-E09: followers_count() and following_count()",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    }
+   ],
+   "id": "C0024"
+  },
+  {
+   "statement": "B has the feature 'Explore all posts'",
+   "type": "existence",
+   "subject": "B-F05",
+   "origin": "source.json",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": ".",
+     "path": "sources/microblog/app/main/routes.py",
+     "lines": [
+      54,
+      54
+     ],
+     "description": "B-E10: GET /explore: every post, login required",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0025"
+  },
+  {
+   "statement": "B serves GET / (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      25,
+      51
+     ],
+     "symbol": "index",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0026"
+  },
+  {
+   "statement": "B serves POST / (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      25,
+      51
+     ],
+     "symbol": "index",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0027"
+  },
+  {
+   "statement": "B serves DELETE /api/tokens (auth: required)",
+   "type": "existence",
+   "subject": "B:DELETE /api/tokens",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/api/tokens.py",
+     "lines": [
+      14,
+      19
+     ],
+     "symbol": "revoke_token",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "61b2b3280044c6cc9b036ecfab81634339a182a6804fb518c5c044cd1ae2ba20"
+    }
+   ],
+   "id": "C0028"
+  },
+  {
+   "statement": "B serves POST /api/tokens (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /api/tokens",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/api/tokens.py",
+     "lines": [
+      6,
+      11
+     ],
+     "symbol": "get_token",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "61b2b3280044c6cc9b036ecfab81634339a182a6804fb518c5c044cd1ae2ba20"
+    }
+   ],
+   "id": "C0029"
+  },
+  {
+   "statement": "B serves GET /api/users (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/users",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/api/users.py",
+     "lines": [
+      16,
+      22
+     ],
+     "symbol": "get_users",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a6df82d6d859824fcd1d3b1db5082f0712a91a22afa87a3f96e24e98b62a80fc"
+    }
+   ],
+   "id": "C0030"
+  },
+  {
+   "statement": "B serves POST /api/users (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:POST /api/users",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/api/users.py",
+     "lines": [
+      45,
+      61
+     ],
+     "symbol": "create_user",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a6df82d6d859824fcd1d3b1db5082f0712a91a22afa87a3f96e24e98b62a80fc"
+    }
+   ],
+   "id": "C0031"
+  },
+  {
+   "statement": "B serves GET /api/users/<int:id> (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/users/<int:id>",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/api/users.py",
+     "lines": [
+      10,
+      13
+     ],
+     "symbol": "get_user",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a6df82d6d859824fcd1d3b1db5082f0712a91a22afa87a3f96e24e98b62a80fc"
+    }
+   ],
+   "id": "C0032"
+  },
+  {
+   "statement": "B serves PUT /api/users/<int:id> (auth: required)",
+   "type": "existence",
+   "subject": "B:PUT /api/users/<int:id>",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/api/users.py",
+     "lines": [
+      64,
+      81
+     ],
+     "symbol": "update_user",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a6df82d6d859824fcd1d3b1db5082f0712a91a22afa87a3f96e24e98b62a80fc"
+    }
+   ],
+   "id": "C0033"
+  },
+  {
+   "statement": "B serves GET /api/users/<int:id>/followers (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/users/<int:id>/followers",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/api/users.py",
+     "lines": [
+      25,
+      32
+     ],
+     "symbol": "get_followers",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a6df82d6d859824fcd1d3b1db5082f0712a91a22afa87a3f96e24e98b62a80fc"
+    }
+   ],
+   "id": "C0034"
+  },
+  {
+   "statement": "B serves GET /api/users/<int:id>/following (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /api/users/<int:id>/following",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/api/users.py",
+     "lines": [
+      35,
+      42
+     ],
+     "symbol": "get_following",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "a6df82d6d859824fcd1d3b1db5082f0712a91a22afa87a3f96e24e98b62a80fc"
+    }
+   ],
+   "id": "C0035"
+  },
+  {
+   "statement": "B serves GET /auth/login (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:GET /auth/login",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/auth/routes.py",
+     "lines": [
+      14,
+      30
+     ],
+     "symbol": "login",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "6fb477407cfa80d870425fac9a81c0e0622ace23720c0f88677a11f41bbafaf6"
+    }
+   ],
+   "id": "C0036"
+  },
+  {
+   "statement": "B serves POST /auth/login (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:POST /auth/login",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/auth/routes.py",
+     "lines": [
+      14,
+      30
+     ],
+     "symbol": "login",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "6fb477407cfa80d870425fac9a81c0e0622ace23720c0f88677a11f41bbafaf6"
+    }
+   ],
+   "id": "C0037"
+  },
+  {
+   "statement": "B serves GET /auth/logout (auth: none-detected)",
+   "type": "existence",
+   "subject": "B:GET /auth/logout",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/auth/routes.py",
+     "lines": [
+      33,
+      36
+     ],
+     "symbol": "logout",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "6fb477407cfa80d870425fac9a81c0e0622ace23720c0f88677a11f41bbafaf6"
+    }
+   ],
+   "id": "C0038"
+  },
+  {
+   "statement": "B serves GET /auth/register (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:GET /auth/register",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/auth/routes.py",
+     "lines": [
+      39,
+      52
+     ],
+     "symbol": "register",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "6fb477407cfa80d870425fac9a81c0e0622ace23720c0f88677a11f41bbafaf6"
+    }
+   ],
+   "id": "C0039"
+  },
+  {
+   "statement": "B serves POST /auth/register (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:POST /auth/register",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/auth/routes.py",
+     "lines": [
+      39,
+      52
+     ],
+     "symbol": "register",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "6fb477407cfa80d870425fac9a81c0e0622ace23720c0f88677a11f41bbafaf6"
+    }
+   ],
+   "id": "C0040"
+  },
+  {
+   "statement": "B serves GET /auth/reset_password/<token> (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:GET /auth/reset_password/<token>",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/auth/routes.py",
+     "lines": [
+      72,
+      85
+     ],
+     "symbol": "reset_password",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "6fb477407cfa80d870425fac9a81c0e0622ace23720c0f88677a11f41bbafaf6"
+    }
+   ],
+   "id": "C0041"
+  },
+  {
+   "statement": "B serves POST /auth/reset_password/<token> (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:POST /auth/reset_password/<token>",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/auth/routes.py",
+     "lines": [
+      72,
+      85
+     ],
+     "symbol": "reset_password",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "6fb477407cfa80d870425fac9a81c0e0622ace23720c0f88677a11f41bbafaf6"
+    }
+   ],
+   "id": "C0042"
+  },
+  {
+   "statement": "B serves GET /auth/reset_password_request (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:GET /auth/reset_password_request",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/auth/routes.py",
+     "lines": [
+      55,
+      69
+     ],
+     "symbol": "reset_password_request",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "6fb477407cfa80d870425fac9a81c0e0622ace23720c0f88677a11f41bbafaf6"
+    }
+   ],
+   "id": "C0043"
+  },
+  {
+   "statement": "B serves POST /auth/reset_password_request (auth: in-handler-check)",
+   "type": "existence",
+   "subject": "B:POST /auth/reset_password_request",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/auth/routes.py",
+     "lines": [
+      55,
+      69
+     ],
+     "symbol": "reset_password_request",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "6fb477407cfa80d870425fac9a81c0e0622ace23720c0f88677a11f41bbafaf6"
+    }
+   ],
+   "id": "C0044"
+  },
+  {
+   "statement": "B serves GET /edit_profile (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /edit_profile",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      97,
+      111
+     ],
+     "symbol": "edit_profile",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0045"
+  },
+  {
+   "statement": "B serves POST /edit_profile (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /edit_profile",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      97,
+      111
+     ],
+     "symbol": "edit_profile",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0046"
+  },
+  {
+   "statement": "B serves GET /explore (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /explore",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      54,
+      68
+     ],
+     "symbol": "explore",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0047"
+  },
+  {
+   "statement": "B serves GET /export_posts (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /export_posts",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      219,
+      227
+     ],
+     "symbol": "export_posts",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0048"
+  },
+  {
+   "statement": "B serves POST /follow/<username> (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /follow/<username>",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      114,
+      132
+     ],
+     "symbol": "follow",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0049"
+  },
+  {
+   "statement": "B serves GET /index (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /index",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      26,
+      51
+     ],
+     "symbol": "index",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0050"
+  },
+  {
+   "statement": "B serves POST /index (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /index",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      26,
+      51
+     ],
+     "symbol": "index",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0051"
+  },
+  {
+   "statement": "B serves GET /messages (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /messages",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      199,
+      216
+     ],
+     "symbol": "messages",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0052"
+  },
+  {
+   "statement": "B serves GET /notifications (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /notifications",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      230,
+      241
+     ],
+     "symbol": "notifications",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0053"
+  },
+  {
+   "statement": "B serves GET /search (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /search",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      165,
+      178
+     ],
+     "symbol": "search",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0054"
+  },
+  {
+   "statement": "B serves GET /send_message/<recipient> (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /send_message/<recipient>",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      181,
+      196
+     ],
+     "symbol": "send_message",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0055"
+  },
+  {
+   "statement": "B serves POST /send_message/<recipient> (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /send_message/<recipient>",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      181,
+      196
+     ],
+     "symbol": "send_message",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0056"
+  },
+  {
+   "statement": "B serves POST /translate (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /translate",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      156,
+      162
+     ],
+     "symbol": "translate_text",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0057"
+  },
+  {
+   "statement": "B serves POST /unfollow/<username> (auth: required)",
+   "type": "existence",
+   "subject": "B:POST /unfollow/<username>",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      135,
+      153
+     ],
+     "symbol": "unfollow",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0058"
+  },
+  {
+   "statement": "B serves GET /user/<username> (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /user/<username>",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      71,
+      86
+     ],
+     "symbol": "user",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0059"
+  },
+  {
+   "statement": "B serves GET /user/<username>/popup (auth: required)",
+   "type": "existence",
+   "subject": "B:GET /user/<username>/popup",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/main/routes.py",
+     "lines": [
+      89,
+      94
+     ],
+     "symbol": "user_popup",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "9d266072ceccbf228d65e9b56096789121f93a0e9a595afae3c516a4f08de445"
+    }
+   ],
+   "id": "C0060"
+  },
+  {
+   "statement": "B stores followers (2 fields)",
+   "type": "structure",
+   "subject": "B:entity:followers",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/models.py",
+     "lines": [
+      88,
+      95
+     ],
+     "symbol": "followers",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    }
+   ],
+   "id": "C0061"
+  },
+  {
+   "statement": "B stores user (9 fields)",
+   "type": "structure",
+   "subject": "B:entity:user",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/models.py",
+     "lines": [
+      98,
+      279
+     ],
+     "symbol": "user",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:28+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    }
+   ],
+   "id": "C0062"
+  },
+  {
+   "statement": "U01 'Accounts' works in the built app",
+   "type": "behaviour",
+   "subject": "U01",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.AccountsTest.test_register_then_login_and_logout",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.AccountsTest.test_register_rules",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.AccountsTest.test_wrong_credentials",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.AccountsTest.test_protected_pages_redirect_to_login",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.AccountsTest.test_no_secret_key_refuses_to_start",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    }
+   ],
+   "id": "C0063"
+  },
+  {
+   "statement": "U02 'Read all posts' works in the built app",
+   "type": "behaviour",
+   "subject": "U02",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.PostsTest.test_everyone_reads_all_posts_newest_first",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    }
+   ],
+   "id": "C0064"
+  },
+  {
+   "statement": "U03 'Write, edit and delete own posts' works in the built app",
+   "type": "behaviour",
+   "subject": "U03",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.PostsTest.test_write_requires_a_title",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.PostsTest.test_author_edits_and_deletes",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.PostsTest.test_only_the_author_may_change_a_post",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_accounts_posts.PostsTest.test_missing_post_is_404",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    }
+   ],
+   "id": "C0065"
+  },
+  {
+   "statement": "U04 'Follow and unfollow' works in the built app",
+   "type": "behaviour",
+   "subject": "U04",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.FollowTest.test_follow_and_unfollow_need_a_login",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.FollowTest.test_follow_is_recorded_once",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.FollowTest.test_cannot_follow_yourself_or_nobody",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.FollowTest.test_unfollow",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.FollowTest.test_database_refuses_self_follow_and_cascades_deletes",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.FollowTest.test_index_offers_follow_and_unfollow",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.MigrationTest.test_v1_database_gains_follows_and_loses_nothing",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    }
+   ],
+   "id": "C0066"
+  },
+  {
+   "statement": "U05 'Feed of followed posts' works in the built app",
+   "type": "behaviour",
+   "subject": "U05",
+   "origin": "test-verification",
+   "evidence": [
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.FeedTest.test_feed_shows_followed_and_own_posts_newest_first",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.FeedTest.test_unfollowed_posts_leave_the_feed",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    },
+    {
+     "kind": "execution",
+     "run_id": "20261110T192613586298Z-ad0b85",
+     "test": "tests.test_social.FeedTest.test_public_list_still_shows_everything",
+     "result_at_capture": "valid-pass",
+     "captured_at": "2026-11-10T19:26:28+00:00"
+    }
+   ],
+   "id": "C0067"
+  },
+  {
+   "statement": "B stores post (5 fields)",
+   "type": "structure",
+   "subject": "B:entity:post",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/models.py",
+     "lines": [
+      287,
+      300
+     ],
+     "symbol": "Post",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:45+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    }
+   ],
+   "id": "C0068"
+  },
+  {
+   "statement": "B stores message (5 fields)",
+   "type": "structure",
+   "subject": "B:entity:message",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/models.py",
+     "lines": [
+      303,
+      321
+     ],
+     "symbol": "Message",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:45+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    }
+   ],
+   "id": "C0069"
+  },
+  {
+   "statement": "B stores notification (5 fields)",
+   "type": "structure",
+   "subject": "B:entity:notification",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/models.py",
+     "lines": [
+      324,
+      335
+     ],
+     "symbol": "Notification",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:45+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    }
+   ],
+   "id": "C0070"
+  },
+  {
+   "statement": "B stores task (5 fields)",
+   "type": "structure",
+   "subject": "B:entity:task",
+   "origin": "intel",
+   "evidence": [
+    {
+     "kind": "source-code",
+     "root": "sources/microblog",
+     "path": "app/models.py",
+     "lines": [
+      338,
+      356
+     ],
+     "symbol": "Task",
+     "method": "code_intel.py (ast)",
+     "captured_at": "2026-11-10T19:26:45+00:00",
+     "sha256": "07534ea0df91817dc69aff5fb5c2ae5802a322b30cdc892517edf7955cd56bae"
+    }
+   ],
+   "id": "C0071"
+  }
+ ]
+}

@@ -1,0 +1,425 @@
+{
+ "tool": "evidence_registry.py",
+ "checked_at": "2026-11-13T19:28:34+00:00",
+ "summary": {
+  "VERIFIED": 4,
+  "PARTIALLY_VERIFIED": 7,
+  "INFERRED": 0,
+  "UNVERIFIED": 0,
+  "CONFLICTING": 0,
+  "OUTDATED": 0
+ },
+ "claims": [
+  {
+   "id": "C0001",
+   "statement": "A has the feature 'Add a note'",
+   "type": "existence",
+   "subject": "A-F001",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 3,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/jotter/jotter/schema.sql:1",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/jotter/jotter/notes.py:4",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/jotter/jotter/cli.py:7",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0002",
+   "statement": "A has the feature 'List notes'",
+   "type": "existence",
+   "subject": "A-F002",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/jotter/jotter/notes.py:13",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/jotter/jotter/cli.py:7",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0003",
+   "statement": "A has the feature 'Delete a note'",
+   "type": "existence",
+   "subject": "A-F003",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/jotter/jotter/notes.py:17",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/jotter/jotter/cli.py:7",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0004",
+   "statement": "A stores note (4 fields)",
+   "type": "structure",
+   "subject": "A:entity:note",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/jotter/jotter/schema.sql:1-6 note",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0005",
+   "statement": "B has the feature 'Label an item'",
+   "type": "existence",
+   "subject": "B-F001",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 4,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/schema.sql:1",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/labels.py:8",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/labels.py:15",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/cli.py:7",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0006",
+   "statement": "B has the feature 'Remove a label'",
+   "type": "existence",
+   "subject": "B-F002",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/labels.py:21",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/cli.py:7",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0007",
+   "statement": "B has the feature 'Find items by label'",
+   "type": "existence",
+   "subject": "B-F003",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/labels.py:27",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/cli.py:7",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0008",
+   "statement": "B has the feature 'Label counts'",
+   "type": "existence",
+   "subject": "B-F004",
+   "status": "PARTIALLY_VERIFIED",
+   "flags": [
+    "location only (no symbol check)"
+   ],
+   "confidence": "medium",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 2,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/labels.py:31",
+     "state": "valid",
+     "reason": "location holds"
+    },
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "./sources/labeller/labeller/cli.py:7",
+     "state": "valid",
+     "reason": "location holds"
+    }
+   ]
+  },
+  {
+   "id": "C0009",
+   "statement": "B stores label (3 fields)",
+   "type": "structure",
+   "subject": "B:entity:label",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "source-code": {
+     "valid": 1,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "source-code",
+     "polarity": "supports",
+     "where": "sources/labeller/labeller/schema.sql:1-6 label",
+     "state": "valid",
+     "reason": "location holds and the symbol is in range"
+    }
+   ]
+  },
+  {
+   "id": "C0010",
+   "statement": "U01 'Notes' works in the built app",
+   "type": "behaviour",
+   "subject": "U01",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 5,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_notes.NotesTest.test_add_needs_a_title",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_notes.NotesTest.test_list_is_newest_first",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_notes.NotesTest.test_delete",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_notes.NotesTest.test_default_path_follows_the_environment",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  },
+  {
+   "id": "C0011",
+   "statement": "U02 'Labels on notes' works in the built app",
+   "type": "behaviour",
+   "subject": "U02",
+   "status": "VERIFIED",
+   "flags": [],
+   "confidence": "high",
+   "evidence_kinds": {
+    "execution": {
+     "valid": 6,
+     "other": 0
+    }
+   },
+   "items": [
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_labels.LabelsTest.test_labels_are_normalised_and_added_once",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_labels.LabelsTest.test_labelling_a_missing_note_is_an_error",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_labels.LabelsTest.test_remove_is_harmless_when_missing",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_labels.LabelsTest.test_find_notes_by_label_newest_first",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_labels.LabelsTest.test_deleting_a_note_removes_its_labels",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    },
+    {
+     "kind": "execution",
+     "polarity": "supports",
+     "where": "run 20261113T192833394486Z-091e7e test tests.test_journey.JourneyTest.test_add_label_find_unlabel_delete",
+     "state": "valid-pass",
+     "reason": "passed in the verified run"
+    }
+   ]
+  }
+ ]
+}

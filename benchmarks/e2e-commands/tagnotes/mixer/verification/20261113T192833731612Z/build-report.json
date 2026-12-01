@@ -1,0 +1,73 @@
+{
+ "tool": "verify_build.py",
+ "version": "3.2.0",
+ "id": "20261113T192833731612Z",
+ "cwd": "app",
+ "overall": "passed",
+ "code_sha256": "19ebaf4253ec2fd59678dd0b951dfee7460e70273f60387fab755ea284006319",
+ "plan_sha256": "b506cdd99bc1e17e99fa42a9f2b6e30d476aae31a85a2aaf11f13fd4dedbeb74",
+ "checks": {
+  "bandit": {
+   "status": "passed",
+   "category": "security",
+   "exit_code": 0,
+   "duration_seconds": 0.164,
+   "command": "bandit -q -r . -f json -x ./tests,./test,./node_modules",
+   "log": "verification/20261113T192833731612Z/bandit.log",
+   "problems": []
+  },
+  "configuration": {
+   "status": "passed",
+   "detail": "2 env var(s) read, 2 documented",
+   "problems": [],
+   "warnings": [],
+   "category": "configuration"
+  },
+  "dependencies": {
+   "status": "passed",
+   "detail": "0 declared, 0 import(s) satisfied",
+   "problems": [],
+   "warnings": [],
+   "category": "dependencies"
+  },
+  "imports": {
+   "status": "passed",
+   "detail": "14 file(s) indexed",
+   "problems": [],
+   "category": "imports"
+  },
+  "ruff": {
+   "status": "passed",
+   "category": "static-analysis",
+   "exit_code": 0,
+   "duration_seconds": 0.003,
+   "command": "ruff check --no-cache --isolated --select E9,F63,F7,F82 --output-format concise .",
+   "log": "verification/20261113T192833731612Z/ruff.log",
+   "problems": []
+  },
+  "security": {
+   "status": "passed",
+   "detail": "0 confirmed high/critical, 0 potential (bandit merged)",
+   "problems": [],
+   "warnings": [],
+   "category": "security"
+  },
+  "syntax": {
+   "status": "passed",
+   "detail": "10 python, 0 json, 1 toml file(s) parsed",
+   "problems": [],
+   "category": "syntax"
+  },
+  "tests": {
+   "status": "passed",
+   "detail": "11 passed, 0 failed in verified run 20261113T192833394486Z-091e7e",
+   "problems": [],
+   "category": "tests"
+  }
+ },
+ "not_verified": [],
+ "notes": [
+  "passing checks do not prove real-world integration reliability",
+  "in-process checks read files; external tools ran only under approval"
+ ]
+}

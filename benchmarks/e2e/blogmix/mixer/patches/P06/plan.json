@@ -1,0 +1,48 @@
+{
+ "id": "P06",
+ "title": "Journey test of the core loop",
+ "target": "app",
+ "status": "applied",
+ "created_at": "2026-11-10T19:26:13+00:00",
+ "changes": [
+  {
+   "path": "tests/test_journey.py",
+   "action": "add",
+   "reason": "journey-level test (integration gate): the core loop end to end",
+   "features": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05"
+   ],
+   "regression_risks": [
+    "test only"
+   ]
+  }
+ ],
+ "base": {
+  "tests/test_journey.py": null
+ },
+ "proposed": {
+  "tests/test_journey.py": "fd31de016b0c238ae8743199130172a0ad6a50c3e01c553a9095e199b652dc67"
+ },
+ "impact": [
+  {
+   "path": "tests/test_journey.py",
+   "action": "add",
+   "imported_by": [],
+   "tests": []
+  }
+ ],
+ "patch_sha256": "16b1f3ab55ba19a9354f5691e0d8af3f70b95f58e413cee5bcef8ae955356bcf",
+ "built_at": "2026-11-10T19:26:13+00:00",
+ "validation": {
+  "at": "2026-11-10T19:26:13+00:00",
+  "ok": true,
+  "errors": [],
+  "warnings": [],
+  "patch_sha256": "16b1f3ab55ba19a9354f5691e0d8af3f70b95f58e413cee5bcef8ae955356bcf"
+ },
+ "applied_sha256": "fc1e9cee753423e9e038382bbb1041c8d6e110e702cb270dae9eb73af2926609"
+}

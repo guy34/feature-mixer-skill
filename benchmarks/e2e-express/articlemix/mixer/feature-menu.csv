@@ -1,0 +1,12 @@
+id,feature,area,source_app,priority,complexity,depends_on,conflicts_with,pick,notes,merge_group,merge_type,evidence_refs,compatibility,implementation_strategy,confidence,integration_notes,description,source_features
+M01,Sign in,accounts,A,must,S,,,keep,,,unique,A-E01;A-E03,adaptable,adapt,high,A signs in through a form; the merged app takes JSON,Username and password into a session,A-F01
+M02,Sign out,accounts,A,must,S,M01,,keep,,,unique,A-E04,compatible,adapt,high,,End the session,A-F02
+M03,Members-only actions,accounts,A,must,S,M01,,keep,,,unique,A-E02;A-E05,adaptable,adapt,high,A redirects strangers to /login; an API answers 401,Guard for anything that needs a member,A-F03
+M04,List articles,articles,B,must,S,,,keep,,,unique,B-E03,adaptable,rebuild,high,B is TypeScript on Prisma; rebuilt in JavaScript on node:sqlite,"Newest first, optional author filter",B-F01
+M05,Read an article,articles,B,must,S,M04,,keep,,,unique,B-E05,adaptable,rebuild,high,,By slug; 404 when missing,B-F02
+M06,Write an article,articles,B,must,S,M03,,keep,,,unique,B-E04;B-E11,adaptable,rebuild,high,,"Title, description, body required; unique slug",B-F03
+M07,Edit own article,articles,B,should,S,M06,,keep,,,unique,B-E06,adaptable,rebuild,high,,Author only,B-F04
+M08,Delete own article,articles,B,should,S,M06,,keep,,,unique,B-E07,adaptable,rebuild,high,,Author only; comments go with it,B-F05
+M09,Read comments,comments,B,must,S,M05,,keep,,,unique,B-E08,adaptable,rebuild,high,,An article's comments,B-F06
+M10,Comment on an article,comments,B,must,S,M05;M03,,keep,,,unique,B-E09;B-E11,adaptable,rebuild,high,,Body required,B-F07
+M11,Delete own comment,comments,B,should,S,M10,,keep,,,unique,B-E10,adaptable,rebuild,high,B answers 404 for someone else's comment and ignores the slug; the merged app answers 403 and checks the slug,Author only,B-F08

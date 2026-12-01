@@ -1,0 +1,2281 @@
+{
+ "tool": "compat_matrix.py",
+ "version": "3.1.0",
+ "apps": [
+  "A",
+  "B"
+ ],
+ "verdict": "COMPATIBLE",
+ "verdict_reasons": {
+  "not_integrable": [],
+  "core_dimensions_without_evidence": [],
+  "open_by_severity": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  }
+ },
+ "blocking": [],
+ "dimensions": {
+  "api": {
+   "status": "adaptable",
+   "open_conflicts": 0,
+   "resolved": 1,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "routes or API spec"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "routes or API spec"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "data_structures": {
+   "status": "adaptable",
+   "open_conflicts": 0,
+   "resolved": 4,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "models/schemas"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "models/schemas"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "database": {
+   "status": "adaptable",
+   "open_conflicts": 0,
+   "resolved": 2,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "tables/models"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "tables/models"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "authentication": {
+   "status": "adaptable",
+   "open_conflicts": 0,
+   "resolved": 1,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "auth mechanism found"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "auth mechanism found"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "authorization": {
+   "status": "adaptable",
+   "open_conflicts": 0,
+   "resolved": 1,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "route-level auth facts"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "route-level auth facts"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "framework": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "frameworks found"
+    },
+    "B": {
+     "status": "n/a",
+     "basis": "its features are rebuilt, not reused (menu strategies), so its stack does not constrain the merged app"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "runtime": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "languages found"
+    },
+    "B": {
+     "status": "n/a",
+     "basis": "its features are rebuilt, not reused (menu strategies), so its stack does not constrain the merged app"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "dependency": {
+   "status": "adaptable",
+   "open_conflicts": 0,
+   "resolved": 2,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "manifest or lockfile read"
+    },
+    "B": {
+     "status": "n/a",
+     "basis": "its features are rebuilt, not reused (menu strategies), so its stack does not constrain the merged app"
+    }
+   },
+   "missing_evidence": [],
+   "core": true
+  },
+  "architecture": {
+   "status": "adaptable",
+   "open_conflicts": 0,
+   "resolved": 1,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "architecture fingerprint"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "architecture fingerprint"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "security": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "security_audit.py ran"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "security_audit.py ran"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "performance": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "yes",
+     "basis": "heuristics over code facts"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "heuristics over code facts"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  },
+  "deployment": {
+   "status": "compatible",
+   "open_conflicts": 0,
+   "resolved": 0,
+   "by_severity": {},
+   "evidence": {
+    "A": {
+     "status": "n/a",
+     "basis": "no deployment descriptor"
+    },
+    "B": {
+     "status": "yes",
+     "basis": "deployment descriptors"
+    }
+   },
+   "missing_evidence": [],
+   "core": false
+  }
+ },
+ "risk": {
+  "score": 1.5,
+  "band": "low",
+  "components": {
+   "open_conflicts": 0,
+   "evidence_gaps": 0,
+   "security": 1.5,
+   "incompatibility": 0
+  },
+  "method": "heuristic: see compat_matrix.py docstring; not a probability"
+ },
+ "conflicts": [
+  {
+   "id": "authentication:auth-mechanism:auth",
+   "category": "authentication",
+   "kind": "auth-mechanism",
+   "subject": "auth",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "high",
+   "detail": "auth differs: A=['password-hashing', 'session-cookie']; B=['basic', 'jwt', 'password-hashing', 'session-cookie']",
+   "solutions": [
+    "One identity system; link accounts only through verified email",
+    "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+    "Drop one of the features"
+   ],
+   "recommended": "One identity system; link accounts only through verified email",
+   "needs_approval": true,
+   "where": [],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "One mechanism: A's Flask session cookie with werkzeug password hashes. B's basic auth and JWT belong to its REST API, which is not kept (D01).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "authentication",
+   "why": "Two sign-in systems mean two user identities and two session types; linking them carelessly allows account takeover.",
+   "required_modifications": [
+    "one identity system",
+    "account-linking only through verified email",
+    "one session mechanism"
+   ],
+   "verification": "sign-in, sign-out, session expiry and account-linking tests",
+   "integrable": true,
+   "safest_option": "adapter",
+   "options": [
+    {
+     "id": "adapter",
+     "title": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for both old and new shapes through the adapter",
+      "round-trip test: convert and convert back gives the same value"
+     ],
+     "notes": []
+    },
+    {
+     "id": "unify-auth",
+     "title": "One identity system; link accounts only through verified email",
+     "risk": "medium",
+     "effort": "L",
+     "reversibility": "hard",
+     "data_loss": "low",
+     "feasible": true,
+     "verify": [
+      "sign-in tests for every kept method",
+      "account-linking refuses unverified email",
+      "sessions or tokens issued by the old systems are rejected or migrated"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "authorization:endpoint-auth:GET /",
+   "category": "authorization",
+   "kind": "endpoint-auth",
+   "subject": "GET /",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "high",
+   "detail": "GET /: auth differs: A=none-detected, B=required",
+   "solutions": [
+    "Fix the weakness in the merged code before integrating",
+    "Adopt one implementation and move the other feature onto it",
+    "Drop one of the features"
+   ],
+   "recommended": "Fix the weakness in the merged code before integrating",
+   "needs_approval": true,
+   "where": [
+    "A:flaskr/__init__.py:46",
+    "A:flaskr/blog.py:16",
+    "B:app/main/routes.py:25"
+   ],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "GET / stays public and lists every post (M03, A). B's login-only home becomes the feed at GET /feed, login required (M09) (D02).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "authorization",
+   "why": "The same endpoint is protected in one source and open in the other; merging the open one exposes data.",
+   "required_modifications": [
+    "put the endpoint behind the stricter check",
+    "add an authorization test for anonymous access"
+   ],
+   "verification": "anonymous and wrong-role requests are refused (401/403) in tests",
+   "integrable": true,
+   "safest_option": "harden",
+   "options": [
+    {
+     "id": "harden",
+     "title": "Fix the weakness in the merged code before integrating",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "security_audit.py no longer reports the finding",
+      "a regression test that exercises the attack input is refused"
+     ],
+     "notes": []
+    },
+    {
+     "id": "unify",
+     "title": "Adopt one implementation and move the other feature onto it",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "low",
+     "feasible": true,
+     "verify": [
+      "the moved feature's original acceptance tests pass on the adopted implementation",
+      "regression suite of the adopted side still passes"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "database:entity-meaning:user",
+   "category": "database",
+   "kind": "entity-meaning",
+   "subject": "user",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "high",
+   "detail": "user may not mean the same thing in A, B: A and B share 1 of 6 non-generic fields",
+   "solutions": [
+    "Keep them as separate entities with distinct names (for example UserAccount and LedgerAccount)",
+    "Merge them only if the user confirms they describe the same thing"
+   ],
+   "recommended": "Ask the user; never merge entities because their names match",
+   "needs_approval": true,
+   "menu_features": [],
+   "status": "resolved",
+   "resolution": {
+    "decision": "Both mean a member account. The unified user table is A's (id, username, password hash); B's email, about_me, last_seen, message and token fields are not carried over: profiles (M10) are deferred and email is outside the slice (D03).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "source": "source-reports",
+   "dimension": "data_structures",
+   "why": "Same names with different meanings (or different names for one thing) merge the wrong data.",
+   "required_modifications": [
+    "record the decision in compat/aliases.json with the reason",
+    "rename to keep distinct meanings apart"
+   ],
+   "verification": "tests that use both meanings side by side",
+   "integrable": true,
+   "safest_option": "namespace",
+   "options": [
+    {
+     "id": "namespace",
+     "title": "Rename or namespace one side (path, table, env var, port)",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "re-run check_compatibility.py / compat_matrix.py: the collision is gone",
+      "tests of both features pass on the new names",
+      "update every client of the old name"
+     ],
+     "notes": []
+    },
+    {
+     "id": "adapter",
+     "title": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for both old and new shapes through the adapter",
+      "round-trip test: convert and convert back gives the same value"
+     ],
+     "notes": []
+    },
+    {
+     "id": "unify",
+     "title": "Adopt one implementation and move the other feature onto it",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "low",
+     "feasible": true,
+     "verify": [
+      "the moved feature's original acceptance tests pass on the adopted implementation",
+      "regression suite of the adopted side still passes"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    },
+    {
+     "id": "choose-one",
+     "title": "Choose one requirement with the user; the other side changes or is dropped",
+     "risk": "medium",
+     "effort": "S",
+     "reversibility": "moderate",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "the decision is recorded in compat/resolutions.json with approval",
+      "tests encode the chosen requirement"
+     ],
+     "notes": []
+    }
+   ],
+   "where": []
+  },
+  {
+   "id": "api:duplicate-endpoint:GET /",
+   "category": "api",
+   "kind": "duplicate-endpoint",
+   "subject": "GET /",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "GET / is implemented or documented by A, B",
+   "solutions": [
+    "Rename or namespace one side (path, table, env var, port)",
+    "Adopt one implementation and move the other feature onto it",
+    "Version the API: old contract kept (v1), unified contract added (v2)",
+    "Drop one of the features"
+   ],
+   "recommended": "Rename or namespace one side (path, table, env var, port)",
+   "needs_approval": false,
+   "where": [
+    "A:flaskr/__init__.py:46",
+    "A:flaskr/blog.py:16",
+    "B:app/main/routes.py:25"
+   ],
+   "source": "code",
+   "cross_language": false,
+   "status": "resolved",
+   "resolution": {
+    "decision": "Same as D02: / is A's public list; B's feed moves to /feed.",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "api",
+   "why": "Two handlers for one method and path: only one can be routed, so one feature silently stops working.",
+   "required_modifications": [
+    "choose the owning handler or move one path",
+    "update clients of the moved path"
+   ],
+   "verification": "route table of the merged app has one handler per method+path; API tests for both features",
+   "integrable": true,
+   "safest_option": "namespace",
+   "options": [
+    {
+     "id": "namespace",
+     "title": "Rename or namespace one side (path, table, env var, port)",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "re-run check_compatibility.py / compat_matrix.py: the collision is gone",
+      "tests of both features pass on the new names",
+      "update every client of the old name"
+     ],
+     "notes": []
+    },
+    {
+     "id": "version-api",
+     "title": "Version the API: old contract kept (v1), unified contract added (v2)",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for v1 and v2",
+      "deprecation path documented"
+     ],
+     "notes": []
+    },
+    {
+     "id": "unify",
+     "title": "Adopt one implementation and move the other feature onto it",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "low",
+     "feasible": true,
+     "verify": [
+      "the moved feature's original acceptance tests pass on the adopted implementation",
+      "regression suite of the adopted side still passes"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "database:duplicate-entity:post",
+   "category": "database",
+   "kind": "duplicate-entity",
+   "subject": "post",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "table/model 'post' exists in A, B; decide whether both mean the same thing before merging",
+   "solutions": [
+    "Migrate data to one schema with a reversible, tested migration",
+    "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+    "Rename or namespace one side (path, table, env var, port)",
+    "Drop one of the features"
+   ],
+   "recommended": "Migrate data to one schema with a reversible, tested migration",
+   "needs_approval": false,
+   "where": [
+    "A:flaskr/schema.sql:13",
+    "B:app/models.py:287"
+   ],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "One post table, A's (id, author_id, created, title, body). B's user_id is author_id and timestamp is created; B's language is not kept (translation is outside the slice) (D04).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "database",
+   "why": "Two tables or models for the same thing split the data: features read and write different copies.",
+   "required_modifications": [
+    "decide whether they mean the same thing",
+    "merge into one table or rename one"
+   ],
+   "verification": "migration dry run with row counts; queries of both features return the merged rows",
+   "integrable": true,
+   "safest_option": "namespace",
+   "options": [
+    {
+     "id": "namespace",
+     "title": "Rename or namespace one side (path, table, env var, port)",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "re-run check_compatibility.py / compat_matrix.py: the collision is gone",
+      "tests of both features pass on the new names",
+      "update every client of the old name"
+     ],
+     "notes": []
+    },
+    {
+     "id": "adapter",
+     "title": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for both old and new shapes through the adapter",
+      "round-trip test: convert and convert back gives the same value"
+     ],
+     "notes": []
+    },
+    {
+     "id": "migrate-data",
+     "title": "Migrate data to one schema with a reversible, tested migration",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "low",
+     "feasible": true,
+     "verify": [
+      "dry run on a copy; row counts and checksums match before and after",
+      "rollback script restores the copy exactly",
+      "values that cannot be converted are listed, never dropped silently"
+     ],
+     "notes": [
+      "compatibility report rates the migration's data-loss risk low"
+     ]
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "database:duplicate-entity:user",
+   "category": "database",
+   "kind": "duplicate-entity",
+   "subject": "user",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "user exists in A:user, B:user; fields not shared: about_me (only B), email (only B), last_seen (only B), password (only A), password_hash (only B)",
+   "solutions": [
+    "Merge into one table holding the fields kept features need",
+    "Keep separate tables if the two only share a name, and rename one"
+   ],
+   "recommended": "Merge only once it is confirmed they mean the same thing; then list every field's origin in architecture.json",
+   "needs_approval": false,
+   "menu_features": [],
+   "status": "resolved",
+   "resolution": {
+    "decision": "Same as D03: one user table, A's.",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "source": "source-reports",
+   "dimension": "database",
+   "why": "Two tables or models for the same thing split the data: features read and write different copies.",
+   "required_modifications": [
+    "decide whether they mean the same thing",
+    "merge into one table or rename one"
+   ],
+   "verification": "migration dry run with row counts; queries of both features return the merged rows",
+   "integrable": true,
+   "safest_option": "namespace",
+   "options": [
+    {
+     "id": "namespace",
+     "title": "Rename or namespace one side (path, table, env var, port)",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "re-run check_compatibility.py / compat_matrix.py: the collision is gone",
+      "tests of both features pass on the new names",
+      "update every client of the old name"
+     ],
+     "notes": []
+    },
+    {
+     "id": "adapter",
+     "title": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for both old and new shapes through the adapter",
+      "round-trip test: convert and convert back gives the same value"
+     ],
+     "notes": []
+    },
+    {
+     "id": "migrate-data",
+     "title": "Migrate data to one schema with a reversible, tested migration",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "high",
+     "feasible": true,
+     "verify": [
+      "dry run on a copy; row counts and checksums match before and after",
+      "rollback script restores the copy exactly",
+      "values that cannot be converted are listed, never dropped silently"
+     ],
+     "notes": [
+      "compatibility report rates the migration's data-loss risk high"
+     ]
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ],
+   "where": []
+  },
+  {
+   "id": "architecture:data-access:data_access",
+   "category": "architecture",
+   "kind": "data-access",
+   "subject": "data_access",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "low",
+   "detail": "data_access differs: A=raw-sql; B=orm",
+   "solutions": [
+    "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+    "Rebuild the feature on the target stack from its observed behaviour",
+    "Run one side as its own service and integrate over HTTP or events"
+   ],
+   "recommended": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+   "needs_approval": false,
+   "where": [],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "Keep A's raw sqlite3 access; B's two queries (is_following, following_posts) are rewritten as SQL (D05).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "architecture",
+   "why": "Different structural choices (sync vs async, REST vs GraphQL, ORM vs raw SQL) need adaptation code or a rewrite of one side's handlers.",
+   "required_modifications": [
+    "adopt the target architecture's convention for the moved code"
+   ],
+   "verification": "the moved feature's tests pass under the target convention",
+   "integrable": true,
+   "safest_option": "adapter",
+   "options": [
+    {
+     "id": "adapter",
+     "title": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for both old and new shapes through the adapter",
+      "round-trip test: convert and convert back gives the same value"
+     ],
+     "notes": []
+    },
+    {
+     "id": "rebuild",
+     "title": "Rebuild the feature on the target stack from its observed behaviour",
+     "risk": "medium",
+     "effort": "L",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "acceptance tests derived from the source behaviour pass",
+      "behaviour compared against the source's evidence"
+     ],
+     "notes": []
+    },
+    {
+     "id": "separate-service",
+     "title": "Run one side as its own service and integrate over HTTP or events",
+     "risk": "high",
+     "effort": "L",
+     "reversibility": "moderate",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "integration test across the service boundary",
+      "timeout, retry and failure-mode tests",
+      "auth between services tested"
+     ],
+     "notes": [
+      "the approved architecture is modular-monolith; a separate service changes it and needs the user's approval again"
+     ]
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "data_structures:possible-alias:post:A",
+   "category": "data_structures",
+   "kind": "possible-alias",
+   "subject": "post:A",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "low",
+   "detail": "post in A has fields the others lack: author_id, created, title",
+   "solutions": [
+    "Rename or namespace one side (path, table, env var, port)",
+    "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+    "Adopt one implementation and move the other feature onto it",
+    "Choose one requirement with the user; the other side changes or is dropped"
+   ],
+   "recommended": "Rename or namespace one side (path, table, env var, port)",
+   "needs_approval": false,
+   "where": [
+    "A:flaskr/schema.sql:13",
+    "B:app/models.py:287"
+   ],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "Covered by D04.",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "data_structures",
+   "why": "Same names with different meanings (or different names for one thing) merge the wrong data.",
+   "required_modifications": [
+    "record the decision in compat/aliases.json with the reason",
+    "rename to keep distinct meanings apart"
+   ],
+   "verification": "tests that use both meanings side by side",
+   "integrable": true,
+   "safest_option": "namespace",
+   "options": [
+    {
+     "id": "namespace",
+     "title": "Rename or namespace one side (path, table, env var, port)",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "re-run check_compatibility.py / compat_matrix.py: the collision is gone",
+      "tests of both features pass on the new names",
+      "update every client of the old name"
+     ],
+     "notes": []
+    },
+    {
+     "id": "adapter",
+     "title": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for both old and new shapes through the adapter",
+      "round-trip test: convert and convert back gives the same value"
+     ],
+     "notes": []
+    },
+    {
+     "id": "unify",
+     "title": "Adopt one implementation and move the other feature onto it",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "low",
+     "feasible": true,
+     "verify": [
+      "the moved feature's original acceptance tests pass on the adopted implementation",
+      "regression suite of the adopted side still passes"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    },
+    {
+     "id": "choose-one",
+     "title": "Choose one requirement with the user; the other side changes or is dropped",
+     "risk": "medium",
+     "effort": "S",
+     "reversibility": "moderate",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "the decision is recorded in compat/resolutions.json with approval",
+      "tests encode the chosen requirement"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "data_structures:possible-alias:post:B",
+   "category": "data_structures",
+   "kind": "possible-alias",
+   "subject": "post:B",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "low",
+   "detail": "post in B has fields the others lack: language, timestamp, user_id",
+   "solutions": [
+    "Rename or namespace one side (path, table, env var, port)",
+    "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+    "Adopt one implementation and move the other feature onto it",
+    "Choose one requirement with the user; the other side changes or is dropped"
+   ],
+   "recommended": "Rename or namespace one side (path, table, env var, port)",
+   "needs_approval": false,
+   "where": [
+    "A:flaskr/schema.sql:13",
+    "B:app/models.py:287"
+   ],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "Covered by D04.",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "data_structures",
+   "why": "Same names with different meanings (or different names for one thing) merge the wrong data.",
+   "required_modifications": [
+    "record the decision in compat/aliases.json with the reason",
+    "rename to keep distinct meanings apart"
+   ],
+   "verification": "tests that use both meanings side by side",
+   "integrable": true,
+   "safest_option": "namespace",
+   "options": [
+    {
+     "id": "namespace",
+     "title": "Rename or namespace one side (path, table, env var, port)",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "re-run check_compatibility.py / compat_matrix.py: the collision is gone",
+      "tests of both features pass on the new names",
+      "update every client of the old name"
+     ],
+     "notes": []
+    },
+    {
+     "id": "adapter",
+     "title": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for both old and new shapes through the adapter",
+      "round-trip test: convert and convert back gives the same value"
+     ],
+     "notes": []
+    },
+    {
+     "id": "unify",
+     "title": "Adopt one implementation and move the other feature onto it",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "low",
+     "feasible": true,
+     "verify": [
+      "the moved feature's original acceptance tests pass on the adopted implementation",
+      "regression suite of the adopted side still passes"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    },
+    {
+     "id": "choose-one",
+     "title": "Choose one requirement with the user; the other side changes or is dropped",
+     "risk": "medium",
+     "effort": "S",
+     "reversibility": "moderate",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "the decision is recorded in compat/resolutions.json with approval",
+      "tests encode the chosen requirement"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "data_structures:possible-alias:user:B",
+   "category": "data_structures",
+   "kind": "possible-alias",
+   "subject": "user:B",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "features": [],
+   "severity": "low",
+   "detail": "user in B has fields the others lack: about_me, email, last_message_read_time, last_seen, password_hash, token, token_expiration",
+   "solutions": [
+    "Rename or namespace one side (path, table, env var, port)",
+    "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+    "Adopt one implementation and move the other feature onto it",
+    "Choose one requirement with the user; the other side changes or is dropped"
+   ],
+   "recommended": "Rename or namespace one side (path, table, env var, port)",
+   "needs_approval": false,
+   "where": [
+    "A:flaskr/schema.sql:7",
+    "B:app/models.py:98"
+   ],
+   "source": "code",
+   "status": "resolved",
+   "resolution": {
+    "decision": "Covered by D03.",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "data_structures",
+   "why": "Same names with different meanings (or different names for one thing) merge the wrong data.",
+   "required_modifications": [
+    "record the decision in compat/aliases.json with the reason",
+    "rename to keep distinct meanings apart"
+   ],
+   "verification": "tests that use both meanings side by side",
+   "integrable": true,
+   "safest_option": "namespace",
+   "options": [
+    {
+     "id": "namespace",
+     "title": "Rename or namespace one side (path, table, env var, port)",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "re-run check_compatibility.py / compat_matrix.py: the collision is gone",
+      "tests of both features pass on the new names",
+      "update every client of the old name"
+     ],
+     "notes": []
+    },
+    {
+     "id": "adapter",
+     "title": "Keep both behind an adapter (anti-corruption layer) that converts at the edge",
+     "risk": "low",
+     "effort": "M",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "contract tests for both old and new shapes through the adapter",
+      "round-trip test: convert and convert back gives the same value"
+     ],
+     "notes": []
+    },
+    {
+     "id": "unify",
+     "title": "Adopt one implementation and move the other feature onto it",
+     "risk": "medium",
+     "effort": "M",
+     "reversibility": "moderate",
+     "data_loss": "low",
+     "feasible": true,
+     "verify": [
+      "the moved feature's original acceptance tests pass on the adopted implementation",
+      "regression suite of the adopted side still passes"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    },
+    {
+     "id": "choose-one",
+     "title": "Choose one requirement with the user; the other side changes or is dropped",
+     "risk": "medium",
+     "effort": "S",
+     "reversibility": "moderate",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "the decision is recorded in compat/resolutions.json with approval",
+      "tests encode the chosen requirement"
+     ],
+     "notes": []
+    }
+   ]
+  },
+  {
+   "id": "dependency:transitive-only:A:click",
+   "category": "dependency",
+   "kind": "transitive-only",
+   "subject": "A:click",
+   "apps": [
+    "A"
+   ],
+   "features": [],
+   "severity": "low",
+   "detail": "A imports 'click' which only arrives through flask (basis: built-in table of well-known package requirements (no lockfile to confirm))",
+   "solutions": [
+    "Declare it directly with the version range the code needs"
+   ],
+   "recommended": "Declare direct imports explicitly; a dependency's upgrade can remove it",
+   "needs_approval": false,
+   "source": "dep_graph",
+   "status": "resolved",
+   "resolution": {
+    "decision": "The unified app declares click directly in its pyproject (it imports it in db.py) (D06).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "dependency",
+   "why": "The code imports something the project does not declare: a clean install fails or breaks on upgrade.",
+   "required_modifications": [
+    "declare the package with a version range"
+   ],
+   "verification": "clean install (approved) and start-up; dep_graph.py clean",
+   "integrable": true,
+   "safest_option": "declare",
+   "options": [
+    {
+     "id": "declare",
+     "title": "Declare the dependency explicitly with the range the code needs",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "dep_graph.py shows no missing or transitive-only import",
+      "a clean install (with approval) starts the app"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ],
+   "where": []
+  },
+  {
+   "id": "dependency:transitive-only:A:werkzeug",
+   "category": "dependency",
+   "kind": "transitive-only",
+   "subject": "A:werkzeug",
+   "apps": [
+    "A"
+   ],
+   "features": [],
+   "severity": "low",
+   "detail": "A imports 'werkzeug' which only arrives through flask (basis: built-in table of well-known package requirements (no lockfile to confirm))",
+   "solutions": [
+    "Declare it directly with the version range the code needs"
+   ],
+   "recommended": "Declare direct imports explicitly; a dependency's upgrade can remove it",
+   "needs_approval": false,
+   "source": "dep_graph",
+   "status": "resolved",
+   "resolution": {
+    "decision": "The unified app declares werkzeug directly in its pyproject (password hashing) (D06).",
+    "approved": true,
+    "by": "e2e operator (stands in for the user)",
+    "date": "2026-11-10"
+   },
+   "dimension": "dependency",
+   "why": "The code imports something the project does not declare: a clean install fails or breaks on upgrade.",
+   "required_modifications": [
+    "declare the package with a version range"
+   ],
+   "verification": "clean install (approved) and start-up; dep_graph.py clean",
+   "integrable": true,
+   "safest_option": "declare",
+   "options": [
+    {
+     "id": "declare",
+     "title": "Declare the dependency explicitly with the range the code needs",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "dep_graph.py shows no missing or transitive-only import",
+      "a clean install (with approval) starts the app"
+     ],
+     "notes": []
+    },
+    {
+     "id": "drop",
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "feasible": true,
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "notes": []
+    }
+   ],
+   "where": []
+  }
+ ],
+ "context": {
+  "architecture_style": "modular-monolith",
+  "migration_risk": {
+   "user": "high",
+   "post": "low",
+   "follows": "low"
+  },
+  "rebuilt_sources": [
+   "B"
+  ],
+  "kept_feature_locations": {
+   "A": [
+    [
+     "flaskr/auth.py",
+     "112"
+    ],
+    [
+     "flaskr/auth.py",
+     "19"
+    ],
+    [
+     "flaskr/auth.py",
+     "46"
+    ],
+    [
+     "flaskr/auth.py",
+     "84"
+    ],
+    [
+     "flaskr/blog.py",
+     "113"
+    ],
+    [
+     "flaskr/blog.py",
+     "16"
+    ],
+    [
+     "flaskr/blog.py",
+     "28"
+    ],
+    [
+     "flaskr/blog.py",
+     "60"
+    ],
+    [
+     "flaskr/blog.py",
+     "86"
+    ],
+    [
+     "flaskr/schema.sql",
+     "7"
+    ]
+   ],
+   "B": [
+    [
+     "app/main/routes.py",
+     "114"
+    ],
+    [
+     "app/main/routes.py",
+     "135"
+    ],
+    [
+     "app/main/routes.py",
+     "25"
+    ],
+    [
+     "app/models.py",
+     "142"
+    ],
+    [
+     "app/models.py",
+     "163"
+    ],
+    [
+     "app/models.py",
+     "88"
+    ]
+   ]
+  }
+ },
+ "cross_intel": {
+  "tool": "code_intel.py compare",
+  "version": "3.1.0",
+  "apps": [
+   "A",
+   "B"
+  ],
+  "languages": {
+   "A": [
+    "python"
+   ],
+   "B": [
+    "python"
+   ]
+  },
+  "architecture": {
+   "A": {
+    "languages": [
+     "python"
+    ],
+    "web_frameworks": [
+     "Flask"
+    ],
+    "frontend_frameworks": [],
+    "orms": [],
+    "databases": [
+     "SQLite"
+    ],
+    "auth": [
+     "password-hashing",
+     "session-cookie"
+    ],
+    "data_access": "raw-sql",
+    "handler_model": "sync",
+    "api_style": "rest",
+    "patterns": [
+     "application factory",
+     "data access: raw SQL"
+    ]
+   },
+   "B": {
+    "languages": [
+     "python"
+    ],
+    "web_frameworks": [
+     "Flask"
+    ],
+    "frontend_frameworks": [],
+    "orms": [
+     "SQLAlchemy"
+    ],
+    "databases": [],
+    "auth": [
+     "basic",
+     "jwt",
+     "password-hashing",
+     "session-cookie"
+    ],
+    "data_access": "orm",
+    "handler_model": "sync",
+    "api_style": "rest",
+    "patterns": [
+     "application factory",
+     "data access: ORM"
+    ]
+   }
+  },
+  "frameworks": {
+   "auth": {
+    "Flask-Login": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "requirements.txt",
+        "line": 0,
+        "via": "manifest (requirements)",
+        "name": "flask_login"
+       },
+       {
+        "path": "app/__init__.py",
+        "line": 7,
+        "via": "import",
+        "name": "flask_login"
+       }
+      ]
+     }
+    ],
+    "PyJWT": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "app/models.py",
+        "line": 12,
+        "via": "import",
+        "name": "jwt"
+       }
+      ]
+     }
+    ]
+   },
+   "cache": {
+    "Redis": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "requirements.txt",
+        "line": 0,
+        "via": "manifest (requirements)",
+        "name": "redis"
+       },
+       {
+        "path": "app/__init__.py",
+        "line": 12,
+        "via": "import",
+        "name": "redis"
+       }
+      ]
+     }
+    ]
+   },
+   "database": {
+    "SQLite": [
+     {
+      "app": "A",
+      "evidence": [
+       {
+        "path": "flaskr/db.py",
+        "line": 1,
+        "via": "import",
+        "name": "sqlite3"
+       },
+       {
+        "path": "tests/test_db.py",
+        "line": 1,
+        "via": "import",
+        "name": "sqlite3"
+       }
+      ]
+     }
+    ]
+   },
+   "orm": {
+    "SQLAlchemy": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "requirements.txt",
+        "line": 0,
+        "via": "manifest (requirements)",
+        "name": "flask_sqlalchemy"
+       },
+       {
+        "path": "requirements.txt",
+        "line": 0,
+        "via": "manifest (requirements)",
+        "name": "sqlalchemy"
+       }
+      ]
+     }
+    ]
+   },
+   "queue": {
+    "RQ": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "requirements.txt",
+        "line": 0,
+        "via": "manifest (requirements)",
+        "name": "rq"
+       },
+       {
+        "path": "app/__init__.py",
+        "line": 13,
+        "via": "import",
+        "name": "rq"
+       }
+      ]
+     }
+    ]
+   },
+   "templating": {
+    "Jinja2": [
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "requirements.txt",
+        "line": 0,
+        "via": "manifest (requirements)",
+        "name": "jinja2"
+       }
+      ]
+     }
+    ]
+   },
+   "test": {
+    "pytest": [
+     {
+      "app": "A",
+      "evidence": [
+       {
+        "path": "tests/conftest.py",
+        "line": 4,
+        "via": "import",
+        "name": "pytest"
+       },
+       {
+        "path": "tests/test_auth.py",
+        "line": 1,
+        "via": "import",
+        "name": "pytest"
+       }
+      ]
+     }
+    ]
+   },
+   "web": {
+    "Flask": [
+     {
+      "app": "A",
+      "evidence": [
+       {
+        "path": "pyproject.toml",
+        "line": 0,
+        "via": "manifest (pyproject)",
+        "name": "flask"
+       },
+       {
+        "path": "flaskr/__init__.py",
+        "line": 3,
+        "via": "import",
+        "name": "flask"
+       }
+      ]
+     },
+     {
+      "app": "B",
+      "evidence": [
+       {
+        "path": "requirements.txt",
+        "line": 0,
+        "via": "manifest (requirements)",
+        "name": "flask"
+       },
+       {
+        "path": "app/__init__.py",
+        "line": 4,
+        "via": "import",
+        "name": "flask"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "shared_endpoints": [
+   {
+    "method": "GET",
+    "path": "/",
+    "apps": [
+     "A",
+     "B"
+    ],
+    "cross_language": false,
+    "differences": [
+     "auth differs: A=none-detected, B=required"
+    ],
+    "locations": [
+     {
+      "path": "flaskr/__init__.py",
+      "line": 46,
+      "app": "A",
+      "handler": "",
+      "via": "ast"
+     },
+     {
+      "path": "flaskr/blog.py",
+      "line": 16,
+      "app": "A",
+      "handler": "index",
+      "via": "ast"
+     },
+     {
+      "path": "app/main/routes.py",
+      "line": 25,
+      "app": "B",
+      "handler": "index",
+      "via": "ast"
+     }
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/auth/login",
+    "apps": [
+     "A",
+     "B"
+    ],
+    "cross_language": false,
+    "differences": [
+     "auth differs: A=none-detected, B=in-handler-check"
+    ],
+    "locations": [
+     {
+      "path": "flaskr/auth.py",
+      "line": 84,
+      "app": "A",
+      "handler": "login",
+      "via": "ast"
+     },
+     {
+      "path": "app/auth/routes.py",
+      "line": 14,
+      "app": "B",
+      "handler": "login",
+      "via": "ast"
+     }
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/auth/logout",
+    "apps": [
+     "A",
+     "B"
+    ],
+    "cross_language": false,
+    "differences": [],
+    "locations": [
+     {
+      "path": "flaskr/auth.py",
+      "line": 112,
+      "app": "A",
+      "handler": "logout",
+      "via": "ast"
+     },
+     {
+      "path": "app/auth/routes.py",
+      "line": 33,
+      "app": "B",
+      "handler": "logout",
+      "via": "ast"
+     }
+    ]
+   },
+   {
+    "method": "GET",
+    "path": "/auth/register",
+    "apps": [
+     "A",
+     "B"
+    ],
+    "cross_language": false,
+    "differences": [
+     "auth differs: A=none-detected, B=in-handler-check"
+    ],
+    "locations": [
+     {
+      "path": "flaskr/auth.py",
+      "line": 46,
+      "app": "A",
+      "handler": "register",
+      "via": "ast"
+     },
+     {
+      "path": "app/auth/routes.py",
+      "line": 39,
+      "app": "B",
+      "handler": "register",
+      "via": "ast"
+     }
+    ]
+   },
+   {
+    "method": "POST",
+    "path": "/auth/login",
+    "apps": [
+     "A",
+     "B"
+    ],
+    "cross_language": false,
+    "differences": [
+     "auth differs: A=none-detected, B=in-handler-check"
+    ],
+    "locations": [
+     {
+      "path": "flaskr/auth.py",
+      "line": 84,
+      "app": "A",
+      "handler": "login",
+      "via": "ast"
+     },
+     {
+      "path": "app/auth/routes.py",
+      "line": 14,
+      "app": "B",
+      "handler": "login",
+      "via": "ast"
+     }
+    ]
+   },
+   {
+    "method": "POST",
+    "path": "/auth/register",
+    "apps": [
+     "A",
+     "B"
+    ],
+    "cross_language": false,
+    "differences": [
+     "auth differs: A=none-detected, B=in-handler-check"
+    ],
+    "locations": [
+     {
+      "path": "flaskr/auth.py",
+      "line": 46,
+      "app": "A",
+      "handler": "register",
+      "via": "ast"
+     },
+     {
+      "path": "app/auth/routes.py",
+      "line": 39,
+      "app": "B",
+      "handler": "register",
+      "via": "ast"
+     }
+    ]
+   }
+  ],
+  "shared_entities": [
+   {
+    "entity": "post",
+    "apps": [
+     "A",
+     "B"
+    ],
+    "differences": [],
+    "fields_only_in": {
+     "A": [
+      "author_id",
+      "created",
+      "title"
+     ],
+     "B": [
+      "language",
+      "timestamp",
+      "user_id"
+     ]
+    },
+    "locations": [
+     {
+      "path": "flaskr/schema.sql",
+      "line": 13,
+      "end_line": 20,
+      "app": "A",
+      "kind": "sql-table",
+      "name": "post"
+     },
+     {
+      "path": "app/models.py",
+      "line": 287,
+      "end_line": 300,
+      "app": "B",
+      "kind": "sqlalchemy",
+      "name": "Post"
+     }
+    ]
+   },
+   {
+    "entity": "user",
+    "apps": [
+     "A",
+     "B"
+    ],
+    "differences": [],
+    "fields_only_in": {
+     "A": [
+      "password"
+     ],
+     "B": [
+      "about_me",
+      "email",
+      "last_message_read_time",
+      "last_seen",
+      "password_hash",
+      "token",
+      "token_expiration"
+     ]
+    },
+    "locations": [
+     {
+      "path": "flaskr/schema.sql",
+      "line": 7,
+      "end_line": 11,
+      "app": "A",
+      "kind": "sql-table",
+      "name": "user"
+     },
+     {
+      "path": "app/models.py",
+      "line": 98,
+      "end_line": 279,
+      "app": "B",
+      "kind": "sqlalchemy",
+      "name": "User"
+     }
+    ]
+   }
+  ],
+  "env_collisions": [],
+  "port_collisions": [],
+  "duplicates": [],
+  "auth": {
+   "A": [
+    "password-hashing",
+    "session-cookie"
+   ],
+   "B": [
+    "basic",
+    "jwt",
+    "password-hashing",
+    "session-cookie"
+   ]
+  },
+  "architecture_differences": [
+   {
+    "aspect": "data_access",
+    "values": {
+     "A": "raw-sql",
+     "B": "orm"
+    }
+   },
+   {
+    "aspect": "auth",
+    "values": {
+     "A": [
+      "password-hashing",
+      "session-cookie"
+     ],
+     "B": [
+      "basic",
+      "jwt",
+      "password-hashing",
+      "session-cookie"
+     ]
+    }
+   }
+  ],
+  "coverage": {
+   "A": true,
+   "B": true
+  }
+ },
+ "not_applicable": [
+  {
+   "id": "api:duplicate-endpoint:GET /auth/login",
+   "severity": "medium",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "authorization:endpoint-auth-unclear:GET /auth/login",
+   "severity": "low",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "api:duplicate-endpoint:GET /auth/logout",
+   "severity": "medium",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "api:duplicate-endpoint:GET /auth/register",
+   "severity": "medium",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "authorization:endpoint-auth-unclear:GET /auth/register",
+   "severity": "low",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "api:duplicate-endpoint:POST /auth/login",
+   "severity": "medium",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "authorization:endpoint-auth-unclear:POST /auth/login",
+   "severity": "low",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "api:duplicate-endpoint:POST /auth/register",
+   "severity": "medium",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "authorization:endpoint-auth-unclear:POST /auth/register",
+   "severity": "low",
+   "reason": "the endpoint in B belongs to no kept feature (that source is rebuilt and no kept feature's evidence cites this route)"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/api/__init__.py->app/api/tokens.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/api/__init__.py->app/api/tokens.py->app/api/auth.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/api/__init__.py->app/api/tokens.py->app/api/auth.py->app/models.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/api/__init__.py->app/api/users.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/auth/__init__.py->app/auth/routes.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/auth/__init__.py->app/auth/routes.py->app/auth/email.py->app/email.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/auth/__init__.py->app/auth/routes.py->app/auth/forms.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/errors/__init__.py->app/errors/handlers.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/main/__init__.py->app/main/routes.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/main/__init__.py->app/main/routes.py->app/main/forms.py->app/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/api/__init__.py->app/api/errors.py->app/api/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/api/__init__.py->app/api/tokens.py->app/api/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/api/__init__.py->app/api/users.py->app/api/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/auth/__init__.py->app/auth/routes.py->app/auth/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/errors/__init__.py->app/errors/handlers.py->app/errors/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:circular-import:B:app/main/__init__.py->app/main/routes.py->app/main/__init__.py",
+   "severity": "medium",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:module-coupling:B:(root)->app->(root)",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:module-coupling:B:app->app/api->app",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:module-coupling:B:app->app/auth->app",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:module-coupling:B:app->app/errors->app",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  },
+  {
+   "id": "dependency:module-coupling:B:app->app/main->app",
+   "severity": "info",
+   "reason": "inside a source whose kept features are rebuilt, not reused: its own import structure does not reach the merged app"
+  }
+ ],
+ "limits": [
+  "code facts for JS/TS, Go and Java are lexical; Python is parsed; see code_intel.py",
+  "a dimension marked compatible means nothing was found in the evidence listed, not that the features were run together",
+  "performance findings are heuristics over code facts, not measurements"
+ ],
+ "migrations": [
+  {
+   "id": "migration:user",
+   "entity": "user",
+   "apps": [
+    "A",
+    "B"
+   ],
+   "steps": [
+    {
+     "change": "add fields that only some sources have: about_me (only B), email (only B), last_seen (only B), password (only A), password_hash (only B)",
+     "risk": "low",
+     "data_loss": []
+    },
+    {
+     "change": "B.user fields not kept in user: email, about_me, last_seen",
+     "risk": "high",
+     "data_loss": [
+      "email",
+      "about_me",
+      "last_seen"
+     ]
+    }
+   ],
+   "changes": [
+    "add fields that only some sources have: about_me (only B), email (only B), last_seen (only B), password (only A), password_hash (only B)",
+    "B.user fields not kept in user: email, about_me, last_seen"
+   ],
+   "risk": "high",
+   "data_loss": [
+    "about_me",
+    "email",
+    "last_seen"
+   ],
+   "destructive": true,
+   "approved": true,
+   "needs_approval": true
+  },
+  {
+   "id": "migration:post",
+   "entity": "post",
+   "apps": [
+    "A"
+   ],
+   "steps": [
+    {
+     "change": "merge rows from every source into one table",
+     "risk": "low",
+     "data_loss": []
+    }
+   ],
+   "changes": [
+    "merge rows from every source into one table"
+   ],
+   "risk": "low",
+   "data_loss": [],
+   "destructive": false,
+   "approved": false,
+   "needs_approval": false
+  },
+  {
+   "id": "migration:follows",
+   "entity": "follows",
+   "apps": [
+    "B"
+   ],
+   "steps": [
+    {
+     "change": "merge rows from every source into one table",
+     "risk": "low",
+     "data_loss": []
+    }
+   ],
+   "changes": [
+    "merge rows from every source into one table"
+   ],
+   "risk": "low",
+   "data_loss": [],
+   "destructive": false,
+   "approved": false,
+   "needs_approval": false
+  }
+ ],
+ "scope": "kept features only"
+}

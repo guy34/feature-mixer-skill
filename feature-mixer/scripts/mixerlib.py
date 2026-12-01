@@ -51,7 +51,7 @@ CAPABILITY_STATUS = ("available", "unavailable", "partial", "not-needed", "not-c
 CAPABILITIES = ("terminal", "filesystem_write", "test_execution", "browser", "web_fetch",
                 "repository_access", "external_api")
 APPROVAL_ACTIONS = ("run-source-code", "install-dependencies", "run-tests", "network", "destructive",
-                    "migration", "deployment", "other")
+                    "migration", "deployment", "other", "apply-patch", "run-checks", "approve-plan")
 
 # Strong secret patterns: used to scan sources and to make sure no secret
 # ever lands in a Feature Mixer artifact.
@@ -113,7 +113,7 @@ def redact_text(text):
 
 
 def workspace_format(project):
-    """2 = a v2.0 workspace (new checks are warnings); 3 = v2.1 (new checks are errors)."""
+    """2 = v2.0 (new checks are warnings); 3 = v2.1 (errors); 4 = v2.2; 5 = v3.0 (3.0 tools are phase gates)."""
     return project.get("format", 2) if isinstance(project, dict) else 2
 
 
@@ -220,7 +220,7 @@ def load_json(path):
         with open(path, encoding="utf-8") as f:
             return json.load(f)
     except json.JSONDecodeError as e:
-        raise ValueError(f"{path}: not valid JSON ({e.msg}, line {e.lineno})")
+        raise ValueError(f"{path}: not valid JSON ({e.msg}, line {e.lineno})") from None
 
 
 def load_schema(name):

@@ -1,0 +1,20 @@
+{
+ "patch": "P04",
+ "approval": "A06",
+ "applied_at": "2026-11-10T19:23:26+00:00",
+ "files": [
+  {
+   "path": "tests/fm_setup.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "81a329a217b2d977ffc56bc8e2b5323bb0be0a764d4f574fb2f6704da26dd5ad"
+  },
+  {
+   "path": "tests/test_fm_routes.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "18ead622265c6fa7ef5438785ef0219fc6b43da5b7e0ee378701096764f996f5"
+  }
+ ],
+ "created_dirs": []
+}

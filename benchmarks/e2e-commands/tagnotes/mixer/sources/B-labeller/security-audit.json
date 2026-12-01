@@ -1,0 +1,43 @@
+{
+ "tool": "security_audit.py",
+ "version": "3.2.0",
+ "root": "/home/claude/demo/tagnotes/sources/labeller",
+ "tree_sha256": "c72bb6ba900c3318df2a26037383f2d1f05b08c373018831bc60a4fe3f84b0b4",
+ "summary": {
+  "confirmed": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  },
+  "potential": {
+   "critical": 0,
+   "high": 0,
+   "medium": 0,
+   "low": 0,
+   "info": 0
+  }
+ },
+ "findings": [],
+ "stats": {
+  "files": 8,
+  "python_parsed": 4,
+  "python_unparsed": [],
+  "javascript": 0,
+  "config": 0
+ },
+ "external_tools": "none provided",
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": []
+ },
+ "limits": [
+  "confirmed means the weak construct is in the code; exploitability is not shown by running it",
+  "Python taint is followed inside one function only",
+  "JavaScript / TypeScript are read line by line and by tokens, not parsed",
+  "known vulnerabilities in dependencies come only from audit tools you ran (--tool-json)",
+  "findings in test, fixture, example and docs folders are listed but not counted"
+ ]
+}

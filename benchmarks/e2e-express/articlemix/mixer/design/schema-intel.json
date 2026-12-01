@@ -1,0 +1,300 @@
+{
+ "tool": "code_intel.py",
+ "version": "3.2.0",
+ "extractor": "3.3.0",
+ "app": "target",
+ "root": "/tmp/claude-0/e2e2/articlemix/mixer/design/schema",
+ "scanned_at": "2026-11-11T19:18:57+00:00",
+ "totals": {
+  "files": 1,
+  "code_files": 0,
+  "routes": 0,
+  "entities": 3,
+  "symbols": 0,
+  "public_api": 0
+ },
+ "languages": {
+  "sql": {
+   "files": 1,
+   "lines": 24,
+   "method": "ddl-parser"
+  }
+ },
+ "frameworks": [],
+ "architecture": {
+  "patterns": [],
+  "fingerprint": {
+   "languages": [],
+   "web_frameworks": [],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [],
+   "auth": [],
+   "data_access": "none-found",
+   "handler_model": "unknown",
+   "api_style": "none-found",
+   "patterns": []
+  }
+ },
+ "routes": [],
+ "test_routes": [],
+ "entities": [
+  {
+   "name": "member",
+   "table": "member",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 3,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer"
+    },
+    {
+     "name": "username",
+     "line": 4,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text",
+     "unique": true
+    },
+    {
+     "name": "salt",
+     "line": 5,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "hash",
+     "line": 6,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    }
+   ],
+   "line": 2,
+   "end_line": 7,
+   "path": "schema.sql",
+   "history": [
+    "created schema.sql:2"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "article",
+   "table": "article",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 9,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer"
+    },
+    {
+     "name": "slug",
+     "line": 10,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text",
+     "unique": true
+    },
+    {
+     "name": "title",
+     "line": 11,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "description",
+     "line": 12,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "body",
+     "line": 13,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "created_at",
+     "line": 14,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    },
+    {
+     "name": "updated_at",
+     "line": 15,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    },
+    {
+     "name": "author_id",
+     "line": 16,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "member",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "line": 8,
+   "end_line": 17,
+   "path": "schema.sql",
+   "history": [
+    "created schema.sql:8"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "comment",
+   "table": "comment",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 19,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer"
+    },
+    {
+     "name": "body",
+     "line": 20,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "created_at",
+     "line": 21,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    },
+    {
+     "name": "article_id",
+     "line": 22,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "article",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    },
+    {
+     "name": "author_id",
+     "line": 23,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "member",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    }
+   ],
+   "line": 18,
+   "end_line": 24,
+   "path": "schema.sql",
+   "history": [
+    "created schema.sql:18"
+   ],
+   "method_extraction": "ddl-parser"
+  }
+ ],
+ "symbols": [],
+ "public_api": [],
+ "env_vars": [],
+ "external_services": [],
+ "auth": {
+  "mechanisms": [],
+  "app_middleware": []
+ },
+ "deployment": {
+  "dockerfiles": [],
+  "compose_services": [],
+  "procfile": [],
+  "platform_files": [],
+  "ci": [],
+  "runtime_pins": [],
+  "env_examples": []
+ },
+ "tasks": [],
+ "cli": [],
+ "integration_points": {
+  "http_routes": 0,
+  "public_api": 0,
+  "tables": [
+   "article",
+   "comment",
+   "member"
+  ],
+  "env_vars": [],
+  "background_tasks": [],
+  "cli_commands": [],
+  "external_services": []
+ },
+ "duplicates": [],
+ "documentation": {
+  "documents": [],
+  "documented_routes": [],
+  "drift": []
+ },
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": [],
+  "skipped": {},
+  "parse_failures": [],
+  "parse_notes": [],
+  "sql_migration_notes": [],
+  "unsupported_languages": {},
+  "methods": {
+   "ast": "parsed by a real parser",
+   "ddl-parser": "SQL DDL tokens",
+   "lexical": "tokenizer + brace matching + patterns; not semantic",
+   "file-path": "derived from file location"
+  }
+ },
+ "_clones": {},
+ "cache": null
+}

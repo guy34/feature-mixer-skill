@@ -1,0 +1,215 @@
+{
+ "app": {
+  "id": "B",
+  "name": "Labeller"
+ },
+ "coverage": "complete",
+ "size": "S",
+ "sources_used": [
+  {
+   "ref": "B-R01",
+   "kind": "local-directory",
+   "location": "sources/labeller",
+   "accessed": "2026-11-14",
+   "notes": "the user's own code, MIT (LICENSE)"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "B-E01",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/labeller/labeller/schema.sql:1",
+   "summary": "label table: (item TEXT, name TEXT) primary key, added"
+  },
+  {
+   "id": "B-E02",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/labeller/labeller/labels.py:8",
+   "summary": "normalise: trimmed, lower case, spaces to dashes; letters, digits, dashes, at most 30"
+  },
+  {
+   "id": "B-E03",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/labeller/labeller/labels.py:15",
+   "summary": "add_label: INSERT OR IGNORE, so adding twice has no effect"
+  },
+  {
+   "id": "B-E04",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/labeller/labeller/labels.py:21",
+   "summary": "remove_label: removing a missing label has no effect"
+  },
+  {
+   "id": "B-E05",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/labeller/labeller/labels.py:27",
+   "summary": "items_with: items carrying a label, sorted"
+  },
+  {
+   "id": "B-E06",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/labeller/labeller/labels.py:31",
+   "summary": "counts: label usage, most used first"
+  },
+  {
+   "id": "B-E07",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "sources/labeller/labeller/cli.py:7",
+   "summary": "click CLI: add, rm, find, counts; database from LABELLER_DB"
+  },
+  {
+   "id": "B-E08",
+   "source": "B-R01",
+   "basis": "observed",
+   "locator": "mixer/sources/B-labeller/security-audit.json",
+   "summary": "security_audit.py: no findings"
+  }
+ ],
+ "stack": {
+  "backend": [
+   "Python 3",
+   "click 8",
+   "sqlite3"
+  ],
+  "database": [
+   "SQLite"
+  ],
+  "basis": "observed"
+ },
+ "architecture": {
+  "backend": "a click command group over labels.py and a SQLite file",
+  "evidence": [
+   "B-E07"
+  ],
+  "basis": "observed"
+ },
+ "features": [
+  {
+   "id": "B-F001",
+   "name": "Label an item",
+   "description": "Put a label on any named item.",
+   "evidence": [
+    "B-E01",
+    "B-E02",
+    "B-E03",
+    "B-E07"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "`label add ITEM LABEL`.",
+   "business_logic": "Label normalised; adding twice has no effect.",
+   "data": [
+    "label(item, name)"
+   ]
+  },
+  {
+   "id": "B-F002",
+   "name": "Remove a label",
+   "description": "Take a label off an item.",
+   "evidence": [
+    "B-E04",
+    "B-E07"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "`label rm ITEM LABEL`.",
+   "business_logic": "Removing a label the item lacks has no effect.",
+   "data": [
+    "label"
+   ],
+   "depends_on": [
+    "B-F001"
+   ]
+  },
+  {
+   "id": "B-F003",
+   "name": "Find items by label",
+   "description": "List the items that carry a label.",
+   "evidence": [
+    "B-E05",
+    "B-E07"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "`label find LABEL` prints items, sorted.",
+   "business_logic": "The label is normalised before the search.",
+   "data": [
+    "label"
+   ],
+   "depends_on": [
+    "B-F001"
+   ]
+  },
+  {
+   "id": "B-F004",
+   "name": "Label counts",
+   "description": "How often each label is used.",
+   "evidence": [
+    "B-E06",
+    "B-E07"
+   ],
+   "basis": "observed",
+   "confidence": "high",
+   "observed_behaviour": "`label counts`.",
+   "business_logic": "Most used first, ties by name.",
+   "data": [
+    "label"
+   ],
+   "depends_on": [
+    "B-F001"
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "name": "label",
+   "fields": [
+    {
+     "name": "item",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "name",
+     "type": "text",
+     "nullable": false
+    },
+    {
+     "name": "added",
+     "type": "timestamp",
+     "nullable": false
+    }
+   ],
+   "evidence": [
+    "B-E01"
+   ],
+   "basis": "observed"
+  }
+ ],
+ "auth": {
+  "mechanism": "none: a local, single-user tool",
+  "evidence": [
+   "B-E07"
+  ],
+  "basis": "observed"
+ },
+ "unknowns": [
+  "Items are free text: nothing checks that an item exists anywhere"
+ ],
+ "coverage_detail": {
+  "index": "index.json",
+  "modules_analysed": [
+   "(root)",
+   "labeller"
+  ],
+  "files_read": 6,
+  "modules_skipped": []
+ }
+}

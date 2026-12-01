@@ -1,0 +1,95 @@
+{
+ "tool": "security_audit.py",
+ "version": "3.1.0",
+ "root": "/tmp/claude-0/e2e/blogmix/sources/microblog",
+ "summary": {
+  "confirmed": {
+   "critical": 0,
+   "high": 0,
+   "medium": 1,
+   "low": 0,
+   "info": 0
+  },
+  "potential": {
+   "critical": 0,
+   "high": 1,
+   "medium": 2,
+   "low": 0,
+   "info": 0
+  }
+ },
+ "findings": [
+  {
+   "rule": "fallback-secret",
+   "category": "credentials",
+   "severity": "medium",
+   "classification": "confirmed",
+   "path": "config.py",
+   "line": 9,
+   "title": "SECRET_KEY falls back to a literal when the environment does not set it",
+   "why": "A deployment that forgets the variable silently runs with a secret everyone can read",
+   "fix": "Fail at start-up when the variable is missing instead of using a default",
+   "snippet": "SECRET_KEY = os.environ.get('SECRET_KEY') or 'you-will-never-guess'",
+   "in_test_code": false
+  },
+  {
+   "rule": "command-injection",
+   "category": "injection",
+   "severity": "high",
+   "classification": "potential",
+   "path": "app/cli.py",
+   "line": 20,
+   "title": "shell command built at run time",
+   "why": "A shell runs whatever the string says; computed input can add commands",
+   "fix": "Pass an argument list without shell=True; never build shell strings from input",
+   "snippet": "if os.system(",
+   "in_test_code": false
+  },
+  {
+   "rule": "container-root",
+   "category": "permissions",
+   "severity": "medium",
+   "classification": "potential",
+   "path": "Dockerfile",
+   "line": 1,
+   "title": "container runs as root (no USER instruction)",
+   "why": "A compromise of the app is a compromise of the container's root",
+   "fix": "Add a non-root USER",
+   "snippet": "",
+   "in_test_code": false
+  },
+  {
+   "rule": "unauthenticated-state-change",
+   "category": "authorization",
+   "severity": "medium",
+   "classification": "potential",
+   "path": "app/api/users.py",
+   "line": 45,
+   "title": "POST /api/users has no auth marker",
+   "why": "A state-changing endpoint without authentication can be called by anyone",
+   "fix": "Protect it, or record why it is public",
+   "snippet": "POST /api/users",
+   "in_test_code": false
+  }
+ ],
+ "stats": {
+  "files": 72,
+  "python_parsed": 34,
+  "python_unparsed": [],
+  "javascript": 0,
+  "config": 0
+ },
+ "external_tools": "none provided",
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": []
+ },
+ "limits": [
+  "confirmed means the weak construct is in the code; exploitability is not shown by running it",
+  "Python taint is followed inside one function only",
+  "JavaScript / TypeScript are read line by line and by tokens, not parsed",
+  "known vulnerabilities in dependencies come only from audit tools you ran (--tool-json)",
+  "findings in test, fixture, example and docs folders are listed but not counted"
+ ]
+}

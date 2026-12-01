@@ -1,0 +1,65 @@
+{
+ "patch": "P03",
+ "approval": "A05",
+ "applied_at": "2026-11-10T19:23:02+00:00",
+ "files": [
+  {
+   "path": "blogmix/__init__.py",
+   "action": "modify",
+   "before_sha256": "35188475fcbbd1a34f5e78b90ad05ac12ef96524908a6ad3fdffc3eaec177876",
+   "after_sha256": "b422ea96c309b2cfe57ebd778461665f9f94abbb70434211bf1e93a9c5c2dd6a"
+  },
+  {
+   "path": "blogmix/migrations/0001_follows.down.sql",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "d11c447d7a4b2044882a37e7c1949ee79076540899615cd93de3de09035ddf6f"
+  },
+  {
+   "path": "blogmix/migrations/0001_follows.up.sql",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "4d996c4d3a529717651d524b230842553862db501dc8b6d4becbf31c7272acb9"
+  },
+  {
+   "path": "blogmix/schema.sql",
+   "action": "modify",
+   "before_sha256": "76fa2ff4e7ffefc7bc3a2601da59d3281707aff023016e39691fc6dfe1d20c8f",
+   "after_sha256": "bad1feb4924105a2ed8e6b0129fd994164e9794975636b523a877c9aef2903e3"
+  },
+  {
+   "path": "blogmix/social.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "963da40cc36e4973b3f99166d8253827616772ae4100e6a2d1e0fa038c9f5ceb"
+  },
+  {
+   "path": "blogmix/templates/base.html",
+   "action": "modify",
+   "before_sha256": "bc006c280e6a2d4d2c746261fd97d79eb306c48d0aa1af06bee899f2a24306ae",
+   "after_sha256": "7a7df77fcc01940172ebe5b50e74dcb68a6dc04adbb5f9159b90e0fa3b1c852e"
+  },
+  {
+   "path": "blogmix/templates/blog/index.html",
+   "action": "modify",
+   "before_sha256": "67cdf10979b06f697953477d0ee8043e56a11ebe87b03b307ada12d13a240617",
+   "after_sha256": "543bc418a7dadd8b1e3cee874a549d5e0ad3515dd0ecb8d76649e4181c341a4c"
+  },
+  {
+   "path": "blogmix/templates/social/feed.html",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "d125fe65dc61a735aced8407ba329185d4e2f5dadfce313b688ac3ee492224f6"
+  },
+  {
+   "path": "tests/test_social.py",
+   "action": "add",
+   "before_sha256": null,
+   "after_sha256": "90c2297392e7a25d4a743ab17b5f426e88285c36e25397a0e91f809682c2d55d"
+  }
+ ],
+ "created_dirs": [
+  "blogmix/migrations",
+  "blogmix/templates/social"
+ ]
+}

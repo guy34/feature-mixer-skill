@@ -1,0 +1,1728 @@
+{
+ "tool": "code_intel.py",
+ "version": "3.1.0",
+ "extractor": "3.2.0",
+ "app": "A",
+ "root": "/tmp/claude-0/e2e/blogmix/sources/flaskr",
+ "scanned_at": "2026-11-10T19:14:09+00:00",
+ "totals": {
+  "files": 22,
+  "code_files": 9,
+  "routes": 13,
+  "entities": 2,
+  "symbols": 45,
+  "public_api": 16
+ },
+ "languages": {
+  "css": {
+   "files": 1,
+   "lines": 134,
+   "method": "not analysed"
+  },
+  "html": {
+   "files": 6,
+   "lines": 116,
+   "method": "not analysed"
+  },
+  "other": {
+   "files": 3,
+   "lines": 110,
+   "method": "not analysed"
+  },
+  "python": {
+   "files": 9,
+   "lines": 600,
+   "method": "ast"
+  },
+  "sql": {
+   "files": 2,
+   "lines": 28,
+   "method": "ddl-parser"
+  },
+  "toml": {
+   "files": 1,
+   "lines": 45,
+   "method": "not analysed"
+  }
+ },
+ "frameworks": [
+  {
+   "name": "SQLite",
+   "layer": "database",
+   "evidence": [
+    {
+     "path": "flaskr/db.py",
+     "line": 1,
+     "via": "import",
+     "name": "sqlite3"
+    },
+    {
+     "path": "tests/test_db.py",
+     "line": 1,
+     "via": "import",
+     "name": "sqlite3"
+    }
+   ]
+  },
+  {
+   "name": "pytest",
+   "layer": "test",
+   "evidence": [
+    {
+     "path": "tests/conftest.py",
+     "line": 4,
+     "via": "import",
+     "name": "pytest"
+    },
+    {
+     "path": "tests/test_auth.py",
+     "line": 1,
+     "via": "import",
+     "name": "pytest"
+    }
+   ]
+  },
+  {
+   "name": "Flask",
+   "layer": "web",
+   "evidence": [
+    {
+     "path": "pyproject.toml",
+     "line": 0,
+     "via": "manifest (pyproject)",
+     "name": "flask"
+    },
+    {
+     "path": "flaskr/__init__.py",
+     "line": 3,
+     "via": "import",
+     "name": "flask"
+    },
+    {
+     "path": "flaskr/auth.py",
+     "line": 3,
+     "via": "import",
+     "name": "flask"
+    },
+    {
+     "path": "flaskr/auth.py",
+     "line": 3,
+     "via": "import",
+     "name": "flask.Blueprint"
+    },
+    {
+     "path": "flaskr/blog.py",
+     "line": 1,
+     "via": "import",
+     "name": "flask.Blueprint"
+    }
+   ]
+  }
+ ],
+ "architecture": {
+  "patterns": [
+   {
+    "name": "application factory",
+    "confidence": "high",
+    "basis": "inferred",
+    "evidence": [
+     "flaskr/__init__.py"
+    ]
+   },
+   {
+    "name": "data access: raw SQL",
+    "confidence": "medium",
+    "basis": "inferred",
+    "evidence": [
+     "flaskr/auth.py",
+     "flaskr/blog.py",
+     "tests/test_auth.py",
+     "tests/test_blog.py"
+    ]
+   }
+  ],
+  "fingerprint": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [
+    "Flask"
+   ],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [
+    "SQLite"
+   ],
+   "auth": [
+    "password-hashing",
+    "session-cookie"
+   ],
+   "data_access": "raw-sql",
+   "handler_model": "sync",
+   "api_style": "rest",
+   "patterns": [
+    "application factory",
+    "data access: raw SQL"
+   ]
+  }
+ },
+ "routes": [
+  {
+   "method": "GET",
+   "path": "/",
+   "path_normalized": "/",
+   "handler": "",
+   "path_file": "flaskr/__init__.py",
+   "line": 46,
+   "end_line": 46,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/",
+   "path_normalized": "/",
+   "handler": "index",
+   "path_file": "flaskr/blog.py",
+   "line": 16,
+   "end_line": 25,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/auth/login",
+   "path_normalized": "/auth/login",
+   "handler": "login",
+   "path_file": "flaskr/auth.py",
+   "line": 84,
+   "end_line": 109,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/auth/login",
+   "path_normalized": "/auth/login",
+   "handler": "login",
+   "path_file": "flaskr/auth.py",
+   "line": 84,
+   "end_line": 109,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/auth/logout",
+   "path_normalized": "/auth/logout",
+   "handler": "logout",
+   "path_file": "flaskr/auth.py",
+   "line": 112,
+   "end_line": 116,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/auth/register",
+   "path_normalized": "/auth/register",
+   "handler": "register",
+   "path_file": "flaskr/auth.py",
+   "line": 46,
+   "end_line": 81,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/auth/register",
+   "path_normalized": "/auth/register",
+   "handler": "register",
+   "path_file": "flaskr/auth.py",
+   "line": 46,
+   "end_line": 81,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/create",
+   "path_normalized": "/create",
+   "handler": "create",
+   "path_file": "flaskr/blog.py",
+   "line": 60,
+   "end_line": 83,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/create",
+   "path_normalized": "/create",
+   "handler": "create",
+   "path_file": "flaskr/blog.py",
+   "line": 60,
+   "end_line": 83,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "GET",
+   "path": "/hello",
+   "path_normalized": "/hello",
+   "handler": "create_app.hello",
+   "path_file": "flaskr/__init__.py",
+   "line": 26,
+   "end_line": 28,
+   "framework": "flask",
+   "auth": "none-detected",
+   "auth_markers": [],
+   "method_extraction": "ast",
+   "params": []
+  },
+  {
+   "method": "POST",
+   "path": "/<int:id>/delete",
+   "path_normalized": "/{}/delete",
+   "handler": "delete",
+   "path_file": "flaskr/blog.py",
+   "line": 113,
+   "end_line": 125,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/<int:id>/update",
+   "path_normalized": "/{}/update",
+   "handler": "update",
+   "path_file": "flaskr/blog.py",
+   "line": 86,
+   "end_line": 110,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/<int:id>/update",
+   "path_normalized": "/{}/update",
+   "handler": "update",
+   "path_file": "flaskr/blog.py",
+   "line": 86,
+   "end_line": 110,
+   "framework": "flask",
+   "auth": "required",
+   "auth_markers": [
+    "login_required"
+   ],
+   "method_extraction": "ast",
+   "params": [
+    "id"
+   ]
+  }
+ ],
+ "test_routes": [],
+ "entities": [
+  {
+   "name": "user",
+   "table": "user",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 8,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer"
+    },
+    {
+     "name": "username",
+     "line": 9,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text",
+     "unique": true
+    },
+    {
+     "name": "password",
+     "line": 10,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    }
+   ],
+   "line": 7,
+   "end_line": 11,
+   "path": "flaskr/schema.sql",
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "post",
+   "table": "post",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 14,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer"
+    },
+    {
+     "name": "author_id",
+     "line": 15,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "user",
+      "field": "id",
+      "on_delete": null
+     }
+    },
+    {
+     "name": "created",
+     "line": 16,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    },
+    {
+     "name": "title",
+     "line": 17,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "body",
+     "line": 18,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    }
+   ],
+   "line": 13,
+   "end_line": 20,
+   "path": "flaskr/schema.sql",
+   "method_extraction": "ddl-parser"
+  }
+ ],
+ "symbols": [
+  {
+   "kind": "function",
+   "name": "create_app",
+   "qualname": "create_app",
+   "signature": "create_app(test_config=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 6,
+   "end_line": 48,
+   "path": "flaskr/__init__.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "hello",
+   "qualname": "create_app.hello",
+   "signature": "hello()",
+   "decorators": [
+    "app.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 27,
+   "end_line": 28,
+   "path": "flaskr/__init__.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "login_required",
+   "qualname": "login_required",
+   "signature": "login_required(view)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 19,
+   "end_line": 29,
+   "path": "flaskr/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "wrapped_view",
+   "qualname": "login_required.wrapped_view",
+   "signature": "wrapped_view(**kwargs)",
+   "decorators": [
+    "functools.wraps"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 23,
+   "end_line": 27,
+   "path": "flaskr/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "load_logged_in_user",
+   "qualname": "load_logged_in_user",
+   "signature": "load_logged_in_user()",
+   "decorators": [
+    "bp.before_app_request"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 33,
+   "end_line": 43,
+   "path": "flaskr/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "register",
+   "qualname": "register",
+   "signature": "register()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 47,
+   "end_line": 81,
+   "path": "flaskr/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "login",
+   "qualname": "login",
+   "signature": "login()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 85,
+   "end_line": 109,
+   "path": "flaskr/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "logout",
+   "qualname": "logout",
+   "signature": "logout()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 113,
+   "end_line": 116,
+   "path": "flaskr/auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "index",
+   "qualname": "index",
+   "signature": "index()",
+   "decorators": [
+    "bp.route"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 17,
+   "end_line": 25,
+   "path": "flaskr/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "get_post",
+   "qualname": "get_post",
+   "signature": "get_post(id, check_author=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": true,
+   "line": 28,
+   "end_line": 57,
+   "path": "flaskr/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "create",
+   "qualname": "create",
+   "signature": "create()",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 62,
+   "end_line": 83,
+   "path": "flaskr/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "update",
+   "qualname": "update",
+   "signature": "update(id)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 88,
+   "end_line": 110,
+   "path": "flaskr/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "delete",
+   "qualname": "delete",
+   "signature": "delete(id)",
+   "decorators": [
+    "bp.route",
+    "login_required"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 115,
+   "end_line": 125,
+   "path": "flaskr/blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "get_db",
+   "qualname": "get_db",
+   "signature": "get_db()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 9,
+   "end_line": 20,
+   "path": "flaskr/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "close_db",
+   "qualname": "close_db",
+   "signature": "close_db(e=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 23,
+   "end_line": 30,
+   "path": "flaskr/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "init_db",
+   "qualname": "init_db",
+   "signature": "init_db()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 33,
+   "end_line": 38,
+   "path": "flaskr/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "init_db_command",
+   "qualname": "init_db_command",
+   "signature": "init_db_command()",
+   "decorators": [
+    "click.command"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 42,
+   "end_line": 45,
+   "path": "flaskr/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "init_app",
+   "qualname": "init_app",
+   "signature": "init_app(app)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 51,
+   "end_line": 56,
+   "path": "flaskr/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "app",
+   "qualname": "app",
+   "signature": "app()",
+   "decorators": [
+    "pytest.fixture"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 16,
+   "end_line": 32,
+   "path": "tests/conftest.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "client",
+   "qualname": "client",
+   "signature": "client(app)",
+   "decorators": [
+    "pytest.fixture"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 36,
+   "end_line": 38,
+   "path": "tests/conftest.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "runner",
+   "qualname": "runner",
+   "signature": "runner(app)",
+   "decorators": [
+    "pytest.fixture"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 42,
+   "end_line": 44,
+   "path": "tests/conftest.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "AuthActions",
+   "qualname": "AuthActions",
+   "bases": [],
+   "decorators": [],
+   "public": true,
+   "line": 47,
+   "end_line": 57,
+   "path": "tests/conftest.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "__init__",
+   "qualname": "AuthActions.__init__",
+   "signature": "__init__(self, client)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 48,
+   "end_line": 49,
+   "path": "tests/conftest.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "login",
+   "qualname": "AuthActions.login",
+   "signature": "login(self, username=..., password=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 51,
+   "end_line": 54,
+   "path": "tests/conftest.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "logout",
+   "qualname": "AuthActions.logout",
+   "signature": "logout(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 56,
+   "end_line": 57,
+   "path": "tests/conftest.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "auth",
+   "qualname": "auth",
+   "signature": "auth(client)",
+   "decorators": [
+    "pytest.fixture"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 61,
+   "end_line": 62,
+   "path": "tests/conftest.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_register",
+   "qualname": "test_register",
+   "signature": "test_register(client, app)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 8,
+   "end_line": 21,
+   "path": "tests/test_auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_register_validate_input",
+   "qualname": "test_register_validate_input",
+   "signature": "test_register_validate_input(client, username, password, message)",
+   "decorators": [
+    "pytest.mark.parametrize"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 32,
+   "end_line": 36,
+   "path": "tests/test_auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_login",
+   "qualname": "test_login",
+   "signature": "test_login(client, auth)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 39,
+   "end_line": 52,
+   "path": "tests/test_auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_login_validate_input",
+   "qualname": "test_login_validate_input",
+   "signature": "test_login_validate_input(auth, username, password, message)",
+   "decorators": [
+    "pytest.mark.parametrize"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 59,
+   "end_line": 61,
+   "path": "tests/test_auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_logout",
+   "qualname": "test_logout",
+   "signature": "test_logout(client, auth)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 64,
+   "end_line": 69,
+   "path": "tests/test_auth.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_index",
+   "qualname": "test_index",
+   "signature": "test_index(client, auth)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 6,
+   "end_line": 16,
+   "path": "tests/test_blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_login_required",
+   "qualname": "test_login_required",
+   "signature": "test_login_required(client, path)",
+   "decorators": [
+    "pytest.mark.parametrize"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 20,
+   "end_line": 22,
+   "path": "tests/test_blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_author_required",
+   "qualname": "test_author_required",
+   "signature": "test_author_required(app, client, auth)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 25,
+   "end_line": 37,
+   "path": "tests/test_blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_exists_required",
+   "qualname": "test_exists_required",
+   "signature": "test_exists_required(client, auth, path)",
+   "decorators": [
+    "pytest.mark.parametrize"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 41,
+   "end_line": 43,
+   "path": "tests/test_blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_create",
+   "qualname": "test_create",
+   "signature": "test_create(client, auth, app)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 46,
+   "end_line": 54,
+   "path": "tests/test_blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_update",
+   "qualname": "test_update",
+   "signature": "test_update(client, auth, app)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 57,
+   "end_line": 65,
+   "path": "tests/test_blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_create_update_validate",
+   "qualname": "test_create_update_validate",
+   "signature": "test_create_update_validate(client, auth, path)",
+   "decorators": [
+    "pytest.mark.parametrize"
+   ],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 69,
+   "end_line": 72,
+   "path": "tests/test_blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_delete",
+   "qualname": "test_delete",
+   "signature": "test_delete(client, auth, app)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 75,
+   "end_line": 83,
+   "path": "tests/test_blog.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_get_close_db",
+   "qualname": "test_get_close_db",
+   "signature": "test_get_close_db(app)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 8,
+   "end_line": 16,
+   "path": "tests/test_db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_init_db_command",
+   "qualname": "test_init_db_command",
+   "signature": "test_init_db_command(runner, monkeypatch)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 19,
+   "end_line": 29,
+   "path": "tests/test_db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "Recorder",
+   "qualname": "test_init_db_command.Recorder",
+   "bases": [],
+   "decorators": [],
+   "public": true,
+   "line": 20,
+   "end_line": 21,
+   "path": "tests/test_db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "fake_init_db",
+   "qualname": "test_init_db_command.fake_init_db",
+   "signature": "fake_init_db()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 23,
+   "end_line": 24,
+   "path": "tests/test_db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_config",
+   "qualname": "test_config",
+   "signature": "test_config()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 4,
+   "end_line": 7,
+   "path": "tests/test_factory.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "test_hello",
+   "qualname": "test_hello",
+   "signature": "test_hello(client)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 10,
+   "end_line": 12,
+   "path": "tests/test_factory.py",
+   "method_extraction": "ast"
+  }
+ ],
+ "public_api": [
+  {
+   "name": "create_app",
+   "kind": "function",
+   "path": "flaskr/__init__.py",
+   "line": 6
+  },
+  {
+   "name": "login_required",
+   "kind": "function",
+   "path": "flaskr/auth.py",
+   "line": 19
+  },
+  {
+   "name": "load_logged_in_user",
+   "kind": "function",
+   "path": "flaskr/auth.py",
+   "line": 33
+  },
+  {
+   "name": "register",
+   "kind": "function",
+   "path": "flaskr/auth.py",
+   "line": 47
+  },
+  {
+   "name": "login",
+   "kind": "function",
+   "path": "flaskr/auth.py",
+   "line": 85
+  },
+  {
+   "name": "logout",
+   "kind": "function",
+   "path": "flaskr/auth.py",
+   "line": 113
+  },
+  {
+   "name": "index",
+   "kind": "function",
+   "path": "flaskr/blog.py",
+   "line": 17
+  },
+  {
+   "name": "get_post",
+   "kind": "function",
+   "path": "flaskr/blog.py",
+   "line": 28
+  },
+  {
+   "name": "create",
+   "kind": "function",
+   "path": "flaskr/blog.py",
+   "line": 62
+  },
+  {
+   "name": "update",
+   "kind": "function",
+   "path": "flaskr/blog.py",
+   "line": 88
+  },
+  {
+   "name": "delete",
+   "kind": "function",
+   "path": "flaskr/blog.py",
+   "line": 115
+  },
+  {
+   "name": "get_db",
+   "kind": "function",
+   "path": "flaskr/db.py",
+   "line": 9
+  },
+  {
+   "name": "close_db",
+   "kind": "function",
+   "path": "flaskr/db.py",
+   "line": 23
+  },
+  {
+   "name": "init_db",
+   "kind": "function",
+   "path": "flaskr/db.py",
+   "line": 33
+  },
+  {
+   "name": "init_db_command",
+   "kind": "function",
+   "path": "flaskr/db.py",
+   "line": 42
+  },
+  {
+   "name": "init_app",
+   "kind": "function",
+   "path": "flaskr/db.py",
+   "line": 51
+  }
+ ],
+ "env_vars": [],
+ "external_services": [],
+ "auth": {
+  "mechanisms": [
+   {
+    "kind": "password-hashing",
+    "evidence": [
+     {
+      "path": "flaskr/auth.py",
+      "line": 11,
+      "via": "werkzeug.security"
+     },
+     {
+      "path": "flaskr/auth.py",
+      "line": 11,
+      "via": "werkzeug.security.check_password_hash"
+     },
+     {
+      "path": "flaskr/auth.py",
+      "line": 12,
+      "via": "werkzeug.security.generate_password_hash"
+     }
+    ]
+   },
+   {
+    "kind": "session-cookie",
+    "evidence": [
+     {
+      "path": "flaskr/auth.py",
+      "line": 9,
+      "via": "flask.session"
+     },
+     {
+      "path": "flaskr/auth.py",
+      "line": 36,
+      "via": "session use"
+     },
+     {
+      "path": "tests/test_auth.py",
+      "line": 51,
+      "via": "session use"
+     }
+    ]
+   }
+  ],
+  "app_middleware": []
+ },
+ "deployment": {
+  "dockerfiles": [],
+  "compose_services": [],
+  "procfile": [],
+  "platform_files": [],
+  "ci": [],
+  "runtime_pins": [],
+  "env_examples": []
+ },
+ "tasks": [],
+ "cli": [
+  {
+   "path": "flaskr/db.py",
+   "line": 42,
+   "name": "init_db_command"
+  }
+ ],
+ "integration_points": {
+  "http_routes": 13,
+  "public_api": 16,
+  "tables": [
+   "post",
+   "user"
+  ],
+  "env_vars": [],
+  "background_tasks": [],
+  "cli_commands": [
+   "init_db_command"
+  ],
+  "external_services": []
+ },
+ "duplicates": [
+  {
+   "kind": "duplicate-route",
+   "method": "GET",
+   "path": "/",
+   "items": [
+    {
+     "path": "flaskr/__init__.py",
+     "line": 46,
+     "handler": ""
+    },
+    {
+     "path": "flaskr/blog.py",
+     "line": 16,
+     "handler": "index"
+    }
+   ]
+  }
+ ],
+ "documentation": {
+  "documents": [],
+  "documented_routes": [],
+  "drift": []
+ },
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": [],
+  "skipped": {},
+  "parse_failures": [],
+  "parse_notes": [],
+  "unsupported_languages": {},
+  "methods": {
+   "ast": "parsed by a real parser",
+   "ddl-parser": "SQL DDL tokens",
+   "lexical": "tokenizer + brace matching + patterns; not semantic",
+   "file-path": "derived from file location"
+  }
+ },
+ "_clones": {
+  "flaskr/__init__.py": [
+   {
+    "symbol": "create_app",
+    "line": 6,
+    "end_line": 48,
+    "exact": "69edfdbe3495f64d",
+    "minhash": [
+     16258774,
+     115915944,
+     7541033,
+     11345963,
+     37829958,
+     14706698,
+     82316700,
+     4661194,
+     20136131,
+     7458767,
+     41955321,
+     71687234,
+     41221003,
+     45121390,
+     126424862,
+     6468752
+    ]
+   }
+  ],
+  "flaskr/auth.py": [
+   {
+    "symbol": "register",
+    "line": 47,
+    "end_line": 81,
+    "exact": "6e3e841391659485",
+    "minhash": [
+     14717567,
+     8412279,
+     75394858,
+     63069450,
+     159423794,
+     21664162,
+     10357745,
+     98802540,
+     25606812,
+     7929289,
+     6836857,
+     712789,
+     10673739,
+     14531881,
+     23950903,
+     109645214
+    ]
+   },
+   {
+    "symbol": "login",
+    "line": 85,
+    "end_line": 109,
+    "exact": "a90b78b4ac5b2e5b",
+    "minhash": [
+     52880312,
+     121342592,
+     75394858,
+     63069450,
+     163436202,
+     17584096,
+     10357745,
+     128758967,
+     6292978,
+     11076782,
+     10403165,
+     712789,
+     78096927,
+     116549751,
+     43626975,
+     33911280
+    ]
+   }
+  ],
+  "flaskr/blog.py": [
+   {
+    "symbol": "get_post",
+    "line": 28,
+    "end_line": 57,
+    "exact": "0242f836fb41df4e",
+    "minhash": [
+     245814411,
+     233314557,
+     208309169,
+     15074539,
+     159423794,
+     121845525,
+     2725686,
+     153742799,
+     59297052,
+     5644874,
+     42438908,
+     96517418,
+     32006377,
+     125717272,
+     58110067,
+     36716638
+    ]
+   },
+   {
+    "symbol": "create",
+    "line": 62,
+    "end_line": 83,
+    "exact": "3376886b06927d8d",
+    "minhash": [
+     17253610,
+     21429937,
+     100762259,
+     115350346,
+     206562384,
+     21664162,
+     10357745,
+     166356464,
+     27177800,
+     42135657,
+     60942871,
+     40747035,
+     10673739,
+     24502630,
+     151246874,
+     74774557
+    ]
+   },
+   {
+    "symbol": "update",
+    "line": 88,
+    "end_line": 110,
+    "exact": "72069636e038d2f5",
+    "minhash": [
+     81859829,
+     21429937,
+     100762259,
+     117239251,
+     2950289,
+     42847778,
+     10357745,
+     166356464,
+     27177800,
+     42135657,
+     37979756,
+     32216780,
+     10673739,
+     24502630,
+     175744403,
+     74774557
+    ]
+   }
+  ],
+  "tests/conftest.py": [
+   {
+    "symbol": "app",
+    "line": 16,
+    "end_line": 32,
+    "exact": "58fed637ebea6f43",
+    "minhash": [
+     101670825,
+     111302768,
+     81460686,
+     44558250,
+     88755900,
+     59584269,
+     82316700,
+     155910523,
+     140106751,
+     3037393,
+     5702843,
+     14570025,
+     119096996,
+     70959972,
+     6438358,
+     91038770
+    ]
+   }
+  ],
+  "tests/test_auth.py": [
+   {
+    "symbol": "test_register",
+    "line": 8,
+    "end_line": 21,
+    "exact": "efeb9cf0edbfe2c8",
+    "minhash": [
+     71175678,
+     143786856,
+     60303670,
+     251821072,
+     33228103,
+     22474343,
+     36034388,
+     33745102,
+     26076870,
+     33974719,
+     76491349,
+     294105919,
+     13108814,
+     41381909,
+     62070353,
+     167624316
+    ]
+   },
+   {
+    "symbol": "test_register_validate_input",
+    "line": 32,
+    "end_line": 36,
+    "exact": "4f39b2a0a86a0475",
+    "minhash": [
+     120426904,
+     49958833,
+     58511339,
+     262556791,
+     30352128,
+     62499709,
+     32393836,
+     27362732,
+     61508556,
+     140741908,
+     127821106,
+     79545428,
+     47896543,
+     86397928,
+     120691660,
+     151721914
+    ]
+   },
+   {
+    "symbol": "test_login",
+    "line": 39,
+    "end_line": 52,
+    "exact": "21f50c47baf4f63e",
+    "minhash": [
+     52670206,
+     61199936,
+     105546147,
+     13009406,
+     33228103,
+     106496086,
+     12128020,
+     33745102,
+     37879298,
+     70799789,
+     240195837,
+     108395964,
+     57729620,
+     29201422,
+     46723792,
+     58168446
+    ]
+   }
+  ],
+  "tests/test_blog.py": [
+   {
+    "symbol": "test_index",
+    "line": 6,
+    "end_line": 16,
+    "exact": "aa7fb39489a12170",
+    "minhash": [
+     116622,
+     73297142,
+     8457539,
+     22843937,
+     30352128,
+     8501278,
+     32393836,
+     2122276,
+     5623640,
+     14160498,
+     158179148,
+     196362213,
+     191460058,
+     324236225,
+     153681941,
+     44465007
+    ]
+   },
+   {
+    "symbol": "test_author_required",
+    "line": 25,
+    "end_line": 37,
+    "exact": "a3ff6ef044a2f350",
+    "minhash": [
+     116622,
+     120635320,
+     215155118,
+     14322870,
+     216110258,
+     29290344,
+     16887969,
+     7701937,
+     55158760,
+     7962468,
+     245961945,
+     13191262,
+     188250040,
+     67662238,
+     46723792,
+     58168446
+    ]
+   },
+   {
+    "symbol": "test_create",
+    "line": 46,
+    "end_line": 54,
+    "exact": "c8811a15a9880446",
+    "minhash": [
+     73261963,
+     229017332,
+     63041023,
+     42556055,
+     103951337,
+     67528866,
+     376795456,
+     54243156,
+     99220472,
+     264813340,
+     76491349,
+     117796522,
+     13108814,
+     65560346,
+     211970004,
+     32106028
+    ]
+   },
+   {
+    "symbol": "test_update",
+    "line": 57,
+    "end_line": 65,
+    "exact": "dd0702ae7f81bdaf",
+    "minhash": [
+     23595600,
+     134468709,
+     129806801,
+     42556055,
+     35708804,
+     67528866,
+     12128020,
+     72362496,
+     69655336,
+     264813340,
+     76491349,
+     483476104,
+     13108814,
+     65560346,
+     133631061,
+     28308562
+    ]
+   },
+   {
+    "symbol": "test_delete",
+    "line": 75,
+    "end_line": 83,
+    "exact": "b8de2f3cc8101512",
+    "minhash": [
+     163973717,
+     157414195,
+     202798897,
+     52678221,
+     393323838,
+     43154624,
+     28830807,
+     206635820,
+     294005289,
+     144809473,
+     121690192,
+     294105919,
+     28421155,
+     125717272,
+     43626975,
+     101843000
+    ]
+   }
+  ]
+ },
+ "cache": null
+}

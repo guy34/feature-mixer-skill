@@ -1,0 +1,1074 @@
+{
+ "tool": "code_intel.py",
+ "version": "3.2.0",
+ "extractor": "3.3.0",
+ "app": "T",
+ "root": "/home/claude/demo/tagnotes/app",
+ "scanned_at": "2026-11-13T19:28:34+00:00",
+ "totals": {
+  "files": 14,
+  "code_files": 10,
+  "routes": 0,
+  "entities": 2,
+  "symbols": 33,
+  "public_api": 12
+ },
+ "languages": {
+  "markdown": {
+   "files": 1,
+   "lines": 18,
+   "method": "not analysed"
+  },
+  "other": {
+   "files": 1,
+   "lines": 3,
+   "method": "not analysed"
+  },
+  "python": {
+   "files": 10,
+   "lines": 309,
+   "method": "ast"
+  },
+  "sql": {
+   "files": 1,
+   "lines": 13,
+   "method": "ddl-parser"
+  },
+  "toml": {
+   "files": 1,
+   "lines": 10,
+   "method": "not analysed"
+  }
+ },
+ "frameworks": [
+  {
+   "name": "SQLite",
+   "layer": "database",
+   "evidence": [
+    {
+     "path": "tagnotes/db.py",
+     "line": 4,
+     "via": "import",
+     "name": "sqlite3"
+    },
+    {
+     "path": "tagnotes/labels.py",
+     "line": 4,
+     "via": "import",
+     "name": "sqlite3"
+    }
+   ]
+  }
+ ],
+ "architecture": {
+  "patterns": [
+   {
+    "name": "data access: raw SQL",
+    "confidence": "medium",
+    "basis": "inferred",
+    "evidence": [
+     "tagnotes/labels.py",
+     "tagnotes/notes.py",
+     "tests/test_labels.py"
+    ]
+   }
+  ],
+  "fingerprint": {
+   "languages": [
+    "python"
+   ],
+   "web_frameworks": [],
+   "frontend_frameworks": [],
+   "orms": [],
+   "databases": [
+    "SQLite"
+   ],
+   "auth": [],
+   "data_access": "raw-sql",
+   "handler_model": "unknown",
+   "api_style": "none-found",
+   "patterns": [
+    "data access: raw SQL"
+   ]
+  }
+ },
+ "routes": [],
+ "test_routes": [],
+ "entities": [
+  {
+   "name": "note",
+   "table": "note",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "id",
+     "line": 2,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer"
+    },
+    {
+     "name": "title",
+     "line": 3,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "body",
+     "line": 4,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TEXT",
+     "type": "text",
+     "default": ""
+    },
+    {
+     "name": "created",
+     "line": 5,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    }
+   ],
+   "line": 1,
+   "end_line": 6,
+   "path": "tagnotes/schema.sql",
+   "history": [
+    "created tagnotes/schema.sql:1"
+   ],
+   "method_extraction": "ddl-parser"
+  },
+  {
+   "name": "label",
+   "table": "label",
+   "kind": "sql-table",
+   "persistent": true,
+   "fields": [
+    {
+     "name": "note_id",
+     "line": 9,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "INTEGER",
+     "type": "integer",
+     "references": {
+      "entity": "note",
+      "field": "id",
+      "on_delete": "cascade"
+     }
+    },
+    {
+     "name": "name",
+     "line": 10,
+     "nullable": false,
+     "primary_key": true,
+     "source_type": "TEXT",
+     "type": "text"
+    },
+    {
+     "name": "added",
+     "line": 11,
+     "nullable": false,
+     "primary_key": false,
+     "source_type": "TIMESTAMP",
+     "type": "timestamp",
+     "default": "CURRENT_TIMESTAMP"
+    }
+   ],
+   "line": 8,
+   "end_line": 13,
+   "composite_key": [
+    "note_id",
+    "name"
+   ],
+   "path": "tagnotes/schema.sql",
+   "history": [
+    "created tagnotes/schema.sql:8"
+   ],
+   "method_extraction": "ddl-parser"
+  }
+ ],
+ "symbols": [
+  {
+   "kind": "function",
+   "name": "build_parser",
+   "qualname": "build_parser",
+   "signature": "build_parser()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 11,
+   "end_line": 29,
+   "path": "tagnotes/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "main",
+   "qualname": "main",
+   "signature": "main(argv=..., out=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 32,
+   "end_line": 57,
+   "path": "tagnotes/cli.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "default_path",
+   "qualname": "default_path",
+   "signature": "default_path()",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 9,
+   "end_line": 12,
+   "path": "tagnotes/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "connect",
+   "qualname": "connect",
+   "signature": "connect(path=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 15,
+   "end_line": 21,
+   "path": "tagnotes/db.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "normalise",
+   "qualname": "normalise",
+   "signature": "normalise(name)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 9,
+   "end_line": 13,
+   "path": "tagnotes/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "add_label",
+   "qualname": "add_label",
+   "signature": "add_label(db, note_id, name)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 16,
+   "end_line": 22,
+   "path": "tagnotes/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "remove_label",
+   "qualname": "remove_label",
+   "signature": "remove_label(db, note_id, name)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 25,
+   "end_line": 28,
+   "path": "tagnotes/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "labels_of",
+   "qualname": "labels_of",
+   "signature": "labels_of(db, note_id)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 31,
+   "end_line": 32,
+   "path": "tagnotes/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "notes_with",
+   "qualname": "notes_with",
+   "signature": "notes_with(db, name)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 35,
+   "end_line": 39,
+   "path": "tagnotes/labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "add_note",
+   "qualname": "add_note",
+   "signature": "add_note(db, title, body=...)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 4,
+   "end_line": 10,
+   "path": "tagnotes/notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "list_notes",
+   "qualname": "list_notes",
+   "signature": "list_notes(db)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 13,
+   "end_line": 15,
+   "path": "tagnotes/notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "function",
+   "name": "delete_note",
+   "qualname": "delete_note",
+   "signature": "delete_note(db, note_id)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 18,
+   "end_line": 23,
+   "path": "tagnotes/notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "JourneyTest",
+   "qualname": "JourneyTest",
+   "bases": [
+    "unittest.TestCase"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 9,
+   "end_line": 47,
+   "path": "tests/test_journey.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "setUp",
+   "qualname": "JourneyTest.setUp",
+   "signature": "setUp(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 10,
+   "end_line": 12,
+   "path": "tests/test_journey.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "tearDown",
+   "qualname": "JourneyTest.tearDown",
+   "signature": "tearDown(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 14,
+   "end_line": 15,
+   "path": "tests/test_journey.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "run_cli",
+   "qualname": "JourneyTest.run_cli",
+   "signature": "run_cli(self, *argv)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 17,
+   "end_line": 20,
+   "path": "tests/test_journey.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_add_label_find_unlabel_delete",
+   "qualname": "JourneyTest.test_add_label_find_unlabel_delete",
+   "signature": "test_add_label_find_unlabel_delete(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 22,
+   "end_line": 41,
+   "path": "tests/test_journey.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_errors_are_reported_not_raised",
+   "qualname": "JourneyTest.test_errors_are_reported_not_raised",
+   "signature": "test_errors_are_reported_not_raised(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 43,
+   "end_line": 47,
+   "path": "tests/test_journey.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "LabelsTest",
+   "qualname": "LabelsTest",
+   "bases": [
+    "unittest.TestCase"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 8,
+   "end_line": 55,
+   "path": "tests/test_labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "setUp",
+   "qualname": "LabelsTest.setUp",
+   "signature": "setUp(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 9,
+   "end_line": 12,
+   "path": "tests/test_labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "tearDown",
+   "qualname": "LabelsTest.tearDown",
+   "signature": "tearDown(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 14,
+   "end_line": 15,
+   "path": "tests/test_labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_labels_are_normalised_and_added_once",
+   "qualname": "LabelsTest.test_labels_are_normalised_and_added_once",
+   "signature": "test_labels_are_normalised_and_added_once(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 17,
+   "end_line": 25,
+   "path": "tests/test_labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_labelling_a_missing_note_is_an_error",
+   "qualname": "LabelsTest.test_labelling_a_missing_note_is_an_error",
+   "signature": "test_labelling_a_missing_note_is_an_error(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 27,
+   "end_line": 31,
+   "path": "tests/test_labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_remove_is_harmless_when_missing",
+   "qualname": "LabelsTest.test_remove_is_harmless_when_missing",
+   "signature": "test_remove_is_harmless_when_missing(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 33,
+   "end_line": 39,
+   "path": "tests/test_labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_find_notes_by_label_newest_first",
+   "qualname": "LabelsTest.test_find_notes_by_label_newest_first",
+   "signature": "test_find_notes_by_label_newest_first(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 41,
+   "end_line": 48,
+   "path": "tests/test_labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_deleting_a_note_removes_its_labels",
+   "qualname": "LabelsTest.test_deleting_a_note_removes_its_labels",
+   "signature": "test_deleting_a_note_removes_its_labels(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 50,
+   "end_line": 55,
+   "path": "tests/test_labels.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "class",
+   "name": "NotesTest",
+   "qualname": "NotesTest",
+   "bases": [
+    "unittest.TestCase"
+   ],
+   "decorators": [],
+   "public": true,
+   "line": 7,
+   "end_line": 47,
+   "path": "tests/test_notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "setUp",
+   "qualname": "NotesTest.setUp",
+   "signature": "setUp(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 8,
+   "end_line": 9,
+   "path": "tests/test_notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "tearDown",
+   "qualname": "NotesTest.tearDown",
+   "signature": "tearDown(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 11,
+   "end_line": 12,
+   "path": "tests/test_notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_add_needs_a_title",
+   "qualname": "NotesTest.test_add_needs_a_title",
+   "signature": "test_add_needs_a_title(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 14,
+   "end_line": 21,
+   "path": "tests/test_notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_list_is_newest_first",
+   "qualname": "NotesTest.test_list_is_newest_first",
+   "signature": "test_list_is_newest_first(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 23,
+   "end_line": 28,
+   "path": "tests/test_notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_delete",
+   "qualname": "NotesTest.test_delete",
+   "signature": "test_delete(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 30,
+   "end_line": 37,
+   "path": "tests/test_notes.py",
+   "method_extraction": "ast"
+  },
+  {
+   "kind": "method",
+   "name": "test_default_path_follows_the_environment",
+   "qualname": "NotesTest.test_default_path_follows_the_environment",
+   "signature": "test_default_path_follows_the_environment(self)",
+   "decorators": [],
+   "async": false,
+   "public": true,
+   "enforces_auth": false,
+   "line": 39,
+   "end_line": 47,
+   "path": "tests/test_notes.py",
+   "method_extraction": "ast"
+  }
+ ],
+ "public_api": [
+  {
+   "name": "build_parser",
+   "kind": "function",
+   "path": "tagnotes/cli.py",
+   "line": 11
+  },
+  {
+   "name": "main",
+   "kind": "function",
+   "path": "tagnotes/cli.py",
+   "line": 32
+  },
+  {
+   "name": "default_path",
+   "kind": "function",
+   "path": "tagnotes/db.py",
+   "line": 9
+  },
+  {
+   "name": "connect",
+   "kind": "function",
+   "path": "tagnotes/db.py",
+   "line": 15
+  },
+  {
+   "name": "normalise",
+   "kind": "function",
+   "path": "tagnotes/labels.py",
+   "line": 9
+  },
+  {
+   "name": "add_label",
+   "kind": "function",
+   "path": "tagnotes/labels.py",
+   "line": 16
+  },
+  {
+   "name": "remove_label",
+   "kind": "function",
+   "path": "tagnotes/labels.py",
+   "line": 25
+  },
+  {
+   "name": "labels_of",
+   "kind": "function",
+   "path": "tagnotes/labels.py",
+   "line": 31
+  },
+  {
+   "name": "notes_with",
+   "kind": "function",
+   "path": "tagnotes/labels.py",
+   "line": 35
+  },
+  {
+   "name": "add_note",
+   "kind": "function",
+   "path": "tagnotes/notes.py",
+   "line": 4
+  },
+  {
+   "name": "list_notes",
+   "kind": "function",
+   "path": "tagnotes/notes.py",
+   "line": 13
+  },
+  {
+   "name": "delete_note",
+   "kind": "function",
+   "path": "tagnotes/notes.py",
+   "line": 18
+  }
+ ],
+ "env_vars": [
+  {
+   "name": "TAGNOTES_DB",
+   "locations": [
+    {
+     "path": "tagnotes/db.py",
+     "line": 12
+    }
+   ]
+  },
+  {
+   "name": "XDG_DATA_HOME",
+   "locations": [
+    {
+     "path": "tagnotes/db.py",
+     "line": 11
+    }
+   ]
+  }
+ ],
+ "external_services": [],
+ "auth": {
+  "mechanisms": [],
+  "app_middleware": []
+ },
+ "deployment": {
+  "dockerfiles": [],
+  "compose_services": [],
+  "procfile": [],
+  "platform_files": [],
+  "ci": [],
+  "runtime_pins": [],
+  "env_examples": [
+   {
+    "path": ".env.example",
+    "keys": [
+     "TAGNOTES_DB",
+     "XDG_DATA_HOME"
+    ]
+   }
+  ]
+ },
+ "tasks": [],
+ "cli": [],
+ "integration_points": {
+  "http_routes": 0,
+  "public_api": 12,
+  "tables": [
+   "label",
+   "note"
+  ],
+  "env_vars": [
+   "TAGNOTES_DB",
+   "XDG_DATA_HOME"
+  ],
+  "background_tasks": [],
+  "cli_commands": [],
+  "external_services": []
+ },
+ "duplicates": [],
+ "documentation": {
+  "documents": [],
+  "documented_routes": [],
+  "drift": []
+ },
+ "coverage": {
+  "complete": true,
+  "errors": [],
+  "limits_hit": [],
+  "skipped": {
+   "tagnotes/__pycache__": "vendored, generated, metadata or link",
+   "tests/__pycache__": "vendored, generated, metadata or link"
+  },
+  "parse_failures": [],
+  "parse_notes": [],
+  "sql_migration_notes": [],
+  "unsupported_languages": {},
+  "methods": {
+   "ast": "parsed by a real parser",
+   "ddl-parser": "SQL DDL tokens",
+   "lexical": "tokenizer + brace matching + patterns; not semantic",
+   "file-path": "derived from file location"
+  }
+ },
+ "_clones": {
+  "tagnotes/cli.py": [
+   {
+    "symbol": "build_parser",
+    "line": 11,
+    "end_line": 29,
+    "exact": "885586fb17cd7505",
+    "minhash": [
+     41842653,
+     22870761,
+     165650704,
+     15615339,
+     105346295,
+     76486025,
+     16650337,
+     138935097,
+     61044673,
+     84586881,
+     70638017,
+     84312628,
+     17333466,
+     6898907,
+     38847519,
+     44291322
+    ]
+   },
+   {
+    "symbol": "main",
+    "line": 32,
+    "end_line": 57,
+    "exact": "69c7b9ab594e1e8f",
+    "minhash": [
+     17253610,
+     13235311,
+     12680598,
+     84207686,
+     29394157,
+     76808088,
+     112606505,
+     18615280,
+     21091164,
+     32392710,
+     1330637,
+     23501249,
+     30012886,
+     63686881,
+     21416600,
+     4764284
+    ]
+   }
+  ],
+  "tagnotes/db.py": [
+   {
+    "symbol": "connect",
+    "line": 15,
+    "end_line": 21,
+    "exact": "d80fb68c78ca75b7",
+    "minhash": [
+     120391882,
+     11511664,
+     123210321,
+     277057022,
+     73841184,
+     254734350,
+     83662701,
+     61042945,
+     14828622,
+     153471868,
+     206540554,
+     545670771,
+     52692649,
+     476026700,
+     7979113,
+     46349992
+    ]
+   }
+  ],
+  "tagnotes/notes.py": [
+   {
+    "symbol": "add_note",
+    "line": 4,
+    "end_line": 10,
+    "exact": "386ee2b136884246",
+    "minhash": [
+     31432334,
+     124784495,
+     15173426,
+     174748433,
+     168687416,
+     90819848,
+     19626288,
+     176861594,
+     230832385,
+     84586881,
+     125047534,
+     294105919,
+     10673739,
+     38707204,
+     21887397,
+     5294721
+    ]
+   }
+  ],
+  "tests/test_journey.py": [
+   {
+    "symbol": "JourneyTest.test_add_label_find_unlabel_delete",
+    "line": 22,
+    "end_line": 41,
+    "exact": "1971c1cafcbbcdf0",
+    "minhash": [
+     2456543,
+     16730894,
+     3140640,
+     1704461,
+     50554772,
+     75707268,
+     63637844,
+     54243156,
+     27177800,
+     148443954,
+     2157900,
+     20893460,
+     13108814,
+     24502630,
+     27593243,
+     12914409
+    ]
+   }
+  ],
+  "tests/test_labels.py": [
+   {
+    "symbol": "LabelsTest.test_labels_are_normalised_and_added_once",
+    "line": 17,
+    "end_line": 25,
+    "exact": "d7cb43c72bec7e80",
+    "minhash": [
+     29867887,
+     18363407,
+     3140640,
+     68836111,
+     72287231,
+     22934681,
+     82316700,
+     96635685,
+     57678493,
+     29256231,
+     220544149,
+     113786340,
+     6268078,
+     77654043,
+     52469884,
+     15043062
+    ]
+   },
+   {
+    "symbol": "LabelsTest.test_remove_is_harmless_when_missing",
+    "line": 33,
+    "end_line": 39,
+    "exact": "774df0f254154d12",
+    "minhash": [
+     86762112,
+     74219401,
+     3140640,
+     268267323,
+     145601002,
+     22934681,
+     82316700,
+     184461241,
+     57678493,
+     287505311,
+     245363384,
+     113786340,
+     6268078,
+     98639242,
+     52469884,
+     35938235
+    ]
+   },
+   {
+    "symbol": "LabelsTest.test_find_notes_by_label_newest_first",
+    "line": 41,
+    "end_line": 48,
+    "exact": "d1e09794786f2f09",
+    "minhash": [
+     23595600,
+     74219401,
+     161825288,
+     115350346,
+     174753365,
+     81417171,
+     421391,
+     79391269,
+     27177800,
+     95300718,
+     135833363,
+     90453473,
+     6268078,
+     138115654,
+     52469884,
+     96176433
+    ]
+   }
+  ],
+  "tests/test_notes.py": [
+   {
+    "symbol": "NotesTest.test_add_needs_a_title",
+    "line": 14,
+    "end_line": 21,
+    "exact": "1d191d98ad985df9",
+    "minhash": [
+     95521338,
+     16730894,
+     189183671,
+     17263163,
+     45008017,
+     1822248,
+     61520508,
+     136630051,
+     87962324,
+     10877751,
+     90950608,
+     67822093,
+     7487663,
+     24502630,
+     77941501,
+     85435845
+    ]
+   },
+   {
+    "symbol": "NotesTest.test_default_path_follows_the_environment",
+    "line": 39,
+    "end_line": 47,
+    "exact": "b74655fc4fb141c3",
+    "minhash": [
+     121750412,
+     86651479,
+     137431861,
+     63357898,
+     65307792,
+     10022381,
+     4454405,
+     43964105,
+     17301297,
+     225625575,
+     22620418,
+     149872172,
+     13108814,
+     1276731,
+     60032847,
+     7919228
+    ]
+   }
+  ]
+ },
+ "cache": null
+}

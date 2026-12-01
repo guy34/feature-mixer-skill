@@ -1,0 +1,123 @@
+{
+ "tool": "resolve_conflicts.py",
+ "open": 2,
+ "not_integrable": [],
+ "options": [
+  {
+   "conflict": "database:workflow:label-item",
+   "kind": "workflow",
+   "severity": "high",
+   "dimension": "architecture",
+   "why": "The sources enforce different values for the same rule; one feature's behaviour changes after the merge.",
+   "required_modifications": [
+    "choose one value with the user, or make it a setting"
+   ],
+   "verification": "tests encode the chosen value",
+   "integrable": true,
+   "safest": "configurable",
+   "safest_is_give_up": false,
+   "strategies": [
+    {
+     "title": "Make the differing behaviour a setting with a documented default",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "verify": [
+      "tests for each setting value",
+      "the default matches the user's decision"
+     ],
+     "id": "configurable",
+     "feasible": true,
+     "notes": []
+    },
+    {
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "id": "drop",
+     "feasible": true,
+     "notes": []
+    },
+    {
+     "title": "Choose one requirement with the user; the other side changes or is dropped",
+     "risk": "medium",
+     "effort": "S",
+     "reversibility": "moderate",
+     "data_loss": "none",
+     "verify": [
+      "the decision is recorded in compat/resolutions.json with approval",
+      "tests encode the chosen requirement"
+     ],
+     "id": "choose-one",
+     "feasible": true,
+     "notes": []
+    }
+   ]
+  },
+  {
+   "conflict": "deployment:env-collision:XDG_DATA_HOME",
+   "kind": "env-collision",
+   "severity": "low",
+   "dimension": "deployment",
+   "why": "Two sources use the same setting name or port for different things; one overrides the other at deploy time.",
+   "required_modifications": [
+    "rename or namespace the setting / port",
+    "document every setting in .env.example"
+   ],
+   "verification": "start-up with both features configured; config validation in verify_build.py",
+   "integrable": true,
+   "safest": "namespace",
+   "safest_is_give_up": false,
+   "strategies": [
+    {
+     "title": "Rename or namespace one side (path, table, env var, port)",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "verify": [
+      "re-run check_compatibility.py / compat_matrix.py: the collision is gone",
+      "tests of both features pass on the new names",
+      "update every client of the old name"
+     ],
+     "id": "namespace",
+     "feasible": true,
+     "notes": []
+    },
+    {
+     "title": "Make the differing behaviour a setting with a documented default",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "verify": [
+      "tests for each setting value",
+      "the default matches the user's decision"
+     ],
+     "id": "configurable",
+     "feasible": true,
+     "notes": []
+    },
+    {
+     "title": "Drop one of the features",
+     "risk": "low",
+     "effort": "S",
+     "reversibility": "easy",
+     "data_loss": "none",
+     "verify": [
+      "menu and merge plan updated; traceability shows the feature dropped"
+     ],
+     "id": "drop",
+     "feasible": true,
+     "notes": []
+    }
+   ]
+  }
+ ]
+}

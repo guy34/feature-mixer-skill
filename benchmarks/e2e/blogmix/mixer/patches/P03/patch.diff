@@ -1,0 +1,323 @@
+--- a/blogmix/__init__.py
++++ b/blogmix/__init__.py
+@@ -27,8 +27,10 @@
+ 
+     from . import auth
+     from . import blog
++    from . import social
+ 
+     app.register_blueprint(auth.bp)
+     app.register_blueprint(blog.bp)
++    app.register_blueprint(social.bp)
+     app.add_url_rule("/", endpoint="index")
+     return app
+--- /dev/null
++++ b/blogmix/migrations/0001_follows.down.sql
+@@ -0,0 +1,2 @@
++-- Removes the follows table again (who-follows-whom is lost; users and posts are untouched).
++DROP TABLE IF EXISTS follows;
+--- /dev/null
++++ b/blogmix/migrations/0001_follows.up.sql
+@@ -0,0 +1,7 @@
++-- Adds the follows table to a V1 database. Additive: no existing row is changed.
++CREATE TABLE IF NOT EXISTS follows (
++  follower_id INTEGER NOT NULL REFERENCES user (id) ON DELETE CASCADE,
++  followed_id INTEGER NOT NULL REFERENCES user (id) ON DELETE CASCADE,
++  PRIMARY KEY (follower_id, followed_id),
++  CHECK (follower_id <> followed_id)
++);
+--- a/blogmix/schema.sql
++++ b/blogmix/schema.sql
+@@ -1,5 +1,6 @@
+--- BlogMix schema (V1: accounts and posts, from Flaskr). Drops existing tables: only for a new database.
++-- BlogMix schema (V1 accounts and posts from Flaskr; V2 follows, rebuilt from Microblog). Drops existing tables: only for a new database.
+ PRAGMA foreign_keys = ON;
++DROP TABLE IF EXISTS follows;
+ DROP TABLE IF EXISTS post;
+ DROP TABLE IF EXISTS user;
+ 
+@@ -17,3 +18,12 @@
+   body TEXT NOT NULL,
+   FOREIGN KEY (author_id) REFERENCES user (id)
+ );
++
++-- V2: who follows whom (Microblog's followers table, D03); an existing V1 database gets it from
++-- migrations/0001_follows.up.sql instead of this file.
++CREATE TABLE follows (
++  follower_id INTEGER NOT NULL REFERENCES user (id) ON DELETE CASCADE,
++  followed_id INTEGER NOT NULL REFERENCES user (id) ON DELETE CASCADE,
++  PRIMARY KEY (follower_id, followed_id),
++  CHECK (follower_id <> followed_id)
++);
+--- /dev/null
++++ b/blogmix/social.py
+@@ -0,0 +1,78 @@
++"""Follow, unfollow and the feed (U04, U05).
++
++Rebuilt from Microblog (MIT, Copyright (c) 2017 Miguel Grinberg; see NOTICE): User.follow / unfollow /
++is_following / following_posts in app/models.py and the follow, unfollow and index views in
++app/main/routes.py. Written for BlogMix's sqlite3 access (D05); no code is copied.
++"""
++
++from flask import Blueprint
++from flask import flash
++from flask import g
++from flask import redirect
++from flask import render_template
++from flask import url_for
++from werkzeug.exceptions import abort
++
++from .auth import login_required
++from .db import get_db
++
++bp = Blueprint("social", __name__)
++
++
++def _user_or_404(username):
++    user = get_db().execute("SELECT id, username FROM user WHERE username = ?", (username,)).fetchone()
++    if user is None:
++        abort(404, f"No user named {username}.")
++    return user
++
++
++def following_ids(user_id):
++    """Ids of the users user_id follows."""
++    rows = get_db().execute("SELECT followed_id FROM follows WHERE follower_id = ?", (user_id,)).fetchall()
++    return {r["followed_id"] for r in rows}
++
++
++@bp.app_context_processor
++def _follow_state():
++    """Lets templates show Follow or Unfollow next to an author."""
++    return {"following": following_ids(g.user["id"]) if g.get("user") else set()}
++
++
++@bp.route("/follow/<username>", methods=("POST",))
++@login_required
++def follow(username):
++    user = _user_or_404(username)
++    if user["id"] == g.user["id"]:
++        abort(400, "You cannot follow yourself.")
++    db = get_db()
++    db.execute("INSERT OR IGNORE INTO follows (follower_id, followed_id) VALUES (?, ?)", (g.user["id"], user["id"]))
++    db.commit()
++    flash(f"You are following {username}.")
++    return redirect(url_for("index"))
++
++
++@bp.route("/unfollow/<username>", methods=("POST",))
++@login_required
++def unfollow(username):
++    user = _user_or_404(username)
++    if user["id"] == g.user["id"]:
++        abort(400, "You cannot unfollow yourself.")
++    db = get_db()
++    db.execute("DELETE FROM follows WHERE follower_id = ? AND followed_id = ?", (g.user["id"], user["id"]))
++    db.commit()
++    flash(f"You are not following {username}.")
++    return redirect(url_for("index"))
++
++
++@bp.route("/feed")
++@login_required
++def feed():
++    """Posts by the people the user follows, and the user's own, newest first."""
++    posts = get_db().execute(
++        "SELECT p.id, title, body, created, author_id, username"
++        " FROM post p JOIN user u ON p.author_id = u.id"
++        " WHERE p.author_id = ? OR p.author_id IN (SELECT followed_id FROM follows WHERE follower_id = ?)"
++        " ORDER BY created DESC",
++        (g.user["id"], g.user["id"]),
++    ).fetchall()
++    return render_template("social/feed.html", posts=posts)
+--- a/blogmix/templates/base.html
++++ b/blogmix/templates/base.html
+@@ -6,7 +6,7 @@
+   <ul>
+     {% if g.user %}
+       <li><span>{{ g.user['username'] }}</span>
+-      {% block nav_extra %}{% endblock %}
++      <li><a href="{{ url_for('social.feed') }}">Feed</a>
+       <li><a href="{{ url_for('auth.logout') }}">Log Out</a>
+     {% else %}
+       <li><a href="{{ url_for('auth.register') }}">Register</a>
+--- a/blogmix/templates/blog/index.html
++++ b/blogmix/templates/blog/index.html
+@@ -17,6 +17,11 @@
+         </div>
+         {% if g.user['id'] == post['author_id'] %}
+           <a class="action" href="{{ url_for('blog.update', id=post['id']) }}">Edit</a>
++        {% elif g.user %}
++          {% set verb = 'unfollow' if post['author_id'] in following else 'follow' %}
++          <form method="post" action="{{ url_for('social.' + verb, username=post['username']) }}">
++            <input class="action" type="submit" value="{{ verb|capitalize }} {{ post['username'] }}">
++          </form>
+         {% endif %}
+       </header>
+       <p class="body">{{ post['body'] }}</p>
+--- /dev/null
++++ b/blogmix/templates/social/feed.html
+@@ -0,0 +1,21 @@
++{% extends 'base.html' %}
++
++{% block header %}
++  <h1>{% block title %}Feed{% endblock %}</h1>
++{% endblock %}
++
++{% block content %}
++  {% for post in posts %}
++    <article class="post">
++      <header>
++        <div>
++          <h1>{{ post['title'] }}</h1>
++          <div class="about">by {{ post['username'] }} on {{ post['created'].strftime('%Y-%m-%d') }}</div>
++        </div>
++      </header>
++      <p class="body">{{ post['body'] }}</p>
++    </article>
++  {% else %}
++    <p>Nothing yet: follow someone from the <a href="{{ url_for('index') }}">list of all posts</a>.</p>
++  {% endfor %}
++{% endblock %}
+--- /dev/null
++++ b/tests/test_social.py
+@@ -0,0 +1,139 @@
++"""U04 follow and unfollow, U05 feed, and the V1 -> V2 migration (follows table)."""
++
++import os
++import sqlite3
++import tempfile
++import unittest
++
++from .support import AppTest
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++MIGRATIONS = os.path.join(HERE, "..", "blogmix", "migrations")
++V1_SCHEMA = """
++CREATE TABLE user (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT UNIQUE NOT NULL, password TEXT NOT NULL);
++CREATE TABLE post (id INTEGER PRIMARY KEY AUTOINCREMENT, author_id INTEGER NOT NULL,
++  created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, title TEXT NOT NULL, body TEXT NOT NULL,
++  FOREIGN KEY (author_id) REFERENCES user (id));
++"""
++
++
++class FollowTest(AppTest):
++    def setUp(self):
++        super().setUp()
++        for name in ("ann", "bob", "cat"):
++            self.register(name)
++        self.login("ann")
++
++    def follows(self):
++        return sorted(tuple(r) for r in self.query("SELECT follower_id, followed_id FROM follows"))
++
++    def test_follow_and_unfollow_need_a_login(self):
++        self.logout()
++        for url in ("/follow/bob", "/unfollow/bob", "/feed"):
++            r = self.client.post(url) if "follow" in url else self.client.get(url)
++            self.assertEqual(r.status_code, 302, url)
++            self.assertTrue(r.headers["Location"].endswith("/auth/login"), url)
++
++    def test_follow_is_recorded_once(self):
++        self.assertEqual(self.client.post("/follow/bob").status_code, 302)
++        self.client.post("/follow/bob")
++        self.assertEqual(self.follows(), [(1, 2)])
++
++    def test_cannot_follow_yourself_or_nobody(self):
++        self.assertEqual(self.client.post("/follow/ann").status_code, 400)
++        self.assertEqual(self.client.post("/follow/zed").status_code, 404)
++        self.assertEqual(self.client.post("/unfollow/zed").status_code, 404)
++        self.assertEqual(self.follows(), [])
++
++    def test_unfollow(self):
++        self.client.post("/follow/bob")
++        self.client.post("/follow/cat")
++        self.client.post("/unfollow/bob")
++        self.client.post("/unfollow/bob")  # not following any more: nothing changes
++        self.assertEqual(self.follows(), [(1, 3)])
++
++    def test_database_refuses_self_follow_and_cascades_deletes(self):
++        with self.assertRaises(sqlite3.IntegrityError):
++            self.query("INSERT INTO follows VALUES (1, 1)")
++        self.client.post("/follow/bob")
++        self.query("DELETE FROM user WHERE id = 2")
++        self.assertEqual(self.follows(), [])
++
++    def test_index_offers_follow_and_unfollow(self):
++        self.logout()
++        self.login("bob")
++        self.post("bob's post")
++        self.logout()
++        self.login("ann")
++        self.assertIn(b"Follow bob", self.client.get("/").data)
++        self.client.post("/follow/bob")
++        self.assertIn(b"Unfollow bob", self.client.get("/").data)
++
++
++class FeedTest(AppTest):
++    def setUp(self):
++        super().setUp()
++        for name in ("ann", "bob", "cat"):
++            self.register(name)
++            self.login(name)
++            self.post(f"{name} says hi")
++            self.logout()
++        self.query("UPDATE post SET created = '2020-01-0' || id || ' 00:00:00'")
++        self.login("ann")
++
++    def test_feed_shows_followed_and_own_posts_newest_first(self):
++        page = self.client.get("/feed").data
++        self.assertIn(b"ann says hi", page)
++        self.assertNotIn(b"bob says hi", page)
++        self.client.post("/follow/cat")
++        page = self.client.get("/feed").data
++        self.assertIn(b"cat says hi", page)
++        self.assertNotIn(b"bob says hi", page)
++        self.assertLess(page.index(b"cat says hi"), page.index(b"ann says hi"))
++
++    def test_unfollowed_posts_leave_the_feed(self):
++        self.client.post("/follow/bob")
++        self.assertIn(b"bob says hi", self.client.get("/feed").data)
++        self.client.post("/unfollow/bob")
++        self.assertNotIn(b"bob says hi", self.client.get("/feed").data)
++
++    def test_public_list_still_shows_everything(self):
++        self.logout()
++        page = self.client.get("/").data
++        for name in (b"ann", b"bob", b"cat"):
++            self.assertIn(name + b" says hi", page)
++
++
++class MigrationTest(unittest.TestCase):
++    def test_v1_database_gains_follows_and_loses_nothing(self):
++        fd, path = tempfile.mkstemp()
++        os.close(fd)
++        try:
++            con = sqlite3.connect(path)
++            con.executescript(V1_SCHEMA)
++            con.execute("INSERT INTO user (username, password) VALUES ('ann', 'h'), ('bob', 'h')")
++            con.execute("INSERT INTO post (author_id, title, body) VALUES (1, 't', 'b')")
++            con.commit()
++            before = (con.execute("SELECT * FROM user").fetchall(), con.execute("SELECT * FROM post").fetchall())
++            with open(os.path.join(MIGRATIONS, "0001_follows.up.sql")) as f:
++                con.executescript(f.read())
++            con.execute("INSERT INTO follows VALUES (1, 2)")
++            con.commit()
++            self.assertEqual((con.execute("SELECT * FROM user").fetchall(),
++                              con.execute("SELECT * FROM post").fetchall()), before)
++            with open(os.path.join(MIGRATIONS, "0001_follows.up.sql")) as f:
++                con.executescript(f.read())  # safe to run twice
++            self.assertEqual(con.execute("SELECT count(*) FROM follows").fetchone()[0], 1)
++            with open(os.path.join(MIGRATIONS, "0001_follows.down.sql")) as f:
++                con.executescript(f.read())
++            tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
++            self.assertNotIn("follows", tables)
++            self.assertEqual((con.execute("SELECT * FROM user").fetchall(),
++                              con.execute("SELECT * FROM post").fetchall()), before)
++            con.close()
++        finally:
++            os.unlink(path)
++
++
++if __name__ == "__main__":
++    unittest.main()

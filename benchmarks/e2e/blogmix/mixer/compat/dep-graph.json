@@ -1,0 +1,2380 @@
+{
+ "tool": "dep_graph.py",
+ "version": "3.1.0",
+ "apps": [
+  "A",
+  "B"
+ ],
+ "summary": {
+  "A": {
+   "direct": 2,
+   "indirect": 0,
+   "optional": 1,
+   "missing": 0,
+   "transitive_only": 2,
+   "unlocked": 0,
+   "module_cycles": 0,
+   "file_cycles": 0,
+   "lockfiles": {}
+  },
+  "B": {
+   "direct": 54,
+   "indirect": 0,
+   "optional": 0,
+   "missing": 0,
+   "transitive_only": 0,
+   "unlocked": 0,
+   "module_cycles": 5,
+   "file_cycles": 16,
+   "lockfiles": {}
+  }
+ },
+ "per_app": {
+  "A": {
+   "direct": {
+    "flask": {
+     "name": "flask",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "*"
+     ],
+     "files": [
+      "pyproject.toml"
+     ]
+    },
+    "pytest": {
+     "name": "pytest",
+     "ecosystem": "python",
+     "kinds": [
+      "optional"
+     ],
+     "specs": [
+      "*"
+     ],
+     "files": [
+      "pyproject.toml"
+     ]
+    }
+   },
+   "indirect": {},
+   "optional": [
+    "pytest"
+   ],
+   "missing": [],
+   "transitive_only": [
+    {
+     "import": "click",
+     "files": [
+      "flaskr/db.py"
+     ],
+     "language": "python",
+     "test_only": false,
+     "optional": false,
+     "candidates": [
+      "click"
+     ],
+     "provided_by": [
+      "click"
+     ],
+     "via": [
+      "flask"
+     ],
+     "basis": "built-in table of well-known package requirements (no lockfile to confirm)"
+    },
+    {
+     "import": "werkzeug",
+     "files": [
+      "flaskr/auth.py",
+      "flaskr/blog.py"
+     ],
+     "language": "python",
+     "test_only": false,
+     "optional": false,
+     "candidates": [
+      "werkzeug"
+     ],
+     "provided_by": [
+      "werkzeug"
+     ],
+     "via": [
+      "flask"
+     ],
+     "basis": "built-in table of well-known package requirements (no lockfile to confirm)"
+    }
+   ],
+   "unlocked": [],
+   "imports_satisfied": 2,
+   "module_cycles": [],
+   "file_cycles": [],
+   "package_cycles": [],
+   "lockfiles": {},
+   "import_coverage": {
+    "python": {
+     "files": 9,
+     "method": "parsed (ast)"
+    }
+   },
+   "index_complete": true
+  },
+  "B": {
+   "direct": {
+    "aiosmtpd": {
+     "name": "aiosmtpd",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.4.4.post2"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "alembic": {
+     "name": "alembic",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.12.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "atpublic": {
+     "name": "atpublic",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==4.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "attrs": {
+     "name": "attrs",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==23.1.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "babel": {
+     "name": "babel",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.13.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "blinker": {
+     "name": "blinker",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.7.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "certifi": {
+     "name": "certifi",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2023.11.17"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "charset-normalizer": {
+     "name": "charset-normalizer",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.3.2"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "click": {
+     "name": "click",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==8.1.7"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "defusedxml": {
+     "name": "defusedxml",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==0.7.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "dnspython": {
+     "name": "dnspython",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.4.2"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "elastic-transport": {
+     "name": "elastic-transport",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==8.10.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "elasticsearch": {
+     "name": "elasticsearch",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==8.11.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "email-validator": {
+     "name": "email-validator",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.1.0.post1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "flask": {
+     "name": "flask",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.0.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "flask-babel": {
+     "name": "flask-babel",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==4.0.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "flask-httpauth": {
+     "name": "flask-httpauth",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==4.8.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "flask-login": {
+     "name": "flask-login",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==0.6.3"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "flask-mail": {
+     "name": "flask-mail",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==0.9.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "flask-migrate": {
+     "name": "flask-migrate",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==4.0.5"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "flask-moment": {
+     "name": "flask-moment",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.0.5"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "flask-sqlalchemy": {
+     "name": "flask-sqlalchemy",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.1.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "flask-wtf": {
+     "name": "flask-wtf",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.2.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "greenlet": {
+     "name": "greenlet",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.0.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "gunicorn": {
+     "name": "gunicorn",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==21.2.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "httpie": {
+     "name": "httpie",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.2.2"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "idna": {
+     "name": "idna",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.4"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "itsdangerous": {
+     "name": "itsdangerous",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.1.2"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "jinja2": {
+     "name": "jinja2",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.1.2"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "langdetect": {
+     "name": "langdetect",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.0.9"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "mako": {
+     "name": "mako",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.3.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "markdown-it-py": {
+     "name": "markdown-it-py",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.0.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "markupsafe": {
+     "name": "markupsafe",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.1.3"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "mdurl": {
+     "name": "mdurl",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==0.1.2"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "multidict": {
+     "name": "multidict",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==6.0.4"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "packaging": {
+     "name": "packaging",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==23.2"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "psycopg2-binary": {
+     "name": "psycopg2-binary",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.9.9"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "pygments": {
+     "name": "pygments",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.17.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "pyjwt": {
+     "name": "pyjwt",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.8.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "pysocks": {
+     "name": "pysocks",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.7.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "python-dotenv": {
+     "name": "python-dotenv",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.0.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "pytz": {
+     "name": "pytz",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2023.3.post1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "redis": {
+     "name": "redis",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==5.0.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "requests": {
+     "name": "requests",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.31.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "requests-toolbelt": {
+     "name": "requests-toolbelt",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.0.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "rich": {
+     "name": "rich",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==13.7.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "rq": {
+     "name": "rq",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.15.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "setuptools": {
+     "name": "setuptools",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==68.2.2"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "six": {
+     "name": "six",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==1.16.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "sqlalchemy": {
+     "name": "sqlalchemy",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.0.23"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "typing-extensions": {
+     "name": "typing-extensions",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==4.8.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "urllib3": {
+     "name": "urllib3",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==2.1.0"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "werkzeug": {
+     "name": "werkzeug",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.0.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    },
+    "wtforms": {
+     "name": "wtforms",
+     "ecosystem": "python",
+     "kinds": [
+      "dependency"
+     ],
+     "specs": [
+      "==3.1.1"
+     ],
+     "files": [
+      "requirements.txt"
+     ]
+    }
+   },
+   "indirect": {},
+   "optional": [],
+   "missing": [],
+   "transitive_only": [],
+   "unlocked": [],
+   "imports_satisfied": 21,
+   "module_cycles": [
+    [
+     "(root)",
+     "app",
+     "(root)"
+    ],
+    [
+     "app",
+     "app/api",
+     "app"
+    ],
+    [
+     "app",
+     "app/auth",
+     "app"
+    ],
+    [
+     "app",
+     "app/errors",
+     "app"
+    ],
+    [
+     "app",
+     "app/main",
+     "app"
+    ]
+   ],
+   "file_cycles": [
+    [
+     "app/api/__init__.py",
+     "app/api/errors.py",
+     "app/api/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/api/__init__.py",
+     "app/api/tokens.py",
+     "app/__init__.py"
+    ],
+    [
+     "app/api/__init__.py",
+     "app/api/tokens.py",
+     "app/api/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/api/__init__.py",
+     "app/api/tokens.py",
+     "app/api/auth.py",
+     "app/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/api/__init__.py",
+     "app/api/tokens.py",
+     "app/api/auth.py",
+     "app/models.py",
+     "app/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/api/__init__.py",
+     "app/api/users.py",
+     "app/__init__.py"
+    ],
+    [
+     "app/api/__init__.py",
+     "app/api/users.py",
+     "app/api/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/auth/__init__.py",
+     "app/auth/routes.py",
+     "app/__init__.py"
+    ],
+    [
+     "app/auth/__init__.py",
+     "app/auth/routes.py",
+     "app/auth/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/auth/__init__.py",
+     "app/auth/routes.py",
+     "app/auth/email.py",
+     "app/email.py",
+     "app/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/auth/__init__.py",
+     "app/auth/routes.py",
+     "app/auth/forms.py",
+     "app/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/errors/__init__.py",
+     "app/errors/handlers.py",
+     "app/__init__.py"
+    ],
+    [
+     "app/errors/__init__.py",
+     "app/errors/handlers.py",
+     "app/errors/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/main/__init__.py",
+     "app/main/routes.py",
+     "app/__init__.py"
+    ],
+    [
+     "app/main/__init__.py",
+     "app/main/routes.py",
+     "app/main/__init__.py"
+    ],
+    [
+     "app/__init__.py",
+     "app/main/__init__.py",
+     "app/main/routes.py",
+     "app/main/forms.py",
+     "app/__init__.py"
+    ]
+   ],
+   "package_cycles": [],
+   "lockfiles": {},
+   "import_coverage": {
+    "python": {
+     "files": 34,
+     "method": "parsed (ast)"
+    }
+   },
+   "index_complete": true
+  }
+ },
+ "shared": [
+  {
+   "package": "flask",
+   "ecosystem": "python",
+   "apps": {
+    "A": {
+     "how": "direct",
+     "specs": [
+      "*"
+     ],
+     "kinds": [
+      "dependency"
+     ]
+    },
+    "B": {
+     "how": "direct",
+     "specs": [
+      "==3.0.0"
+     ],
+     "kinds": [
+      "dependency"
+     ]
+    }
+   }
+  }
+ ],
+ "runtimes": {
+  "A": {
+   "python": [
+    "*"
+   ]
+  },
+  "B": {
+   "python": [
+    "*"
+   ]
+  }
+ },
+ "external_services": {
+  "Database": [
+   "B"
+  ],
+  "Elasticsearch": [
+   "B"
+  ],
+  "Redis": [
+   "B"
+  ],
+  "SMTP email": [
+   "B"
+  ],
+  "host:api.cognitive.microsofttranslator.com": [
+   "B"
+  ],
+  "host:www.gravatar.com": [
+   "B"
+  ]
+ },
+ "conflicts": [
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/api/__init__.py->app/api/tokens.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/api/__init__.py->app/api/tokens.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/api/__init__.py -> app/api/tokens.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/api/__init__.py->app/api/tokens.py->app/api/auth.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/api/__init__.py->app/api/tokens.py->app/api/auth.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/api/__init__.py -> app/api/tokens.py -> app/api/auth.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/api/__init__.py->app/api/tokens.py->app/api/auth.py->app/models.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/api/__init__.py->app/api/tokens.py->app/api/auth.py->app/models.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/api/__init__.py -> app/api/tokens.py -> app/api/auth.py -> app/models.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/api/__init__.py->app/api/users.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/api/__init__.py->app/api/users.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/api/__init__.py -> app/api/users.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/auth/__init__.py->app/auth/routes.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/auth/__init__.py->app/auth/routes.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/auth/__init__.py -> app/auth/routes.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/auth/__init__.py->app/auth/routes.py->app/auth/email.py->app/email.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/auth/__init__.py->app/auth/routes.py->app/auth/email.py->app/email.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/auth/__init__.py -> app/auth/routes.py -> app/auth/email.py -> app/email.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/auth/__init__.py->app/auth/routes.py->app/auth/forms.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/auth/__init__.py->app/auth/routes.py->app/auth/forms.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/auth/__init__.py -> app/auth/routes.py -> app/auth/forms.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/errors/__init__.py->app/errors/handlers.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/errors/__init__.py->app/errors/handlers.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/errors/__init__.py -> app/errors/handlers.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/main/__init__.py->app/main/routes.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/main/__init__.py->app/main/routes.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/main/__init__.py -> app/main/routes.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/__init__.py->app/main/__init__.py->app/main/routes.py->app/main/forms.py->app/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/__init__.py->app/main/__init__.py->app/main/routes.py->app/main/forms.py->app/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/__init__.py -> app/main/__init__.py -> app/main/routes.py -> app/main/forms.py -> app/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/api/__init__.py->app/api/errors.py->app/api/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/api/__init__.py->app/api/errors.py->app/api/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/api/__init__.py -> app/api/errors.py -> app/api/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/api/__init__.py->app/api/tokens.py->app/api/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/api/__init__.py->app/api/tokens.py->app/api/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/api/__init__.py -> app/api/tokens.py -> app/api/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/api/__init__.py->app/api/users.py->app/api/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/api/__init__.py->app/api/users.py->app/api/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/api/__init__.py -> app/api/users.py -> app/api/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/auth/__init__.py->app/auth/routes.py->app/auth/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/auth/__init__.py->app/auth/routes.py->app/auth/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/auth/__init__.py -> app/auth/routes.py -> app/auth/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/errors/__init__.py->app/errors/handlers.py->app/errors/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/errors/__init__.py->app/errors/handlers.py->app/errors/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/errors/__init__.py -> app/errors/handlers.py -> app/errors/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:circular-import:B:app/main/__init__.py->app/main/routes.py->app/main/__init__.py",
+   "category": "dependency",
+   "kind": "circular-import",
+   "subject": "B:app/main/__init__.py->app/main/routes.py->app/main/__init__.py",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "medium",
+   "detail": "files of B import each other in a loop: app/main/__init__.py -> app/main/routes.py -> app/main/__init__.py (can fail at import time, and blocks moving one file without the other)",
+   "solutions": [
+    "Move the shared part into its own module",
+    "Invert one dependency (interface / callback)",
+    "Import inside the function that needs it"
+   ],
+   "recommended": "Break the cycle before moving these files into the merged app",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:transitive-only:A:click",
+   "category": "dependency",
+   "kind": "transitive-only",
+   "subject": "A:click",
+   "apps": [
+    "A"
+   ],
+   "features": [],
+   "severity": "low",
+   "detail": "A imports 'click' which only arrives through flask (basis: built-in table of well-known package requirements (no lockfile to confirm))",
+   "solutions": [
+    "Declare it directly with the version range the code needs"
+   ],
+   "recommended": "Declare direct imports explicitly; a dependency's upgrade can remove it",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:transitive-only:A:werkzeug",
+   "category": "dependency",
+   "kind": "transitive-only",
+   "subject": "A:werkzeug",
+   "apps": [
+    "A"
+   ],
+   "features": [],
+   "severity": "low",
+   "detail": "A imports 'werkzeug' which only arrives through flask (basis: built-in table of well-known package requirements (no lockfile to confirm))",
+   "solutions": [
+    "Declare it directly with the version range the code needs"
+   ],
+   "recommended": "Declare direct imports explicitly; a dependency's upgrade can remove it",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:module-coupling:B:(root)->app->(root)",
+   "category": "dependency",
+   "kind": "module-coupling",
+   "subject": "B:(root)->app->(root)",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "info",
+   "detail": "folders of B depend on each other in both directions: (root) -> app -> (root) (no single file imports in a loop unless listed as circular-import)",
+   "solutions": [
+    "Keep these folders together when moving features"
+   ],
+   "recommended": "Information for slicing the work",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:module-coupling:B:app->app/api->app",
+   "category": "dependency",
+   "kind": "module-coupling",
+   "subject": "B:app->app/api->app",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "info",
+   "detail": "folders of B depend on each other in both directions: app -> app/api -> app (no single file imports in a loop unless listed as circular-import)",
+   "solutions": [
+    "Keep these folders together when moving features"
+   ],
+   "recommended": "Information for slicing the work",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:module-coupling:B:app->app/auth->app",
+   "category": "dependency",
+   "kind": "module-coupling",
+   "subject": "B:app->app/auth->app",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "info",
+   "detail": "folders of B depend on each other in both directions: app -> app/auth -> app (no single file imports in a loop unless listed as circular-import)",
+   "solutions": [
+    "Keep these folders together when moving features"
+   ],
+   "recommended": "Information for slicing the work",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:module-coupling:B:app->app/errors->app",
+   "category": "dependency",
+   "kind": "module-coupling",
+   "subject": "B:app->app/errors->app",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "info",
+   "detail": "folders of B depend on each other in both directions: app -> app/errors -> app (no single file imports in a loop unless listed as circular-import)",
+   "solutions": [
+    "Keep these folders together when moving features"
+   ],
+   "recommended": "Information for slicing the work",
+   "needs_approval": false
+  },
+  {
+   "id": "dependency:module-coupling:B:app->app/main->app",
+   "category": "dependency",
+   "kind": "module-coupling",
+   "subject": "B:app->app/main->app",
+   "apps": [
+    "B"
+   ],
+   "features": [],
+   "severity": "info",
+   "detail": "folders of B depend on each other in both directions: app -> app/main -> app (no single file imports in a loop unless listed as circular-import)",
+   "solutions": [
+    "Keep these folders together when moving features"
+   ],
+   "recommended": "Information for slicing the work",
+   "needs_approval": false
+  }
+ ],
+ "graph": {
+  "nodes": [
+   {
+    "id": "app:A",
+    "kind": "app",
+    "label": "A"
+   },
+   {
+    "id": "app:B",
+    "kind": "app",
+    "label": "B"
+   },
+   {
+    "id": "mod:A:flaskr",
+    "kind": "module",
+    "label": "A:flaskr"
+   },
+   {
+    "id": "mod:A:tests",
+    "kind": "module",
+    "label": "A:tests"
+   },
+   {
+    "id": "mod:B:(root)",
+    "kind": "module",
+    "label": "B:(root)"
+   },
+   {
+    "id": "mod:B:app",
+    "kind": "module",
+    "label": "B:app"
+   },
+   {
+    "id": "mod:B:app/api",
+    "kind": "module",
+    "label": "B:app/api"
+   },
+   {
+    "id": "mod:B:app/auth",
+    "kind": "module",
+    "label": "B:app/auth"
+   },
+   {
+    "id": "mod:B:app/errors",
+    "kind": "module",
+    "label": "B:app/errors"
+   },
+   {
+    "id": "mod:B:app/main",
+    "kind": "module",
+    "label": "B:app/main"
+   },
+   {
+    "id": "pkg:python:aiosmtpd",
+    "kind": "package",
+    "label": "aiosmtpd",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:alembic",
+    "kind": "package",
+    "label": "alembic",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:atpublic",
+    "kind": "package",
+    "label": "atpublic",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:attrs",
+    "kind": "package",
+    "label": "attrs",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:babel",
+    "kind": "package",
+    "label": "babel",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:blinker",
+    "kind": "package",
+    "label": "blinker",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:certifi",
+    "kind": "package",
+    "label": "certifi",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:charset-normalizer",
+    "kind": "package",
+    "label": "charset-normalizer",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:click",
+    "kind": "package",
+    "label": "click",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:defusedxml",
+    "kind": "package",
+    "label": "defusedxml",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:dnspython",
+    "kind": "package",
+    "label": "dnspython",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:elastic-transport",
+    "kind": "package",
+    "label": "elastic-transport",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:elasticsearch",
+    "kind": "package",
+    "label": "elasticsearch",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:email-validator",
+    "kind": "package",
+    "label": "email-validator",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:flask",
+    "kind": "package",
+    "label": "flask",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:flask-babel",
+    "kind": "package",
+    "label": "flask-babel",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:flask-httpauth",
+    "kind": "package",
+    "label": "flask-httpauth",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:flask-login",
+    "kind": "package",
+    "label": "flask-login",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:flask-mail",
+    "kind": "package",
+    "label": "flask-mail",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:flask-migrate",
+    "kind": "package",
+    "label": "flask-migrate",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:flask-moment",
+    "kind": "package",
+    "label": "flask-moment",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:flask-sqlalchemy",
+    "kind": "package",
+    "label": "flask-sqlalchemy",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:flask-wtf",
+    "kind": "package",
+    "label": "flask-wtf",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:greenlet",
+    "kind": "package",
+    "label": "greenlet",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:gunicorn",
+    "kind": "package",
+    "label": "gunicorn",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:httpie",
+    "kind": "package",
+    "label": "httpie",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:idna",
+    "kind": "package",
+    "label": "idna",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:itsdangerous",
+    "kind": "package",
+    "label": "itsdangerous",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:jinja2",
+    "kind": "package",
+    "label": "jinja2",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:langdetect",
+    "kind": "package",
+    "label": "langdetect",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:mako",
+    "kind": "package",
+    "label": "mako",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:markdown-it-py",
+    "kind": "package",
+    "label": "markdown-it-py",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:markupsafe",
+    "kind": "package",
+    "label": "markupsafe",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:mdurl",
+    "kind": "package",
+    "label": "mdurl",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:multidict",
+    "kind": "package",
+    "label": "multidict",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:packaging",
+    "kind": "package",
+    "label": "packaging",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:psycopg2-binary",
+    "kind": "package",
+    "label": "psycopg2-binary",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:pygments",
+    "kind": "package",
+    "label": "pygments",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:pyjwt",
+    "kind": "package",
+    "label": "pyjwt",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:pysocks",
+    "kind": "package",
+    "label": "pysocks",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:pytest",
+    "kind": "package",
+    "label": "pytest",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:python-dotenv",
+    "kind": "package",
+    "label": "python-dotenv",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:pytz",
+    "kind": "package",
+    "label": "pytz",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:redis",
+    "kind": "package",
+    "label": "redis",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:requests",
+    "kind": "package",
+    "label": "requests",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:requests-toolbelt",
+    "kind": "package",
+    "label": "requests-toolbelt",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:rich",
+    "kind": "package",
+    "label": "rich",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:rq",
+    "kind": "package",
+    "label": "rq",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:setuptools",
+    "kind": "package",
+    "label": "setuptools",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:six",
+    "kind": "package",
+    "label": "six",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:sqlalchemy",
+    "kind": "package",
+    "label": "sqlalchemy",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:typing-extensions",
+    "kind": "package",
+    "label": "typing-extensions",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:urllib3",
+    "kind": "package",
+    "label": "urllib3",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:werkzeug",
+    "kind": "package",
+    "label": "werkzeug",
+    "ecosystem": "python"
+   },
+   {
+    "id": "pkg:python:wtforms",
+    "kind": "package",
+    "label": "wtforms",
+    "ecosystem": "python"
+   },
+   {
+    "id": "runtime:python",
+    "kind": "runtime",
+    "label": "python"
+   },
+   {
+    "id": "service:Database",
+    "kind": "service",
+    "label": "Database"
+   },
+   {
+    "id": "service:Elasticsearch",
+    "kind": "service",
+    "label": "Elasticsearch"
+   },
+   {
+    "id": "service:Redis",
+    "kind": "service",
+    "label": "Redis"
+   },
+   {
+    "id": "service:SMTP email",
+    "kind": "service",
+    "label": "SMTP email"
+   },
+   {
+    "id": "service:host:api.cognitive.microsofttranslator.com",
+    "kind": "service",
+    "label": "host:api.cognitive.microsofttranslator.com"
+   },
+   {
+    "id": "service:host:www.gravatar.com",
+    "kind": "service",
+    "label": "host:www.gravatar.com"
+   }
+  ],
+  "edges": [
+   {
+    "from": "app:A",
+    "to": "pkg:python:flask",
+    "kind": "direct",
+    "spec": "*",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:A",
+    "to": "pkg:python:pytest",
+    "kind": "direct",
+    "spec": "*",
+    "scope": "optional"
+   },
+   {
+    "from": "app:A",
+    "to": "runtime:python",
+    "kind": "runtime",
+    "spec": "*"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:aiosmtpd",
+    "kind": "direct",
+    "spec": "==1.4.4.post2",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:alembic",
+    "kind": "direct",
+    "spec": "==1.12.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:atpublic",
+    "kind": "direct",
+    "spec": "==4.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:attrs",
+    "kind": "direct",
+    "spec": "==23.1.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:babel",
+    "kind": "direct",
+    "spec": "==2.13.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:blinker",
+    "kind": "direct",
+    "spec": "==1.7.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:certifi",
+    "kind": "direct",
+    "spec": "==2023.11.17",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:charset-normalizer",
+    "kind": "direct",
+    "spec": "==3.3.2",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:click",
+    "kind": "direct",
+    "spec": "==8.1.7",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:defusedxml",
+    "kind": "direct",
+    "spec": "==0.7.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:dnspython",
+    "kind": "direct",
+    "spec": "==2.4.2",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:elastic-transport",
+    "kind": "direct",
+    "spec": "==8.10.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:elasticsearch",
+    "kind": "direct",
+    "spec": "==8.11.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:email-validator",
+    "kind": "direct",
+    "spec": "==2.1.0.post1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:flask",
+    "kind": "direct",
+    "spec": "==3.0.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:flask-babel",
+    "kind": "direct",
+    "spec": "==4.0.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:flask-httpauth",
+    "kind": "direct",
+    "spec": "==4.8.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:flask-login",
+    "kind": "direct",
+    "spec": "==0.6.3",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:flask-mail",
+    "kind": "direct",
+    "spec": "==0.9.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:flask-migrate",
+    "kind": "direct",
+    "spec": "==4.0.5",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:flask-moment",
+    "kind": "direct",
+    "spec": "==1.0.5",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:flask-sqlalchemy",
+    "kind": "direct",
+    "spec": "==3.1.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:flask-wtf",
+    "kind": "direct",
+    "spec": "==1.2.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:greenlet",
+    "kind": "direct",
+    "spec": "==3.0.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:gunicorn",
+    "kind": "direct",
+    "spec": "==21.2.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:httpie",
+    "kind": "direct",
+    "spec": "==3.2.2",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:idna",
+    "kind": "direct",
+    "spec": "==3.4",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:itsdangerous",
+    "kind": "direct",
+    "spec": "==2.1.2",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:jinja2",
+    "kind": "direct",
+    "spec": "==3.1.2",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:langdetect",
+    "kind": "direct",
+    "spec": "==1.0.9",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:mako",
+    "kind": "direct",
+    "spec": "==1.3.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:markdown-it-py",
+    "kind": "direct",
+    "spec": "==3.0.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:markupsafe",
+    "kind": "direct",
+    "spec": "==2.1.3",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:mdurl",
+    "kind": "direct",
+    "spec": "==0.1.2",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:multidict",
+    "kind": "direct",
+    "spec": "==6.0.4",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:packaging",
+    "kind": "direct",
+    "spec": "==23.2",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:psycopg2-binary",
+    "kind": "direct",
+    "spec": "==2.9.9",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:pygments",
+    "kind": "direct",
+    "spec": "==2.17.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:pyjwt",
+    "kind": "direct",
+    "spec": "==2.8.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:pysocks",
+    "kind": "direct",
+    "spec": "==1.7.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:python-dotenv",
+    "kind": "direct",
+    "spec": "==1.0.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:pytz",
+    "kind": "direct",
+    "spec": "==2023.3.post1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:redis",
+    "kind": "direct",
+    "spec": "==5.0.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:requests",
+    "kind": "direct",
+    "spec": "==2.31.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:requests-toolbelt",
+    "kind": "direct",
+    "spec": "==1.0.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:rich",
+    "kind": "direct",
+    "spec": "==13.7.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:rq",
+    "kind": "direct",
+    "spec": "==1.15.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:setuptools",
+    "kind": "direct",
+    "spec": "==68.2.2",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:six",
+    "kind": "direct",
+    "spec": "==1.16.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:sqlalchemy",
+    "kind": "direct",
+    "spec": "==2.0.23",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:typing-extensions",
+    "kind": "direct",
+    "spec": "==4.8.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:urllib3",
+    "kind": "direct",
+    "spec": "==2.1.0",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:werkzeug",
+    "kind": "direct",
+    "spec": "==3.0.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "pkg:python:wtforms",
+    "kind": "direct",
+    "spec": "==3.1.1",
+    "scope": "dependency"
+   },
+   {
+    "from": "app:B",
+    "to": "runtime:python",
+    "kind": "runtime",
+    "spec": "*"
+   },
+   {
+    "from": "app:B",
+    "to": "service:Database",
+    "kind": "external-service",
+    "evidence": "config.py:11 (env var DATABASE_URL)"
+   },
+   {
+    "from": "app:B",
+    "to": "service:Elasticsearch",
+    "kind": "external-service",
+    "evidence": "app/__init__.py:11 (package elasticsearch)"
+   },
+   {
+    "from": "app:B",
+    "to": "service:Redis",
+    "kind": "external-service",
+    "evidence": "app/__init__.py:12 (package redis)"
+   },
+   {
+    "from": "app:B",
+    "to": "service:SMTP email",
+    "kind": "external-service",
+    "evidence": "config.py:15 (env var MAIL_SERVER)"
+   },
+   {
+    "from": "app:B",
+    "to": "service:host:api.cognitive.microsofttranslator.com",
+    "kind": "external-service",
+    "evidence": "app/translate.py:15 (URL in code)"
+   },
+   {
+    "from": "app:B",
+    "to": "service:host:www.gravatar.com",
+    "kind": "external-service",
+    "evidence": "app/models.py:142 (URL in code)"
+   },
+   {
+    "from": "mod:A:tests",
+    "to": "mod:A:flaskr",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:(root)",
+    "to": "mod:B:app",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app",
+    "to": "mod:B:(root)",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app",
+    "to": "mod:B:app/api",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app",
+    "to": "mod:B:app/auth",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app",
+    "to": "mod:B:app/errors",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app",
+    "to": "mod:B:app/main",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app/api",
+    "to": "mod:B:app",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app/auth",
+    "to": "mod:B:app",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app/errors",
+    "to": "mod:B:app",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app/errors",
+    "to": "mod:B:app/api",
+    "kind": "internal"
+   },
+   {
+    "from": "mod:B:app/main",
+    "to": "mod:B:app",
+    "kind": "internal"
+   }
+  ]
+ },
+ "limits": [
+  "imports are static (index_repo.py): plugins, config-loaded and computed imports are not seen",
+  "Java and Rust imports are not mapped to artifacts, so nothing is called missing for them",
+  "pnpm-lock.yaml is read for names and versions only (no edges)",
+  "a lockfile records what was resolved once; it is not re-resolved here (no network)"
+ ]
+}

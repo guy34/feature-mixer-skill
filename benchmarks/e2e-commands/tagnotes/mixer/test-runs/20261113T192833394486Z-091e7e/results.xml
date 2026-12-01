@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuite name="unittest" tests="11" failures="0" skipped="0">
+  <testcase classname="tests.test_journey.JourneyTest" name="test_add_label_find_unlabel_delete" time="0.019">
+    <properties>
+      <property name="features" value="M01, M02, M03, M04, M05, M06"/>
+      <property name="expect" value="the core loop through the command line, on a real database file"/>
+      <property name="level" value="journey"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_journey.JourneyTest" name="test_errors_are_reported_not_raised" time="0.004">
+    <properties>
+      <property name="features" value="M01, M04"/>
+      <property name="expect" value="an empty title or a missing note gives exit code 1 and a message"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_labels.LabelsTest" name="test_deleting_a_note_removes_its_labels" time="0.000">
+    <properties>
+      <property name="features" value="M03, M04"/>
+      <property name="expect" value="no label is left pointing at a deleted note (D01)"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_labels.LabelsTest" name="test_find_notes_by_label_newest_first" time="0.000">
+    <properties>
+      <property name="features" value="M06"/>
+      <property name="expect" value="only the notes with the label, newest first"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_labels.LabelsTest" name="test_labelling_a_missing_note_is_an_error" time="0.000">
+    <properties>
+      <property name="features" value="M04"/>
+      <property name="expect" value="a label must point at a note that exists (D01)"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_labels.LabelsTest" name="test_labels_are_normalised_and_added_once" time="0.000">
+    <properties>
+      <property name="features" value="M04"/>
+      <property name="expect" value="'Work Stuff' becomes work-stuff; adding twice keeps one label; bad names are refused"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_labels.LabelsTest" name="test_remove_is_harmless_when_missing" time="0.000">
+    <properties>
+      <property name="features" value="M05"/>
+      <property name="expect" value="removing a label takes it off; removing a missing one does nothing"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_notes.NotesTest" name="test_add_needs_a_title" time="0.000">
+    <properties>
+      <property name="features" value="M01"/>
+      <property name="expect" value="a note is saved with its title and body; an empty title is refused"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_notes.NotesTest" name="test_default_path_follows_the_environment" time="0.018">
+    <properties>
+      <property name="features" value="M01"/>
+      <property name="expect" value="TAGNOTES_DB wins, else XDG_DATA_HOME/tagnotes.db"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_notes.NotesTest" name="test_delete" time="0.000">
+    <properties>
+      <property name="features" value="M03"/>
+      <property name="expect" value="a deleted note is gone; deleting an unknown id is an error"/>
+    </properties>
+  </testcase>
+  <testcase classname="tests.test_notes.NotesTest" name="test_list_is_newest_first" time="0.000">
+    <properties>
+      <property name="features" value="M02"/>
+      <property name="expect" value="notes come back newest first"/>
+    </properties>
+  </testcase>
+</testsuite>
