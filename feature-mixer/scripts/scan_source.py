@@ -510,7 +510,7 @@ class Scanner:
         except OSError:
             self.add("symlink-escape", rel, "symbolic link that cannot be read; not followed")
             return
-        if os.path.isabs(target):
+        if os.path.isabs(target) or target.startswith(("/", os.sep)):  # 3.13 Windows: "\\x" is not isabs
             real = os.path.realpath(target)  # the root is a real path too (macOS: /var -> /private/var)
             inside = real == self.root or real.startswith(self.root + os.sep)
         else:

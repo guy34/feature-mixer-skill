@@ -110,6 +110,14 @@ class Refused(Exception):
     pass
 
 
+def _shown(path, start=None):
+    """path relative to start (default: here) for messages; absolute when Windows has them on different drives."""
+    try:
+        return os.path.relpath(path, start or os.curdir)
+    except ValueError:
+        return os.path.abspath(path)
+
+
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -624,7 +632,7 @@ def find_mixer(explicit=None, read_only=False, cwd=None):
     if read_only:
         found = glob.glob(os.path.join(cwd, "*", "mixer", "project.json"))
         if len(found) == 1:
-            return os.path.relpath(os.path.dirname(found[0]), cwd)
+            return _shown(os.path.dirname(found[0]), cwd)
     return "mixer"
 
 
@@ -1188,7 +1196,7 @@ def audit_is_stale(mixer, project, path, audit):
     folder = _app_folder(mixer, project, audit)
     if audit.get("tree_sha256"):
         if os.path.isdir(folder) and approvals.tree_sha256(folder)[0] != audit["tree_sha256"]:
-            return (f"the app in {os.path.relpath(folder)} changed after the audit: run security_audit.py on it again")
+            return (f"the app in {_shown(folder)} changed after the audit: run security_audit.py on it again")
         return None
     last = None
     h = os.path.join(mixer, "patches", "history.jsonl")
@@ -1776,7 +1784,7 @@ def conversation_command(mixer, args):
     elif a == "complete":
         state, info = C.complete(mixer, name, units)
         if state == "done":
-            print(f"{name}: done; report {os.path.relpath(info[0])}")
+            print(f"{name}: done; report {_shown(info[0])}")
         else:
             print(f"{name}: {'partly done' if state == 'partial' else 'not done'}")
             for x in info[:30]:
@@ -1917,7 +1925,7 @@ def main(argv=None):
         elif args.cmd == "complete":
             ok, info = complete(mixer, args.command)
             if ok:
-                print(f"{args.command}: done; report {os.path.relpath(info[0])}")
+                print(f"{args.command}: done; report {_shown(info[0])}")
                 print_status(mixer)
             else:
                 print(f"{args.command}: not done")

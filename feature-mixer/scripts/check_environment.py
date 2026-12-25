@@ -103,7 +103,10 @@ def _write_check(target, base=None):
     probe_dir = folder if os.path.isdir(folder) else os.path.dirname(os.path.abspath(folder)) or "."
     shown = probe_dir
     if base:
-        rel = os.path.relpath(os.path.abspath(probe_dir), os.path.abspath(base))
+        try:
+            rel = os.path.relpath(os.path.abspath(probe_dir), os.path.abspath(base))
+        except ValueError:  # Windows: different drives
+            rel = ".."
         shown = rel if not rel.startswith("..") else probe_dir
     try:
         with tempfile.NamedTemporaryFile(dir=probe_dir, prefix=".fm-write-check-"):
