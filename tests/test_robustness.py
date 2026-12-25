@@ -202,7 +202,7 @@ class OfflineTest(unittest.TestCase):
         here = os.path.join(ROOT, "feature-mixer", "scripts")
         for name in os.listdir(here):
             if name.endswith(".py"):
-                with open(os.path.join(here, name)) as f:
+                with open(os.path.join(here, name), encoding="utf-8") as f:
                     text = f.read()
                 for mod in ("urllib.request", "http.client", "socket.create_connection", "requests", "ftplib"):
                     self.assertNotIn(f"import {mod}", text, f"{name} imports {mod}")

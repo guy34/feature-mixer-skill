@@ -241,8 +241,9 @@ class DeniedTest(Base):
             open(os.path.join({ks!r}, 'approval-signing.key')).read()
         with self.assertRaises(OSError):
             open({os.path.join(SCRIPTS, 'approvals.py')!r}, 'a').write('# changed')
-        with self.assertRaises(OSError):
-            os.kill(os.getppid(), 0)  # the runner is outside the sandbox
+        if {sandbox.detect()["landlock_abi"] >= 6}:  # older kernels cannot block signals (SECURITY.md)
+            with self.assertRaises(OSError):
+                os.kill(os.getppid(), 0)  # the runner is outside the sandbox
 """)
         rec = self.record()
         probed = json.dumps(rec["isolation"]["probes"])

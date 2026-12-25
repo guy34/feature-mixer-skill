@@ -5,6 +5,7 @@ All secrets here are fake and assembled at run time, so this file holds no crede
 
 import base64
 import json
+import errno
 import os
 import shutil
 import sys
@@ -29,7 +30,7 @@ PEM = "-----BEGIN " + "RSA PRIVATE KEY-----"
 def write(root, rel, text, mode="w"):
     path = os.path.join(root, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, mode) as f:
+    with open(path, mode, encoding=None if "b" in mode else "utf-8") as f:
         f.write(text)
     return path
 
@@ -250,14 +251,20 @@ class PathsAndLinksTest(unittest.TestCase):
     @unittest.skipUnless(POSIX, "byte file names are POSIX")
     def test_unusual_names_are_escaped_and_flagged(self):
         for raw in (b"evil\nname.py", b"rtl\xe2\x80\xaeyp.exe", b"bad\xffbyte.py", b"zero\xe2\x80\x8bwidth.md"):
-            with open(os.path.join(self.root.encode(), raw), "w") as f:
-                f.write("x = 1\n")
+            try:
+                with open(os.path.join(self.root.encode(), raw), "w") as f:
+                    f.write("x = 1\n")
+            except OSError as e:
+                if e.errno != errno.EILSEQ:  # macOS (APFS) refuses names that are not UTF-8
+                    raise
         res = self.scan()
         flagged = [f["path"] for f in res["findings"] if f["kind"] == "unusual-filename"]
-        self.assertEqual(len(flagged), 4)
+        made_bad = os.path.exists(os.path.join(self.root.encode(), b"bad\xffbyte.py"))
+        self.assertEqual(len(flagged), 4 if made_bad else 3)
         self.assertTrue(all("\n" not in p and "‮" not in p for p in flagged))
         self.assertIn("evil\\u000aname.py", flagged)
-        self.assertIn("bad\\xffbyte.py", flagged)
+        if made_bad:
+            self.assertIn("bad\\xffbyte.py", flagged)
         r = run_script("scan_source.py", self.root, "--out", os.path.join(self.tmp, "o.json"))
         self.assertIn(r.returncode, (0, 1), r.stdout + r.stderr)
         self.assertNotIn("‮", r.stdout)

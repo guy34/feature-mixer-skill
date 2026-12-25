@@ -449,7 +449,7 @@ def import_all(mixer_dir):
         ij = os.path.join(folder, "intel.json")
         if os.path.exists(ij):
             intel = load_json(ij)
-            rel_root = os.path.relpath(intel["root"], root) if os.path.isabs(intel["root"]) else intel["root"]
+            rel_root = os.path.relpath(os.path.realpath(intel["root"]), os.path.realpath(root)) if os.path.isabs(intel["root"]) else intel["root"]
             intel_rel = os.path.relpath(ij, root)
             intel_sha = _sha(ij)
             for r in intel.get("routes", []):

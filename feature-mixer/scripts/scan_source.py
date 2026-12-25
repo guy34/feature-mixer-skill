@@ -511,7 +511,7 @@ class Scanner:
             self.add("symlink-escape", rel, "symbolic link that cannot be read; not followed")
             return
         if os.path.isabs(target):
-            real = os.path.normpath(target)
+            real = os.path.realpath(target)  # the root is a real path too (macOS: /var -> /private/var)
             inside = real == self.root or real.startswith(self.root + os.sep)
         else:
             joined = os.path.normpath(os.path.join(os.path.dirname(rel) or ".", target))
